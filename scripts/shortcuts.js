@@ -242,6 +242,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const dom = {
         shortcuts: document.getElementById("shortcuts-section"),
         shortcutsCheckbox: document.getElementById("shortcutsCheckbox"),
+        shortcutsToggleField: document.getElementById("shortcutsToggleField"),
+        shortcutsOptions: document.querySelector(".shortcutsOptions"),
         shortcutEditField: document.getElementById("shortcutEditField"),
         adaptiveIconField: document.getElementById("adaptiveIconField"),
         adaptiveIconToggle: document.getElementById("adaptiveIconToggle"),
@@ -249,7 +251,21 @@ document.addEventListener("DOMContentLoaded", function () {
         shortcutsContainer: document.getElementById("shortcutsContainer"),
         newShortcutButton: document.getElementById("newShortcutButton"),
         resetShortcutsButton: document.getElementById("resetButton"),
+        mostVisitedField: document.getElementById("mostVisitedField"),
+        mostVisitedCheckbox: document.getElementById("mostVisitedCheckbox"),
+        mostVisitedOptions: document.querySelector(".mostVisitedOptions"),
+        mostVisitedCountField: document.getElementById("mostVisitedCountField"),
+        mostVisitedCount: document.getElementById("mostVisitedCount"),
+        mostVisitedMinus: document.getElementById("mostVisitedMinus"),
+        mostVisitedPlus: document.getElementById("mostVisitedPlus"),
     };
+
+    const MOST_VISITED_KEY = "mostVisitedCheckboxState";
+    const MOST_VISITED_COUNT_KEY = "mostVisitedCount";
+    const MOST_VISITED_DEFAULT = 5;
+    const MOST_VISITED_MIN = 1;
+    const MOST_VISITED_MAX = 10;
+    let mostVisitedLoadToken = 0;
 
     // Preset Data
     const presets = [
@@ -309,9 +325,15 @@ document.addEventListener("DOMContentLoaded", function () {
     function loadSettings() {
         loadCheckboxState("shortcutsCheckboxState", dom.shortcutsCheckbox);
         loadCheckboxState("adaptiveIconToggle", dom.adaptiveIconToggle);
+        loadCheckboxState(MOST_VISITED_KEY, dom.mostVisitedCheckbox, false);
         loadActiveStatus("shortcutEditField", dom.shortcutEditField);
         loadActiveStatus("adaptiveIconField", dom.adaptiveIconField);
         loadDisplayStatus("shortcutsDisplayStatus", dom.shortcuts);
+
+        const hasExtPermissions = Boolean(isFirefox ? browser?.permissions : isChromiumBased && chrome?.permissions);
+        if (dom.mostVisitedField) dom.mostVisitedField.hidden = !hasExtPermissions;
+        if (dom.mostVisitedOptions) dom.mostVisitedOptions.hidden = !hasExtPermissions;
+        updateMostVisitedUI(true);
 
         // Apply adaptive icon style if enabled
         if (dom.adaptiveIconToggle.checked) {
@@ -326,6 +348,9 @@ document.addEventListener("DOMContentLoaded", function () {
         // Checkbox events
         dom.shortcutsCheckbox.addEventListener("change", handleShortcutsToggle);
         dom.adaptiveIconToggle.addEventListener("change", handleAdaptiveIconToggle);
+        dom.mostVisitedCheckbox?.addEventListener("change", handleMostVisitedToggle);
+        dom.mostVisitedMinus?.addEventListener("click", () => setMostVisitedCount(getMostVisitedCount() - 1));
+        dom.mostVisitedPlus?.addEventListener("click", () => setMostVisitedCount(getMostVisitedCount() + 1));
 
         // Button events
         dom.newShortcutButton.addEventListener("click", handleNewShortcutClick);
@@ -382,6 +407,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         setupDragAndDrop();
+        loadMostVisitedShortcuts();
     }
 
     // Creates a shortcut entry element for the settings panel
@@ -508,11 +534,12 @@ document.addEventListener("DOMContentLoaded", function () {
     // Renders a shortcut in the main view
     function renderShortcut(name, url, icon, index) {
         const shortcut = createShortcutElement(name, url, icon, index);
+        const existing = dom.shortcutsContainer.children[index];
 
-        if (index < dom.shortcutsContainer.children.length) {
-            dom.shortcutsContainer.replaceChild(shortcut, dom.shortcutsContainer.children[index]);
+        if (existing && !existing.classList.contains("most-visited-shortcut")) {
+            dom.shortcutsContainer.replaceChild(shortcut, existing);
         } else {
-            dom.shortcutsContainer.appendChild(shortcut);
+            dom.shortcutsContainer.insertBefore(shortcut, dom.shortcutsContainer.querySelector(".most-visited-shortcut"));
         }
     }
 
@@ -566,6 +593,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     entry.querySelector(".iconURL").value,
                     entry._index
                 );
+                loadMostVisitedShortcuts();
             });
             input.addEventListener("focus", e => e.target.select());
         });
@@ -889,6 +917,145 @@ document.addEventListener("DOMContentLoaded", function () {
 
         dom.shortcutsContainer.innerHTML = "";
         dom.shortcutsContainer.appendChild(fragment);
+        loadMostVisitedShortcuts();
+    }
+
+    // ---- Most Visited Sites ----
+    function getMostVisitedCount() {
+        const n = parseInt(localStorage.getItem(MOST_VISITED_COUNT_KEY), 10);
+        if (!Number.isFinite(n)) return MOST_VISITED_DEFAULT;
+        return Math.min(MOST_VISITED_MAX, Math.max(MOST_VISITED_MIN, n));
+    }
+
+    function toggleOptionsVisibility(container, toggleRow, show, immediate = false) {
+        if (!container) return;
+        container.classList.toggle("not-applicable", !show);
+        if (!toggleRow) return;
+        if (show) {
+            toggleRow.style.borderBottom = "";
+        } else if (immediate) {
+            toggleRow.style.borderBottom = "none";
+        } else {
+            setTimeout(() => {
+                if (container.classList.contains("not-applicable")) toggleRow.style.borderBottom = "none";
+            }, 120);
+        }
+    }
+
+    function updateMostVisitedUI(immediate = false) {
+        if (!dom.mostVisitedCount || !dom.mostVisitedCheckbox) return;
+        const count = getMostVisitedCount();
+        const shortcutsOn = dom.shortcutsCheckbox.checked;
+        const mvOn = dom.mostVisitedCheckbox.checked;
+
+        dom.mostVisitedCount.textContent = localizeNumbers(String(count), currentLanguage);
+        dom.mostVisitedMinus.disabled = !shortcutsOn || !mvOn || count <= MOST_VISITED_MIN;
+        dom.mostVisitedPlus.disabled = !shortcutsOn || !mvOn || count >= MOST_VISITED_MAX;
+        toggleOptionsVisibility(dom.shortcutsOptions, dom.shortcutsToggleField, shortcutsOn, immediate);
+        toggleOptionsVisibility(dom.mostVisitedOptions, dom.mostVisitedField, mvOn, immediate);
+    }
+
+    function setMostVisitedCount(count) {
+        if (!dom.shortcutsCheckbox.checked || !dom.mostVisitedCheckbox.checked) return;
+        const clamped = Math.min(MOST_VISITED_MAX, Math.max(MOST_VISITED_MIN, count));
+        localStorage.setItem(MOST_VISITED_COUNT_KEY, String(clamped));
+        updateMostVisitedUI();
+        loadMostVisitedShortcuts();
+    }
+
+    async function ensureTopSitesPermission() {
+        const permApi = isFirefox ? browser?.permissions : (isChromiumBased ? chrome?.permissions : null);
+        if (!permApi) return false;
+        try {
+            const hasPerm = isFirefox
+                ? await permApi.contains({ permissions: ["topSites"] })
+                : await new Promise(resolve => permApi.contains({ permissions: ["topSites"] }, resolve));
+            if (!hasPerm) {
+                const granted = isFirefox
+                    ? await permApi.request({ permissions: ["topSites"] })
+                    : await new Promise(resolve => permApi.request({ permissions: ["topSites"] }, res => {
+                        if (chrome.runtime.lastError) resolve(false);
+                        else resolve(Boolean(res));
+                    }));
+                if (!granted) return false;
+            }
+            const api = isFirefox ? browser?.topSites : chrome?.topSites;
+            return Boolean(api?.get);
+        } catch {
+            return false;
+        }
+    }
+
+    function normalizeSiteKey(rawUrl) {
+        try {
+            const u = new URL(normalizeUrl(rawUrl));
+            const host = u.hostname.replace(/^www\./i, "").toLowerCase();
+            const path = u.pathname.replace(/\/$/, "");
+            return `${host}${path}${u.search}`;
+        } catch {
+            return String(rawUrl || "").trim().toLowerCase();
+        }
+    }
+
+    async function loadMostVisitedShortcuts() {
+        const token = ++mostVisitedLoadToken;
+        dom.shortcutsContainer.querySelectorAll(".most-visited-shortcut").forEach(el => el.remove());
+
+        if (!dom.shortcutsCheckbox.checked || !dom.mostVisitedCheckbox?.checked) return;
+
+        const api = isFirefox ? browser?.topSites : (isChromiumBased ? chrome?.topSites : null);
+        if (!api?.get) return;
+
+        try {
+            const sites = isFirefox
+                ? await api.get()
+                : await new Promise(resolve => api.get(res => {
+                    if (chrome.runtime.lastError) resolve([]);
+                    else resolve(res || []);
+                }));
+
+            if (token !== mostVisitedLoadToken) return;
+
+            const manualCount = parseInt(localStorage.getItem("shortcutAmount")) || shortcutsCache.length;
+            const manualKeys = new Set();
+            for (let i = 0; i < manualCount; i++) {
+                const url = localStorage.getItem(`shortcutURL${i}`) || shortcutsCache[i]?.url;
+                if (url) manualKeys.add(normalizeSiteKey(url));
+            }
+
+            const filtered = (sites || [])
+                .filter(site => /^https?:\/\//i.test(site.url || "") && !manualKeys.has(normalizeSiteKey(site.url)))
+                .slice(0, getMostVisitedCount());
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach((site, i) => {
+                let fallbackTitle = site.url;
+                try {
+                    fallbackTitle = new URL(site.url).hostname.replace(/^www\./i, "");
+                } catch { /* ignore */ }
+                const el = createShortcutElement(site.title || fallbackTitle, site.url, "", manualCount + i);
+                el.classList.add("most-visited-shortcut");
+                fragment.appendChild(el);
+            });
+            dom.shortcutsContainer.appendChild(fragment);
+        } catch (err) {
+            console.warn("Unable to load most visited sites:", err);
+        }
+    }
+
+    async function handleMostVisitedToggle() {
+        if (this.checked) {
+            const allowed = await ensureTopSitesPermission();
+            if (!allowed) {
+                this.checked = false;
+                saveCheckboxState(MOST_VISITED_KEY, this);
+                updateMostVisitedUI();
+                return;
+            }
+        }
+        saveCheckboxState(MOST_VISITED_KEY, this);
+        updateMostVisitedUI();
+        loadMostVisitedShortcuts();
     }
 
     // Handles the shortcuts toggle checkbox change
@@ -904,6 +1071,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         dom.adaptiveIconField.classList.toggle("inactive", !isChecked);
         saveActiveStatus("adaptiveIconField", isChecked ? "active" : "inactive");
+
+        updateMostVisitedUI();
+        loadMostVisitedShortcuts();
     }
 
     // Handles the adaptive icon toggle checkbox change
@@ -942,6 +1112,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         saveShortcut(entry);
         renderShortcut(name, url, "", currentAmount);
+        loadMostVisitedShortcuts();
     }
 
     // Deletes a shortcut
@@ -971,6 +1142,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         dom.newShortcutButton.classList.remove("inactive");
+        loadMostVisitedShortcuts();
     }
 
     // Resets all shortcuts to default

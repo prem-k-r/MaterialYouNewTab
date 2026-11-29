@@ -2800,7 +2800,9 @@ html[lang="ta"] .digiclock {
 .clockOptions,
 .proxyOptions,
 .weatherOptions,
-.quotesOptions {
+.quotesOptions,
+.shortcutsOptions,
+.mostVisitedOptions {
 	overflow: hidden;
 	max-height: 800px;
 	opacity: 1;

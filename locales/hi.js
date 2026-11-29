@@ -68,6 +68,10 @@ const hi = {
     "editShortcutsListInfo": "आप \"+\" आइकन पर क्लिक करके नए शॉर्टकट्स जोड़ सकते हैं या शॉर्टकट के नाम या URL पर क्लिक करके मौजूदा शॉर्टकट्स को संपादित कर सकते हैं। कस्टम आइकन रीसेट करने के लिए इमेज URL को खाली करें।",
     "adaptiveIconText": "अनुकूलनीय आइकन",
     "adaptiveIconInfoText": "शॉर्टकट आइकन थीम से मेल खाते हुए दिखेंगे",
+    "mostVisitedText": "सर्वाधिक देखे गए",
+    "mostVisitedInfo": "शॉर्टकट्स में सर्वाधिक देखी गई साइटें दिखाएँ",
+    "mostVisitedCountText": "सर्वाधिक देखी गई संख्या",
+    "mostVisitedCountInfo": "दिखाने के लिए सर्वाधिक देखी गई साइटों की संख्या",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "नया शॉर्टकट",
