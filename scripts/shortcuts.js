@@ -29,14 +29,6 @@ const iconUtils = (() => {
             .replace(/^(https?:\/\/(?:[^/?#@]*@)?)%5B([0-9a-f:.]*)%5D/i, "$1[$2]");
     }
 
-    function applyCustomSvgAccentColor(svg) {
-        const color = localStorage.getItem("selectedTheme") === "dark"
-            ? "#bfbfbf"
-            : localStorage.getItem("accentLightTintColor") || "#e2eeff";
-
-        return svg.replace(/\bcurrentColor\b/g, color);
-    }
-
     // Sanitizes raw SVG code, returns data URL or null if unsafe
     function sanitizeSvg(raw) {
         const trimmed = raw.trim();
@@ -59,7 +51,7 @@ const iconUtils = (() => {
             if (pattern.test(normalized)) return null;
         }
 
-        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(applyCustomSvgAccentColor(normalized));
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(normalized);
     }
 
     // Normalizes icon input: converts raw SVG code → data URL, passes URLs through
@@ -144,8 +136,8 @@ const iconUtils = (() => {
         return element;
     }
 
-    // Letter icons are images, so CSS can't recolor them: their color comes from the current theme
-    function getLetterColor() {
+    // Icons are images, so CSS can't recolor them: letters and currentColor in custom SVGs get the current theme's color
+    function getIconColor() {
         if (document.documentElement.classList.contains("black-theme")) return "#bfbfbf";
         return getComputedStyle(document.documentElement).getPropertyValue("--accentLightTint-blue").trim() || "#e2eeff";
     }
@@ -155,7 +147,7 @@ const iconUtils = (() => {
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
                 <text x="50%" y="58%" text-anchor="middle" dominant-baseline="middle"
                     font-size="30" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700"
-                    fill="${getLetterColor()}">
+                    fill="${getIconColor()}">
                     ${letter.replace(/&/g, "&amp;").replace(/</g, "&lt;")}
                 </text>
             </svg>
@@ -166,15 +158,42 @@ const iconUtils = (() => {
         setIconType(img, "letter");
     }
 
-    // Themes change CSS variables and classes on <html>, so redraw the letter icons when their color changes
-    let letterColor = null;
+    // Fills currentColor in a custom SVG icon with the theme's color; the SVG is saved with currentColor
+    function setThemedSvgIcon(img, source) {
+        const match = source.match(/^data:image\/svg\+xml(?:;charset=utf-8)?,(.*)$/is);
+        if (!match) {
+            img.src = source;
+            return;
+        }
+
+        let svg;
+        try {
+            svg = decodeURIComponent(match[1]);
+        } catch {
+            img.src = source;
+            return;
+        }
+        if (!/\bcurrentColor\b/.test(svg)) {
+            img.src = source;
+            return;
+        }
+
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace(/\bcurrentColor\b/g, getIconColor()));
+        img.dataset.svgSource = source;
+    }
+
+    // Themes change CSS variables and classes on <html>, so redraw the themed icons when their color changes
+    let iconColor = null;
     new MutationObserver(() => {
-        const color = getLetterColor();
-        if (color === letterColor) return;
-        letterColor = color;
+        const color = getIconColor();
+        if (color === iconColor) return;
+        iconColor = color;
 
         document.querySelectorAll('img[data-icon-type="letter"]').forEach(img => {
             setLetterIcon(img, img.dataset.letter);
+        });
+        document.querySelectorAll('img[data-icon-type="custom"][data-svg-source]').forEach(img => {
+            setThemedSvgIcon(img, img.dataset.svgSource);
         });
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
 
@@ -205,11 +224,12 @@ const iconUtils = (() => {
 
         if (customIcon && isValidCustomIconUrl(customIcon)) {
             const customIconImg = document.createElement("img");
-            customIconImg.src = customIcon.trim();
+            setThemedSvgIcon(customIconImg, customIcon.trim());
             customIconImg.alt = "";
             customIconImg.referrerPolicy = "no-referrer";
             setIconType(customIconImg, "custom");
             customIconImg.addEventListener("error", () => {
+                delete customIconImg.dataset.svgSource;
                 setLetterIcon(customIconImg, createLetterFallback().dataset.letter);
             }, { once: true });
 
