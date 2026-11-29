@@ -160,7 +160,8 @@ const iconUtils = (() => {
 
     // Fills currentColor in a custom SVG icon with the theme's color; the SVG is saved with currentColor
     function setThemedSvgIcon(img, source) {
-        const match = source.match(/^data:image\/svg\+xml(?:;charset=utf-8)?,(.*)$/is);
+        // A "#" starts the URL's fragment (e.g. #svgView(...)), which isn't part of the SVG: keep it as it is
+        const match = source.match(/^data:image\/svg\+xml(?:;charset=utf-8)?,([^#]*)(#.*)?$/is);
         if (!match) {
             img.src = source;
             return;
@@ -178,7 +179,7 @@ const iconUtils = (() => {
             return;
         }
 
-        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace(/\bcurrentColor\b/g, getIconColor()));
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace(/\bcurrentColor\b/g, getIconColor())) + (match[2] ?? "");
         img.dataset.svgSource = source;
     }
 
