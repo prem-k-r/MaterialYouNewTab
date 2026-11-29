@@ -133,6 +133,8 @@
 	--max-shortcut-bar-width: 60vw;
 	--shortcut-bar-gap-and-padding: 10px;
 	--shortcut-size: 50px;
+	--shortcut-rows: 1;
+	--shortcut-row-gap: 1.875rem;
 	--always-show-dock-background: 0;
 
 	/* standard: Smooth start and end */
@@ -3640,7 +3642,11 @@ body[data-bg="wallpaper"] .authorWrapper {
 	display: flex;
 	justify-content: center;
 	width: 100%;
-	height: calc(var(--shortcut-size) + var(--gap) * 2);
+	height: auto;
+	max-height: calc(
+		var(--shortcut-size) * var(--shortcut-rows) + var(--shortcut-row-gap) *
+			(var(--shortcut-rows) - 1) + var(--gap) * 2
+	);
 	position: fixed;
 	/* background: gold; */
 	inset-inline-start: 0;
@@ -3649,6 +3655,30 @@ body[data-bg="wallpaper"] .authorWrapper {
 	overflow: scroll;
 	scrollbar-width: none;
 	margin: auto;
+}
+
+@media screen and (min-width: 601px) and (max-width: 1200px) and (min-height: 1050px) {
+	:root {
+		--shortcut-rows: 2;
+	}
+}
+
+@media screen and (min-width: 601px) and (max-width: 1200px) and (min-height: 1135px) {
+	:root {
+		--shortcut-rows: 3;
+	}
+}
+
+@media screen and (min-width: 1201px) and (min-height: 750px) {
+	:root {
+		--shortcut-rows: 2;
+	}
+}
+
+@media screen and (min-width: 1201px) and (min-height: 900px) {
+	:root {
+		--shortcut-rows: 3;
+	}
 }
 
 #shortcuts-section::-webkit-scrollbar {
@@ -3687,6 +3717,7 @@ body[data-bg="wallpaper"] .authorWrapper {
 	pointer-events: auto;
 	transition: transform 0.5s;
 	margin-top: calc(var(--gap) - var(--shortcut-bar-gap-and-padding));
+	margin-bottom: calc(var(--gap) - var(--shortcut-bar-gap-and-padding));
 	max-width: calc(
 		var(--max-shortcut-bar-width) -
 			mod(
@@ -3700,7 +3731,8 @@ body[data-bg="wallpaper"] .authorWrapper {
 	justify-content: center;
 	width: fit-content;
 	/* gap: var(--gap) var(--shortcut-bar-gap-and-padding); */
-	gap: 2rem;
+	row-gap: var(--shortcut-row-gap);
+	column-gap: 2rem;
 }
 
 .shortcutsContainer::before {
