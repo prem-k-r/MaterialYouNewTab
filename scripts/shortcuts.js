@@ -144,6 +144,40 @@ const iconUtils = (() => {
         return element;
     }
 
+    // Letter icons are images, so CSS can't recolor them: their color comes from the current theme
+    function getLetterColor() {
+        if (document.documentElement.classList.contains("black-theme")) return "#bfbfbf";
+        return getComputedStyle(document.documentElement).getPropertyValue("--accentLightTint-blue").trim() || "#e2eeff";
+    }
+
+    function setLetterIcon(img, letter) {
+        const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
+                <text x="50%" y="58%" text-anchor="middle" dominant-baseline="middle"
+                    font-size="30" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700"
+                    fill="${getLetterColor()}">
+                    ${letter.replace(/&/g, "&amp;").replace(/</g, "&lt;")}
+                </text>
+            </svg>
+        `;
+
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        img.dataset.letter = letter;
+        setIconType(img, "letter");
+    }
+
+    // Themes change CSS variables and classes on <html>, so redraw the letter icons when their color changes
+    let letterColor = null;
+    new MutationObserver(() => {
+        const color = getLetterColor();
+        if (color === letterColor) return;
+        letterColor = color;
+
+        document.querySelectorAll('img[data-icon-type="letter"]').forEach(img => {
+            setLetterIcon(img, img.dataset.letter);
+        });
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
+
     // Gets the appropriate logo element for a given URL.
     // getPresetLogo(hostname) can return a custom element for known sites, or null.
     function getLogoHtml(name, url, customIcon = "", getPresetLogo = null) {
@@ -163,24 +197,9 @@ const iconUtils = (() => {
                 }
             }
 
-            // TODO: MutationObserver to update colors when theme changes
-            const selectedTheme = localStorage.getItem("selectedTheme");
-            const color = selectedTheme === "dark"
-                ? "#bfbfbf"
-                : localStorage.getItem("accentLightTintColor") || "#ffffff";
-            const svg = `
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
-                    <text x="50%" y="58%" text-anchor="middle" dominant-baseline="middle"
-                        font-size="30" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700"
-                        fill="${color}">
-                        ${letter.replace(/&/g, "&amp;").replace(/</g, "&lt;")}
-                    </text>
-                </svg>
-            `;
-
             const img = document.createElement("img");
-            img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
             img.alt = "";
+            setLetterIcon(img, letter);
             return img;
         }
 
@@ -191,8 +210,7 @@ const iconUtils = (() => {
             customIconImg.referrerPolicy = "no-referrer";
             setIconType(customIconImg, "custom");
             customIconImg.addEventListener("error", () => {
-                customIconImg.src = createLetterFallback().src;
-                setIconType(customIconImg, "letter");
+                setLetterIcon(customIconImg, createLetterFallback().dataset.letter);
             }, { once: true });
 
             return customIconImg;
@@ -215,8 +233,7 @@ const iconUtils = (() => {
         img.referrerPolicy = "no-referrer";
         setIconType(img, "default");
         img.addEventListener("error", () => {
-            img.src = createLetterFallback().src;
-            setIconType(img, "letter");
+            setLetterIcon(img, createLetterFallback().dataset.letter);
         }, { once: true });
 
         return img;
