@@ -103,6 +103,9 @@ const bn = {
     "favoriteBookmarks": "পছন্দের",
     "recentlyAddedBookmarks": "সম্প্রতি যোগ করা",
     "foldersSection": "ফোল্ডারসমূহ",
+    "readingListSection": "রিডিং লিস্ট",
+    "readingListUnread": "অপঠিত",
+    "readingListRead": "পঠিত",
 
     // Bookmarks - Options menu
     "bookmarkDisplay": "প্রদর্শন",
@@ -119,19 +122,26 @@ const bn = {
     "showRecent": "সাম্প্রতিক দেখান",
     "recentCount": "সাম্প্রতিকের সংখ্যা",
     "showFavorites": "পছন্দের দেখান",
+    "showReadingList": "রিডিং লিস্ট দেখান",
 
     // Bookmarks - Item and section menus
     "hideFavorites": "পছন্দের লুকান",
     "hideRecent": "সাম্প্রতিক লুকান",
+    "hideReadingList": "রিডিং লিস্ট লুকান",
     "addToFavorite": "পছন্দের তালিকায় যোগ করুন",
     "removeFromFavorite": "পছন্দের তালিকা থেকে সরান",
     "moveFavoriteUp": "উপরে সরান",
     "moveFavoriteDown": "নিচে সরান",
     "addToShortcuts": "শর্টকাটে যোগ করুন",
+    "addToReadingList": "রিডিং লিস্টে যোগ করুন",
+    "addToBookmarks": "বুকমার্কসে যোগ করুন",
     "shortcutLimitReached": "শর্টকাটে যোগ করা যায়নি। আপনি সর্বোচ্চ {max}টি শর্টকাটের সীমায় পৌঁছে গেছেন।",
     "editBookmarkLabel": "বুকমার্ক সম্পাদনা করুন",
     "deleteBookmarkLabel": "বুকমার্ক মুছুন",
     "deleteBookmarkFolderLabel": "ফোল্ডার ও বুকমার্ক মুছুন",
+    "markAsRead": "পঠিত হিসেবে চিহ্নিত করুন",
+    "markAsUnread": "অপঠিত হিসেবে চিহ্নিত করুন",
+    "removeFromReadingListLabel": "রিডিং লিস্ট থেকে সরান",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "বুকমার্ক সম্পাদনা করুন",
