@@ -3645,7 +3645,7 @@ body[data-bg="wallpaper"] .authorWrapper {
 	height: auto;
 	max-height: calc(
 		var(--shortcut-size) * var(--shortcut-rows) + var(--shortcut-row-gap) *
-			(var(--shortcut-rows) - 1) + var(--gap) * 2
+			(var(--shortcut-rows) - 1) + var(--gap) + max(var(--gap), 26px)
 	);
 	position: fixed;
 	/* background: gold; */
@@ -3657,13 +3657,13 @@ body[data-bg="wallpaper"] .authorWrapper {
 	margin: auto;
 }
 
-@media screen and (min-width: 601px) and (max-width: 1200px) and (min-height: 1050px) {
+@media screen and (min-width: 501px) and (max-width: 1200px) and (min-height: 1050px) {
 	:root {
 		--shortcut-rows: 2;
 	}
 }
 
-@media screen and (min-width: 601px) and (max-width: 1200px) and (min-height: 1135px) {
+@media screen and (min-width: 501px) and (max-width: 1200px) and (min-height: 1135px) {
 	:root {
 		--shortcut-rows: 3;
 	}
@@ -3717,7 +3717,10 @@ body[data-bg="wallpaper"] .authorWrapper {
 	pointer-events: auto;
 	transition: transform 0.5s;
 	margin-top: calc(var(--gap) - var(--shortcut-bar-gap-and-padding));
-	margin-bottom: calc(var(--gap) - var(--shortcut-bar-gap-and-padding));
+	margin-bottom: max(
+		calc(var(--gap) - var(--shortcut-bar-gap-and-padding)),
+		16px
+	);
 	max-width: calc(
 		var(--max-shortcut-bar-width) -
 			mod(
@@ -6270,11 +6273,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 		margin-inline-start: var(--gap);
 		margin-inline-end: auto;
 	}
-	.shortcutsContainer {
-		row-gap: 2rem;
-	}
 	#shortcuts-section {
-		padding-inline-start: 30px;
 		margin: 0 auto;
 		overflow-x: scroll;
 		scrollbar-width: none;
@@ -6320,15 +6319,21 @@ body[data-bg="wallpaper"] .dropdown-content {
 	}
 	#shortcuts-section {
 		position: fixed;
-		bottom: 62px;
+		bottom: 54px;
 		width: 100%;
 		max-width: none;
-		overflow-x: scroll;
-		overflow-y: clip;
+		padding-inline: 16px;
+		padding-block: 12px 26px;
+		box-sizing: border-box;
+		overflow-x: hidden;
+		overflow-y: auto;
 	}
 	.shortcutsContainer {
-		max-width: none;
-		flex-wrap: nowrap;
+		max-width: 100%;
+		flex-wrap: wrap;
+		margin-inline: auto;
+		margin-block: 0;
+		padding-block: 0;
 	}
 	#shortcuts-section .wrapper {
 		width: 100%;
@@ -6336,7 +6341,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 	#shortcuts-section:has(~ .menuBar #shortcut_switchcheckbox:checked)
 		.shortcutsContainer {
 		margin-top: 0;
-		flex-wrap: nowrap;
+		flex-wrap: wrap;
 	}
 	.menuBar {
 		--gap: 30px;
@@ -6591,7 +6596,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 		display: flex !important;
 	}
 	.shortcutsContainer {
-		margin: 0;
+		margin: 0 auto;
 		width: fit-content;
 		gap: 1.8rem;
 		flex-wrap: nowrap;
@@ -6599,8 +6604,10 @@ body[data-bg="wallpaper"] .dropdown-content {
 		padding: 20px 0;
 	}
 	#shortcuts-section {
-		padding-left: 30px;
+		padding-inline: 16px;
+		box-sizing: border-box;
 		overflow-x: scroll;
+		overflow-y: clip;
 		scrollbar-width: none;
 		position: fixed;
 		bottom: 62px;
