@@ -930,6 +930,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function toggleOptionsVisibility(container, toggleRow, show, immediate = false) {
         if (!container) return;
         container.classList.toggle("not-applicable", !show);
+        container.inert = !show;
         if (!toggleRow) return;
         if (show) {
             toggleRow.style.borderBottom = "";
@@ -967,18 +968,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const permApi = isFirefox ? browser?.permissions : (isChromiumBased ? chrome?.permissions : null);
         if (!permApi) return false;
         try {
-            const hasPerm = isFirefox
-                ? await permApi.contains({ permissions: ["topSites"] })
-                : await new Promise(resolve => permApi.contains({ permissions: ["topSites"] }, resolve));
-            if (!hasPerm) {
-                const granted = isFirefox
-                    ? await permApi.request({ permissions: ["topSites"] })
-                    : await new Promise(resolve => permApi.request({ permissions: ["topSites"] }, res => {
-                        if (chrome.runtime.lastError) resolve(false);
-                        else resolve(Boolean(res));
-                    }));
-                if (!granted) return false;
-            }
+            const granted = isFirefox
+                ? await permApi.request({ permissions: ["topSites"] })
+                : await new Promise(resolve => permApi.request({ permissions: ["topSites"] }, res => {
+                    if (chrome.runtime.lastError) resolve(false);
+                    else resolve(Boolean(res));
+                }));
+            if (!granted) return false;
             const api = isFirefox ? browser?.topSites : chrome?.topSites;
             return Boolean(api?.get);
         } catch {
@@ -989,7 +985,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function normalizeSiteKey(rawUrl) {
         try {
             const u = new URL(normalizeUrl(rawUrl));
-            const host = u.hostname.replace(/^www\./i, "").toLowerCase();
+            const host = u.host.replace(/^www\./i, "").toLowerCase();
             const path = u.pathname.replace(/\/$/, "");
             return `${host}${path}${u.search}`;
         } catch {
