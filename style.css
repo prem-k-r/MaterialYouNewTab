@@ -6341,7 +6341,12 @@ body[data-bg="wallpaper"] .dropdown-content {
 	#shortcuts-section:has(~ .menuBar #shortcut_switchcheckbox:checked)
 		.shortcutsContainer {
 		margin-top: 0;
-		flex-wrap: wrap;
+	}
+	@media (min-width: 501px) {
+		#shortcuts-section:has(~ .menuBar #shortcut_switchcheckbox:checked)
+			.shortcutsContainer {
+			flex-wrap: wrap;
+		}
 	}
 	.menuBar {
 		--gap: 30px;
