@@ -20,10 +20,6 @@ document.addEventListener("DOMContentLoaded", function () {
         weatherOptions.classList.toggle("not-applicable", hidden);
         weatherOptions.inert = hidden;
         weatherOptions.classList.toggle("inactive", hidden);
-        if (hidden)
-            setTimeout(() => weatherHeader.style.borderBottom = "none", 150);
-        else
-            weatherHeader.style.borderBottom = "";
 
         // Hide weather widgets
         hideWeather.classList.toggle("weather-hidden", hidden);

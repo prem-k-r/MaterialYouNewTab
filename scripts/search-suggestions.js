@@ -323,9 +323,7 @@ document.addEventListener("DOMContentLoaded", function () {
             saveCheckboxState("useproxyCheckboxState", useproxyCheckbox);
             proxyinputField.classList.add("inactive");
             saveActiveStatus("proxyinputField", "inactive");
-            setTimeout(() => searchSuggestionsHeader.style.borderBottom = "none", 80);
-        } else
-            searchSuggestionsHeader.style.borderBottom = "";
+        }
     }
 
     // Add change event listeners for the checkboxes

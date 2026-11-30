@@ -937,23 +937,13 @@ document.addEventListener("DOMContentLoaded", function () {
         return Math.min(MOST_VISITED_MAX, Math.max(MOST_VISITED_MIN, n));
     }
 
-    function toggleOptionsVisibility(container, toggleRow, show, immediate = false) {
+    function toggleOptionsVisibility(container, show) {
         if (!container) return;
         container.classList.toggle("not-applicable", !show);
         container.inert = !show;
-        if (!toggleRow) return;
-        if (show) {
-            toggleRow.style.borderBottom = "";
-        } else if (immediate) {
-            toggleRow.style.borderBottom = "none";
-        } else {
-            setTimeout(() => {
-                if (container.classList.contains("not-applicable")) toggleRow.style.borderBottom = "none";
-            }, 120);
-        }
     }
 
-    function updateMostVisitedUI(immediate = false) {
+    function updateMostVisitedUI() {
         if (!dom.mostVisitedCount || !dom.mostVisitedCheckbox) return;
         const count = getMostVisitedCount();
         const shortcutsOn = dom.shortcutsCheckbox.checked;
@@ -962,8 +952,8 @@ document.addEventListener("DOMContentLoaded", function () {
         dom.mostVisitedCount.textContent = localizeNumbers(String(count), currentLanguage);
         dom.mostVisitedMinus.disabled = !mvOn || count <= MOST_VISITED_MIN;
         dom.mostVisitedPlus.disabled = !mvOn || count >= MOST_VISITED_MAX;
-        toggleOptionsVisibility(dom.shortcutsOptions, dom.shortcutsToggleField, shortcutsOn, immediate);
-        toggleOptionsVisibility(dom.mostVisitedOptions, dom.mostVisitedField, mvOn, immediate);
+        toggleOptionsVisibility(dom.shortcutsOptions, shortcutsOn);
+        toggleOptionsVisibility(dom.mostVisitedOptions, mvOn);
     }
 
     function setMostVisitedCount(count) {

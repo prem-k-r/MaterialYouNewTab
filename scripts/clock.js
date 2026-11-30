@@ -24,11 +24,6 @@ const clockOptions = document.querySelector(".clockOptions");
 function toggleHideState(isHidden) {
     clockOptions.classList.toggle("not-applicable", isHidden);
     clockOptions.inert = isHidden;
-
-    if (isHidden)
-        setTimeout(() => clockHidden.style.borderBottom = "none", 120);
-    else
-        clockHidden.style.borderBottom = "";
 }
 
 function applyClockState(isHidden) {
