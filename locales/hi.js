@@ -103,6 +103,9 @@ const hi = {
     "favoriteBookmarks": "पसंदीदा",
     "recentlyAddedBookmarks": "हाल ही में जोड़े गए",
     "foldersSection": "फ़ोल्डर्स",
+    "readingListSection": "रीडिंग लिस्ट",
+    "readingListUnread": "अपठित",
+    "readingListRead": "पठित",
 
     // Bookmarks - Options menu
     "bookmarkDisplay": "दिखाएँ",
@@ -119,19 +122,27 @@ const hi = {
     "showRecent": "हाल के दिखाएँ",
     "recentCount": "हाल की संख्या",
     "showFavorites": "पसंदीदा दिखाएँ",
+    "showReadingList": "रीडिंग लिस्ट दिखाएँ",
+    "readingListUnsupported": "आपके ब्राउज़र में रीडिंग लिस्ट समर्थित नहीं है।",
 
     // Bookmarks - Item and section menus
     "hideFavorites": "पसंदीदा छिपाएँ",
     "hideRecent": "हाल के छिपाएँ",
+    "hideReadingList": "रीडिंग लिस्ट छिपाएँ",
     "addToFavorite": "पसंदीदा में जोड़ें",
     "removeFromFavorite": "पसंदीदा से हटाएँ",
     "moveFavoriteUp": "ऊपर ले जाएँ",
     "moveFavoriteDown": "नीचे ले जाएँ",
     "addToShortcuts": "शॉर्टकट्स में जोड़ें",
+    "addToReadingList": "रीडिंग लिस्ट में जोड़ें",
+    "addToBookmarks": "बुकमार्क्स में जोड़ें",
     "shortcutLimitReached": "शॉर्टकट्स में नहीं जोड़ा जा सका। आप {max} शॉर्टकट्स की सीमा तक पहुँच चुके हैं।",
     "editBookmarkLabel": "बुकमार्क संपादित करें",
     "deleteBookmarkLabel": "बुकमार्क डिलीट करें",
     "deleteBookmarkFolderLabel": "फ़ोल्डर और बुकमार्क डिलीट करें",
+    "markAsRead": "पठित के रूप में चिह्नित करें",
+    "markAsUnread": "अपठित के रूप में चिह्नित करें",
+    "removeFromReadingListLabel": "रीडिंग लिस्ट से हटाएँ",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "बुकमार्क संपादित करें",

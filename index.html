@@ -187,6 +187,12 @@
             <path
                 d="M496 453 362 320a189 189 0 1 0-340-92 190 190 0 0 0 298 135l133 133a14 14 0 0 0 21 0l21-21a17 17 0 0 0 1-22ZM210 338a129 129 0 1 1 130-130 129 129 0 0 1-130 130Z" />
         </symbol>
+        <symbol id="bmi-reading-list" viewBox="0 0 52 52">
+            <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 10h14a4 4 0 0 1 4 4v28a3 3 0 0 0-3-3H8z" />
+                <path d="M44 10H30a4 4 0 0 0-4 4v28a3 3 0 0 1 3-3h15z" />
+            </g>
+        </symbol>
     </svg>
 
     <div class="bookmark-button" id="bookmarkButton">
@@ -307,6 +313,16 @@
                             <span class="toggle"></span>
                         </span>
                     </label>
+                    <label id="bookmarkShowReadingListRow" class="bookmark-menu-item bookmark-menu-toggle">
+                        <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
+                            <use href="#bmi-reading-list"></use>
+                        </svg>
+                        <span id="showReadingList">Show reading list</span>
+                        <span class="switch">
+                            <input type="checkbox" id="bookmarkShowReadingList" role="menuitemcheckbox" />
+                            <span class="toggle"></span>
+                        </span>
+                    </label>
                 </div>
             </div>
             <ul id="bookmarkList"></ul>
@@ -331,12 +347,40 @@
                     </svg>
                     <span id="moveFavoriteDown">Move down</span>
                 </button>
-                <button class="bookmark-menu-item bm-action-bookmark" type="button" role="menuitem"
-                    data-action="shortcut">
+                <button class="bookmark-menu-item bm-action-bookmark bm-action-reading-shortcut" type="button"
+                    role="menuitem" data-action="shortcut">
                     <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
                         <use href="#bmi-shortcut"></use>
                     </svg>
                     <span id="addToShortcuts">Add to shortcuts</span>
+                </button>
+                <button class="bookmark-menu-item bm-action-bookmark" type="button" role="menuitem"
+                    data-action="addReading">
+                    <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
+                        <use href="#bmi-reading-list"></use>
+                    </svg>
+                    <span id="addToReadingList">Add to reading list</span>
+                </button>
+                <button class="bookmark-menu-item bm-action-reading" type="button" role="menuitem"
+                    data-action="addBookmarkFromReading">
+                    <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
+                        <use href="#bmi-add"></use>
+                    </svg>
+                    <span id="addToBookmarks">Add to bookmarks</span>
+                </button>
+                <button class="bookmark-menu-item bm-action-reading" type="button" role="menuitem"
+                    data-action="toggleRead">
+                    <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
+                        <use href="#bmi-check"></use>
+                    </svg>
+                    <span id="bookmarkReadingActionLabel">Mark as read</span>
+                </button>
+                <button class="bookmark-menu-item bm-action-reading danger" type="button" role="menuitem"
+                    data-action="removeReading">
+                    <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
+                        <use href="#bmi-delete"></use>
+                    </svg>
+                    <span id="removeFromReadingListLabel">Remove from reading list</span>
                 </button>
                 <button class="bookmark-menu-item bm-action-bookmark" type="button" role="menuitem" data-action="edit">
                     <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
@@ -373,6 +417,16 @@
                         <use href="#bmi-hide"></use>
                     </svg>
                     <span id="hideFavorites">Hide favorites</span>
+                </button>
+            </div>
+
+            <!-- Options menu of the "Reading list" section header -->
+            <div id="bookmarkReadingListMenu" class="bookmark-menu bookmark-item-menu" role="menu">
+                <button class="bookmark-menu-item" type="button" role="menuitem" data-action="hideReadingList">
+                    <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
+                        <use href="#bmi-hide"></use>
+                    </svg>
+                    <span id="hideReadingList">Hide reading list</span>
                 </button>
             </div>
 
