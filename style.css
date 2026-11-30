@@ -1821,7 +1821,8 @@ body #bookmarkButton.bookmark-button.rotate {
 .bookmark-item-menu.is-folder .bm-action-bookmark,
 .bookmark-item-menu:not(.is-folder) .bm-action-folder,
 .bookmark-item-menu:not(.is-reading-list) .bm-action-reading,
-.bookmark-item-menu.is-reading-list .bm-action-bookmark:not(.bm-action-reading-shortcut),
+.bookmark-item-menu.is-reading-list
+	.bm-action-bookmark:not(.bm-action-reading-shortcut),
 .bookmark-item-menu.is-reading-list [data-action="favorite"],
 .bookmark-item-menu.is-reading-list .bm-action-move,
 .bookmark-item-menu.is-reading-list .bm-action-folder,
@@ -1851,14 +1852,19 @@ body #bookmarkButton.bookmark-button.rotate {
 	margin-inline-end: 6px;
 }
 
-#bookmarkList.grid-view li.bm-reading-item:not(.bm-reading-read) .bm-title::before {
+#bookmarkList.grid-view
+	li.bm-reading-item:not(.bm-reading-read)
+	.bm-title::before {
 	width: 6px;
 	height: 6px;
 	transform: none;
 	margin-inline-end: 4px;
 }
 
-.black-theme #bookmarkList li.bm-reading-item:not(.bm-reading-read) .bm-title::before {
+.black-theme
+	#bookmarkList
+	li.bm-reading-item:not(.bm-reading-read)
+	.bm-title::before {
 	background-color: var(--textColorDark-blue, #ffffff);
 }
 
@@ -2849,6 +2855,7 @@ html[lang="ta"] .digiclock {
 .clockOptions,
 .proxyOptions,
 .weatherOptions,
+.weatherApiKeyOptions,
 .quotesOptions,
 .shortcutsOptions,
 .mostVisitedOptions {
@@ -2860,6 +2867,12 @@ html[lang="ta"] .digiclock {
 		opacity 0.3s ease;
 }
 
+/* Weather has the most rows; 800px cut off the API key's Save button on mobile and with longer translations.
+   Must stay above .not-applicable so collapsing still wins. */
+.weatherOptions {
+	max-height: 1200px;
+}
+
 .not-applicable {
 	max-height: 0;
 	opacity: 0;
@@ -2868,7 +2881,8 @@ html[lang="ta"] .digiclock {
 
 .quotesOptions:not(:last-child) .ttcont:last-child,
 .shortcutsOptions:not(:last-child) .ttcont:last-child,
-.mostVisitedOptions:not(:last-child) .ttcont:last-child {
+.mostVisitedOptions:not(:last-child) .ttcont:last-child,
+.weatherApiKeyOptions:not(:last-child) .ttcont:last-child {
 	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
@@ -5102,6 +5116,11 @@ input:checked + .toggle:before {
 		padding 0.23s var(--md-motion-ease);
 }
 
+/* The Weather card is taller than the 1000px default (the collapsed-section rule still wins) */
+.sectionInner:has(> .weatherOptions) {
+	max-height: 1400px;
+}
+
 /* Rows */
 .sectionInner .ttcont {
 	margin: 0;
@@ -5172,8 +5191,18 @@ input:checked + .toggle:before {
 }
 
 .black-theme .sectionInner .quotesOptions:not(:last-child) .ttcont:last-child,
-.black-theme .sectionInner .shortcutsOptions:not(:last-child) .ttcont:last-child,
-.black-theme .sectionInner .mostVisitedOptions:not(:last-child) .ttcont:last-child {
+.black-theme
+	.sectionInner
+	.shortcutsOptions:not(:last-child)
+	.ttcont:last-child,
+.black-theme
+	.sectionInner
+	.mostVisitedOptions:not(:last-child)
+	.ttcont:last-child,
+.black-theme
+	.sectionInner
+	.weatherApiKeyOptions:not(:last-child)
+	.ttcont:last-child {
 	border-bottom: 1px solid #ffffff1a;
 }
 

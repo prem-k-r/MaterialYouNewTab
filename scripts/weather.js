@@ -28,9 +28,17 @@ document.addEventListener("DOMContentLoaded", function () {
     // Apply initial state
     applyWeatherState(isHidden);
 
+    // Load weather once per page; hiding and showing it again must not bind every listener a second time
+    let weatherStarted = false;
+    function startWeather() {
+        if (weatherStarted) return;
+        weatherStarted = true;
+        getWeatherData();
+    }
+
     // Show weather widgets only if toggle is unchecked
     if (!isHidden) {
-        getWeatherData();
+        startWeather();
     }
 
     hideWeatherCheckbox.addEventListener("change", () => {
@@ -40,10 +48,15 @@ document.addEventListener("DOMContentLoaded", function () {
         applyWeatherState(hidden);
 
         if (!hidden) {
-            getWeatherData();
+            startWeather();
         }
     });
 });
+
+// Selected weather provider ("weatherapi" or "openmeteo"); any other stored value counts as WeatherAPI
+function getWeatherProvider() {
+    return localStorage.getItem("weatherProviderSelect") === "openmeteo" ? "openmeteo" : "weatherapi";
+}
 
 async function getWeatherData() {
     // Display texts 
@@ -120,7 +133,6 @@ async function getWeatherData() {
         localStorage.setItem("weatherLocation", userLocation);
         localStorage.setItem("useGPS", false);
         userLocInput.value = "";
-        fetchWeather();
         location.reload();
     });
 
@@ -154,13 +166,45 @@ async function getWeatherData() {
     // Determine which API key to use
     const apiKey = savedApiKey || defaultApiKey;
 
-    // Selected weather provider ("weatherapi" or "openmeteo")
-    const weatherProvider = localStorage.getItem("weatherProviderSelect") === "openmeteo" ? "openmeteo" : "weatherapi";
+    const weatherProvider = getWeatherProvider();
 
-    // Open-Meteo and Nominatim take plain ISO 639-1 codes (e.g. "zh_TW" -> "zh", "ar_SA" -> "ar")
+    // Open-Meteo, Nominatim (and WeatherAPI, except zh_TW) take plain ISO 639-1 codes (e.g. "ar_SA" -> "ar", "idn" -> "id")
     const isoLangOverrides = { idn: "id" };
     const baseLang = currentLanguage.split("_")[0].toLowerCase();
-    const openMeteoLang = isoLangOverrides[baseLang] || baseLang;
+    const isoLang = isoLangOverrides[baseLang] || baseLang;
+
+    // Give up on slow requests so a bad connection shows the saved weather instead of hanging
+    const fetchWithTimeout = (url, ms = 6000) =>
+        fetch(url, typeof AbortSignal.timeout === "function" ? { signal: AbortSignal.timeout(ms) } : undefined);
+
+    // "Name, Region, Country", without an empty region
+    const formatLocation = (loc) => loc.region
+        ? `${loc.name}, ${loc.region}, ${loc.country}`
+        : `${loc.name}, ${loc.country}`;
+
+    // Search places with Open-Meteo's geocoder (keyless).
+    // It reads the text after the first comma as an exact country/region filter, so a partial or
+    // differently-spelled qualifier ("Paris, Fr", or a region name saved from WeatherAPI) finds nothing.
+    // In that case search the place name alone and prefer results whose region, country or country code
+    // starts with the qualifier.
+    async function searchOpenMeteoPlaces(query, count) {
+        const search = async (name, limit) => {
+            const response = await fetchWithTimeout(`https://geocoding-api.open-meteo.com/v1/search?name=encodeURIComponent(name)&count={limit}&language=${isoLang}&format=json`);
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.reason || `Open-Meteo geocoding failed (${response.status})`);
+            return data.results || [];
+        };
+
+        const results = await search(query, count);
+        const [place, qualifier = ""] = query.split(",").map(part => part.trim());
+        if (results.length || !place || !qualifier) return results;
+
+        const placeResults = await search(place, 20);
+        const q = qualifier.toLowerCase();
+        const matching = placeResults.filter(r =>
+            [r.admin1, r.country, r.country_code].some(value => value?.toLowerCase().startsWith(q)));
+        return (matching.length ? matching : placeResults).slice(0, count);
+    }
 
     let activeIndex = -1; // Track keyboard navigation index
     let suggestions = []; // Store fetched location suggestions
@@ -181,7 +225,8 @@ async function getWeatherData() {
         query = query.trim();
         const requestId = ++suggestionRequestId;
 
-        // WeatherAPI suggestions need the user's own key, so typing doesn't use up the shared default keys
+        // WeatherAPI suggestions need the user's own key, so typing doesn't use up the shared default keys.
+        // Open-Meteo suggestions are keyless and always available.
         if (query.length < 3 || (weatherProvider !== "openmeteo" && !savedApiKey)) {
             suggestions = [];
             locationSuggestions.style.display = "none";
@@ -192,15 +237,27 @@ async function getWeatherData() {
         try {
             let results;
             if (weatherProvider === "openmeteo") {
-                const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=${openMeteoLang}&format=json`);
-                const data = await response.json();
-                results = (data.results || []).map(r => ({
-                    name: r.name,
-                    region: r.admin1 || "",
-                    country: r.country || ""
-                }));
+                const seen = new Set();
+                results = (await searchOpenMeteoPlaces(query, 10))
+                    .map(r => ({
+                        name: r.name,
+                        // Skip the region when it repeats the name ("Delhi, Delhi, India")
+                        region: r.admin1 && r.admin1 !== r.name ? r.admin1 : "",
+                        country: r.country || "",
+                        lat: r.latitude,
+                        lon: r.longitude
+                    }))
+                    .filter(r => {
+                        // Rows with the same name, region and country look identical, keep the first (most populous)
+                        const text = formatLocation(r);
+                        if (seen.has(text)) return false;
+                        seen.add(text);
+                        return true;
+                    })
+                    .slice(0, 5);
             } else {
-                const response = await fetch(`https://api.weatherapi.com/v1/search.json?key=${savedApiKey}&q=${encodeURIComponent(query)}`);
+                // WeatherAPI results already include lat/lon
+                const response = await fetch(`https://api.weatherapi.com/v1/search.json?key=savedApiKey&q={encodeURIComponent(query)}`);
                 const data = await response.json();
                 results = Array.isArray(data) ? data : [];
             }
@@ -218,6 +275,8 @@ async function getWeatherData() {
             if (requestId !== suggestionRequestId) return;
             console.warn("Unable to fetch location suggestions:", error);
             suggestions = [];
+            // Hide the old rows too, clicking one would select from the now-empty list
+            locationSuggestions.style.display = "none";
             toggleAutocomplete();
         }
     }
@@ -230,11 +289,7 @@ async function getWeatherData() {
             const div = document.createElement("div");
             div.classList.add("location-suggestion-item");
 
-            // Format text without extra comma if region is empty
-            const locationText = location.region
-                ? `${location.name}, ${location.region}, ${location.country}`
-                : `${location.name}, ${location.country}`;
-            div.textContent = locationText;
+            div.textContent = formatLocation(location);
 
             div.dataset.index = index;
 
@@ -274,14 +329,22 @@ async function getWeatherData() {
     // Select location from suggestions
     function selectLocation(index) {
         const selectedLocation = suggestions[index];
+        if (!selectedLocation) return;
 
-        const locationText = selectedLocation.region
-            ? `${selectedLocation.name}, ${selectedLocation.region}, ${selectedLocation.country}`
-            : `${selectedLocation.name}, ${selectedLocation.country}`;
+        const locationText = formatLocation(selectedLocation);
         userLocInput.value = locationText;
 
         locationSuggestions.style.display = "none";
-        localStorage.setItem("weatherLocation", JSON.stringify(selectedLocation));
+
+        // Keep the picked place's coordinates, so Open-Meteo doesn't have to geocode the text again.
+        // They are only used while "weatherLocation" still holds this exact text (saved by the click below).
+        const lat = Number(selectedLocation.lat);
+        const lon = Number(selectedLocation.lon);
+        if (selectedLocation.lat != null && selectedLocation.lon != null && Number.isFinite(lat) && Number.isFinite(lon)) {
+            localStorage.setItem("weatherLocationCoords", JSON.stringify({
+                query: locationText, lat, lon, name: selectedLocation.name, lang: isoLang
+            }));
+        }
         saveLocButton.click();
         suggestions = [];
         toggleAutocomplete();
@@ -360,7 +423,8 @@ async function getWeatherData() {
 
         try {
             const { latitude, longitude } = await getLocationFromGPS();
-            return `${latitude},${longitude}`;
+            // ~1 km precision is plenty for weather, and small GPS drift no longer invalidates the saved weather
+            return `latitude.toFixed(2),{longitude.toFixed(2)}`;
         } catch (error) {
             console.warn("Unable to retrieve GPS location:", error);
         }
@@ -368,7 +432,7 @@ async function getWeatherData() {
 
     // WMO weather code (Open-Meteo) -> [translation key in "weatherConditions", WeatherAPI icon code]
     const openMeteoConditions = {
-        0: ["clear", 113], 1: ["mainlyClear", 116], 2: ["partlyCloudy", 116], 3: ["overcast", 122],
+        0: ["clear", 113], 1: ["mainlyClear", 113], 2: ["partlyCloudy", 116], 3: ["overcast", 122],
         45: ["fog", 248], 48: ["freezingFog", 260],
         51: ["lightDrizzle", 263], 53: ["drizzle", 266], 55: ["heavyDrizzle", 266],
         56: ["lightFreezingDrizzle", 281], 57: ["heavyFreezingDrizzle", 284],
@@ -383,6 +447,11 @@ async function getWeatherData() {
     // Fallback place name, the same localized label the tile shows before weather loads
     const defaultPlaceName = () => translations[currentLanguage]?.location || translations["en"].location;
 
+    // Days of Open-Meteo forecast to save (the API allows up to 16, but more than 7 counts as extra API calls)
+    const OPEN_METEO_FORECAST_DAYS = 7;
+    // A saved forecast already covers the coming days, so it's only refreshed hourly, as Open-Meteo suggests
+    const OPEN_METEO_REFRESH_TIME = 3600000;
+
     // Convert °C to °F, rounded to one decimal to avoid floating-point noise (e.g. 78.25999999999999)
     const toFahrenheit = (celsius) => Math.round((celsius * 9 / 5 + 32) * 10) / 10;
 
@@ -391,34 +460,63 @@ async function getWeatherData() {
     async function reverseGeocode(lat, lon) {
         const roundedLat = Number(lat).toFixed(2);
         const roundedLon = Number(lon).toFixed(2);
-        const cacheKey = `${roundedLat},${roundedLon},${openMeteoLang}`;
+        const cacheKey = `roundedLat,{roundedLon},${isoLang}`;
 
         let cache = {};
         try {
             cache = JSON.parse(localStorage.getItem("weatherPlaceNameCache")) || {};
         } catch { /* corrupted cache, start over */ }
-        if (cache[cacheKey]) return cache[cacheKey];
 
-        const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${roundedLat}&lon=${roundedLon}&zoom=10&accept-language=${openMeteoLang}`);
+        // Keep the 20 most recently used places: a hit moves to the end, the oldest entries drop off
+        const saveCache = (name) => {
+            const entries = Object.entries(cache).filter(([key]) => key !== cacheKey).slice(-19);
+            entries.push([cacheKey, name]);
+            localStorage.setItem("weatherPlaceNameCache", JSON.stringify(Object.fromEntries(entries)));
+        };
+
+        if (cache[cacheKey]) {
+            const name = cache[cacheKey];
+            saveCache(name);
+            return name;
+        }
+
+        const response = await fetchWithTimeout(`https://nominatim.openstreetmap.org/reverse?format=json&lat=roundedLat&lon={roundedLon}&zoom=10&accept-language=${isoLang}`);
         if (!response.ok) return null;
         const data = await response.json();
         const name = data.name || data.address?.city || data.address?.town || data.address?.village || data.address?.county;
 
-        if (name) {
-            // Keep only the 20 most recent places
-            const entries = Object.entries(cache).filter(([key]) => key !== cacheKey).slice(-19);
-            entries.push([cacheKey, name]);
-            localStorage.setItem("weatherPlaceNameCache", JSON.stringify(Object.fromEntries(entries)));
-        }
+        if (name) saveCache(name);
         return name || null;
+    }
+
+    // Coordinates saved when the current location was picked from the suggestions (see selectLocation)
+    function getPickedLocationCoords() {
+        try {
+            const picked = JSON.parse(localStorage.getItem("weatherLocationCoords"));
+            if (picked && picked.query === currentUserLocation && Number.isFinite(picked.lat) && Number.isFinite(picked.lon)) {
+                return picked;
+            }
+        } catch { /* broken data, geocode the text instead */ }
+        return null;
     }
 
     // Fetch weather from Open-Meteo and convert it to the same shape as the WeatherAPI data
     async function fetchOpenMeteoWeather() {
         let lat, lon, placeName;
+        const picked = getPickedLocationCoords();
 
-        if (currentUserLocation === "auto:ip") {
-            const ipGeoResponse = await fetch("https://get.geojs.io/v1/ip/geo.json");
+        if (picked) {
+            ({ lat, lon, name: placeName } = picked);
+            // The saved name is in the language it was picked in; look it up again after a language change
+            if (picked.lang !== isoLang) {
+                try {
+                    placeName = (await reverseGeocode(lat, lon)) || placeName;
+                } catch (e) {
+                    console.warn("Unable to get the place name from Nominatim:", e);
+                }
+            }
+        } else if (currentUserLocation === "auto:ip") {
+            const ipGeoResponse = await fetchWithTimeout("https://get.geojs.io/v1/ip/geo.json");
             if (!ipGeoResponse.ok) throw new Error(`GeoJS request failed (${ipGeoResponse.status})`);
             const ipGeoData = await ipGeoResponse.json();
             lat = ipGeoData.latitude;
@@ -432,44 +530,88 @@ async function getWeatherData() {
                 console.warn("Unable to get the place name from Nominatim:", e);
             }
         } else {
-            const geoResponse = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(currentUserLocation)}&count=1&language=${openMeteoLang}&format=json`);
-            const geoData = await geoResponse.json();
-            if (!geoResponse.ok || !geoData.results?.length) {
-                throw new Error(geoData.reason || "Location not found via Open-Meteo");
+            const [place] = await searchOpenMeteoPlaces(currentUserLocation, 1);
+            if (!place) {
+                const error = new Error(`"${currentUserLocation}" was not found by Open-Meteo`);
+                error.locationNotFound = true;
+                throw error;
             }
-            ({ latitude: lat, longitude: lon, name: placeName } = geoData.results[0]);
+            ({ latitude: lat, longitude: lon, name: placeName } = place);
         }
 
         if (lat == null || lon == null) throw new Error("No coordinates for Open-Meteo");
 
-        const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`;
-        const forecastResponse = await fetch(forecastUrl);
+        // Save the whole forecast, not just "current": each new tab (and offline use) then shows the right
+        // 15-minute step without another request. Up to 7 days and 10 variables counts as a single API call
+        // (longer ranges count as several), and forecasts further out add little to a "right now" card.
+        const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=lat&longitude={lon}&minutely_15=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&timeformat=unixtime&forecast_days=${OPEN_METEO_FORECAST_DAYS}`;
+        const forecastResponse = await fetchWithTimeout(forecastUrl);
         const oData = await forecastResponse.json();
-        if (!forecastResponse.ok || oData.error || !oData.current || !oData.daily) {
+        if (!forecastResponse.ok || oData.error || !oData.minutely_15?.time || !oData.daily?.time) {
             throw new Error(oData.reason || `Open-Meteo request failed (${forecastResponse.status})`);
         }
 
-        const [conditionKey, iconCode] = openMeteoConditions[oData.current.weather_code] || ["unknown", 113];
+        const { time, temperature_2m, relative_humidity_2m, apparent_temperature, is_day, weather_code } = oData.minutely_15;
+        const { time: dayTime, temperature_2m_min, temperature_2m_max } = oData.daily;
+        const forecast = {
+            source: "openmeteo",
+            placeName: placeName || null,
+            minutely_15: { time, temperature_2m, relative_humidity_2m, apparent_temperature, is_day, weather_code },
+            daily: { time: dayTime, temperature_2m_min, temperature_2m_max }
+        };
+
+        // Open-Meteo returns null for values a model doesn't have; saving a forecast that can't fill the card would break it
+        if (!openMeteoSnapshot(forecast)) throw new Error("Open-Meteo returned incomplete data");
+        return forecast;
+    }
+
+    // Index of the last time step at or before t (times are ascending), or -1
+    function lastStepIndex(times, t) {
+        let index = -1;
+        for (let i = 0; i < times.length && times[i] <= t; i++) index = i;
+        return index;
+    }
+
+    // Card data for the current moment from a saved Open-Meteo forecast, in the same shape as WeatherAPI data.
+    // Returns null once the forecast no longer covers "now" or that step has no values.
+    function openMeteoSnapshot(forecast, nowMs = Date.now()) {
+        const steps = forecast?.minutely_15;
+        const days = forecast?.daily;
+        if (!Array.isArray(steps?.time) || !Array.isArray(days?.time)) return null;
+        const now = nowMs / 1000; // timeformat=unixtime: seconds, UTC
+
+        const i = lastStepIndex(steps.time, now);
+        if (i < 0 || now >= steps.time[i] + 900) return null; // before the first or after the last 15-minute step
+        const d = lastStepIndex(days.time, now);
+        if (d < 0 || now >= days.time[d] + 25 * 3600) return null; // after the last day (25 h allows for DST)
+
+        const tempC = steps.temperature_2m?.[i];
+        const feelsC = steps.apparent_temperature?.[i];
+        const humidity = steps.relative_humidity_2m?.[i];
+        const minC = days.temperature_2m_min?.[d];
+        const maxC = days.temperature_2m_max?.[d];
+        if (![tempC, feelsC, humidity, minC, maxC].every(Number.isFinite)) return null;
+
+        // Translated here rather than when fetched, so the saved forecast follows the current language
+        const [conditionKey, iconCode] = openMeteoConditions[steps.weather_code?.[i]] || ["unknown", null];
         const conditionText = translations[currentLanguage]?.weatherConditions?.[conditionKey]
             || translations["en"].weatherConditions?.[conditionKey]
             || translations["en"].conditionText;
-        const timeOfDay = oData.current.is_day ? "day" : "night";
-
-        const tempC = oData.current.temperature_2m;
-        const feelsC = oData.current.apparent_temperature;
-        const minC = oData.daily.temperature_2m_min[0];
-        const maxC = oData.daily.temperature_2m_max[0];
+        const timeOfDay = steps.is_day?.[i] ? "day" : "night";
 
         return {
-            location: { name: placeName || defaultPlaceName() },
+            location: { name: forecast.placeName || defaultPlaceName() },
             current: {
                 condition: {
                     text: conditionText,
-                    icon: `https://cdn.weatherapi.com/weather/128x128/${timeOfDay}/${iconCode}.png`
+                    // Unknown codes get the neutral local icon rather than a misleading sun
+                    icon: iconCode
+                        ? `https://cdn.weatherapi.com/weather/128x128/timeOfDay/{iconCode}.png`
+                        : "./svgs/defaultWeather.svg"
                 },
                 temp_c: tempC,
                 temp_f: toFahrenheit(tempC),
-                humidity: oData.current.relative_humidity_2m,
+                humidity,
                 feelslike_c: feelsC,
                 feelslike_f: toFahrenheit(feelsC),
             },
@@ -486,17 +628,85 @@ async function getWeatherData() {
         };
     }
 
+    // Fetch weather from WeatherAPI (also the backup when Open-Meteo is down)
+    async function fetchWeatherApiWeather() {
+        // Language code for Weather API
+        const lang = currentLanguage === "zh_TW" ? currentLanguage : isoLang;
+
+        const weatherApi = `https://api.weatherapi.com/v1/forecast.json?key=apiKey&q={encodeURIComponent(currentUserLocation)}&days=1&aqi=no&alerts=no&lang=${lang}`;
+        const response = await fetchWithTimeout(weatherApi);
+        const rawData = await response.json();
+        if (!response.ok || rawData.error) {
+            throw new Error(rawData.error?.message || `WeatherAPI request failed (${response.status})`);
+        }
+
+        return {
+            location: {
+                name: rawData.location.name,
+            },
+            current: {
+                condition: {
+                    text: rawData.current.condition.text,
+                    icon: rawData.current.condition.icon,
+                },
+                temp_c: rawData.current.temp_c,
+                temp_f: rawData.current.temp_f,
+                humidity: rawData.current.humidity,
+                feelslike_c: rawData.current.feelslike_c,
+                feelslike_f: rawData.current.feelslike_f,
+            },
+            forecast: {
+                forecastday: [
+                    {
+                        day: {
+                            mintemp_c: rawData.forecast.forecastday[0].day.mintemp_c,
+                            maxtemp_c: rawData.forecast.forecastday[0].day.maxtemp_c,
+                            mintemp_f: rawData.forecast.forecastday[0].day.mintemp_f,
+                            maxtemp_f: rawData.forecast.forecastday[0].day.maxtemp_f
+                        }
+                    }
+                ]
+            }
+        };
+    }
+
+    // Fetch from the selected provider; Open-Meteo falls back to WeatherAPI only when the service itself fails
+    async function fetchFreshWeather(hasUsableSavedForecast) {
+        if (weatherProvider !== "openmeteo") return fetchWeatherApiWeather();
+
+        try {
+            return await fetchOpenMeteoWeather();
+        } catch (error) {
+            // A place Open-Meteo can't find is not an outage, so the location isn't sent to WeatherAPI
+            if (error.locationNotFound) throw error;
+
+            // The saved forecast still covers now, so keep showing it instead of asking WeatherAPI
+            if (hasUsableSavedForecast) throw error;
+
+            // Documented in the privacy policy: WeatherAPI is used as a backup if Open-Meteo fails
+            console.warn("Open-Meteo failed, falling back to WeatherAPI:", error);
+            return fetchWeatherApiWeather();
+        }
+    }
+
     // Fetch location based on user preference
     await (async function initializeLocation() {
+        // Offline: skip the GPS/IP lookups and show the saved weather right away
+        if (navigator.onLine === false) {
+            fetchWeather();
+            return;
+        }
+
         try {
             if (useGPS) currentUserLocation = await fetchGPSLocation();
 
             if (!currentUserLocation) {
                 // Fallback to IP-based location if no manual input
                 const ipInfo = "https://ipinfo.io/json/";
-                const locationData = await fetch(ipInfo);
+                const locationData = await fetchWithTimeout(ipInfo);
                 const ipLocation = await locationData.json();
-                currentUserLocation = ipLocation.loc;
+                // A rate-limited lookup has no "loc"; let the provider locate by IP instead of querying "undefined"
+                currentUserLocation = ipLocation.loc || "auto:ip";
             }
 
             // Fetch weather data
@@ -511,82 +721,52 @@ async function getWeatherData() {
     // Fetch weather data based on a location
     async function fetchWeather() {
         try {
-            let parsedData = JSON.parse(localStorage.getItem("weatherParsedData"));
-            const weatherParsedTime = parseInt(localStorage.getItem("weatherParsedTime"));
+            // Saved data is either an Open-Meteo forecast (several days) or a single WeatherAPI snapshot
+            let savedData = null;
+            try {
+                savedData = JSON.parse(localStorage.getItem("weatherParsedData"));
+            } catch { /* corrupted cache, fetch again */ }
+            const weatherParsedTime = parseInt(localStorage.getItem("weatherParsedTime")) || 0;
             const weatherParsedLocation = localStorage.getItem("weatherParsedLocation");
             const weatherParsedLang = localStorage.getItem("weatherParsedLang");
+            const weatherParsedProvider = localStorage.getItem("weatherParsedProvider");
 
-            // 7.25 min for a user-entered WeatherAPI key, 16 min otherwise (Open-Meteo refreshes current data every 15 min)
-            const retentionTime = (savedApiKey && weatherProvider !== "openmeteo") ? 435000 : 960000;
+            // What the card shows now: the current 15-minute step of a forecast, or the snapshot itself
+            const toCardData = (data) => data?.source === "openmeteo" ? openMeteoSnapshot(data) : data;
+            let parsedData = toCardData(savedData);
 
-            if (!parsedData ||
-                ((Date.now() - weatherParsedTime) > retentionTime) ||
-                (weatherParsedLocation !== currentUserLocation) ||
-                (weatherParsedLang !== currentLanguage)) {
+            // Forecast: 1 hour. Snapshot: 7.25 min for a user-entered WeatherAPI key, 16 min otherwise
+            const isSavedForecast = savedData?.source === "openmeteo";
+            const retentionTime = isSavedForecast ? OPEN_METEO_REFRESH_TIME
+                : (savedApiKey && weatherProvider !== "openmeteo") ? 435000 : 960000;
 
-                // Language code for Weather API
-                let lang = currentLanguage === "zh_TW" ? currentLanguage : currentLanguage.split("_")[0];
+            // The provider is checked too, since a backup restore can change it without the dropdown's reset
+            const isSameRequest = (weatherParsedLocation === currentUserLocation) &&
+                (weatherParsedLang === currentLanguage) &&
+                (weatherParsedProvider === weatherProvider);
 
-                let filteredData = null;
-                let useWeatherApiFallback = false;
+            const isSavedDataFresh = parsedData && isSameRequest &&
+                ((Date.now() - weatherParsedTime) <= retentionTime);
 
-                if (weatherProvider === "openmeteo") {
-                    try {
-                        filteredData = await fetchOpenMeteoWeather();
-                    } catch (e) {
-                        // Documented in the privacy policy: WeatherAPI is used as a backup if Open-Meteo fails
-                        console.warn("Open-Meteo failed, falling back to WeatherAPI:", e);
-                        useWeatherApiFallback = true;
-                    }
-                }
-
-                if (weatherProvider !== "openmeteo" || useWeatherApiFallback) {
-                    // Fetch weather data using Weather API
-                    let weatherApi = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${currentUserLocation}&days=1&aqi=no&alerts=no&lang=${lang}`;
-
-                    let data = await fetch(weatherApi);
-                    let rawData = await data.json();
-                    if (!rawData.error) {
-                        filteredData = {
-                            location: {
-                                name: rawData.location.name,
-                            },
-                            current: {
-                                condition: {
-                                    text: rawData.current.condition.text,
-                                    icon: rawData.current.condition.icon,
-                                },
-                                temp_c: rawData.current.temp_c,
-                                temp_f: rawData.current.temp_f,
-                                humidity: rawData.current.humidity,
-                                feelslike_c: rawData.current.feelslike_c,
-                                feelslike_f: rawData.current.feelslike_f,
-                            },
-                            forecast: {
-                                forecastday: [
-                                    {
-                                        day: {
-                                            mintemp_c: rawData.forecast.forecastday[0].day.mintemp_c,
-                                            maxtemp_c: rawData.forecast.forecastday[0].day.maxtemp_c,
-                                            mintemp_f: rawData.forecast.forecastday[0].day.mintemp_f,
-                                            maxtemp_f: rawData.forecast.forecastday[0].day.maxtemp_f
-                                        }
-                                    }
-                                ]
-                            }
-                        };
-                    }
-                }
-
-                if (filteredData) {
-                    parsedData = filteredData;
-                    // Save filtered weather data to localStorage
-                    localStorage.setItem("weatherParsedData", JSON.stringify(filteredData));
+            // Online: fetch the latest. Offline or failed: keep the saved data (a forecast still shows the right step)
+            if (!isSavedDataFresh && navigator.onLine !== false) {
+                try {
+                    const freshData = await fetchFreshWeather(isSavedForecast && isSameRequest && !!parsedData);
+                    parsedData = toCardData(freshData);
+                    // Save fetched weather data to localStorage
+                    localStorage.setItem("weatherParsedData", JSON.stringify(freshData));
                     localStorage.setItem("weatherParsedTime", Date.now()); // Save time of last fetching
                     localStorage.setItem("weatherParsedLocation", currentUserLocation); // Save user location
                     localStorage.setItem("weatherParsedLang", currentLanguage); // Save language preference
+                    localStorage.setItem("weatherParsedProvider", weatherProvider); // Save selected provider
+                } catch (error) {
+                    console.warn(parsedData
+                        ? "Unable to refresh weather, showing the last saved data:"
+                        : "Unable to fetch weather data:", error);
                 }
             }
+
+            if (!parsedData) return;
 
             // Update weather data
             UpdateWeather();
@@ -622,7 +802,7 @@ async function getWeatherData() {
                 // Set humidity level
                 const humidityLabel = translations[currentLanguage]?.humidityLevel || translations["en"].humidityLevel;
                 document.getElementById("humidityLevel").textContent = isRTL
-                    ? `${humidityLabel} %${localizedHumidity}` // RTL: "76% ytidimuH"
+                    ? `humidityLabel%{localizedHumidity}` // RTL: "76% ytidimuH"
                     : `${humidityLabel} ${localizedHumidity}%`;
 
                 // Event Listener for the Fahrenheit toggle
@@ -654,12 +834,12 @@ async function getWeatherData() {
                         // Update feels like or Min-Max temp
                         const feelsLikeFUnit = langWithSpaceBeforeDegree.includes(currentLanguage) ? " °F" : "°F";
                         if (isMinMaxEnabled) {
-                            feelsLikeElement.textContent = `${localizedMinTempF} ${separator} ${localizedMaxTempF}${feelsLikeFUnit}`;
+                            feelsLikeElement.textContent = `${localizedMinTempF} ${separator} localizedMaxTempF{feelsLikeFUnit}`;
                         }
                         else {
                             feelsLikeElement.textContent = isRTL
-                                ? `${localizedFeelsLikeFahrenheit}${feelsLikeFUnit} ${feelsLikeLabel}`
-                                : `${feelsLikeLabel} ${localizedFeelsLikeFahrenheit}${feelsLikeFUnit}`;
+                                ? `localizedFeelsLikeFahrenheit{feelsLikeFUnit} ${feelsLikeLabel}`
+                                : `${feelsLikeLabel} localizedFeelsLikeFahrenheit{feelsLikeFUnit}`;
                         }
                     } else {
                         // Update temperature
@@ -672,12 +852,12 @@ async function getWeatherData() {
                         // Update feels like or Min-Max temp
                         const feelsLikeCUnit = langWithSpaceBeforeDegree.includes(currentLanguage) ? " °C" : "°C";
                         if (isMinMaxEnabled) {
-                            feelsLikeElement.textContent = `${localizedMinTempC} ${separator} ${localizedMaxTempC}${feelsLikeCUnit}`;
+                            feelsLikeElement.textContent = `${localizedMinTempC} ${separator} localizedMaxTempC{feelsLikeCUnit}`;
                         }
                         else {
                             feelsLikeElement.textContent = isRTL
-                                ? `${localizedFeelsLikeCelsius}${feelsLikeCUnit} ${feelsLikeLabel}`
-                                : `${feelsLikeLabel} ${localizedFeelsLikeCelsius}${feelsLikeCUnit}`;
+                                ? `localizedFeelsLikeCelsius{feelsLikeCUnit} ${feelsLikeLabel}`
+                                : `${feelsLikeLabel} localizedFeelsLikeCelsius{feelsLikeCUnit}`;
                         }
                     }
                 };
@@ -765,7 +945,7 @@ async function getWeatherData() {
                 });
             }
         } catch (error) {
-            console.warn("Unable to fetch weather data:", error);
+            console.warn("Unable to display weather data:", error);
         }
     }
 }
@@ -794,13 +974,16 @@ minMaxTempCheckbox.addEventListener("change", () => {
 
 const weatherProviderSelect = document.getElementById("weatherProviderSelect");
 if (weatherProviderSelect) {
-    const weatherApiKeyField = document.getElementById("weatherApiKeyField");
-    weatherProviderSelect.value = localStorage.getItem("weatherProviderSelect") || "weatherapi";
+    const weatherApiKeyOptions = document.querySelector(".weatherApiKeyOptions");
+    weatherProviderSelect.value = getWeatherProvider();
 
+    // Open-Meteo needs no key, so collapse the WeatherAPI key field the same way "Hide Weather" collapses its options
     function applyWeatherApiKeyFieldState() {
-        if (weatherApiKeyField) {
-            weatherApiKeyField.classList.toggle("inactive", weatherProviderSelect.value === "openmeteo");
-        }
+        if (!weatherApiKeyOptions) return;
+        const collapsed = weatherProviderSelect.value === "openmeteo";
+        weatherApiKeyOptions.classList.toggle("not-applicable", collapsed);
+        weatherApiKeyOptions.inert = collapsed;
+        weatherApiKeyOptions.classList.toggle("inactive", collapsed);
     }
 
     applyWeatherApiKeyFieldState();
