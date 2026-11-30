@@ -92,6 +92,7 @@ const bookmarkShowRecent = document.getElementById("bookmarkShowRecent");
 const bookmarkShowFavorites = document.getElementById("bookmarkShowFavorites");
 const bookmarkShowReadingList = document.getElementById("bookmarkShowReadingList");
 const bookmarkShowReadingListRow = document.getElementById("bookmarkShowReadingListRow");
+const bookmarkShowFolderCount = document.getElementById("bookmarkShowFolderCount");
 const bookmarkRecentCountRow = document.getElementById("bookmarkRecentCountRow");
 const bookmarkRecentCountEls = document.querySelectorAll(".bm-recent-count");
 const bookmarkRecentMinusEls = document.querySelectorAll(".bm-recent-minus");
@@ -107,6 +108,7 @@ const FAVORITES_KEY = "bookmarkFavorites"; // JSON array of bookmark ids
 const SHOW_RECENT_KEY = "bookmarkShowRecentCheckboxState";
 const SHOW_FAVORITES_KEY = "bookmarkShowFavoritesCheckboxState";
 const SHOW_READING_LIST_KEY = "bookmarkShowReadingListCheckboxState";
+const SHOW_FOLDER_COUNT_KEY = "bookmarkShowFolderCountCheckboxState";
 const RECENT_COUNT_KEY = "bookmarkRecentCount";
 const RECENT_COUNT_DEFAULT = 8;
 const RECENT_COUNT_MIN = 1;
@@ -293,6 +295,7 @@ function syncBookmarkMenuState() {
     loadCheckboxState(SHOW_RECENT_KEY, bookmarkShowRecent, true);
     loadCheckboxState(SHOW_FAVORITES_KEY, bookmarkShowFavorites, true);
     loadCheckboxState(SHOW_READING_LIST_KEY, bookmarkShowReadingList, false);
+    loadCheckboxState(SHOW_FOLDER_COUNT_KEY, bookmarkShowFolderCount, false);
     updateRecentCountUI();
 }
 
@@ -362,6 +365,11 @@ bookmarkShowReadingList.addEventListener("change", async function () {
         }
     }
     saveCheckboxState(SHOW_READING_LIST_KEY, bookmarkShowReadingList);
+    loadBookmarks();
+});
+
+bookmarkShowFolderCount?.addEventListener("change", function () {
+    saveCheckboxState(SHOW_FOLDER_COUNT_KEY, bookmarkShowFolderCount);
     loadBookmarks();
 });
 
@@ -436,11 +444,15 @@ function positionBookmarkMenu(menu, button) {
 
 function syncBookmarkItemMenuState(node, context = {}) {
     const isReadingList = Boolean(node.isReadingList);
-    const favorite = !isReadingList && isFavorite(node.id);
-    const canAddReading = !isReadingList && Boolean(node.url) && bookmarkShowReadingList.checked && Boolean(chrome?.readingList?.addEntry);
+    const isVirtualFolder = Boolean(node.isVirtualFolder);
+    const favorite = !isReadingList && !isVirtualFolder && isFavorite(node.id);
+    const canAddReading = !isReadingList && !isVirtualFolder && Boolean(node.url) && bookmarkShowReadingList.checked && Boolean(chrome?.readingList?.addEntry);
     bookmarkItemMenu.classList.toggle("is-favorite", favorite);
-    bookmarkItemMenu.classList.toggle("is-folder", !isReadingList && !node.url);
+    bookmarkItemMenu.classList.toggle("is-folder", !isReadingList && !isVirtualFolder && !node.url);
     bookmarkItemMenu.classList.toggle("is-reading-list", isReadingList);
+    bookmarkItemMenu.classList.toggle("is-virtual-folder", isVirtualFolder);
+    bookmarkItemMenu.classList.toggle("is-rl-unread", isVirtualFolder && node.id === "rl-unread");
+    bookmarkItemMenu.classList.toggle("is-rl-read", isVirtualFolder && node.id === "rl-read");
     bookmarkItemMenu.classList.toggle("can-add-reading", canAddReading);
     bookmarkItemMenu.classList.toggle("in-favorites", Boolean(context.inFavorites));
     bookmarkFavoriteActionLabel.textContent = getTranslation(favorite ? "removeFromFavorite" : "addToFavorite");
@@ -565,6 +577,31 @@ bookmarkItemMenu.addEventListener("click", async function (event) {
                     loadBookmarks();
                 } catch (err) {
                     console.warn("Unable to remove reading list item:", err);
+                }
+            }
+            break;
+        case "markAllRead":
+            if (chrome?.readingList?.updateEntry && node.children?.length) {
+                try {
+                    await Promise.all(node.children.map(item =>
+                        chrome.readingList.updateEntry({ url: item.url, hasBeenRead: true })));
+                    loadBookmarks();
+                } catch (err) {
+                    console.warn("Unable to mark all reading list items as read:", err);
+                }
+            }
+            break;
+        case "clearAllRead":
+            if (chrome?.readingList?.removeEntry && node.children?.length) {
+                const msg = getTranslation("clearAllReadConfirm")
+                    .replace("{count}", localizeNumbers(String(node.children.length), currentLanguage));
+                if (!(await confirmPrompt(msg))) break;
+                try {
+                    await Promise.all(node.children.map(item =>
+                        chrome.readingList.removeEntry({ url: item.url })));
+                    loadBookmarks();
+                } catch (err) {
+                    console.warn("Unable to clear read reading list items:", err);
                 }
             }
             break;
@@ -1159,6 +1196,10 @@ function applyBookmarkSearch() {
         folders.forEach(li => {
             li.classList.remove("bm-hidden");
             setFolderOpen(li, !bookmarkCollapsedFolders.has(li.dataset.key));
+            const badge = li.querySelector(":scope > .folder-row .bm-badge");
+            if (badge && li.dataset.count != null) {
+                badge.textContent = localizeNumbers(String(li.dataset.count), currentLanguage);
+            }
         });
         sections.forEach(section => {
             section.classList.remove("bm-hidden");
@@ -1181,6 +1222,11 @@ function applyBookmarkSearch() {
             const hasVisibleChild = Array.from(li.querySelectorAll(":scope > ul > li")).some(child => !isHidden(child));
             li.classList.toggle("bm-hidden", !hasVisibleChild);
             if (hasVisibleChild) setFolderOpen(li, true);
+            const badge = li.querySelector(":scope > .folder-row .bm-badge");
+            if (badge) {
+                const visibleEntries = Array.from(li.querySelectorAll("li[data-url]")).filter(item => !isHidden(item)).length;
+                badge.textContent = localizeNumbers(String(visibleEntries), currentLanguage);
+            }
         });
 
         sections.forEach(section => {
@@ -1611,12 +1657,18 @@ function createFolderItem(node, section) {
     toggle.setAttribute("aria-expanded", String(isOpen));
     toggle.innerHTML = `<span class="bm-folder-tile">${bmIcon("folder")}</span><span class="bm-text"><span class="bm-title"></span></span>`;
     toggle.querySelector(".bm-title").textContent = node.title;
-
-    if (node.isVirtualFolder) {
-        row.append(toggle, createChevronButton(isOpen));
-    } else {
-        row.append(toggle, createMoreButton(), createChevronButton(isOpen));
+    if (bookmarkShowFolderCount?.checked) {
+        const folderCount = node.isVirtualFolder
+            ? (node.children?.length || 0)
+            : collectBookmarkDescendants(node).filter(n => n.url).length;
+        item.dataset.count = folderCount;
+        const badge = document.createElement("span");
+        badge.className = "bm-badge";
+        badge.textContent = localizeNumbers(String(folderCount), currentLanguage);
+        toggle.appendChild(badge);
     }
+
+    row.append(toggle, createMoreButton(), createChevronButton(isOpen));
     item.append(row, displayBookmarks(node.children, { section }));
     return item;
 }

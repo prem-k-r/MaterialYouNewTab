@@ -128,6 +128,7 @@ const en = {
     "recentCount": "Recent count",
     "showFavorites": "Show favorites",
     "showReadingList": "Show reading list",
+    "showFolderCount": "Show folder count",
     "readingListUnsupported": "Reading list is not supported in your browser.",
 
     // Bookmarks - Item and section menus
@@ -148,6 +149,9 @@ const en = {
     "markAsRead": "Mark as read",
     "markAsUnread": "Mark as unread",
     "removeFromReadingListLabel": "Remove from reading list",
+    "markAllAsRead": "Mark all as read",
+    "clearAllRead": "Clear all read",
+    "clearAllReadConfirm": "Are you sure you want to remove all {count} read item(s) from your reading list?",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "Edit Bookmark",

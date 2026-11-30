@@ -130,6 +130,7 @@ const hi = {
     "recentCount": "हाल की संख्या",
     "showFavorites": "पसंदीदा दिखाएँ",
     "showReadingList": "रीडिंग लिस्ट दिखाएँ",
+    "showFolderCount": "फ़ोल्डर संख्या दिखाएँ",
     "readingListUnsupported": "आपके ब्राउज़र में रीडिंग लिस्ट समर्थित नहीं है।",
 
     // Bookmarks - Item and section menus
@@ -150,6 +151,9 @@ const hi = {
     "markAsRead": "पठित के रूप में चिह्नित करें",
     "markAsUnread": "अपठित के रूप में चिह्नित करें",
     "removeFromReadingListLabel": "रीडिंग लिस्ट से हटाएँ",
+    "markAllAsRead": "सभी को पठित चिह्नित करें",
+    "clearAllRead": "सभी पठित हटाएँ",
+    "clearAllReadConfirm": "क्या आप अपनी रीडिंग लिस्ट से सभी {count} पठित आइटम हटाना चाहते हैं?",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "बुकमार्क संपादित करें",
