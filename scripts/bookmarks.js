@@ -447,21 +447,7 @@ function positionBookmarkMenu(menu, button) {
     menu.style.top = Math.max(8, top) + "px";
 }
 
-// Bookmark / folder menu. context = { inFavorites, index, total } when the row is in the Favorites section
-function openBookmarkItemMenu(button, node, context = {}) {
-    // Clicking the same button again closes the menu
-    if (bookmarkItemMenuAnchor === button) {
-        closeBookmarkItemMenu();
-        return;
-    }
-    closeBookmarkMenu();
-    closeBookmarkItemMenu();
-
-    bookmarkItemMenuNode = node;
-    bookmarkItemMenuContext = context;
-    bookmarkItemMenuAnchor = button;
-    button.classList.add("active");
-
+function syncBookmarkItemMenuState(node, context = {}) {
     const isReadingList = Boolean(node.isReadingList);
     const favorite = !isReadingList && isFavorite(node.id);
     const canAddReading = !isReadingList && Boolean(node.url) && bookmarkShowReadingList.checked && Boolean(chrome?.readingList?.addEntry);
@@ -497,6 +483,24 @@ function openBookmarkItemMenu(button, node, context = {}) {
     // Folder actions: new bookmarks can't go into read-only folders, and top folders can't be deleted
     bookmarkItemMenu.querySelector('[data-action="addHere"]').disabled = Boolean(node.unmodifiable);
     bookmarkItemMenu.querySelector('[data-action="deleteFolder"]').disabled = !node.url && !canDeleteBookmarkFolder(node);
+}
+
+// Bookmark / folder menu. context = { inFavorites, index, total } when the row is in the Favorites section
+function openBookmarkItemMenu(button, node, context = {}) {
+    // Clicking the same button again closes the menu
+    if (bookmarkItemMenuAnchor === button) {
+        closeBookmarkItemMenu();
+        return;
+    }
+    closeBookmarkMenu();
+    closeBookmarkItemMenu();
+
+    bookmarkItemMenuNode = node;
+    bookmarkItemMenuContext = context;
+    bookmarkItemMenuAnchor = button;
+    button.classList.add("active");
+
+    syncBookmarkItemMenuState(node, context);
 
     bookmarkItemMenu.classList.add("open");
     positionBookmarkMenu(bookmarkItemMenu, button);
@@ -1474,9 +1478,13 @@ async function loadBookmarks() {
                     || bookmarkList.querySelector(selector))
                 : null;
             if (newButton) {
+                const updatedNode = bookmarkNodeMap.get(reopenItemId) || bookmarkItemMenuNode;
+                const updatedContext = getBookmarkRowContext(newButton.closest("li"));
                 bookmarkItemMenuAnchor = newButton;
-                bookmarkItemMenuNode = bookmarkNodeMap.get(reopenItemId) || bookmarkItemMenuNode;
+                bookmarkItemMenuNode = updatedNode;
+                bookmarkItemMenuContext = updatedContext;
                 newButton.classList.add("active");
+                syncBookmarkItemMenuState(updatedNode, updatedContext);
                 positionBookmarkMenu(bookmarkItemMenu, newButton);
             } else {
                 const hadFocus = bookmarkItemMenu.contains(document.activeElement);
