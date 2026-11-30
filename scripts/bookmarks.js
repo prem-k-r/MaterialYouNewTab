@@ -597,7 +597,11 @@ bookmarkItemMenu.addEventListener("click", async function (event) {
                     .replace("{count}", localizeNumbers(String(node.children.length), currentLanguage));
                 if (!(await confirmPrompt(msg))) break;
                 try {
-                    await Promise.all(node.children.map(item =>
+                    const snapshotUrls = new Set(node.children.map(item => item.url));
+                    const stillRead = chrome.readingList.query
+                        ? (await chrome.readingList.query({ hasBeenRead: true })).filter(e => snapshotUrls.has(e.url))
+                        : node.children;
+                    await Promise.all(stillRead.map(item =>
                         chrome.readingList.removeEntry({ url: item.url })));
                     loadBookmarks();
                 } catch (err) {
@@ -1222,6 +1226,10 @@ function applyBookmarkSearch() {
             const hasVisibleChild = Array.from(li.querySelectorAll(":scope > ul > li")).some(child => !isHidden(child));
             li.classList.toggle("bm-hidden", !hasVisibleChild);
             if (hasVisibleChild) setFolderOpen(li, true);
+        });
+
+        // Update folder badges after parent folders have revealed any matching descendants
+        folders.forEach(li => {
             const badge = li.querySelector(":scope > .folder-row .bm-badge");
             if (badge) {
                 const visibleEntries = Array.from(li.querySelectorAll("li[data-url]")).filter(item => !isHidden(item)).length;
