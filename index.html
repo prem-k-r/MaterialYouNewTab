@@ -132,6 +132,10 @@
         <symbol id="bmi-folder" viewBox="0 0 52 52">
             <path d="M4 14q0-5 5-5h11l5 5h18q5 0 5 5v21q0 5-5 5H9q-5 0-5-5z" />
         </symbol>
+        <symbol id="bmi-folder-outline" viewBox="0 0 52 52">
+            <path d="M6 15q0-4 4-4h10l5 5h17q4 0 4 4v19q0 4-4 4H10q-4 0-4-4z" fill="none" stroke="currentColor"
+                stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
         <symbol id="bmi-arrowup" viewBox="0 0 52 52">
             <path d="M26 44V9M10 25l16-16 16 16" fill="none" stroke="currentColor" stroke-width="5"
                 stroke-linecap="round" stroke-linejoin="round" />
@@ -323,6 +327,16 @@
                             <span class="toggle"></span>
                         </span>
                     </label>
+                    <label class="bookmark-menu-item bookmark-menu-toggle">
+                        <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
+                            <use href="#bmi-folder-outline"></use>
+                        </svg>
+                        <span id="showFolderCount">Show folder count</span>
+                        <span class="switch">
+                            <input type="checkbox" id="bookmarkShowFolderCount" role="menuitemcheckbox" />
+                            <span class="toggle"></span>
+                        </span>
+                    </label>
                 </div>
             </div>
             <ul id="bookmarkList"></ul>
@@ -381,6 +395,20 @@
                         <use href="#bmi-delete"></use>
                     </svg>
                     <span id="removeFromReadingListLabel">Remove from reading list</span>
+                </button>
+                <button class="bookmark-menu-item bm-action-rl-unread" type="button" role="menuitem"
+                    data-action="markAllRead">
+                    <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
+                        <use href="#bmi-check"></use>
+                    </svg>
+                    <span id="markAllAsRead">Mark all as read</span>
+                </button>
+                <button class="bookmark-menu-item bm-action-rl-read danger" type="button" role="menuitem"
+                    data-action="clearAllRead">
+                    <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">
+                        <use href="#bmi-delete"></use>
+                    </svg>
+                    <span id="clearAllRead">Clear all read</span>
                 </button>
                 <button class="bookmark-menu-item bm-action-bookmark" type="button" role="menuitem" data-action="edit">
                     <svg class="bm-icon" viewBox="0 0 52 52" aria-hidden="true">

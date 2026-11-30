@@ -130,6 +130,7 @@ const bn = {
     "recentCount": "সাম্প্রতিকের সংখ্যা",
     "showFavorites": "পছন্দের দেখান",
     "showReadingList": "রিডিং লিস্ট দেখান",
+    "showFolderCount": "ফোল্ডারের সংখ্যা দেখান",
     "readingListUnsupported": "আপনার ব্রাউজারে রিডিং লিস্ট সমর্থিত নয়।",
 
     // Bookmarks - Item and section menus
@@ -150,6 +151,9 @@ const bn = {
     "markAsRead": "পঠিত হিসেবে চিহ্নিত করুন",
     "markAsUnread": "অপঠিত হিসেবে চিহ্নিত করুন",
     "removeFromReadingListLabel": "রিডিং লিস্ট থেকে সরান",
+    "markAllAsRead": "সবগুলো পঠিত হিসেবে চিহ্নিত করুন",
+    "clearAllRead": "পঠিত সবগুলো সরান",
+    "clearAllReadConfirm": "আপনি কি আপনার রিডিং লিস্ট থেকে সব {count}টি পঠিত আইটেম সরাতে চান?",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "বুকমার্ক সম্পাদনা করুন",
