@@ -6867,7 +6867,11 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme .bookmark-stepper button:hover {
-	background: #353535;
+	background: color-mix(
+		in srgb,
+		var(--darkerColor-dark) 16%,
+		var(--accentLightTint-dark)
+	);
 }
 
 .black-theme .bookmark-menu-sub .bookmark-control-group h3 {

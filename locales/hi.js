@@ -72,6 +72,7 @@ const hi = {
     "mostVisitedInfo": "शॉर्टकट्स में सर्वाधिक देखी गई साइटें दिखाएँ",
     "mostVisitedCountText": "सर्वाधिक देखी गई संख्या",
     "mostVisitedCountInfo": "दिखाने के लिए सर्वाधिक देखी गई साइटों की संख्या",
+    "mostVisitedUnsupported": "आपके ब्राउज़र में सर्वाधिक देखी गई साइटें समर्थित नहीं हैं।",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "नया शॉर्टकट",

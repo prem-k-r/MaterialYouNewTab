@@ -330,9 +330,6 @@ document.addEventListener("DOMContentLoaded", function () {
         loadActiveStatus("adaptiveIconField", dom.adaptiveIconField);
         loadDisplayStatus("shortcutsDisplayStatus", dom.shortcuts);
 
-        const hasExtPermissions = Boolean(isFirefox ? browser?.permissions : isChromiumBased && chrome?.permissions);
-        if (dom.mostVisitedField) dom.mostVisitedField.hidden = !hasExtPermissions;
-        if (dom.mostVisitedOptions) dom.mostVisitedOptions.hidden = !hasExtPermissions;
         updateMostVisitedUI(true);
 
         // Apply adaptive icon style if enabled
@@ -966,7 +963,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     async function ensureTopSitesPermission() {
         const permApi = isFirefox ? browser?.permissions : (isChromiumBased ? chrome?.permissions : null);
-        if (!permApi) return false;
+        if (!permApi) {
+            await alertPrompt(getTranslation("mostVisitedUnsupported"));
+            return false;
+        }
         try {
             const granted = isFirefox
                 ? await permApi.request({ permissions: ["topSites"] })
@@ -976,8 +976,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 }));
             if (!granted) return false;
             const api = isFirefox ? browser?.topSites : chrome?.topSites;
-            return Boolean(api?.get);
+            if (!api?.get) {
+                await alertPrompt(getTranslation("mostVisitedUnsupported"));
+                return false;
+            }
+            return true;
         } catch {
+            await alertPrompt(getTranslation("mostVisitedUnsupported"));
             return false;
         }
     }

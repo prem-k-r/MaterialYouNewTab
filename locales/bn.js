@@ -72,6 +72,7 @@ const bn = {
     "mostVisitedInfo": "শর্টকাটে সর্বাধিক দেখা সাইট দেখান",
     "mostVisitedCountText": "সর্বাধিক দেখা সংখ্যা",
     "mostVisitedCountInfo": "কতগুলো সর্বাধিক দেখা সাইট দেখানো হবে",
+    "mostVisitedUnsupported": "আপনার ব্রাউজারে সর্বাধিক দেখা সাইট সমর্থিত নয়।",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "নতুন শর্টকাট",
