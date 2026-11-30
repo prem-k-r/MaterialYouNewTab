@@ -582,13 +582,13 @@ bookmarkItemMenu.addEventListener("click", async function (event) {
             break;
         case "markAllRead":
             if (chrome?.readingList?.updateEntry && node.children?.length) {
-                try {
-                    await Promise.all(node.children.map(item =>
-                        chrome.readingList.updateEntry({ url: item.url, hasBeenRead: true })));
-                    loadBookmarks();
-                } catch (err) {
-                    console.warn("Unable to mark all reading list items as read:", err);
+                const results = await Promise.allSettled(node.children.map(item =>
+                    chrome.readingList.updateEntry({ url: item.url, hasBeenRead: true })));
+                const failed = results.filter(r => r.status === "rejected").length;
+                if (failed > 0) {
+                    console.warn(`Unable to mark ${failed} reading list item(s) as read.`);
                 }
+                loadBookmarks();
             }
             break;
         case "clearAllRead":
@@ -601,12 +601,16 @@ bookmarkItemMenu.addEventListener("click", async function (event) {
                     const stillRead = chrome.readingList.query
                         ? (await chrome.readingList.query({ hasBeenRead: true })).filter(e => snapshotUrls.has(e.url))
                         : node.children;
-                    await Promise.all(stillRead.map(item =>
+                    const results = await Promise.allSettled(stillRead.map(item =>
                         chrome.readingList.removeEntry({ url: item.url })));
-                    loadBookmarks();
+                    const failed = results.filter(r => r.status === "rejected").length;
+                    if (failed > 0) {
+                        console.warn(`Unable to remove ${failed} read reading list item(s).`);
+                    }
                 } catch (err) {
                     console.warn("Unable to clear read reading list items:", err);
                 }
+                loadBookmarks();
             }
             break;
     }
