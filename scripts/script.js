@@ -512,6 +512,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Alt + 1-9 (or Alt + Shift + 1-9) to open corresponding shortcut or AI tool
     document.addEventListener("keydown", (e) => {
+        const target = e.target;
+        if (target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.tagName === "SELECT" || target?.isContentEditable) return;
+
         const isAltGraph = e.getModifierState?.("AltGraph");
         if ((!e.altKey && !isAltGraph) || (e.ctrlKey && !isAltGraph) || e.metaKey || (isAltGraph && e.shiftKey)) return;
 

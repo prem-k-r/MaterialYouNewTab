@@ -1111,7 +1111,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const index = entry._index;
         entry.remove();
-        dom.shortcutsContainer.removeChild(dom.shortcutsContainer.children[index]);
+        const rendered = dom.shortcutsContainer.children[index];
+        if (dom.shortcutsCheckbox.checked && rendered && !rendered.classList.contains("most-visited-shortcut")) {
+            dom.shortcutsContainer.removeChild(rendered);
+        }
 
         // Update localStorage
         localStorage.setItem("shortcutAmount", (currentAmount - 1).toString());
@@ -1120,6 +1123,7 @@ document.addEventListener("DOMContentLoaded", function () {
             nextEntry._index = i;
             saveShortcut(nextEntry);
         }
+        shortcutsCache.length = currentAmount - 1;
         localStorage.removeItem(`shortcutName${currentAmount - 1}`);
         localStorage.removeItem(`shortcutURL${currentAmount - 1}`);
         localStorage.removeItem(`shortcutIcon${currentAmount - 1}`);
@@ -1194,6 +1198,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 throw iconError;
             }
         }
+
+        shortcutsCache[index] = { name, url, icon: iconInput.value || "" };
     }
 
     // Used by "Add to shortcuts" in bookmarks.js
