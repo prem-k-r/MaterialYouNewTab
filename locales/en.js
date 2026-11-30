@@ -106,6 +106,9 @@ const en = {
     "favoriteBookmarks": "Favorites",
     "recentlyAddedBookmarks": "Recently Added",
     "foldersSection": "Folders",
+    "readingListSection": "Reading List",
+    "readingListUnread": "Unread",
+    "readingListRead": "Read",
 
     // Bookmarks - Options menu
     "bookmarkDisplay": "Display",
@@ -122,19 +125,27 @@ const en = {
     "showRecent": "Show recent",
     "recentCount": "Recent count",
     "showFavorites": "Show favorites",
+    "showReadingList": "Show reading list",
+    "readingListUnsupported": "Reading list is not supported in your browser.",
 
     // Bookmarks - Item and section menus
     "hideFavorites": "Hide favorites",
     "hideRecent": "Hide recent",
+    "hideReadingList": "Hide reading list",
     "addToFavorite": "Add to favorite",
     "removeFromFavorite": "Remove from favorite",
     "moveFavoriteUp": "Move up",
     "moveFavoriteDown": "Move down",
     "addToShortcuts": "Add to shortcuts",
+    "addToReadingList": "Add to reading list",
+    "addToBookmarks": "Add to bookmarks",
     "shortcutLimitReached": "Couldn't add to shortcuts. You've reached the limit of {max} shortcuts.",
     "editBookmarkLabel": "Edit bookmark",
     "deleteBookmarkLabel": "Delete bookmark",
     "deleteBookmarkFolderLabel": "Delete folder and bookmarks",
+    "markAsRead": "Mark as read",
+    "markAsUnread": "Mark as unread",
+    "removeFromReadingListLabel": "Remove from reading list",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "Edit Bookmark",
