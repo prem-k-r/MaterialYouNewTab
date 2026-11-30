@@ -26,6 +26,9 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Added option to favorites the bookmarks ([@prem-k-r](https://github.com/prem-k-r)) ([#275](https://github.com/prem-k-r/MaterialYouNewTab/pull/275))
 - Added option to add custom AI tool shortcuts ([@prem-k-r](https://github.com/prem-k-r)) ([#276](https://github.com/prem-k-r/MaterialYouNewTab/pull/276))
 - Added option to add bookmarks to shortcuts ([@prem-k-r](https://github.com/prem-k-r)) ([#280](https://github.com/prem-k-r/MaterialYouNewTab/pull/280))
+- Added customizable keyboard shortcuts for AI Tools (`Alt + A`), To-Do list (`Alt + T`), Settings (`Alt + O`), Google Apps, and Voice Search, with `Alt`-hold badges and `Alt + 1`–`9` support for expanded AI Tools ([@prem-k-r](https://github.com/prem-k-r)) ([#287](https://github.com/prem-k-r/MaterialYouNewTab/pull/287))
+- Added a **Reading List** section to the bookmarks sidebar (with Unread/Read folders) ([@prem-k-r](https://github.com/prem-k-r)) ([#291](https://github.com/prem-k-r/MaterialYouNewTab/pull/291))
+- Added an option to show **Most Visited** sites in the shortcuts dock ([@prem-k-r](https://github.com/prem-k-r)) ([#292](https://github.com/prem-k-r/MaterialYouNewTab/pull/292))
 
 ### Improved
 
@@ -39,6 +42,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Added `Alt` + `B` shortcut (customizable) to open the bookmarks sidebar ([@prem-k-r](https://github.com/prem-k-r)) ([#275](https://github.com/prem-k-r/MaterialYouNewTab/pull/275))
 - Redesigned the bookmarks UI with an improved layout, new options, and additional sort modes (`Browser order`, `Z-A`, and `New-Old`) ([@prem-k-r](https://github.com/prem-k-r)) ([#275](https://github.com/prem-k-r/MaterialYouNewTab/pull/275))
 - Added the ability to create new bookmarks and choose a folder when adding or editing them ([@prem-k-r](https://github.com/prem-k-r)) ([#275](https://github.com/prem-k-r/MaterialYouNewTab/pull/275))
+- Added an option to show bookmark counts on folders in the bookmarks sidebar ([@prem-k-r](https://github.com/prem-k-r)) ([#295](https://github.com/prem-k-r/MaterialYouNewTab/pull/295))
 
 ### Fixed
 
@@ -46,6 +50,8 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Fixed shortcut name and URLs hover behavior by replacing ellipsis with clipped text for improved readability ([@prem-k-r](https://github.com/prem-k-r)) ([283f78d](https://github.com/prem-k-r/MaterialYouNewTab/pull/199/changes/283f78d6e4b202a075ca3d670c1b30cbc701c3a4))
 - Fixed wallpaper disappearing on load due to blob URL being revoked too early ([@prem-k-r](https://github.com/prem-k-r)) ([#209](https://github.com/prem-k-r/MaterialYouNewTab/pull/209))
 - Fixed the page briefly flashing blue (FOUC) when opening a new tab by applying saved themes before the page renders ([@itz-rj-here](https://github.com/itz-rj-here)) ([#238](https://github.com/prem-k-r/MaterialYouNewTab/pull/238))
+- Fixed `Alt + 1`–`9` shortcuts opening when shortcuts are disabled or hidden, and added support for `Alt + Shift + 1`–`9`, Right `Alt` (`AltGraph`), and macOS `Option` keys ([@prem-k-r](https://github.com/prem-k-r)) ([#287](https://github.com/prem-k-r/MaterialYouNewTab/pull/287))
+- Fixed hairline gaps and overlap seams on the quote author badge corners ([@devansh-jagtap](https://github.com/devansh-jagtap)) ([#258](https://github.com/prem-k-r/MaterialYouNewTab/pull/258))
 
 ### Localized
 

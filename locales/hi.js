@@ -38,7 +38,7 @@ const hi = {
     },
 
     // Calendar
-    "days": ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'],   // Truncated for display
+    "days": ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'],    // Truncated for display
     // "days": ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'],  // Full
     "months": ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितम्बर', 'अक्टूबर', 'नवंबर', 'दिसंबर'],
     // "months": ['जन', 'फर', 'मार्च', 'अप्र', 'मई', 'जून', 'जुला', 'अग', 'सित', 'अक्टू', 'नव', 'दिस'],   // Truncated
@@ -68,6 +68,13 @@ const hi = {
     "editShortcutsListInfo": "आप \"+\" आइकन पर क्लिक करके नए शॉर्टकट्स जोड़ सकते हैं या शॉर्टकट के नाम या URL पर क्लिक करके मौजूदा शॉर्टकट्स को संपादित कर सकते हैं। कस्टम आइकन रीसेट करने के लिए इमेज URL को खाली करें।",
     "adaptiveIconText": "अनुकूलनीय आइकन",
     "adaptiveIconInfoText": "शॉर्टकट आइकन थीम से मेल खाते हुए दिखेंगे",
+    "mostVisitedText": "सर्वाधिक देखे गए",
+    "mostVisitedInfo": "शॉर्टकट्स में सर्वाधिक देखी गई साइटें दिखाएँ",
+    "mostVisitedCountText": "सर्वाधिक देखी गई संख्या",
+    "mostVisitedCountInfo": "दिखाने के लिए सर्वाधिक देखी गई साइटों की संख्या",
+    "mostVisitedUnsupported": "आपके ब्राउज़र में सर्वाधिक देखी गई साइटें समर्थित नहीं हैं।",
+    "decrease": "कम करें",
+    "increase": "बढ़ाएँ",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "नया शॉर्टकट",
@@ -103,6 +110,9 @@ const hi = {
     "favoriteBookmarks": "पसंदीदा",
     "recentlyAddedBookmarks": "हाल ही में जोड़े गए",
     "foldersSection": "फ़ोल्डर्स",
+    "readingListSection": "रीडिंग लिस्ट",
+    "readingListUnread": "अपठित",
+    "readingListRead": "पठित",
 
     // Bookmarks - Options menu
     "bookmarkDisplay": "दिखाएँ",
@@ -119,19 +129,31 @@ const hi = {
     "showRecent": "हाल के दिखाएँ",
     "recentCount": "हाल की संख्या",
     "showFavorites": "पसंदीदा दिखाएँ",
+    "showReadingList": "रीडिंग लिस्ट दिखाएँ",
+    "showFolderCount": "फ़ोल्डर संख्या दिखाएँ",
+    "readingListUnsupported": "आपके ब्राउज़र में रीडिंग लिस्ट समर्थित नहीं है।",
 
     // Bookmarks - Item and section menus
     "hideFavorites": "पसंदीदा छिपाएँ",
     "hideRecent": "हाल के छिपाएँ",
+    "hideReadingList": "रीडिंग लिस्ट छिपाएँ",
     "addToFavorite": "पसंदीदा में जोड़ें",
     "removeFromFavorite": "पसंदीदा से हटाएँ",
     "moveFavoriteUp": "ऊपर ले जाएँ",
     "moveFavoriteDown": "नीचे ले जाएँ",
     "addToShortcuts": "शॉर्टकट्स में जोड़ें",
+    "addToReadingList": "रीडिंग लिस्ट में जोड़ें",
+    "addToBookmarks": "बुकमार्क्स में जोड़ें",
     "shortcutLimitReached": "शॉर्टकट्स में नहीं जोड़ा जा सका। आप {max} शॉर्टकट्स की सीमा तक पहुँच चुके हैं।",
     "editBookmarkLabel": "बुकमार्क संपादित करें",
     "deleteBookmarkLabel": "बुकमार्क डिलीट करें",
     "deleteBookmarkFolderLabel": "फ़ोल्डर और बुकमार्क डिलीट करें",
+    "markAsRead": "पठित के रूप में चिह्नित करें",
+    "markAsUnread": "अपठित के रूप में चिह्नित करें",
+    "removeFromReadingListLabel": "रीडिंग लिस्ट से हटाएँ",
+    "markAllAsRead": "सभी को पठित चिह्नित करें",
+    "clearAllRead": "सभी पठित हटाएँ",
+    "clearAllReadConfirm": "क्या आप अपनी रीडिंग लिस्ट से सभी {count} पठित आइटम हटाना चाहते हैं?",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "बुकमार्क संपादित करें",
@@ -151,13 +173,12 @@ const hi = {
     "createFolderButton": "फ़ोल्डर बनाएँ",
 
     // AI Tools
-    "ai_tools": "AI उपकरण",
     "ai_tools_button": "AI उपकरण",
     "enable_ai_tools": "AI उपकरणों के शॉर्टकट्स प्रदर्शित करें",
     "aiToolsSettingsText": "AI उपकरण सेटिंग्स",
     "aiToolsSettingsInfo": "AI उपकरणों के शॉर्टकट्स प्रबंधित करें",
 
-    // AI Tools - Modal
+    // AI Tools - Pills
     "chatGPT": "चैटGPT",
     "gemini": "जेमिनी",
     "copilot": "कोपायलट",
@@ -166,10 +187,10 @@ const hi = {
     "perplexity": "पर्प्लेक्सिटी",
     "deepseek": "डीपसीक",
     "metaAI": "मेटा AI",
-    "aiSettingsIntro": "चुनें की कौन से AI शॉर्टकट्स रखने हैं",
-    "resetAISettingsBtn": "रीसेट करें",
 
-    // AI Tools - Custom tools
+    // AI Tools - Modal
+    "ai_tools": "AI उपकरण",
+    "aiSettingsIntro": "चुनें की कौन से AI शॉर्टकट्स रखने हैं",
     "aiToolAddButton": "टूल जोड़ें",
     "aiToolAddTitle": "कस्टम AI टूल जोड़ें",
     "aiToolEditTitle": "कस्टम AI टूल संपादित करें",
@@ -179,6 +200,7 @@ const hi = {
     "aiToolIcon": "आइकन URL या SVG (वैकल्पिक)",
     "aiToolEditLabel": "{name} संपादित करें",
     "aiToolDeleteLabel": "{name} डिलीट करें",
+    "resetAISettingsBtn": "रीसेट करें",
 
     // To-do List
     "todoListHover": "कार्य सूची",
@@ -260,7 +282,6 @@ const hi = {
     "useGPSInfo": "लाइव स्थान अपडेट के लिए GPS सक्षम करें",
     "GPSDisclaimer": "आपका स्थान का डेटा केवल सटीक मौसम अपडेट प्रदान करने के लिए उपयोग किया जाता है। इसे अस्थायी रूप से ब्राउज़र में संग्रहीत किया जाता है और न तो किसी तृतीय-पक्ष सेवा के साथ साझा किया जाता है और न ही हमारे लिए सुलभ है।\n\nGPS सक्षम करके, आप एक्सटेंशन के साथ स्थानीय रूप से अपना स्थान साझा करने की सहमति देते हैं।",
 
-
     // WeatherAPI
     "WeatherApiText": "अपनी WeatherAPI कुंजी दर्ज करें",
     "WeatherApiSubtext": "यदि मौसम की सुविधा काम नहीं कर रही है",
@@ -299,7 +320,6 @@ const hi = {
     "restorefailed": "पुनर्स्थापना विफल: ",
     "invalidBackup": "अमान्य बैकअप फ़ाइल चयनित है।",
     "confirmRestore": "क्या आप अपनी सेटिंग्स रीसेट करना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।",
-
 
     // Tips
     "switchSearchModes": "खोज मोड बदलें",
