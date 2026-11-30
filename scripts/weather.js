@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function applyWeatherState(hidden) {
         weatherOptions.classList.toggle("not-applicable", hidden);
+        weatherOptions.inert = hidden;
         weatherOptions.classList.toggle("inactive", hidden);
         if (hidden)
             setTimeout(() => weatherHeader.style.borderBottom = "none", 150);

@@ -315,6 +315,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function applySearchSuggestionsState(enabled) {
         proxyOptions.classList.toggle("not-applicable", !enabled);
+        proxyOptions.inert = !enabled;
         proxybypassField.classList.toggle("inactive", !enabled);
 
         if (!enabled) {
