@@ -965,29 +965,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     async function ensureTopSitesPermission() {
-        const permApi = isFirefox ? browser?.permissions : (isChromiumBased ? chrome?.permissions : null);
-        if (!permApi) {
+        const granted = await requestOptionalPermission({ permissions: ["topSites"] }, "mostVisitedUnsupported");
+        if (!granted) return false;
+        const api = isFirefox ? browser?.topSites : chrome?.topSites;
+        if (!api?.get) {
             await alertPrompt(getTranslation("mostVisitedUnsupported"));
             return false;
         }
-        try {
-            const granted = isFirefox
-                ? await permApi.request({ permissions: ["topSites"] })
-                : await new Promise(resolve => permApi.request({ permissions: ["topSites"] }, res => {
-                    if (chrome.runtime.lastError) resolve(false);
-                    else resolve(Boolean(res));
-                }));
-            if (!granted) return false;
-            const api = isFirefox ? browser?.topSites : chrome?.topSites;
-            if (!api?.get) {
-                await alertPrompt(getTranslation("mostVisitedUnsupported"));
-                return false;
-            }
-            return true;
-        } catch {
-            await alertPrompt(getTranslation("mostVisitedUnsupported"));
-            return false;
-        }
+        return true;
     }
 
     function normalizeSiteKey(rawUrl) {
