@@ -330,6 +330,7 @@ document.addEventListener("DOMContentLoaded", function () {
         loadActiveStatus("adaptiveIconField", dom.adaptiveIconField);
         loadDisplayStatus("shortcutsDisplayStatus", dom.shortcuts);
 
+        updateDockVisibility();
         updateMostVisitedUI(true);
 
         // Apply adaptive icon style if enabled
@@ -395,7 +396,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const entry = createShortcutEntry(name, url, icon, deleteInactive, i);
             dom.shortcutSettingsContainer.appendChild(entry);
-            renderShortcut(name, url, icon, i);
+            if (dom.shortcutsCheckbox.checked) {
+                renderShortcut(name, url, icon, i);
+            }
         }
 
         // Disable new shortcut button if max reached
@@ -530,6 +533,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Renders a shortcut in the main view
     function renderShortcut(name, url, icon, index) {
+        if (!dom.shortcutsCheckbox.checked) return;
         const shortcut = createShortcutElement(name, url, icon, index);
         const existing = dom.shortcutsContainer.children[index];
 
@@ -906,15 +910,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Renders all shortcuts in the main view
     function renderAllShortcuts(order) {
-        const fragment = document.createDocumentFragment();
-
-        order.forEach((item, index) => {
-            fragment.appendChild(createShortcutElement(item.name, item.url, item.icon, index));
-        });
-
         dom.shortcutsContainer.innerHTML = "";
-        dom.shortcutsContainer.appendChild(fragment);
+        if (dom.shortcutsCheckbox.checked) {
+            const fragment = document.createDocumentFragment();
+            order.forEach((item, index) => {
+                fragment.appendChild(createShortcutElement(item.name, item.url, item.icon, index));
+            });
+            dom.shortcutsContainer.appendChild(fragment);
+        }
         loadMostVisitedShortcuts();
+    }
+
+    function updateDockVisibility() {
+        const dockVisible = dom.shortcutsCheckbox.checked || Boolean(dom.mostVisitedCheckbox?.checked);
+        dom.shortcuts.style.display = dockVisible ? "flex" : "none";
+        saveDisplayStatus("shortcutsDisplayStatus", dockVisible ? "flex" : "none");
+
+        dom.adaptiveIconField.classList.toggle("inactive", !dockVisible);
+        saveActiveStatus("adaptiveIconField", dockVisible ? "active" : "inactive");
     }
 
     // ---- Most Visited Sites ----
@@ -947,14 +960,14 @@ document.addEventListener("DOMContentLoaded", function () {
         const mvOn = dom.mostVisitedCheckbox.checked;
 
         dom.mostVisitedCount.textContent = localizeNumbers(String(count), currentLanguage);
-        dom.mostVisitedMinus.disabled = !shortcutsOn || !mvOn || count <= MOST_VISITED_MIN;
-        dom.mostVisitedPlus.disabled = !shortcutsOn || !mvOn || count >= MOST_VISITED_MAX;
+        dom.mostVisitedMinus.disabled = !mvOn || count <= MOST_VISITED_MIN;
+        dom.mostVisitedPlus.disabled = !mvOn || count >= MOST_VISITED_MAX;
         toggleOptionsVisibility(dom.shortcutsOptions, dom.shortcutsToggleField, shortcutsOn, immediate);
         toggleOptionsVisibility(dom.mostVisitedOptions, dom.mostVisitedField, mvOn, immediate);
     }
 
     function setMostVisitedCount(count) {
-        if (!dom.shortcutsCheckbox.checked || !dom.mostVisitedCheckbox.checked) return;
+        if (!dom.mostVisitedCheckbox.checked) return;
         const clamped = Math.min(MOST_VISITED_MAX, Math.max(MOST_VISITED_MIN, count));
         localStorage.setItem(MOST_VISITED_COUNT_KEY, String(clamped));
         updateMostVisitedUI();
@@ -1002,7 +1015,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const token = ++mostVisitedLoadToken;
         dom.shortcutsContainer.querySelectorAll(".most-visited-shortcut").forEach(el => el.remove());
 
-        if (!dom.shortcutsCheckbox.checked || !dom.mostVisitedCheckbox?.checked) return;
+        if (!dom.mostVisitedCheckbox?.checked) return;
 
         const api = isFirefox ? browser?.topSites : (isChromiumBased ? chrome?.topSites : null);
         if (!api?.get) return;
@@ -1017,11 +1030,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (token !== mostVisitedLoadToken) return;
 
-            const manualCount = parseInt(localStorage.getItem("shortcutAmount")) || shortcutsCache.length;
+            const showManual = dom.shortcutsCheckbox.checked;
+            const manualCount = showManual ? (parseInt(localStorage.getItem("shortcutAmount")) || shortcutsCache.length) : 0;
             const manualKeys = new Set();
-            for (let i = 0; i < manualCount; i++) {
-                const url = localStorage.getItem(`shortcutURL${i}`) || shortcutsCache[i]?.url;
-                if (url) manualKeys.add(normalizeSiteKey(url));
+            if (showManual) {
+                for (let i = 0; i < manualCount; i++) {
+                    const url = localStorage.getItem(`shortcutURL${i}`) || shortcutsCache[i]?.url;
+                    if (url) manualKeys.add(normalizeSiteKey(url));
+                }
             }
 
             const filtered = (sites || [])
@@ -1055,6 +1071,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
         saveCheckboxState(MOST_VISITED_KEY, this);
+        updateDockVisibility();
         updateMostVisitedUI();
         loadMostVisitedShortcuts();
     }
@@ -1064,17 +1081,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const isChecked = this.checked;
         saveCheckboxState("shortcutsCheckboxState", this);
 
-        dom.shortcuts.style.display = isChecked ? "flex" : "none";
-        saveDisplayStatus("shortcutsDisplayStatus", isChecked ? "flex" : "none");
+        updateDockVisibility();
 
         dom.shortcutEditField.classList.toggle("inactive", !isChecked);
         saveActiveStatus("shortcutEditField", isChecked ? "active" : "inactive");
 
-        dom.adaptiveIconField.classList.toggle("inactive", !isChecked);
-        saveActiveStatus("adaptiveIconField", isChecked ? "active" : "inactive");
-
         updateMostVisitedUI();
-        loadMostVisitedShortcuts();
+        renderAllShortcuts(shortcutsCache);
     }
 
     // Handles the adaptive icon toggle checkbox change

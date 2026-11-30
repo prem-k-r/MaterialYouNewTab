@@ -71,6 +71,8 @@ const en = {
     "mostVisitedCountText": "Most Visited Count",
     "mostVisitedCountInfo": "Number of most visited sites to show",
     "mostVisitedUnsupported": "Most visited sites are not supported in your browser.",
+    "decrease": "Decrease",
+    "increase": "Increase",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "New Shortcut",

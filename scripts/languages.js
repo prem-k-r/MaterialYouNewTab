@@ -344,8 +344,14 @@ function applyLanguage(lang) {
         { id: "aiToolIconUploadBtn", key: "uploadIcon" }
     ];
 
+    // Accessible names (aria-label)
+    const ariaLabelMap = [
+        { id: "mostVisitedMinus", key: "decrease" },
+        { id: "mostVisitedPlus", key: "increase" }
+    ];
+
     // Function to apply translations
-    function applyTranslations(items, isPlaceholder, isTooltip) {
+    function applyTranslations(items, isPlaceholder, isTooltip, isAriaLabel) {
         items.forEach(item => {
             // Get the element by its ID
             const element = document.getElementById(item.id || item);
@@ -355,11 +361,13 @@ function applyLanguage(lang) {
                 // Get the translation, fallback to English if not found in the current language
                 const translation = translations[lang]?.[key] || translations["en"]?.[key];
 
-                // Apply the translation to either placeholder, tooltip or innerText
+                // Apply the translation to either placeholder, tooltip, aria-label, or innerText
                 if (isPlaceholder) {
                     element.placeholder = translation;
                 } else if (isTooltip) {
                     element.dataset.tooltip = translation;
+                    element.setAttribute("aria-label", translation);
+                } else if (isAriaLabel) {
                     element.setAttribute("aria-label", translation);
                 } else {
                     element.innerText = translation;
@@ -369,10 +377,11 @@ function applyLanguage(lang) {
     }
 
     // Apply the translations
-    applyTranslations(placeholderMap, true);   // For placeholders
-    applyTranslations(tooltipMap, false, true); // For tooltips
-    applyTranslations(elementsMap, false);     // For innerTexts with different IDs and keys
-    applyTranslations(translationMap, false);  // For innerTexts with same ID and keys
+    applyTranslations(placeholderMap, true);        // For placeholders
+    applyTranslations(tooltipMap, false, true);     // For tooltips
+    applyTranslations(ariaLabelMap, false, false, true); // For aria-labels
+    applyTranslations(elementsMap, false);          // For innerTexts with different IDs and keys
+    applyTranslations(translationMap, false);       // For innerTexts with same ID and keys
 
     // For userText
     const userTextDiv = document.getElementById("userText");
