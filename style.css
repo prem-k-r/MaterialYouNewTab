@@ -6316,14 +6316,19 @@ body[data-bg="wallpaper"] .dropdown-content {
 @media screen and (max-width: 720px) {
 	:root {
 		--gap: 1rem;
+		--shortcut-row-gap: 2.25rem;
 	}
 	#shortcuts-section {
 		position: fixed;
-		bottom: 54px;
+		bottom: 60px;
 		width: 100%;
 		max-width: none;
+		max-height: calc(
+			var(--shortcut-size) * var(--shortcut-rows) + var(--shortcut-row-gap) *
+				(var(--shortcut-rows) - 1) + 34px
+		);
 		padding-inline: 16px;
-		padding-block: 12px 26px;
+		padding-block: 12px 22px;
 		box-sizing: border-box;
 		overflow-x: hidden;
 		overflow-y: auto;
