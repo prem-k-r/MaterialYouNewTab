@@ -1590,7 +1590,7 @@
                                 </div>
 
                                 <div class="sectionInner">
-                                    <div class="ttcont">
+                                    <div class="ttcont" id="shortcutsToggleField">
                                         <div class="texts">
                                             <div class="bigText" id="shortcutsText">Shortcuts</div>
                                             <div class="infoText" id="enableShortcutsText">Show saved shortcuts</div>
@@ -1601,7 +1601,8 @@
                                         </label>
                                     </div>
 
-                                    <div class="ttcont" id="shortcutEditField">
+                                    <div class="shortcutsOptions">
+                                        <div class="ttcont" id="shortcutEditField">
                                         <div class="texts">
                                             <div class="bigText" id="editShortcutsText">Edit Shortcuts</div>
                                             <div class="infoText" id="shortcutsInfoText">Choose which shortcuts get
@@ -1618,6 +1619,35 @@
                                             </button>
                                         </label>
                                     </div>
+                                    </div>
+
+                                    <div class="ttcont" id="mostVisitedField">
+                                        <div class="texts">
+                                            <div class="bigText" id="mostVisitedText">Most Visited</div>
+                                            <div class="infoText" id="mostVisitedInfo">Show most visited sites in
+                                                shortcuts</div>
+                                        </div>
+                                        <label class="switch">
+                                            <input id="mostVisitedCheckbox" type="checkbox"
+                                                aria-labelledby="mostVisitedText">
+                                            <span class="toggle"></span>
+                                        </label>
+                                    </div>
+
+                                        <div class="mostVisitedOptions">
+                                            <div class="ttcont" id="mostVisitedCountField">
+                                                <div class="texts">
+                                                    <div class="bigText" id="mostVisitedCountText">Most Visited Count</div>
+                                                    <div class="infoText" id="mostVisitedCountInfo">Number of most visited sites
+                                                        to show</div>
+                                                </div>
+                                                <div class="bookmark-stepper">
+                                                    <button id="mostVisitedMinus" type="button" aria-label="Decrease">−</button>
+                                                    <span id="mostVisitedCount">5</span>
+                                                    <button id="mostVisitedPlus" type="button" aria-label="Increase">+</button>
+                                                </div>
+                                            </div>
+                                        </div>
 
                                     <div class="ttcont" id="adaptiveIconField">
                                         <div class="texts">

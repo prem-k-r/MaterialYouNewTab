@@ -68,6 +68,13 @@ const bn = {
     "editShortcutsListInfo": "\"+\" আইকনে ক্লিক করে নতুন শর্টকাট যোগ করুন অথবা বিদ্যমান শর্টকাটের নাম বা URL-এ ক্লিক করে সম্পাদনা করুন। কাস্টম আইকন রিসেট করতে ইমেজ URL খালি করুন।",
     "adaptiveIconText": "অ্যাডাপ্টিভ আইকন",
     "adaptiveIconInfoText": "শর্টকাট আইকন থিম রঙের সাথে মিলে ছোট আকারে প্রদর্শিত হবে",
+    "mostVisitedText": "সর্বাধিক দেখা সাইট",
+    "mostVisitedInfo": "শর্টকাটে সর্বাধিক দেখা সাইট দেখান",
+    "mostVisitedCountText": "সর্বাধিক দেখা সংখ্যা",
+    "mostVisitedCountInfo": "কতগুলো সর্বাধিক দেখা সাইট দেখানো হবে",
+    "mostVisitedUnsupported": "আপনার ব্রাউজারে সর্বাধিক দেখা সাইট সমর্থিত নয়।",
+    "decrease": "কমান",
+    "increase": "বাড়ান",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "নতুন শর্টকাট",

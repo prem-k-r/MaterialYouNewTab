@@ -2839,7 +2839,9 @@ html[lang="ta"] .digiclock {
 .clockOptions,
 .proxyOptions,
 .weatherOptions,
-.quotesOptions {
+.quotesOptions,
+.shortcutsOptions,
+.mostVisitedOptions {
 	overflow: hidden;
 	max-height: 800px;
 	opacity: 1;
@@ -2854,7 +2856,9 @@ html[lang="ta"] .digiclock {
 	pointer-events: none;
 }
 
-.quotesOptions:not(:last-child) .ttcont:last-child {
+.quotesOptions:not(:last-child) .ttcont:last-child,
+.shortcutsOptions:not(:last-child) .ttcont:last-child,
+.mostVisitedOptions:not(:last-child) .ttcont:last-child {
 	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
@@ -5096,6 +5100,9 @@ input:checked + .toggle:before {
 
 .sectionInner .ttcont:not(:last-child) {
 	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+	transition:
+		border-bottom-color 0.15s ease,
+		border-bottom-width 0s 0s;
 }
 
 /* Collapse */
@@ -5154,8 +5161,18 @@ input:checked + .toggle:before {
 	border-bottom: 1px solid #ffffff1a;
 }
 
-.black-theme .sectionInner .quotesOptions:not(:last-child) .ttcont:last-child {
+.black-theme .sectionInner .quotesOptions:not(:last-child) .ttcont:last-child,
+.black-theme .sectionInner .shortcutsOptions:not(:last-child) .ttcont:last-child,
+.black-theme .sectionInner .mostVisitedOptions:not(:last-child) .ttcont:last-child {
 	border-bottom: 1px solid #ffffff1a;
+}
+
+.sectionInner .ttcont:has(+ .not-applicable:last-child) {
+	border-bottom-color: transparent;
+	border-bottom-width: 0;
+	transition:
+		border-bottom-color 0.15s ease,
+		border-bottom-width 0s 0.18s;
 }
 
 .black-theme body[data-bg="wallpaper"] .opacityBarControl {
@@ -6904,7 +6921,11 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme .bookmark-stepper button:hover {
-	background: #353535;
+	background: color-mix(
+		in srgb,
+		var(--darkerColor-dark) 16%,
+		var(--accentLightTint-dark)
+	);
 }
 
 .black-theme .bookmark-menu-sub .bookmark-control-group h3 {

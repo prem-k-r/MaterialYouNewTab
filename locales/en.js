@@ -66,6 +66,13 @@ const en = {
     "editShortcutsListInfo": "You can add new shortcuts by clicking the \"+\" icon or edit existing ones by clicking on the shortcut name or URL.\nTo reset a custom icon, simply clear the image URL.",
     "adaptiveIconText": "Adaptive Icons",
     "adaptiveIconInfoText": "Shortcut icons will adapt to theme",
+    "mostVisitedText": "Most Visited",
+    "mostVisitedInfo": "Show most visited sites in shortcuts",
+    "mostVisitedCountText": "Most Visited Count",
+    "mostVisitedCountInfo": "Number of most visited sites to show",
+    "mostVisitedUnsupported": "Most visited sites are not supported in your browser.",
+    "decrease": "Decrease",
+    "increase": "Increase",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "New Shortcut",

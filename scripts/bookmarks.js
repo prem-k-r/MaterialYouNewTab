@@ -338,31 +338,18 @@ bookmarkShowFavorites.addEventListener("change", function () {
 });
 
 async function ensureReadingListPermission() {
-    if (!isChromiumBased || isOpera || !chrome?.permissions) {
+    if (!isChromiumBased || isOpera) {
         await alertPrompt(getTranslation("readingListUnsupported"));
         return false;
     }
-    try {
-        const hasPermission = await new Promise(resolve =>
-            chrome.permissions.contains({ permissions: ["readingList"] }, resolve));
-        if (!hasPermission) {
-            const granted = await new Promise(resolve =>
-                chrome.permissions.request({ permissions: ["readingList"] }, granted => {
-                    if (chrome.runtime.lastError) resolve(false);
-                    else resolve(Boolean(granted));
-                }));
-            if (!granted) return false;
-        }
-        if (chrome.readingList?.query) {
-            attachReadingListListeners();
-            return true;
-        }
-        await alertPrompt(getTranslation("readingListUnsupported"));
-        return false;
-    } catch {
-        await alertPrompt(getTranslation("readingListUnsupported"));
-        return false;
+    const granted = await requestOptionalPermission({ permissions: ["readingList"] }, "readingListUnsupported");
+    if (!granted) return false;
+    if (chrome.readingList?.query) {
+        attachReadingListListeners();
+        return true;
     }
+    await alertPrompt(getTranslation("readingListUnsupported"));
+    return false;
 }
 
 bookmarkShowReadingList.addEventListener("change", async function () {
@@ -1305,18 +1292,13 @@ async function verifyBookmarkPermission() {
 
     // Opera doesn't have favicon permission yet
     const requiredPermissions = isOpera ? ["bookmarks"] : ["bookmarks", "favicon"];
+    const granted = await requestOptionalPermission({ permissions: requiredPermissions });
+    if (!granted) {
+        updateBookmarkUI(false);
+        return false;
+    }
 
-    const hasPermission = await new Promise(resolve =>
-        chrome.permissions.contains({ permissions: requiredPermissions }, resolve));
-
-    if (!hasPermission) {
-        const granted = await new Promise(resolve =>
-            chrome.permissions.request({ permissions: requiredPermissions }, resolve));
-
-        if (!granted) {
-            updateBookmarkUI(false);
-            return false;
-        }
+    if (!bookmarksAPI) {
         bookmarksAPI = chrome.bookmarks; // Initialize if just granted
         attachBookmarkListeners();
     }
