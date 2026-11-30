@@ -121,6 +121,7 @@ const en = {
     "recentCount": "Recent count",
     "showFavorites": "Show favorites",
     "showReadingList": "Show reading list",
+    "readingListUnsupported": "Reading list is not supported in your browser.",
 
     // Bookmarks - Item and section menus
     "hideFavorites": "Hide favorites",

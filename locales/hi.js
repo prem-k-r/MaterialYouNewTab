@@ -123,6 +123,7 @@ const hi = {
     "recentCount": "हाल की संख्या",
     "showFavorites": "पसंदीदा दिखाएँ",
     "showReadingList": "रीडिंग लिस्ट दिखाएँ",
+    "readingListUnsupported": "आपके ब्राउज़र में रीडिंग लिस्ट समर्थित नहीं है।",
 
     // Bookmarks - Item and section menus
     "hideFavorites": "पसंदीदा छिपाएँ",

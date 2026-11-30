@@ -123,6 +123,7 @@ const bn = {
     "recentCount": "সাম্প্রতিকের সংখ্যা",
     "showFavorites": "পছন্দের দেখান",
     "showReadingList": "রিডিং লিস্ট দেখান",
+    "readingListUnsupported": "আপনার ব্রাউজারে রিডিং লিস্ট সমর্থিত নয়।",
 
     // Bookmarks - Item and section menus
     "hideFavorites": "পছন্দের লুকান",

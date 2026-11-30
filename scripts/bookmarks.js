@@ -292,8 +292,6 @@ function updateRecentCountUI() {
 function syncBookmarkMenuState() {
     loadCheckboxState(SHOW_RECENT_KEY, bookmarkShowRecent, true);
     loadCheckboxState(SHOW_FAVORITES_KEY, bookmarkShowFavorites, true);
-    const readingListSupported = isChromiumBased && !isOpera && Boolean(chrome?.permissions);
-    if (bookmarkShowReadingListRow) bookmarkShowReadingListRow.hidden = !readingListSupported;
     loadCheckboxState(SHOW_READING_LIST_KEY, bookmarkShowReadingList, false);
     updateRecentCountUI();
 }
@@ -340,7 +338,10 @@ bookmarkShowFavorites.addEventListener("change", function () {
 });
 
 async function ensureReadingListPermission() {
-    if (!isChromiumBased || isOpera || !chrome?.permissions) return false;
+    if (!isChromiumBased || isOpera || !chrome?.permissions) {
+        await alertPrompt(getTranslation("readingListUnsupported"));
+        return false;
+    }
     try {
         const hasPermission = await new Promise(resolve =>
             chrome.permissions.contains({ permissions: ["readingList"] }, resolve));
@@ -356,8 +357,10 @@ async function ensureReadingListPermission() {
             attachReadingListListeners();
             return true;
         }
+        await alertPrompt(getTranslation("readingListUnsupported"));
         return false;
     } catch {
+        await alertPrompt(getTranslation("readingListUnsupported"));
         return false;
     }
 }
@@ -1194,7 +1197,11 @@ function applyBookmarkSearch() {
             section.classList.toggle("bm-hidden", visibleRows.length === 0);
             // Matches are shown even in a collapsed section; the badge counts the rows that still match
             if (visibleRows.length && section.dataset.section !== "folders") setSectionOpen(section, true);
-            section.querySelector(".bm-badge").textContent = localizeNumbers(String(visibleRows.length), currentLanguage);
+            const isEntryCountSection = section.dataset.section === "readingList" || section.dataset.section === "folders";
+            const badgeCount = isEntryCountSection
+                ? Array.from(section.querySelectorAll("li[data-url]")).filter(item => !isHidden(item)).length
+                : visibleRows.length;
+            section.querySelector(".bm-badge").textContent = localizeNumbers(String(badgeCount), currentLanguage);
         });
     }
 
@@ -1372,6 +1379,9 @@ async function loadBookmarks() {
         if (token !== bookmarkLoadToken) return;
 
         const reopenRecentMenu = bookmarkRecentMenu.classList.contains("open");
+        const reopenItemMenu = bookmarkItemMenu.classList.contains("open");
+        const reopenItemId = reopenItemMenu && bookmarkItemMenuNode ? String(bookmarkItemMenuNode.id) : null;
+        const reopenItemSection = reopenItemMenu ? bookmarkItemMenuAnchor?.closest(".bm-section")?.dataset.section : null;
         const previousScroll = bookmarkList.scrollTop;
         bookmarkMenuIgnoreScrollUntil = performance.now() + 250;
         bookmarkList.innerHTML = "";
@@ -1411,10 +1421,14 @@ async function loadBookmarks() {
         if (defaultIndex > 0) rootFolders.unshift(rootFolders.splice(defaultIndex, 1)[0]);
 
         if (rootFolders.length > 0) {
+            const totalFolderBookmarks = rootFolders.reduce(
+                (sum, folder) => sum + collectBookmarkDescendants(folder).filter(node => node.url).length,
+                0
+            );
             bookmarkList.appendChild(createBookmarkSection(
                 "folders",
                 getTranslation("foldersSection"),
-                rootFolders.length,
+                totalFolderBookmarks,
                 displayBookmarks(rootFolders, { sort: false, section: "folders" })
             ));
         }
@@ -1448,6 +1462,26 @@ async function loadBookmarks() {
                 positionBookmarkMenu(bookmarkRecentMenu, recentButton);
             } else {
                 closeBookmarkItemMenu();
+            }
+        }
+
+        // Keep the item menu anchored to the newly rendered row (or close & restore focus if removed)
+        if (reopenItemMenu) {
+            const escapedId = reopenItemId ? CSS.escape(reopenItemId) : null;
+            const selector = escapedId ? `li[data-id="${escapedId}"] > .bookmark-more-button, li[data-id="${escapedId}"] > .folder-row > .bookmark-more-button` : null;
+            const newButton = selector
+                ? ((reopenItemSection && bookmarkList.querySelector(`.bm-section[data-section="${CSS.escape(reopenItemSection)}"]`)?.querySelector(selector))
+                    || bookmarkList.querySelector(selector))
+                : null;
+            if (newButton) {
+                bookmarkItemMenuAnchor = newButton;
+                bookmarkItemMenuNode = bookmarkNodeMap.get(reopenItemId) || bookmarkItemMenuNode;
+                newButton.classList.add("active");
+                positionBookmarkMenu(bookmarkItemMenu, newButton);
+            } else {
+                const hadFocus = bookmarkItemMenu.contains(document.activeElement);
+                closeBookmarkItemMenu();
+                if (hadFocus) bookmarkMenuButton.focus({ preventScroll: true });
             }
         }
 
