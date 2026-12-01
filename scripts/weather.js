@@ -189,7 +189,7 @@ async function getWeatherData() {
     // starts with the qualifier.
     async function searchOpenMeteoPlaces(query, count) {
         const search = async (name, limit) => {
-            const response = await fetchWithTimeout(`https://geocoding-api.open-meteo.com/v1/search?name=encodeURIComponent(name)&count={limit}&language=${isoLang}&format=json`);
+            const response = await fetchWithTimeout(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=${limit}&language=${isoLang}&format=json`);
             const data = await response.json();
             if (!response.ok) throw new Error(data.reason || `Open-Meteo geocoding failed (${response.status})`);
             return data.results || [];
@@ -257,7 +257,7 @@ async function getWeatherData() {
                     .slice(0, 5);
             } else {
                 // WeatherAPI results already include lat/lon
-                const response = await fetch(`https://api.weatherapi.com/v1/search.json?key=savedApiKey&q={encodeURIComponent(query)}`);
+                const response = await fetch(`https://api.weatherapi.com/v1/search.json?key=${savedApiKey}&q=${encodeURIComponent(query)}`);
                 const data = await response.json();
                 results = Array.isArray(data) ? data : [];
             }
@@ -424,7 +424,7 @@ async function getWeatherData() {
         try {
             const { latitude, longitude } = await getLocationFromGPS();
             // ~1 km precision is plenty for weather, and small GPS drift no longer invalidates the saved weather
-            return `latitude.toFixed(2),{longitude.toFixed(2)}`;
+            return `${latitude.toFixed(2)},${longitude.toFixed(2)}`;
         } catch (error) {
             console.warn("Unable to retrieve GPS location:", error);
         }
@@ -460,7 +460,7 @@ async function getWeatherData() {
     async function reverseGeocode(lat, lon) {
         const roundedLat = Number(lat).toFixed(2);
         const roundedLon = Number(lon).toFixed(2);
-        const cacheKey = `roundedLat,{roundedLon},${isoLang}`;
+        const cacheKey = `${roundedLat},${roundedLon},${isoLang}`;
 
         let cache = {};
         try {
@@ -480,7 +480,7 @@ async function getWeatherData() {
             return name;
         }
 
-        const response = await fetchWithTimeout(`https://nominatim.openstreetmap.org/reverse?format=json&lat=roundedLat&lon={roundedLon}&zoom=10&accept-language=${isoLang}`);
+        const response = await fetchWithTimeout(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${roundedLat}&lon=${roundedLon}&zoom=10&accept-language=${isoLang}`);
         if (!response.ok) return null;
         const data = await response.json();
         const name = data.name || data.address?.city || data.address?.town || data.address?.village || data.address?.county;
@@ -544,7 +544,7 @@ async function getWeatherData() {
         // Save the whole forecast, not just "current": each new tab (and offline use) then shows the right
         // 15-minute step without another request. Up to 7 days and 10 variables counts as a single API call
         // (longer ranges count as several), and forecasts further out add little to a "right now" card.
-        const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=lat&longitude={lon}&minutely_15=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&timeformat=unixtime&forecast_days=${OPEN_METEO_FORECAST_DAYS}`;
+        const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&minutely_15=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&timeformat=unixtime&forecast_days=${OPEN_METEO_FORECAST_DAYS}`;
         const forecastResponse = await fetchWithTimeout(forecastUrl);
         const oData = await forecastResponse.json();
         if (!forecastResponse.ok || oData.error || !oData.minutely_15?.time || !oData.daily?.time) {
@@ -606,7 +606,7 @@ async function getWeatherData() {
                     text: conditionText,
                     // Unknown codes get the neutral local icon rather than a misleading sun
                     icon: iconCode
-                        ? `https://cdn.weatherapi.com/weather/128x128/timeOfDay/{iconCode}.png`
+                        ? `https://cdn.weatherapi.com/weather/128x128/${timeOfDay}/${iconCode}.png`
                         : "./svgs/defaultWeather.svg"
                 },
                 temp_c: tempC,
@@ -633,7 +633,7 @@ async function getWeatherData() {
         // Language code for Weather API
         const lang = currentLanguage === "zh_TW" ? currentLanguage : isoLang;
 
-        const weatherApi = `https://api.weatherapi.com/v1/forecast.json?key=apiKey&q={encodeURIComponent(currentUserLocation)}&days=1&aqi=no&alerts=no&lang=${lang}`;
+        const weatherApi = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${encodeURIComponent(currentUserLocation)}&days=1&aqi=no&alerts=no&lang=${lang}`;
         const response = await fetchWithTimeout(weatherApi);
         const rawData = await response.json();
         if (!response.ok || rawData.error) {
@@ -760,6 +760,8 @@ async function getWeatherData() {
                     localStorage.setItem("weatherParsedLang", currentLanguage); // Save language preference
                     localStorage.setItem("weatherParsedProvider", weatherProvider); // Save selected provider
                 } catch (error) {
+                    // Re-evaluate against the current time in case a 15-minute step or coverage boundary passed during the request
+                    parsedData = toCardData(savedData);
                     console.warn(parsedData
                         ? "Unable to refresh weather, showing the last saved data:"
                         : "Unable to fetch weather data:", error);
@@ -802,7 +804,7 @@ async function getWeatherData() {
                 // Set humidity level
                 const humidityLabel = translations[currentLanguage]?.humidityLevel || translations["en"].humidityLevel;
                 document.getElementById("humidityLevel").textContent = isRTL
-                    ? `humidityLabel%{localizedHumidity}` // RTL: "76% ytidimuH"
+                    ? `${humidityLabel} %${localizedHumidity}` // RTL: "76% ytidimuH"
                     : `${humidityLabel} ${localizedHumidity}%`;
 
                 // Event Listener for the Fahrenheit toggle
@@ -834,12 +836,12 @@ async function getWeatherData() {
                         // Update feels like or Min-Max temp
                         const feelsLikeFUnit = langWithSpaceBeforeDegree.includes(currentLanguage) ? " °F" : "°F";
                         if (isMinMaxEnabled) {
-                            feelsLikeElement.textContent = `${localizedMinTempF} ${separator} localizedMaxTempF{feelsLikeFUnit}`;
+                            feelsLikeElement.textContent = `${localizedMinTempF} ${separator} ${localizedMaxTempF}${feelsLikeFUnit}`;
                         }
                         else {
                             feelsLikeElement.textContent = isRTL
-                                ? `localizedFeelsLikeFahrenheit{feelsLikeFUnit} ${feelsLikeLabel}`
-                                : `${feelsLikeLabel} localizedFeelsLikeFahrenheit{feelsLikeFUnit}`;
+                                ? `${localizedFeelsLikeFahrenheit}${feelsLikeFUnit} ${feelsLikeLabel}`
+                                : `${feelsLikeLabel} ${localizedFeelsLikeFahrenheit}${feelsLikeFUnit}`;
                         }
                     } else {
                         // Update temperature
@@ -852,12 +854,12 @@ async function getWeatherData() {
                         // Update feels like or Min-Max temp
                         const feelsLikeCUnit = langWithSpaceBeforeDegree.includes(currentLanguage) ? " °C" : "°C";
                         if (isMinMaxEnabled) {
-                            feelsLikeElement.textContent = `${localizedMinTempC} ${separator} localizedMaxTempC{feelsLikeCUnit}`;
+                            feelsLikeElement.textContent = `${localizedMinTempC} ${separator} ${localizedMaxTempC}${feelsLikeCUnit}`;
                         }
                         else {
                             feelsLikeElement.textContent = isRTL
-                                ? `localizedFeelsLikeCelsius{feelsLikeCUnit} ${feelsLikeLabel}`
-                                : `${feelsLikeLabel} localizedFeelsLikeCelsius{feelsLikeCUnit}`;
+                                ? `${localizedFeelsLikeCelsius}${feelsLikeCUnit} ${feelsLikeLabel}`
+                                : `${feelsLikeLabel} ${localizedFeelsLikeCelsius}${feelsLikeCUnit}`;
                         }
                     }
                 };
