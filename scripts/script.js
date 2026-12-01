@@ -431,6 +431,7 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("DOMContentLoaded", function () {
     const shortcutsSection = document.getElementById("shortcuts-section");
     const shortcutsCheckbox = document.getElementById("shortcutsCheckbox");
+    const mostVisitedCheckbox = document.getElementById("mostVisitedCheckbox");
     const shortcutsContainer = document.getElementById("shortcutsContainer");
     const aiToolsCont = document.getElementById("aiToolsCont");
     const toolsCont = document.getElementById("toolsCont");
@@ -505,12 +506,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function getActiveShortcutContainer() {
         if (aiToolsCheckbox?.checked && aiToolsCont?.dataset.open === "true") return toolsCont;
-        if (shortcutsCheckbox?.checked && shortcutsSection?.style.display !== "none") return shortcutsContainer;
+        if ((shortcutsCheckbox?.checked || mostVisitedCheckbox?.checked) && shortcutsSection?.style.display !== "none") return shortcutsContainer;
         return null;
     }
 
     // Alt + 1-9 (or Alt + Shift + 1-9) to open corresponding shortcut or AI tool
     document.addEventListener("keydown", (e) => {
+        const target = e.target;
+        if (target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.tagName === "SELECT" || target?.isContentEditable) return;
+
         const isAltGraph = e.getModifierState?.("AltGraph");
         if ((!e.altKey && !isAltGraph) || (e.ctrlKey && !isAltGraph) || e.metaKey || (isAltGraph && e.shiftKey)) return;
 

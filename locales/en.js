@@ -66,6 +66,13 @@ const en = {
     "editShortcutsListInfo": "You can add new shortcuts by clicking the \"+\" icon or edit existing ones by clicking on the shortcut name or URL.\nTo reset a custom icon, simply clear the image URL.",
     "adaptiveIconText": "Adaptive Icons",
     "adaptiveIconInfoText": "Shortcut icons will adapt to theme",
+    "mostVisitedText": "Most Visited",
+    "mostVisitedInfo": "Show most visited sites in shortcuts",
+    "mostVisitedCountText": "Most Visited Count",
+    "mostVisitedCountInfo": "Number of most visited sites to show",
+    "mostVisitedUnsupported": "Most visited sites are not supported in your browser.",
+    "decrease": "Decrease",
+    "increase": "Increase",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "New Shortcut",
@@ -101,6 +108,9 @@ const en = {
     "favoriteBookmarks": "Favorites",
     "recentlyAddedBookmarks": "Recently Added",
     "foldersSection": "Folders",
+    "readingListSection": "Reading List",
+    "readingListUnread": "Unread",
+    "readingListRead": "Read",
 
     // Bookmarks - Options menu
     "bookmarkDisplay": "Display",
@@ -117,19 +127,31 @@ const en = {
     "showRecent": "Show recent",
     "recentCount": "Recent count",
     "showFavorites": "Show favorites",
+    "showReadingList": "Show reading list",
+    "showFolderCount": "Show folder count",
+    "readingListUnsupported": "Reading list is not supported in your browser.",
 
     // Bookmarks - Item and section menus
     "hideFavorites": "Hide favorites",
     "hideRecent": "Hide recent",
+    "hideReadingList": "Hide reading list",
     "addToFavorite": "Add to favorite",
     "removeFromFavorite": "Remove from favorite",
     "moveFavoriteUp": "Move up",
     "moveFavoriteDown": "Move down",
     "addToShortcuts": "Add to shortcuts",
+    "addToReadingList": "Add to reading list",
+    "addToBookmarks": "Add to bookmarks",
     "shortcutLimitReached": "Couldn't add to shortcuts. You've reached the limit of {max} shortcuts.",
     "editBookmarkLabel": "Edit bookmark",
     "deleteBookmarkLabel": "Delete bookmark",
     "deleteBookmarkFolderLabel": "Delete folder and bookmarks",
+    "markAsRead": "Mark as read",
+    "markAsUnread": "Mark as unread",
+    "removeFromReadingListLabel": "Remove from reading list",
+    "markAllAsRead": "Mark all as read",
+    "clearAllRead": "Clear all read",
+    "clearAllReadConfirm": "Are you sure you want to remove all {count} read item(s) from your reading list?",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "Edit Bookmark",
