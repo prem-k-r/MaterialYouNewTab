@@ -6372,6 +6372,16 @@ body[data-bg="wallpaper"] .dropdown-content {
 		position: relative;
 		top: 30px;
 	}
+	@media (min-width: 501px) {
+		.centerDiv {
+			padding-top: 24px;
+		}
+		.leftDiv {
+			scale: 0.75;
+			top: 0;
+			margin: -20px 0 -60px;
+		}
+	}
 	.clock-hidden-left {
 		display: none;
 	}
@@ -6523,7 +6533,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 				width: 45%;
 				aspect-ratio: 1;
 				height: auto;
-				bottom: 20rem;
+				bottom: 21rem;
 				/* scale: 1.2; */
 				transform-origin: center;
 			}
@@ -6615,6 +6625,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 	}
 	#shortcuts-section {
 		padding-inline: 16px;
+		padding-block: 0;
 		box-sizing: border-box;
 		overflow-x: scroll;
 		overflow-y: clip;
@@ -6622,6 +6633,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 		position: fixed;
 		bottom: 62px;
 		max-width: unset;
+		max-height: none;
 		left: 0;
 	}
 	#shortcuts-section .wrapper {
