@@ -133,6 +133,8 @@
 	--max-shortcut-bar-width: 60vw;
 	--shortcut-bar-gap-and-padding: 10px;
 	--shortcut-size: 50px;
+	--shortcut-rows: 1;
+	--shortcut-row-gap: 1.875rem;
 	--always-show-dock-background: 0;
 
 	/* standard: Smooth start and end */
@@ -1267,6 +1269,11 @@ body #bookmarkButton.bookmark-button.rotate {
 	cursor: pointer;
 }
 
+.folder-toggle .bm-badge {
+	flex: none;
+	margin-inline-start: -6px;
+}
+
 #bookmarkList li a:hover,
 #bookmarkList li:has(> .bookmark-more-button.active) > a,
 .folder-row:hover,
@@ -1299,7 +1306,7 @@ body #bookmarkButton.bookmark-button.rotate {
 .bm-title {
 	font-size: 0.9rem;
 	font-weight: 400;
-	line-height: 1.25;
+	line-height: 1.45;
 }
 
 .bm-url {
@@ -1810,11 +1817,55 @@ body #bookmarkButton.bookmark-button.rotate {
 	margin-inline-end: 6px;
 }
 
-/* Move up / Move down only show for items inside Favorites; folders get favorite, Add bookmark and Delete folder */
+/* Move up / Move down only show for items inside Favorites; folders get favorite, Add bookmark and Delete folder;
+   reading list items get shortcut, Mark as read/unread and Remove from reading list */
 .bookmark-item-menu:not(.in-favorites) .bm-action-move,
 .bookmark-item-menu.is-folder .bm-action-bookmark,
-.bookmark-item-menu:not(.is-folder) .bm-action-folder {
+.bookmark-item-menu:not(.is-folder) .bm-action-folder,
+.bookmark-item-menu:not(.is-reading-list) .bm-action-reading,
+.bookmark-item-menu.is-reading-list .bm-action-bookmark:not(.bm-action-reading-shortcut),
+.bookmark-item-menu.is-reading-list [data-action="favorite"],
+.bookmark-item-menu.is-reading-list .bm-action-move,
+.bookmark-item-menu.is-reading-list .bm-action-folder,
+.bookmark-item-menu:not(.can-add-reading) [data-action="addReading"],
+.bookmark-item-menu:not(.is-rl-unread) .bm-action-rl-unread,
+.bookmark-item-menu:not(.is-rl-read) .bm-action-rl-read,
+.bookmark-item-menu.is-virtual-folder [data-action="favorite"],
+.bookmark-item-menu.is-virtual-folder .bm-action-bookmark,
+.bookmark-item-menu.is-virtual-folder .bm-action-folder {
 	display: none;
+}
+
+/* Reading list read / unread indicator */
+#bookmarkList li.bm-reading-item:not(.bm-reading-read) .bm-title {
+	font-weight: 500;
+}
+
+#bookmarkList li.bm-reading-item:not(.bm-reading-read) .bm-title::before {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background-color: var(--darkColor-blue);
+	vertical-align: middle;
+	transform: translateY(-0.06em);
+	margin-inline-end: 6px;
+}
+
+#bookmarkList.grid-view li.bm-reading-item:not(.bm-reading-read) .bm-title::before {
+	width: 6px;
+	height: 6px;
+	transform: none;
+	margin-inline-end: 4px;
+}
+
+.black-theme #bookmarkList li.bm-reading-item:not(.bm-reading-read) .bm-title::before {
+	background-color: var(--textColorDark-blue, #ffffff);
+}
+
+#bookmarkList li.bm-reading-item.bm-reading-read > a {
+	opacity: 0.65;
 }
 
 .bookmark-menu-item:disabled {
@@ -2800,7 +2851,9 @@ html[lang="ta"] .digiclock {
 .clockOptions,
 .proxyOptions,
 .weatherOptions,
-.quotesOptions {
+.quotesOptions,
+.shortcutsOptions,
+.mostVisitedOptions {
 	overflow: hidden;
 	max-height: 800px;
 	opacity: 1;
@@ -2815,7 +2868,9 @@ html[lang="ta"] .digiclock {
 	pointer-events: none;
 }
 
-.quotesOptions:not(:last-child) .ttcont:last-child {
+.quotesOptions:not(:last-child) .ttcont:last-child,
+.shortcutsOptions:not(:last-child) .ttcont:last-child,
+.mostVisitedOptions:not(:last-child) .ttcont:last-child {
 	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
@@ -3640,7 +3695,11 @@ body[data-bg="wallpaper"] .authorWrapper {
 	display: flex;
 	justify-content: center;
 	width: 100%;
-	height: calc(var(--shortcut-size) + var(--gap) * 2);
+	height: auto;
+	max-height: calc(
+		var(--shortcut-size) * var(--shortcut-rows) + var(--shortcut-row-gap) *
+			(var(--shortcut-rows) - 1) + var(--gap) + max(var(--gap), 26px)
+	);
 	position: fixed;
 	/* background: gold; */
 	inset-inline-start: 0;
@@ -3649,6 +3708,30 @@ body[data-bg="wallpaper"] .authorWrapper {
 	overflow: scroll;
 	scrollbar-width: none;
 	margin: auto;
+}
+
+@media screen and (min-width: 501px) and (max-width: 1200px) and (min-height: 1050px) {
+	:root {
+		--shortcut-rows: 2;
+	}
+}
+
+@media screen and (min-width: 501px) and (max-width: 1200px) and (min-height: 1135px) {
+	:root {
+		--shortcut-rows: 3;
+	}
+}
+
+@media screen and (min-width: 1201px) and (min-height: 750px) {
+	:root {
+		--shortcut-rows: 2;
+	}
+}
+
+@media screen and (min-width: 1201px) and (min-height: 900px) {
+	:root {
+		--shortcut-rows: 3;
+	}
 }
 
 #shortcuts-section::-webkit-scrollbar {
@@ -3687,6 +3770,10 @@ body[data-bg="wallpaper"] .authorWrapper {
 	pointer-events: auto;
 	transition: transform 0.5s;
 	margin-top: calc(var(--gap) - var(--shortcut-bar-gap-and-padding));
+	margin-bottom: max(
+		calc(var(--gap) - var(--shortcut-bar-gap-and-padding)),
+		16px
+	);
 	max-width: calc(
 		var(--max-shortcut-bar-width) -
 			mod(
@@ -3700,7 +3787,8 @@ body[data-bg="wallpaper"] .authorWrapper {
 	justify-content: center;
 	width: fit-content;
 	/* gap: var(--gap) var(--shortcut-bar-gap-and-padding); */
-	gap: 2rem;
+	row-gap: var(--shortcut-row-gap);
+	column-gap: 2rem;
 }
 
 .shortcutsContainer::before {
@@ -5057,6 +5145,9 @@ input:checked + .toggle:before {
 
 .sectionInner .ttcont:not(:last-child) {
 	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+	transition:
+		border-bottom-color 0.15s ease,
+		border-bottom-width 0s 0s;
 }
 
 /* Collapse */
@@ -5115,8 +5206,18 @@ input:checked + .toggle:before {
 	border-bottom: 1px solid #ffffff1a;
 }
 
-.black-theme .sectionInner .quotesOptions:not(:last-child) .ttcont:last-child {
+.black-theme .sectionInner .quotesOptions:not(:last-child) .ttcont:last-child,
+.black-theme .sectionInner .shortcutsOptions:not(:last-child) .ttcont:last-child,
+.black-theme .sectionInner .mostVisitedOptions:not(:last-child) .ttcont:last-child {
 	border-bottom: 1px solid #ffffff1a;
+}
+
+.sectionInner .ttcont:has(+ .not-applicable:last-child) {
+	border-bottom-color: transparent;
+	border-bottom-width: 0;
+	transition:
+		border-bottom-color 0.15s ease,
+		border-bottom-width 0s 0.18s;
 }
 
 .black-theme body[data-bg="wallpaper"] .opacityBarControl {
@@ -6238,11 +6339,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 		margin-inline-start: var(--gap);
 		margin-inline-end: auto;
 	}
-	.shortcutsContainer {
-		row-gap: 2rem;
-	}
 	#shortcuts-section {
-		padding-inline-start: 30px;
 		margin: 0 auto;
 		overflow-x: scroll;
 		scrollbar-width: none;
@@ -6285,18 +6382,29 @@ body[data-bg="wallpaper"] .dropdown-content {
 @media screen and (max-width: 720px) {
 	:root {
 		--gap: 1rem;
+		--shortcut-row-gap: 2.25rem;
 	}
 	#shortcuts-section {
 		position: fixed;
-		bottom: 62px;
+		bottom: 60px;
 		width: 100%;
 		max-width: none;
-		overflow-x: scroll;
-		overflow-y: clip;
+		max-height: calc(
+			var(--shortcut-size) * var(--shortcut-rows) + var(--shortcut-row-gap) *
+				(var(--shortcut-rows) - 1) + 34px
+		);
+		padding-inline: 16px;
+		padding-block: 12px 22px;
+		box-sizing: border-box;
+		overflow-x: hidden;
+		overflow-y: auto;
 	}
 	.shortcutsContainer {
-		max-width: none;
-		flex-wrap: nowrap;
+		max-width: 100%;
+		flex-wrap: wrap;
+		margin-inline: auto;
+		margin-block: 0;
+		padding-block: 0;
 	}
 	#shortcuts-section .wrapper {
 		width: 100%;
@@ -6304,7 +6412,12 @@ body[data-bg="wallpaper"] .dropdown-content {
 	#shortcuts-section:has(~ .menuBar #shortcut_switchcheckbox:checked)
 		.shortcutsContainer {
 		margin-top: 0;
-		flex-wrap: nowrap;
+	}
+	@media (min-width: 501px) {
+		#shortcuts-section:has(~ .menuBar #shortcut_switchcheckbox:checked)
+			.shortcutsContainer {
+			flex-wrap: wrap;
+		}
 	}
 	.menuBar {
 		--gap: 30px;
@@ -6324,6 +6437,16 @@ body[data-bg="wallpaper"] .dropdown-content {
 		justify-content: center;
 		position: relative;
 		top: 30px;
+	}
+	@media (min-width: 501px) {
+		.centerDiv {
+			padding-top: 24px;
+		}
+		.leftDiv {
+			scale: 0.75;
+			top: 0;
+			margin: -20px 0 -60px;
+		}
 	}
 	.clock-hidden-left {
 		display: none;
@@ -6476,7 +6599,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 				width: 45%;
 				aspect-ratio: 1;
 				height: auto;
-				bottom: 20rem;
+				bottom: 21rem;
 				/* scale: 1.2; */
 				transform-origin: center;
 			}
@@ -6559,7 +6682,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 		display: flex !important;
 	}
 	.shortcutsContainer {
-		margin: 0;
+		margin: 0 auto;
 		width: fit-content;
 		gap: 1.8rem;
 		flex-wrap: nowrap;
@@ -6567,12 +6690,16 @@ body[data-bg="wallpaper"] .dropdown-content {
 		padding: 20px 0;
 	}
 	#shortcuts-section {
-		padding-left: 30px;
+		padding-inline: 16px;
+		padding-block: 0;
+		box-sizing: border-box;
 		overflow-x: scroll;
+		overflow-y: clip;
 		scrollbar-width: none;
 		position: fixed;
 		bottom: 62px;
 		max-width: unset;
+		max-height: none;
 		left: 0;
 	}
 	#shortcuts-section .wrapper {
@@ -6865,7 +6992,11 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme .bookmark-stepper button:hover {
-	background: #353535;
+	background: color-mix(
+		in srgb,
+		var(--darkerColor-dark) 16%,
+		var(--accentLightTint-dark)
+	);
 }
 
 .black-theme .bookmark-menu-sub .bookmark-control-group h3 {
