@@ -4,8 +4,11 @@
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  */
 
-// Open "What's New" page on update
+// Open "What's New" page on update (set to false for silent store updates)
+const SHOW_WHATS_NEW_ON_UPDATE = true;
+
 chrome.runtime.onInstalled.addListener((details) => {
+    if (!SHOW_WHATS_NEW_ON_UPDATE) return;
     const currentVersion = chrome.runtime.getManifest().version;
     if (details.reason === "update" && details.previousVersion !== currentVersion) {
         // Set by the "What's New" toggle in the settings menu

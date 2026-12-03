@@ -68,6 +68,13 @@ const hi = {
     "editShortcutsListInfo": "आप \"+\" आइकन पर क्लिक करके नए शॉर्टकट्स जोड़ सकते हैं या शॉर्टकट के नाम या URL पर क्लिक करके मौजूदा शॉर्टकट्स को संपादित कर सकते हैं। कस्टम आइकन रीसेट करने के लिए इमेज URL को खाली करें।",
     "adaptiveIconText": "अनुकूलनीय आइकन",
     "adaptiveIconInfoText": "शॉर्टकट आइकन थीम से मेल खाते हुए दिखेंगे",
+    "mostVisitedText": "सर्वाधिक देखे गए",
+    "mostVisitedInfo": "शॉर्टकट्स में सर्वाधिक देखी गई साइटें दिखाएँ",
+    "mostVisitedCountText": "सर्वाधिक देखी गई संख्या",
+    "mostVisitedCountInfo": "दिखाने के लिए सर्वाधिक देखी गई साइटों की संख्या",
+    "mostVisitedUnsupported": "आपके ब्राउज़र में सर्वाधिक देखी गई साइटें समर्थित नहीं हैं।",
+    "decrease": "कम करें",
+    "increase": "बढ़ाएँ",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "नया शॉर्टकट",
@@ -103,6 +110,9 @@ const hi = {
     "favoriteBookmarks": "पसंदीदा",
     "recentlyAddedBookmarks": "हाल ही में जोड़े गए",
     "foldersSection": "फ़ोल्डर्स",
+    "readingListSection": "रीडिंग लिस्ट",
+    "readingListUnread": "अपठित",
+    "readingListRead": "पठित",
 
     // Bookmarks - Options menu
     "bookmarkDisplay": "दिखाएँ",
@@ -119,19 +129,31 @@ const hi = {
     "showRecent": "हाल के दिखाएँ",
     "recentCount": "हाल की संख्या",
     "showFavorites": "पसंदीदा दिखाएँ",
+    "showReadingList": "रीडिंग लिस्ट दिखाएँ",
+    "showFolderCount": "फ़ोल्डर संख्या दिखाएँ",
+    "readingListUnsupported": "आपके ब्राउज़र में रीडिंग लिस्ट समर्थित नहीं है।",
 
     // Bookmarks - Item and section menus
     "hideFavorites": "पसंदीदा छिपाएँ",
     "hideRecent": "हाल के छिपाएँ",
+    "hideReadingList": "रीडिंग लिस्ट छिपाएँ",
     "addToFavorite": "पसंदीदा में जोड़ें",
     "removeFromFavorite": "पसंदीदा से हटाएँ",
     "moveFavoriteUp": "ऊपर ले जाएँ",
     "moveFavoriteDown": "नीचे ले जाएँ",
     "addToShortcuts": "शॉर्टकट्स में जोड़ें",
+    "addToReadingList": "रीडिंग लिस्ट में जोड़ें",
+    "addToBookmarks": "बुकमार्क्स में जोड़ें",
     "shortcutLimitReached": "शॉर्टकट्स में नहीं जोड़ा जा सका। आप {max} शॉर्टकट्स की सीमा तक पहुँच चुके हैं।",
     "editBookmarkLabel": "बुकमार्क संपादित करें",
     "deleteBookmarkLabel": "बुकमार्क डिलीट करें",
     "deleteBookmarkFolderLabel": "फ़ोल्डर और बुकमार्क डिलीट करें",
+    "markAsRead": "पठित के रूप में चिह्नित करें",
+    "markAsUnread": "अपठित के रूप में चिह्नित करें",
+    "removeFromReadingListLabel": "रीडिंग लिस्ट से हटाएँ",
+    "markAllAsRead": "सभी को पठित चिह्नित करें",
+    "clearAllRead": "सभी पठित हटाएँ",
+    "clearAllReadConfirm": "क्या आप अपनी रीडिंग लिस्ट से सभी {count} पठित आइटम हटाना चाहते हैं?",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "बुकमार्क संपादित करें",
