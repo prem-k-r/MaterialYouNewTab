@@ -66,6 +66,13 @@ const en = {
     "editShortcutsListInfo": "You can add new shortcuts by clicking the \"+\" icon or edit existing ones by clicking on the shortcut name or URL.\nTo reset a custom icon, simply clear the image URL.",
     "adaptiveIconText": "Adaptive Icons",
     "adaptiveIconInfoText": "Shortcut icons will adapt to theme",
+    "mostVisitedText": "Most Visited",
+    "mostVisitedInfo": "Show most visited sites in shortcuts",
+    "mostVisitedCountText": "Most Visited Count",
+    "mostVisitedCountInfo": "Number of most visited sites to show",
+    "mostVisitedUnsupported": "Most visited sites are not supported in your browser.",
+    "decrease": "Decrease",
+    "increase": "Increase",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "New Shortcut",
@@ -121,6 +128,7 @@ const en = {
     "recentCount": "Recent count",
     "showFavorites": "Show favorites",
     "showReadingList": "Show reading list",
+    "showFolderCount": "Show folder count",
     "readingListUnsupported": "Reading list is not supported in your browser.",
 
     // Bookmarks - Item and section menus
@@ -141,6 +149,9 @@ const en = {
     "markAsRead": "Mark as read",
     "markAsUnread": "Mark as unread",
     "removeFromReadingListLabel": "Remove from reading list",
+    "markAllAsRead": "Mark all as read",
+    "clearAllRead": "Clear all read",
+    "clearAllReadConfirm": "Are you sure you want to remove all {count} read item(s) from your reading list?",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "Edit Bookmark",
