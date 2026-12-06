@@ -66,6 +66,13 @@ const cs = {
     "editShortcutsListInfo": "Nové zkratky můžete přidat klepnutím na ikonu „+“. Upravit existující můžete klepnutím na název nebo URL adresu zkratky.\nVýchozí ikonu obnovíte jednoduše smazáním URL adresy obrázku.",
     "adaptiveIconText": "Adaptivní ikony",
     "adaptiveIconInfoText": "Ikony zkratek se adaptují vzhledem k motivu",
+    "mostVisitedText": "Nejnavštěvovanější",
+    "mostVisitedInfo": "Mezi zkratkami zobrazí nejnavštěvovanější stránky",
+    "mostVisitedCountText": "Počet nejnavštěvovanějších",
+    "mostVisitedCountInfo": "Počet nejnavštěvovanějších stránek, které se zobrazí",
+    "mostVisitedUnsupported": "Ve vašem prohlížeči nejsou nejnavštěvovanější stránky podporované.",
+    "decrease": "Snížit",
+    "increase": "Zvýšit",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "Nová zkratka",
