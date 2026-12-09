@@ -18,7 +18,7 @@ const ja = {
     "searchOnHint": "次で検索",
 
     // Search Engines
-    "defaultEngine": "デフォルト",
+    "defaultEngine": "既定",
     "googleEngine": "Google",
     "duckEngine": "Duck",
     "bingEngine": "Bing",
