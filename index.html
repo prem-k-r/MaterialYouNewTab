@@ -1631,22 +1631,22 @@
 
                                     <div class="shortcutsOptions">
                                         <div class="ttcont" id="shortcutEditField">
-                                        <div class="texts">
-                                            <div class="bigText" id="editShortcutsText">Edit Shortcuts</div>
-                                            <div class="infoText" id="shortcutsInfoText">Choose which shortcuts get
-                                                shown</div>
+                                            <div class="texts">
+                                                <div class="bigText" id="editShortcutsText">Edit Shortcuts</div>
+                                                <div class="infoText" id="shortcutsInfoText">Choose which shortcuts get
+                                                    shown</div>
+                                            </div>
+                                            <label class="switch">
+                                                <button id="shortcutEditButton">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                        viewBox="0 0 24 24"
+                                                        style="transform: scale(1.1); transform-origin: center;">
+                                                        <path
+                                                            d="M12 21q-.425 0-.712-.288T11 20v-4q0-.425.288-.712T12 15t.713.288T13 16v1h7q.425 0 .713.288T21 18t-.288.713T20 19h-7v1q0 .425-.288.713T12 21m-8-2q-.425 0-.712-.288T3 18t.288-.712T4 17h4q.425 0 .713.288T9 18t-.288.713T8 19zm4-4q-.425 0-.712-.288T7 14v-1H4q-.425 0-.712-.288T3 12t.288-.712T4 11h3v-1q0-.425.288-.712T8 9t.713.288T9 10v4q0 .425-.288.713T8 15m4-2q-.425 0-.712-.288T11 12t.288-.712T12 11h8q.425 0 .713.288T21 12t-.288.713T20 13zm4-4q-.425 0-.712-.288T15 8V4q0-.425.288-.712T16 3t.713.288T17 4v1h3q.425 0 .713.288T21 6t-.288.713T20 7h-3v1q0 .425-.288.713T16 9M4 7q-.425 0-.712-.288T3 6t.288-.712T4 5h8q.425 0 .713.288T13 6t-.288.713T12 7z" />
+                                                    </svg>
+                                                </button>
+                                            </label>
                                         </div>
-                                        <label class="switch">
-                                            <button id="shortcutEditButton">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                    viewBox="0 0 24 24"
-                                                    style="transform: scale(1.1); transform-origin: center;">
-                                                    <path
-                                                        d="M12 21q-.425 0-.712-.288T11 20v-4q0-.425.288-.712T12 15t.713.288T13 16v1h7q.425 0 .713.288T21 18t-.288.713T20 19h-7v1q0 .425-.288.713T12 21m-8-2q-.425 0-.712-.288T3 18t.288-.712T4 17h4q.425 0 .713.288T9 18t-.288.713T8 19zm4-4q-.425 0-.712-.288T7 14v-1H4q-.425 0-.712-.288T3 12t.288-.712T4 11h3v-1q0-.425.288-.712T8 9t.713.288T9 10v4q0 .425-.288.713T8 15m4-2q-.425 0-.712-.288T11 12t.288-.712T12 11h8q.425 0 .713.288T21 12t-.288.713T20 13zm4-4q-.425 0-.712-.288T15 8V4q0-.425.288-.712T16 3t.713.288T17 4v1h3q.425 0 .713.288T21 6t-.288.713T20 7h-3v1q0 .425-.288.713T16 9M4 7q-.425 0-.712-.288T3 6t.288-.712T4 5h8q.425 0 .713.288T13 6t-.288.713T12 7z" />
-                                                </svg>
-                                            </button>
-                                        </label>
-                                    </div>
                                     </div>
 
                                     <div class="ttcont" id="mostVisitedField">
@@ -1662,20 +1662,23 @@
                                         </label>
                                     </div>
 
-                                        <div class="mostVisitedOptions">
-                                            <div class="ttcont" id="mostVisitedCountField">
-                                                <div class="texts">
-                                                    <div class="bigText" id="mostVisitedCountText">Most Visited Count</div>
-                                                    <div class="infoText" id="mostVisitedCountInfo">Number of most visited sites
-                                                        to show</div>
-                                                </div>
-                                                <div class="bookmark-stepper">
-                                                    <button id="mostVisitedMinus" type="button" aria-label="Decrease">−</button>
-                                                    <span id="mostVisitedCount">5</span>
-                                                    <button id="mostVisitedPlus" type="button" aria-label="Increase">+</button>
-                                                </div>
+                                    <div class="mostVisitedOptions">
+                                        <div class="ttcont" id="mostVisitedCountField">
+                                            <div class="texts">
+                                                <div class="bigText" id="mostVisitedCountText">Most Visited Count</div>
+                                                <div class="infoText" id="mostVisitedCountInfo">Number of most visited
+                                                    sites
+                                                    to show</div>
+                                            </div>
+                                            <div class="bookmark-stepper">
+                                                <button id="mostVisitedMinus" type="button"
+                                                    aria-label="Decrease">−</button>
+                                                <span id="mostVisitedCount">5</span>
+                                                <button id="mostVisitedPlus" type="button"
+                                                    aria-label="Increase">+</button>
                                             </div>
                                         </div>
+                                    </div>
 
                                     <div class="ttcont" id="adaptiveIconField">
                                         <div class="texts">
@@ -1984,6 +1987,20 @@
                                     <div class="weatherOptions">
                                         <div class="ttcont">
                                             <div class="texts">
+                                                <label class="bigText" id="weatherProviderText"
+                                                    for="weatherProviderSelect">Weather Provider</label>
+                                                <div class="infoText" id="weatherProviderSubtext">Select the weather
+                                                    service</div>
+                                            </div>
+                                            <select id="weatherProviderSelect" class="weatherProviderSelect"
+                                                data-custom-select>
+                                                <option value="weatherapi">WeatherAPI</option>
+                                                <option value="openmeteo">Open-Meteo</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="ttcont">
+                                            <div class="texts">
                                                 <div class="bigText" id="hideWeatherBox">Hide Weather Card</div>
                                                 <div class="infoText" id="hideWeatherBoxInfo">Show only temperature pill
                                                 </div>
@@ -2051,17 +2068,21 @@
                                             </label>
                                         </div>
 
-                                        <div class="ttcont unflex">
-                                            <div class="texts">
-                                                <div class="bigText" id="WeatherApiText">Enter your WeatherAPI key</div>
-                                                <div class="infoText" id="WeatherApiSubtext">If the weather
-                                                    functionality isn't working</div>
-                                            </div>
-                                            <input id="userAPI" placeholder="Your weatherAPI key" type="text">
-                                            <div class="bottom">
-                                                <a href="https://prem-k-r.github.io/MaterialYouNewTab/docs/Get_WeatherAPI_Key.html"
-                                                    id="LearnMoreButton" target="_blank">Learn more</a>
-                                                <button class="savebtn" id="saveAPI">Save</button>
+                                        <!-- Collapsed while Open-Meteo is selected, it needs no key -->
+                                        <div class="weatherApiKeyOptions">
+                                            <div class="ttcont unflex" id="weatherApiKeyField">
+                                                <div class="texts">
+                                                    <div class="bigText" id="WeatherApiText">Enter your WeatherAPI key
+                                                    </div>
+                                                    <div class="infoText" id="WeatherApiSubtext">If the weather
+                                                        functionality isn't working</div>
+                                                </div>
+                                                <input id="userAPI" placeholder="Your weatherAPI key" type="text">
+                                                <div class="bottom">
+                                                    <a href="https://prem-k-r.github.io/MaterialYouNewTab/docs/Get_WeatherAPI_Key.html"
+                                                        id="LearnMoreButton" target="_blank">Learn more</a>
+                                                    <button class="savebtn" id="saveAPI">Save</button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
