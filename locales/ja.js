@@ -49,7 +49,7 @@ const ja = {
     "okText": "OK",
     "yesText": "はい",
     "noText": "いいえ",
-    "agreeText": "同意する",
+    "agreeText": "同意",
     "cancelText": "キャンセル",
     "saveAPI": "保存",
 
