@@ -1,5 +1,7 @@
 // Arabic
 const ar_SA = {
+    // Title
+    "newTabTitle": "علامة تبويب جديدة",
     // Body - Weather
     "conditionText": "مرحباً! كيف حالك اليوم؟",
     "humidityLevel": "الرطوبة",
@@ -63,9 +65,33 @@ const ar_SA = {
     "editShortcutsListInfo": 'يمكنك إضافة اختصارات جديدة بالنقر على أيقونة "+" أو تعديل الموجودة بالنقر على اسم الاختصار أو عنوان URL الخاص به.',
     "adaptiveIconText": "الأيقونات التكيفية",
     "adaptiveIconInfoText": "تتطابق أيقونات الاختصارات مع لون المظهر وتظهر أصغر",
+    "mostVisitedText": "الأكثر زيارة",
+    "mostVisitedInfo": "إظهار المواقع الأكثر زيارة في الاختصارات",
+    "mostVisitedCountText": "عدد المواقع الأكثر زيارة",
+    "mostVisitedCountInfo": "عدد المواقع الأكثر زيارة التي تظهر",
+    "mostVisitedUnsupported": "المواقع الأكثر زيارة غير مدعومة في متصفحك.",
+    "decrease": "تقليل",
+    "increase": "زيادة",
+    // Shortcuts Placeholder
+    "shortcutDefaultName": "اختصار جديد",
+    "shortcutInputName": "اسم الاختصار",
+    "shortcutInputUrl": "عنوان URL للاختصار",
+    "shortcutInputIcon": "أيقونة مخصصة: عنوان URL أو SVG (اختياري)",
+    // Shortcuts Tooltips
+    "addShortcut": "إضافة اختصار",
+    "resetShortcuts": "إعادة تعيين الاختصارات",
+    "deleteShortcut": "حذف الاختصار",
+    "uploadIcon": "رفع أيقونة",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "سيتم حذف جميع الاختصارات المحفوظة وإعادتها إلى الإعدادات الافتراضية. هل تريد المتابعة؟",
+    "invalidFileTypeMessage": "يرجى اختيار ملف صورة صالح.",
+    "invalidSvgMessage": "رمز SVG المُدخل غير صالح، أو يحتوي على محتوى غير آمن، ولا يمكن استخدامه كأيقونة.",
+    "invalidIconUrlMessage": "يرجى إدخال عنوان URL صالح لصورة (يجب أن يبدأ بـ https:// أو http:// أو data:image/).",
+    "iconFileTooLargeMessage": "حجم الملف المحدد كبير جدًا: {size} KB. يرجى اختيار ملف أصغر من {max} KB.",
+    "iconStorageQuotaMessage": "تعذّر حفظ الأيقونة لأنه تم بلوغ حد التخزين. أزِل بعض الأيقونات المخصصة أو استخدم صورة أصغر حجمًا.",
+    // Personalization
+    "personalizationSectionTitle": "التخصيص",
 
     // Bookmarks
     "bookmarksText": "الإشارات المرجعية",
@@ -75,20 +101,69 @@ const ar_SA = {
     // Bookmarks - Sidebar
     "bookmarksHeading": "الإشارات المرجعية",
     "bookmarkSearch": "بحث الإشارة المرجعية",
+    "favoriteBookmarks": "المفضلة",
+    "recentlyAddedBookmarks": "المضافة مؤخرًا",
+    "foldersSection": "المجلدات",
+    "readingListSection": "قائمة القراءة",
+    "readingListUnread": "غير مقروء",
+    "readingListRead": "مقروء",
+    // Bookmarks - Options menu
+    "bookmarkDisplay": "العرض",
 
     // Bookmarks - Options menu
     "bookmarkSortBy": "ترتيب حسب",
+    "sortDefault": "ترتيب المتصفح",
     "sortAlphabetical": "أ-ي",
+    "sortAlphabeticalDesc": "ي-أ",
     "sortTimeAdded": "الأقدم-الأحدث",
+    "sortTimeAddedDesc": "الأحدث-الأقدم",
     "bookmarkViewAs": "عرض كـ",
     "bookmarkViewGrid": "شبكة",
     "bookmarkViewList": "قائمة",
+    "addBookmark": "إضافة إشارة مرجعية",
+    "showRecent": "إظهار المضافة مؤخرًا",
+    "recentCount": "عدد المضافة مؤخرًا",
+    "showFavorites": "إظهار المفضلة",
+    "showReadingList": "إظهار قائمة القراءة",
+    "showFolderCount": "إظهار عدد العناصر في المجلدات",
+    "readingListUnsupported": "قائمة القراءة غير مدعومة في متصفحك.",
+    // Bookmarks - Item and section menus
+    "hideFavorites": "إخفاء المفضلة",
+    "hideRecent": "إخفاء المضافة مؤخرًا",
+    "hideReadingList": "إخفاء قائمة القراءة",
+    "addToFavorite": "إضافة إلى المفضلة",
+    "removeFromFavorite": "إزالة من المفضلة",
+    "moveFavoriteUp": "نقل إلى الأعلى",
+    "moveFavoriteDown": "نقل إلى الأسفل",
+    "addToShortcuts": "إضافة إلى الاختصارات",
+    "addToReadingList": "إضافة إلى قائمة القراءة",
+    "addToBookmarks": "إضافة إلى الإشارات المرجعية",
+    "shortcutLimitReached": "تعذّرت الإضافة إلى الاختصارات. تم بلوغ الحد الأقصى للاختصارات: {max}.",
+    "editBookmarkLabel": "تعديل الإشارة المرجعية",
+    "deleteBookmarkLabel": "حذف الإشارة المرجعية",
+    "deleteBookmarkFolderLabel": "حذف المجلد والإشارات المرجعية",
+    "markAsRead": "تعيين كمقروء",
+    "markAsUnread": "تعيين كغير مقروء",
+    "removeFromReadingListLabel": "إزالة من قائمة القراءة",
+    "markAllAsRead": "تعيين الكل كمقروء",
+    "clearAllRead": "إزالة كل المقروء",
+    "clearAllReadConfirm": "هل أنت متأكد أنك تريد إزالة جميع العناصر المقروءة (العدد: {count}) من قائمة القراءة؟",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "تعديل الإشارة المرجعية",
     "editBookmarkName": "اسم الإشارة المرجعية",
     "editBookmarkURL": "عنوان URL للإشارة المرجعية",
     "deleteBookmark": 'هل أنت متأكد أنك تريد حذف الإشارة المرجعية "{title}"؟',
+    // Bookmarks - Folder picker
+    "addBookmarkHeading": "إضافة إشارة مرجعية",
+    "bookmarkFolder": "المجلد",
+    "newFolderName": "اسم المجلد الجديد",
+    "newFolderIn": "سيُنشأ في",
+    "untitledFolder": "مجلد بدون عنوان",
+    "deleteBookmarkFolder": 'هل أنت متأكد أنك تريد حذف المجلد "{title}" والإشارات المرجعية الموجودة بداخله (العدد: {count})؟ لا يمكن التراجع عن هذا الإجراء.',
+    "invalidBookmarkUrl": "يرجى إدخال عنوان URL صالح",
+    "newFolderButton": "مجلد جديد",
+    "createFolderButton": "إنشاء مجلد",
 
     // AI Tools
     "ai_tools_button": "أدوات الذكاء الاصطناعي",
@@ -109,6 +184,15 @@ const ar_SA = {
     // AI Tools - Modal
     "ai_tools": "أدوات الذكاء الاصطناعي",
     "aiSettingsIntro": "اختر أدوات الذكاء الاصطناعي التي تريد عرضها",
+    "aiToolAddButton": "إضافة أداة",
+    "aiToolAddTitle": "إضافة أداة ذكاء اصطناعي مخصصة",
+    "aiToolEditTitle": "تعديل أداة الذكاء الاصطناعي المخصصة",
+    "aiToolAddConfirm": "إضافة",
+    "aiToolName": "الاسم",
+    "aiToolUrl": "عنوان URL",
+    "aiToolIcon": "عنوان URL للأيقونة أو SVG (اختياري)",
+    "aiToolEditLabel": "تعديل {name}",
+    "aiToolDeleteLabel": "حذف {name}",
     "resetAISettingsBtn": "إعادة تعيين",
 
     // To-do List
@@ -121,6 +205,8 @@ const ar_SA = {
     "googleAppsHover": "تطبيقات جوجل",
     "googleAppsMenuText": "تطبيقات جوجل",
     "googleAppsMenuInfo": "إظهار اختصارات تطبيقات جوجل",
+    // Clock
+    "clockSectionTitle": "الساعة",
 
     // Clock
     "hideClockBox": "إخفاء الساعة",
@@ -138,16 +224,22 @@ const ar_SA = {
     "userText": "انقر هنا للتعديل",
     "userTextTitle": "نص قابل للتخصيص",
     "userTextInfo": "عرض نص مخصص أسفل الساعة",
+    // Search
+    "searchSectionTitle": "البحث",
 
     // Search
     "micIconTitle": "إخفاء أيقونة الميكروفون",
-    "micIconInfo": "إذا لم يعمل الكتابة الصوتية",
+    "micIconInfo": "إذا لم تعمل الكتابة الصوتية",
+    "aiModeIconTitle": "إخفاء زر وضع الذكاء الاصطناعي",
+    "aiModeIconInfo": "إخفاء زر البحث في وضع الذكاء الاصطناعي من Google",
     "hideSearchWith": "إخفاء محركات البحث",
     "hideSearchWithInfo": "التبديل بين محركات البحث بالنقر على أيقونة محرك البحث",
 
     // Quotes
     "motivationalQuotesText": "اقتباسات تحفيزية",
     "motivationalQuotesInfo": "عرض الاقتباسات أسفل شريط البحث",
+    "newQuoteOnRefreshText": "اقتباس اليوم",
+    "newQuoteOnRefreshInfo": "عرض اقتباس واحد في اليوم بدلًا من تغييره في كل مرة",
 
     // Search Suggestions
     "search_suggestions_button": "اقتراحات البحث",
@@ -160,6 +252,8 @@ const ar_SA = {
     "ProxySubtext": "أضف وكيل تجاوز CORS الخاص بك",
     "HostproxyButton": "استضافة وكيل شخصي",
     "ProxyDisclaimer": "جميع ميزات الوكيل متوقفة عن التشغيل افتراضياً.\n\nإذا قمت بتمكين اقتراحات البحث ووكيل تجاوز CORS، فمن المستحسن بشدة استضافة وكيلك الخاص لزيادة الخصوصية.\n\nبشكل افتراضي، يتم تعيين الوكيل على https://mynt-proxy.rhythmcorehq.com، مما يعني أن جميع بياناتك ستمر عبر هذه الخدمة، مما قد يثير مخاوف تتعلق بالخصوصية.",
+    // Weather
+    "weatherSectionTitle": "الطقس",
 
     // Weather
     "hideWeatherTitle": "إخفاء الطقس",
@@ -189,6 +283,8 @@ const ar_SA = {
     "WeatherApiSubtext": "إذا لم تعمل وظيفة الطقس",
     "userAPI": "مفتاح WeatherAPI الخاص بك",
     "LearnMoreButton": "تعلم المزيد",
+    // Appearance
+    "appearanceSectionTitle": "المظهر",
 
     // Theme
     "lightThemed": "فاتح",
@@ -205,6 +301,8 @@ const ar_SA = {
     "confirmWallpaper": "هل ترغب في تعيين صورة جديدة كخلفية اليوم؟",
     "Nobackgroundset": "لا توجد خلفية معينة حاليًا.",
     "clearbackgroundimage": "هل أنت متأكد أنك تريد مسح صورة الخلفية؟",
+    // Settings
+    "settingsSectionTitle": "الإعدادات",
 
     // Settings
     "backupText": "نسخ احتياطي",
