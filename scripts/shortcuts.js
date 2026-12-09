@@ -334,11 +334,18 @@ document.addEventListener("DOMContentLoaded", function () {
         updateMostVisitedUI(true);
 
         // Apply adaptive icon style if enabled
-        if (dom.adaptiveIconToggle.checked) {
-            dom.shortcutsContainer.classList.add("adaptive-icons");
-        } else {
-            dom.shortcutsContainer.classList.remove("adaptive-icons");
-        }
+        syncAdaptiveIconsClass(dom.adaptiveIconToggle.checked);
+    }
+
+    function syncAdaptiveIconsClass(enabled) {
+        const targets = [
+            dom.shortcutsContainer,
+            document.getElementById("aiToolsCont"),
+            document.getElementById("aiToolsSettingsModal"),
+        ];
+        targets.forEach(el => {
+            if (el) el.classList.toggle("adaptive-icons", Boolean(enabled));
+        });
     }
 
     // Sets up all event listeners
@@ -926,8 +933,10 @@ document.addEventListener("DOMContentLoaded", function () {
         dom.shortcuts.style.display = dockVisible ? "flex" : "none";
         saveDisplayStatus("shortcutsDisplayStatus", dockVisible ? "flex" : "none");
 
-        dom.adaptiveIconField.classList.toggle("inactive", !dockVisible);
-        saveActiveStatus("adaptiveIconField", dockVisible ? "active" : "inactive");
+        const aiToolsVisible = Boolean(document.getElementById("aiToolsCheckbox")?.checked);
+        const adaptiveFieldActive = dockVisible || aiToolsVisible;
+        dom.adaptiveIconField.classList.toggle("inactive", !adaptiveFieldActive);
+        saveActiveStatus("adaptiveIconField", adaptiveFieldActive ? "active" : "inactive");
     }
 
     // ---- Most Visited Sites ----
@@ -1068,11 +1077,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Handles the adaptive icon toggle checkbox change
     function handleAdaptiveIconToggle() {
         saveCheckboxState("adaptiveIconToggle", this);
-        if (this.checked) {
-            dom.shortcutsContainer.classList.add("adaptive-icons");
-        } else {
-            dom.shortcutsContainer.classList.remove("adaptive-icons");
-        }
+        syncAdaptiveIconsClass(this.checked);
     }
 
     // Adds a new shortcut

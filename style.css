@@ -243,7 +243,7 @@ html:has(
 	& .favicon,
 	& #wIcon,
 	&:not(:has(#adaptiveIconToggle:checked))
-		.shortcutLogoContainer
+		:is(.shortcutLogoContainer, .customToolIcon)
 		img[data-icon-type="default"] {
 		filter: invert(1) hue-rotate(180deg);
 		-webkit-filter: invert(1) hue-rotate(180deg);
@@ -285,7 +285,7 @@ body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 	& .favicon,
 	& #wIcon,
 	&:not(:has(#adaptiveIconToggle:checked))
-		.shortcutLogoContainer
+		:is(.shortcutLogoContainer, .customToolIcon)
 		img[data-icon-type="default"] {
 		filter: invert(1) hue-rotate(180deg);
 		-webkit-filter: invert(1) hue-rotate(180deg);
@@ -4007,8 +4007,7 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 
 /* Adaptive Icons styling */
 .adaptive-icons
-	.shortcuts
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="default"] {
 	height: calc(100% * 0.7071) !important;
 	width: calc(100% * 0.7071) !important;
@@ -4018,69 +4017,63 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 
 html:has(.themeSegment[data-active="dark"]):not(:has(#darkTheme:checked))
 	.adaptive-icons
-	.shortcuts
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="default"],
 html:has(body[sysTheme="systemDark"] .themeSegment[data-active="system"]):not(
 		:has(#darkTheme:checked)
 	)
 	.adaptive-icons
-	.shortcuts
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="default"],
 body[data-bg="wallpaper"]:has(.themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	)
 	.adaptive-icons
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="default"],
 body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked))
 	.adaptive-icons
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="default"] {
 	filter: grayscale(1) invert(1) !important;
 }
 
-.shortcutLogoContainer img[data-icon-type="custom"] {
+:is(.shortcutLogoContainer, .customToolIcon) img[data-icon-type="custom"] {
 	filter: none !important;
 	mix-blend-mode: normal !important;
 	border-radius: 10% !important;
 }
 
 html:has(.themeSegment[data-active="dark"]):not(:has(#darkTheme:checked))
-	.shortcuts
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="custom"],
 html:has(body[sysTheme="systemDark"] .themeSegment[data-active="system"]):not(
 		:has(#darkTheme:checked)
 	)
-	.shortcuts
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="custom"],
 body[data-bg="wallpaper"]:has(.themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	)
-	.shortcuts
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="custom"],
 body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked))
-	.shortcuts
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="custom"] {
 	filter: invert(1) hue-rotate(180deg) !important;
 	mix-blend-mode: normal !important;
 }
 
-.adaptive-icons .shortcuts .shortcutLogoContainer img[data-icon-type="custom"] {
+.adaptive-icons :is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon) img[data-icon-type="custom"] {
 	height: calc(100% * 0.7071) !important;
 	width: calc(100% * 0.7071) !important;
 }
 
-.adaptive-icons .shortcuts .shortcutLogoContainer img[data-icon-type="letter"] {
+.adaptive-icons :is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon) img[data-icon-type="letter"] {
 	height: 100% !important;
 	width: 100% !important;
 	filter: none !important;
