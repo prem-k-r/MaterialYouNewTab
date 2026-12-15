@@ -18,7 +18,7 @@ const ja = {
     "searchOnHint": "次で検索",
 
     // Search Engines
-    "defaultEngine": "デフォルト",
+    "defaultEngine": "既定",
     "googleEngine": "Google",
     "duckEngine": "Duck",
     "bingEngine": "Bing",
@@ -49,7 +49,7 @@ const ja = {
     "okText": "OK",
     "yesText": "はい",
     "noText": "いいえ",
-    "agreeText": "同意する",
+    "agreeText": "同意",
     "cancelText": "キャンセル",
     "saveAPI": "保存",
 
@@ -66,6 +66,13 @@ const ja = {
     "editShortcutsListInfo": "\"+\" アイコンをクリックして新しいショートカットを追加したり、名前やURLをクリックして既存のものを編集できます。\nアイコンをリセットするには、画像のURLを空にしてください。",
     "adaptiveIconText": "アダプティブアイコン",
     "adaptiveIconInfoText": "ショートカットアイコンをテーマに適応させます",
+    "mostVisitedText": "よくアクセスするページ",
+    "mostVisitedInfo": "ショートカットによくアクセスするページを表示",
+    "mostVisitedCountText": "よくアクセスするページの件数",
+    "mostVisitedCountInfo": "表示するよくアクセスするページの件数",
+    "mostVisitedUnsupported": "お使いのブラウザではよくアクセスするページはサポートされていません。",
+    "decrease": "減らす",
+    "increase": "増やす",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "新しいショートカット",
@@ -101,6 +108,9 @@ const ja = {
     "favoriteBookmarks": "お気に入り",
     "recentlyAddedBookmarks": "最近追加された項目",
     "foldersSection": "フォルダ",
+    "readingListSection": "リーディングリスト",
+    "readingListUnread": "未読",
+    "readingListRead": "既読",
 
     // Bookmarks - Options menu
     "bookmarkDisplay": "表示",
@@ -117,19 +127,31 @@ const ja = {
     "showRecent": "最近の項目を表示",
     "recentCount": "最近の件数",
     "showFavorites": "お気に入りを表示",
+    "showReadingList": "リーディングリストを表示",
+    "showFolderCount": "フォルダ内の件数を表示",
+    "readingListUnsupported": "お使いのブラウザではリーディングリストはサポートされていません。",
 
     // Bookmarks - Item and section menus
     "hideFavorites": "お気に入りを非表示にする",
     "hideRecent": "最近の項目を非表示にする",
+    "hideReadingList": "リーディングリストを非表示にする",
     "addToFavorite": "お気に入りに追加",
     "removeFromFavorite": "お気に入りから削除",
     "moveFavoriteUp": "上へ移動",
     "moveFavoriteDown": "下へ移動",
     "addToShortcuts": "ショートカットに追加",
+    "addToReadingList": "リーディングリストに追加",
+    "addToBookmarks": "ブックマークに追加",
     "shortcutLimitReached": "ショートカットに追加できませんでした。ショートカットの上限（{max}件）に達しています。",
     "editBookmarkLabel": "ブックマークを編集",
     "deleteBookmarkLabel": "ブックマークを削除",
     "deleteBookmarkFolderLabel": "フォルダとブックマークを削除",
+    "markAsRead": "既読にする",
+    "markAsUnread": "未読にする",
+    "removeFromReadingListLabel": "リーディングリストから削除",
+    "markAllAsRead": "すべて既読にする",
+    "clearAllRead": "既読をすべてクリア",
+    "clearAllReadConfirm": "リーディングリストから既読の{count}件をすべて削除してもよろしいですか？",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "ブックマークを編集",
@@ -149,13 +171,12 @@ const ja = {
     "createFolderButton": "フォルダを作成",
 
     // AI Tools
-    "ai_tools": "AIツール",
     "ai_tools_button": "AIツール",
     "enable_ai_tools": "AIツールのショートカットを表示",
     "aiToolsSettingsText": "AIツール設定",
     "aiToolsSettingsInfo": "AIツールのショートカットを管理",
 
-    // AI Tools - Modal
+    // AI Tools - Pills
     "chatGPT": "ChatGPT",
     "gemini": "Gemini",
     "copilot": "Copilot",
@@ -164,10 +185,10 @@ const ja = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
-    "aiSettingsIntro": "表示するAIツールを選択",
-    "resetAISettingsBtn": "リセット",
 
-    // AI Tools - Custom tools
+    // AI Tools - Modal
+    "ai_tools": "AIツール",
+    "aiSettingsIntro": "表示するAIツールを選択",
     "aiToolAddButton": "AIツールを追加",
     "aiToolAddTitle": "AIツールを追加します",
     "aiToolEditTitle": "AIツールを編集",
@@ -177,6 +198,7 @@ const ja = {
     "aiToolIcon": "アイコンのURLまたはSVG（任意）",
     "aiToolEditLabel": "{name}を編集",
     "aiToolDeleteLabel": "{name}を削除",
+    "resetAISettingsBtn": "リセット",
 
     // To-do List
     "todoListHover": "To Doリスト",

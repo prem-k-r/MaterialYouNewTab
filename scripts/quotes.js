@@ -373,6 +373,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!isHideSearchWithEnabled) {
             quotesToggle.classList.add("inactive");
             quotesOptions.classList.add("not-applicable");
+            quotesOptions.inert = true;
             motivationalQuotesCont.style.display = "none";
             clearQuotesStorage();
             return;
@@ -385,6 +386,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Show/hide Daily Quote option based on whether quotes are enabled
         quotesOptions.classList.toggle("not-applicable", !isMotivationalQuotesEnabled);
+        quotesOptions.inert = !isMotivationalQuotesEnabled;
 
         // Load quotes if motivational quotes are enabled
         if (isMotivationalQuotesEnabled) {

@@ -66,6 +66,13 @@ const en = {
     "editShortcutsListInfo": "You can add new shortcuts by clicking the \"+\" icon or edit existing ones by clicking on the shortcut name or URL.\nTo reset a custom icon, simply clear the image URL.",
     "adaptiveIconText": "Adaptive Icons",
     "adaptiveIconInfoText": "Shortcut icons will adapt to theme",
+    "mostVisitedText": "Most Visited",
+    "mostVisitedInfo": "Show most visited sites in shortcuts",
+    "mostVisitedCountText": "Most Visited Count",
+    "mostVisitedCountInfo": "Number of most visited sites to show",
+    "mostVisitedUnsupported": "Most visited sites are not supported in your browser.",
+    "decrease": "Decrease",
+    "increase": "Increase",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "New Shortcut",
@@ -101,6 +108,9 @@ const en = {
     "favoriteBookmarks": "Favorites",
     "recentlyAddedBookmarks": "Recently Added",
     "foldersSection": "Folders",
+    "readingListSection": "Reading List",
+    "readingListUnread": "Unread",
+    "readingListRead": "Read",
 
     // Bookmarks - Options menu
     "bookmarkDisplay": "Display",
@@ -117,19 +127,31 @@ const en = {
     "showRecent": "Show recent",
     "recentCount": "Recent count",
     "showFavorites": "Show favorites",
+    "showReadingList": "Show reading list",
+    "showFolderCount": "Show folder count",
+    "readingListUnsupported": "Reading list is not supported in your browser.",
 
     // Bookmarks - Item and section menus
     "hideFavorites": "Hide favorites",
     "hideRecent": "Hide recent",
+    "hideReadingList": "Hide reading list",
     "addToFavorite": "Add to favorite",
     "removeFromFavorite": "Remove from favorite",
     "moveFavoriteUp": "Move up",
     "moveFavoriteDown": "Move down",
     "addToShortcuts": "Add to shortcuts",
+    "addToReadingList": "Add to reading list",
+    "addToBookmarks": "Add to bookmarks",
     "shortcutLimitReached": "Couldn't add to shortcuts. You've reached the limit of {max} shortcuts.",
     "editBookmarkLabel": "Edit bookmark",
     "deleteBookmarkLabel": "Delete bookmark",
     "deleteBookmarkFolderLabel": "Delete folder and bookmarks",
+    "markAsRead": "Mark as read",
+    "markAsUnread": "Mark as unread",
+    "removeFromReadingListLabel": "Remove from reading list",
+    "markAllAsRead": "Mark all as read",
+    "clearAllRead": "Clear all read",
+    "clearAllReadConfirm": "Are you sure you want to remove all {count} read item(s) from your reading list?",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "Edit Bookmark",
@@ -149,13 +171,12 @@ const en = {
     "createFolderButton": "Create folder",
 
     // AI Tools
-    "ai_tools": "AI Tools", // Tooltip in the new tab
     "ai_tools_button": "AI Tools",
     "enable_ai_tools": "Show shortcuts for AI tools",
     "aiToolsSettingsText": "AI Tools Settings",
     "aiToolsSettingsInfo": "Manage AI tools shortcuts",
 
-    // AI Tools - Modal
+    // AI Tools - Pills
     "chatGPT": "ChatGPT",
     "gemini": "Gemini",
     "copilot": "Copilot",
@@ -164,10 +185,10 @@ const en = {
     "perplexity": "Perplexity",
     "deepseek": "DeepSeek",
     "metaAI": "Meta AI",
-    "aiSettingsIntro": "Select which AI tools to display",
-    "resetAISettingsBtn": "Reset",
 
-    // AI Tools - Custom tools
+    // AI Tools - Modal
+    "ai_tools": "AI Tools", // Tooltip in the new tab
+    "aiSettingsIntro": "Select which AI tools to display",
     "aiToolAddButton": "Add tool",
     "aiToolAddTitle": "Add a custom AI tool",
     "aiToolEditTitle": "Edit custom AI tool",
@@ -177,6 +198,7 @@ const en = {
     "aiToolIcon": "Icon URL or SVG (optional)",
     "aiToolEditLabel": "Edit {name}",    // Do not translate {name}
     "aiToolDeleteLabel": "Delete {name}",    // Do not translate {name}
+    "resetAISettingsBtn": "Reset",
 
     // To-do List
     "todoListHover": "ToDo List",    // Keep this short

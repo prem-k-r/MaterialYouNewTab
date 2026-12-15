@@ -38,7 +38,7 @@ const bn = {
     },
 
     // Calendar
-    "days": ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহস্পতি', 'শুক্র', 'শনি'],   // Truncated for display
+    "days": ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহস্পতি', 'শুক্র', 'শনি'],    // Truncated for display
     //"days": ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'],   // Full
     "months": ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'],
     // "months": ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রি', 'মে', 'জুন', 'জুলাই', 'আগ', 'সেপ্টে', 'অক্টো', 'নভে', 'ডিসে'],   // Truncated
@@ -68,6 +68,13 @@ const bn = {
     "editShortcutsListInfo": "\"+\" আইকনে ক্লিক করে নতুন শর্টকাট যোগ করুন অথবা বিদ্যমান শর্টকাটের নাম বা URL-এ ক্লিক করে সম্পাদনা করুন। কাস্টম আইকন রিসেট করতে ইমেজ URL খালি করুন।",
     "adaptiveIconText": "অ্যাডাপ্টিভ আইকন",
     "adaptiveIconInfoText": "শর্টকাট আইকন থিম রঙের সাথে মিলে ছোট আকারে প্রদর্শিত হবে",
+    "mostVisitedText": "সর্বাধিক দেখা সাইট",
+    "mostVisitedInfo": "শর্টকাটে সর্বাধিক দেখা সাইট দেখান",
+    "mostVisitedCountText": "সর্বাধিক দেখা সংখ্যা",
+    "mostVisitedCountInfo": "কতগুলো সর্বাধিক দেখা সাইট দেখানো হবে",
+    "mostVisitedUnsupported": "আপনার ব্রাউজারে সর্বাধিক দেখা সাইট সমর্থিত নয়।",
+    "decrease": "কমান",
+    "increase": "বাড়ান",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "নতুন শর্টকাট",
@@ -103,6 +110,9 @@ const bn = {
     "favoriteBookmarks": "পছন্দের",
     "recentlyAddedBookmarks": "সম্প্রতি যোগ করা",
     "foldersSection": "ফোল্ডারসমূহ",
+    "readingListSection": "রিডিং লিস্ট",
+    "readingListUnread": "অপঠিত",
+    "readingListRead": "পঠিত",
 
     // Bookmarks - Options menu
     "bookmarkDisplay": "প্রদর্শন",
@@ -119,19 +129,31 @@ const bn = {
     "showRecent": "সাম্প্রতিক দেখান",
     "recentCount": "সাম্প্রতিকের সংখ্যা",
     "showFavorites": "পছন্দের দেখান",
+    "showReadingList": "রিডিং লিস্ট দেখান",
+    "showFolderCount": "ফোল্ডারের সংখ্যা দেখান",
+    "readingListUnsupported": "আপনার ব্রাউজারে রিডিং লিস্ট সমর্থিত নয়।",
 
     // Bookmarks - Item and section menus
     "hideFavorites": "পছন্দের লুকান",
     "hideRecent": "সাম্প্রতিক লুকান",
+    "hideReadingList": "রিডিং লিস্ট লুকান",
     "addToFavorite": "পছন্দের তালিকায় যোগ করুন",
     "removeFromFavorite": "পছন্দের তালিকা থেকে সরান",
     "moveFavoriteUp": "উপরে সরান",
     "moveFavoriteDown": "নিচে সরান",
     "addToShortcuts": "শর্টকাটে যোগ করুন",
+    "addToReadingList": "রিডিং লিস্টে যোগ করুন",
+    "addToBookmarks": "বুকমার্কসে যোগ করুন",
     "shortcutLimitReached": "শর্টকাটে যোগ করা যায়নি। আপনি সর্বোচ্চ {max}টি শর্টকাটের সীমায় পৌঁছে গেছেন।",
     "editBookmarkLabel": "বুকমার্ক সম্পাদনা করুন",
     "deleteBookmarkLabel": "বুকমার্ক মুছুন",
     "deleteBookmarkFolderLabel": "ফোল্ডার ও বুকমার্ক মুছুন",
+    "markAsRead": "পঠিত হিসেবে চিহ্নিত করুন",
+    "markAsUnread": "অপঠিত হিসেবে চিহ্নিত করুন",
+    "removeFromReadingListLabel": "রিডিং লিস্ট থেকে সরান",
+    "markAllAsRead": "সবগুলো পঠিত হিসেবে চিহ্নিত করুন",
+    "clearAllRead": "পঠিত সবগুলো সরান",
+    "clearAllReadConfirm": "আপনি কি আপনার রিডিং লিস্ট থেকে সব {count}টি পঠিত আইটেম সরাতে চান?",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "বুকমার্ক সম্পাদনা করুন",
@@ -151,13 +173,12 @@ const bn = {
     "createFolderButton": "ফোল্ডার তৈরি করুন",
 
     // AI Tools
-    "ai_tools": "এআই টুলস",
     "ai_tools_button": "এআই সরঞ্জাম",
     "enable_ai_tools": "এআই সরঞ্জামের শর্টকাট প্রদর্শন করুন",
     "aiToolsSettingsText": "এআই সরঞ্জাম সেটিংস",
     "aiToolsSettingsInfo": "এআই সরঞ্জামের শর্টকাট পরিচালনা করুন",
 
-    // AI Tools - Modal
+    // AI Tools - Pills
     "chatGPT": "চ্যাটজিপিটি",
     "gemini": "জেমিনি",
     "copilot": "কোপাইলট",
@@ -166,10 +187,10 @@ const bn = {
     "perplexity": "পারপ্লেক্সিটি",
     "deepseek": "ডিপসিক",
     "metaAI": "মেটা এআই",
-    "aiSettingsIntro": "যে এআই টুলগুলো দেখাতে চান তা নির্বাচন করুন",
-    "resetAISettingsBtn": "রিসেট করুন",
 
-    // AI Tools - Custom tools
+    // AI Tools - Modal
+    "ai_tools": "এআই টুলস",
+    "aiSettingsIntro": "যে এআই টুলগুলো দেখাতে চান তা নির্বাচন করুন",
     "aiToolAddButton": "টুল যোগ করুন",
     "aiToolAddTitle": "কাস্টম এআই টুল যোগ করুন",
     "aiToolEditTitle": "কাস্টম এআই টুল সম্পাদনা করুন",
@@ -179,6 +200,7 @@ const bn = {
     "aiToolIcon": "আইকন URL অথবা SVG (ঐচ্ছিক)",
     "aiToolEditLabel": "{name} সম্পাদনা করুন",
     "aiToolDeleteLabel": "{name} মুছুন",
+    "resetAISettingsBtn": "রিসেট করুন",
 
     // To-do List
     "todoListHover": "টু ডু লিস্ট",
@@ -260,7 +282,6 @@ const bn = {
     "useGPSInfo": "লাইভ লোকেশন আপডেটের জন্য জিপিএস সক্ষম করুন",
     "GPSDisclaimer": "আপনার অবস্থানের তথ্য শুধুমাত্র সঠিক আবহাওয়ার আপডেট প্রদানের জন্য ব্যবহার করা হয়। এটি অস্থায়ীভাবে ব্রাউজারের মধ্যে সংরক্ষণ করা হয় এবং কোনও তৃতীয় পক্ষের পরিষেবার সাথে শেয়ার করা হয় না এবং আমাদের কাছে অ্যাক্সেসযোগ্যও নয়।\n\nজিপিএস সক্ষম করার মাধ্যমে, আপনি স্থানীয়ভাবে এক্সটেনশনের সাথে আপনার অবস্থান শেয়ার করে নেওয়ার জন্য সম্মতি দিচ্ছেন।",
 
-
     // WeatherAPI
     "WeatherApiText": "আপনার WeatherAPI কী লিখুন",
     "WeatherApiSubtext": "যদি আবহাওয়ার ফাংশন কাজ না করে",
@@ -299,7 +320,6 @@ const bn = {
     "restorefailed": "পুনরুদ্ধার ব্যর্থ: ",
     "invalidBackup": "অবৈধ ব্যাকআপ ফাইল নির্বাচিত হয়েছে।",
     "confirmRestore": "আপনি কি নিশ্চিত যে আপনি আপনার সেটিংস রিসেট করতে চান? এটি পূর্বাবস্থায় ফেরানো যাবে না।",
-
 
     // Tips
     "switchSearchModes": "সার্চ মোড পরিবর্তন করুন",

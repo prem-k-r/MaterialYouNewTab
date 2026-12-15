@@ -23,11 +23,7 @@ const clockOptions = document.querySelector(".clockOptions");
 
 function toggleHideState(isHidden) {
     clockOptions.classList.toggle("not-applicable", isHidden);
-
-    if (isHidden)
-        setTimeout(() => clockHidden.style.borderBottom = "none", 120);
-    else
-        clockHidden.style.borderBottom = "";
+    clockOptions.inert = isHidden;
 }
 
 function applyClockState(isHidden) {
@@ -42,6 +38,7 @@ function handleClockVisibility() {
         initializeClock();
 
         clockOptions.classList.remove("not-applicable");
+        clockOptions.inert = false;
         rightDiv.classList.remove("clock-padding-adjusted");
     }
     else {
