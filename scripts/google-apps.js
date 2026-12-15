@@ -275,35 +275,58 @@ const GOOGLE_APPS_REGISTRY = [
 const DEFAULT_FAVORITE_IDS = GOOGLE_APPS_REGISTRY.slice(0, 18).map(app => app.id);
 
 // ---- State Management ----
-function loadGoogleAppsState() {
-    let favoriteIds = null;
-    let hiddenIds = [];
+// Both lists are persisted together under one key; the legacy per-list keys are read as a fallback.
+const GOOGLE_APPS_STATE_KEY = "googleAppsState";
+const LEGACY_FAVORITES_KEY = "googleAppsFavorites";
+const LEGACY_HIDDEN_KEY = "googleAppsHidden";
 
+function readStoredJSON(key) {
     try {
-        const storedFavorites = localStorage.getItem("googleAppsFavorites");
-        if (storedFavorites) {
-            favoriteIds = JSON.parse(storedFavorites);
-        }
-    } catch (e) { /* use default */ }
-
-    try {
-        const storedHidden = localStorage.getItem("googleAppsHidden");
-        if (storedHidden) {
-            hiddenIds = JSON.parse(storedHidden);
-        }
-    } catch (e) { /* use default */ }
-
-    // Use defaults if nothing stored
-    if (!favoriteIds) {
-        favoriteIds = [...DEFAULT_FAVORITE_IDS];
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+        return null;
     }
-
-    return { favoriteIds, hiddenIds };
 }
 
+// Returns a copy of the list if it is a valid array of IDs (empty arrays are valid), otherwise null
+function toIdList(value) {
+    return Array.isArray(value) ? value.filter(id => typeof id === "string") : null;
+}
+
+function loadGoogleAppsState() {
+    let favoriteIds = null;
+    let hiddenIds = null;
+
+    const combined = readStoredJSON(GOOGLE_APPS_STATE_KEY);
+    if (combined && typeof combined === "object") {
+        favoriteIds = toIdList(combined.favoriteIds);
+        hiddenIds = toIdList(combined.hiddenIds);
+    }
+
+    // Fall back independently for each list
+    if (!favoriteIds) favoriteIds = toIdList(readStoredJSON(LEGACY_FAVORITES_KEY));
+    if (!hiddenIds) hiddenIds = toIdList(readStoredJSON(LEGACY_HIDDEN_KEY));
+
+    return {
+        favoriteIds: favoriteIds || [...DEFAULT_FAVORITE_IDS],
+        hiddenIds: hiddenIds || []
+    };
+}
+
+// Returns true only if both lists were written successfully
 function saveGoogleAppsState(favoriteIds, hiddenIds) {
-    localStorage.setItem("googleAppsFavorites", JSON.stringify(favoriteIds));
-    localStorage.setItem("googleAppsHidden", JSON.stringify(hiddenIds));
+    try {
+        localStorage.setItem(GOOGLE_APPS_STATE_KEY, JSON.stringify({ favoriteIds, hiddenIds }));
+    } catch (e) {
+        return false;
+    }
+    // The combined key now takes precedence; drop the legacy keys (best effort)
+    try {
+        localStorage.removeItem(LEGACY_FAVORITES_KEY);
+        localStorage.removeItem(LEGACY_HIDDEN_KEY);
+    } catch (e) { /* ignore */ }
+    return true;
 }
 
 // ---- Rendering ----
@@ -322,8 +345,14 @@ function getAppById(id) {
 
 function createAppElement(app, isFavorite) {
     const isHidden = hiddenIds.includes(app.id);
-    const el = document.createElement("a");
-    el.href = app.url;
+    // Edit mode uses a noninteractive wrapper so the tile can contain its action buttons
+    const el = document.createElement(isEditMode ? "div" : "a");
+    if (isEditMode) {
+        el.setAttribute("role", "group");
+        el.setAttribute("aria-label", app.name);
+    } else {
+        el.href = app.url;
+    }
     el.className = "icon-item";
     el.dataset.appId = app.id;
     if (isHidden) {
@@ -333,20 +362,17 @@ function createAppElement(app, isFavorite) {
     // Build the inner content — single label with CSS ellipsis
     el.innerHTML = `
         <div class="menuicon">${app.svg}</div>
-        <div class="label">${app.name}</div>
+        <div class="label" data-label="${app.name}">${app.name}</div>
     `;
 
     // Edit mode overlays
     if (isEditMode) {
         el.classList.add("editing");
-        el.addEventListener("click", function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-        });
 
         if (isFavorite) {
             // Remove from favorites button
             const removeBtn = document.createElement("button");
+            removeBtn.type = "button";
             removeBtn.className = "gapps-remove-btn";
             removeBtn.title = "Remove from favorites";
             removeBtn.setAttribute("aria-label", "Remove from favorites");
@@ -354,8 +380,10 @@ function createAppElement(app, isFavorite) {
             removeBtn.addEventListener("click", function (e) {
                 e.preventDefault();
                 e.stopPropagation();
+                const focusContext = captureTileFocusContext(app.id);
                 favoriteIds = favoriteIds.filter(id => id !== app.id);
                 renderApps();
+                restoreTileFocus(app.id, [".gapps-add-btn"], focusContext);
             });
             el.appendChild(removeBtn);
 
@@ -363,6 +391,7 @@ function createAppElement(app, isFavorite) {
             const favIdx = favoriteIds.indexOf(app.id);
 
             const moveUpBtn = document.createElement("button");
+            moveUpBtn.type = "button";
             moveUpBtn.className = "gapps-move-btn gapps-move-up-btn";
             moveUpBtn.title = "Move up";
             moveUpBtn.setAttribute("aria-label", `Move ${app.name} up`);
@@ -384,6 +413,7 @@ function createAppElement(app, isFavorite) {
             el.appendChild(moveUpBtn);
 
             const moveDownBtn = document.createElement("button");
+            moveDownBtn.type = "button";
             moveDownBtn.className = "gapps-move-btn gapps-move-down-btn";
             moveDownBtn.title = "Move down";
             moveDownBtn.setAttribute("aria-label", `Move ${app.name} down`);
@@ -415,6 +445,7 @@ function createAppElement(app, isFavorite) {
         } else {
             // Add to favorites button
             const addBtn = document.createElement("button");
+            addBtn.type = "button";
             addBtn.className = "gapps-add-btn";
             addBtn.title = "Add to favorites";
             addBtn.setAttribute("aria-label", "Add to favorites");
@@ -422,14 +453,17 @@ function createAppElement(app, isFavorite) {
             addBtn.addEventListener("click", function (e) {
                 e.preventDefault();
                 e.stopPropagation();
+                const focusContext = captureTileFocusContext(app.id);
                 favoriteIds.push(app.id);
                 hiddenIds = hiddenIds.filter(id => id !== app.id);
                 renderApps();
+                restoreTileFocus(app.id, [".gapps-remove-btn"], focusContext);
             });
             el.appendChild(addBtn);
 
             // Hide/Show toggle
             const hideBtn = document.createElement("button");
+            hideBtn.type = "button";
             hideBtn.className = "gapps-hide-btn";
             const hideLabel = isHidden ? "Show app" : "Hide app";
             hideBtn.title = hideLabel;
@@ -440,6 +474,7 @@ function createAppElement(app, isFavorite) {
             hideBtn.addEventListener("click", function (e) {
                 e.preventDefault();
                 e.stopPropagation();
+                const focusContext = captureTileFocusContext(app.id);
                 if (isHidden) {
                     // Unhide: only remove from hiddenIds, do NOT add to favorites
                     hiddenIds = hiddenIds.filter(id => id !== app.id);
@@ -451,6 +486,8 @@ function createAppElement(app, isFavorite) {
                     hideBtn.setAttribute("aria-label", "Show app");
                 }
                 renderApps();
+                // Focus the replacement Hide/Show control on the re-rendered tile
+                restoreTileFocus(app.id, [".gapps-hide-btn"], focusContext);
             });
             el.appendChild(hideBtn);
         }
@@ -459,20 +496,52 @@ function createAppElement(app, isFavorite) {
     return el;
 }
 
-function restoreMoveFocus(appId, preferredDirection) {
-    const appEl = document.querySelector(`#gappsFavoritesGrid .icon-item[data-app-id="${appId}"]`);
-    if (!appEl) return;
-    const upBtn = appEl.querySelector(".gapps-move-up-btn");
-    const downBtn = appEl.querySelector(".gapps-move-down-btn");
+// ---- Focus handoff after re-rendering ----
+function getTileByAppId(appId) {
+    return iconContainer.querySelector(`.icon-item[data-app-id="${appId}"]`);
+}
 
-    const preferredBtn = preferredDirection === "up" ? upBtn : downBtn;
-    const fallbackBtn = preferredDirection === "up" ? downBtn : upBtn;
+// Record where a tile sits before a re-render so focus can fall back to a nearby tile
+function captureTileFocusContext(appId) {
+    const tile = getTileByAppId(appId);
+    const grid = tile ? tile.parentElement : null;
+    const index = grid ? Array.prototype.indexOf.call(grid.children, tile) : -1;
+    return { grid, index };
+}
 
-    if (preferredBtn && !preferredBtn.disabled) {
-        preferredBtn.focus();
-    } else if (fallbackBtn && !fallbackBtn.disabled) {
-        fallbackBtn.focus();
+function focusFirstEnabledControl(tile, selectors) {
+    for (const selector of [...selectors, "button"]) {
+        const control = tile.querySelector(`${selector}:not(:disabled)`);
+        if (control) {
+            control.focus();
+            return true;
+        }
     }
+    return false;
+}
+
+// Focus a preferred control on the updated tile, or a nearby enabled control if none is suitable
+function restoreTileFocus(appId, preferredSelectors, context) {
+    const tile = getTileByAppId(appId);
+    if (tile && focusFirstEnabledControl(tile, preferredSelectors)) return;
+
+    if (context && context.grid && context.index > -1) {
+        const tiles = context.grid.children;
+        const nearby = [tiles[context.index], tiles[context.index - 1]];
+        for (const candidate of nearby) {
+            if (candidate && focusFirstEnabledControl(candidate, [])) return;
+        }
+    }
+
+    const doneBtn = document.getElementById("gappsDoneBtn");
+    if (doneBtn && isEditMode) doneBtn.focus();
+}
+
+function restoreMoveFocus(appId, preferredDirection) {
+    const selectors = preferredDirection === "up"
+        ? [".gapps-move-up-btn", ".gapps-move-down-btn"]
+        : [".gapps-move-down-btn", ".gapps-move-up-btn"];
+    restoreTileFocus(appId, selectors, null);
 }
 
 function renderApps() {
@@ -570,6 +639,9 @@ function handleDrop(e) {
     const fromId = e.dataTransfer ? e.dataTransfer.getData("text/plain") : null;
     const toId = this.dataset.appId;
 
+    // Only accept drops that originate from the current in-panel drag
+    if (!dragSrcEl || dragSrcEl.dataset.appId !== fromId) return;
+    dragSrcEl = null;
     if (!fromId || !toId || fromId === toId) return;
 
     const fromIdx = favoriteIds.indexOf(fromId);
@@ -591,6 +663,7 @@ function handleDrop(e) {
 }
 
 function handleDragEnd() {
+    dragSrcEl = null;
     this.classList.remove("dragging");
     // Clean up all drag-over states
     const items = document.querySelectorAll("#gappsFavoritesGrid .icon-item");
@@ -598,8 +671,14 @@ function handleDragEnd() {
 }
 
 // ---- Edit Mode: Enter / Cancel / Done ----
+// Reload persisted lists so this page reflects edits saved from other pages
+function refreshStateFromStorage() {
+    ({ favoriteIds, hiddenIds } = loadGoogleAppsState());
+}
+
 function enterEditMode() {
     if (isEditMode) return;
+    refreshStateFromStorage();
     // Snapshot current state so Cancel can revert
     snapshotFavoriteIds = [...favoriteIds];
     snapshotHiddenIds = [...hiddenIds];
@@ -618,15 +697,43 @@ function cancelEditMode() {
     renderApps();
 }
 
-function doneEditMode() {
-    if (!isEditMode) return;
-    // Save current state
-    saveGoogleAppsState(favoriteIds, hiddenIds);
+// Returns true when the draft was saved and edit mode exited
+async function doneEditMode() {
+    if (!isEditMode) return false;
+    // Save current state; on failure keep the draft so the user can retry or Cancel
+    if (!saveGoogleAppsState(favoriteIds, hiddenIds)) {
+        const message = translations[currentLanguage]?.gappsSaveFailed || translations["en"].gappsSaveFailed;
+        await alertPrompt(message);
+        const doneBtn = document.getElementById("gappsDoneBtn");
+        if (doneBtn && isEditMode) doneBtn.focus();
+        return false;
+    }
     snapshotFavoriteIds = null;
     snapshotHiddenIds = null;
     isEditMode = false;
     renderApps();
+    return true;
 }
+
+// Return focus to the Edit button when the editor closes but the panel stays open
+function focusEditButton() {
+    const editBtn = document.getElementById("gappsEditBtn");
+    if (editBtn && iconContainer.style.display === "grid") editBtn.focus();
+}
+
+// Keep lists current when another page saves changes
+window.addEventListener("storage", function (e) {
+    if (e.key !== null && ![GOOGLE_APPS_STATE_KEY, LEGACY_FAVORITES_KEY, LEGACY_HIDDEN_KEY].includes(e.key)) return;
+    const latest = loadGoogleAppsState();
+    if (isEditMode) {
+        // Keep the in-progress draft; Cancel will revert to the latest saved state
+        snapshotFavoriteIds = latest.favoriteIds;
+        snapshotHiddenIds = latest.hiddenIds;
+    } else {
+        ({ favoriteIds, hiddenIds } = latest);
+        renderApps();
+    }
+});
 
 // ---- Menu Toggle ----
 googleAppsCont.addEventListener("click", function (event) {
@@ -661,6 +768,9 @@ document.addEventListener("click", function (event) {
     const isClickInside =
         iconContainer.contains(event.target) || googleAppsCont.contains(event.target);
 
+    // Ignore clicks inside the alert modal (e.g. dismissing a save error) so the draft is kept
+    if (event.target instanceof Element && event.target.closest("#prompt-modal-container")) return;
+
     if (!isClickInside && iconContainer.style.display === "grid") {
         if (isEditMode) {
             // Click outside in edit mode = Cancel (discard changes, exit edit mode, keep panel open)
@@ -685,18 +795,21 @@ document.addEventListener("DOMContentLoaded", function () {
         editBtn.addEventListener("click", function (e) {
             e.stopPropagation();
             enterEditMode();
+            // Edit is hidden in edit mode; move focus to a visible editor control
+            if (cancelBtn && isEditMode) cancelBtn.focus();
         });
     }
     if (cancelBtn) {
         cancelBtn.addEventListener("click", function (e) {
             e.stopPropagation();
             cancelEditMode();
+            focusEditButton();
         });
     }
     if (doneBtn) {
-        doneBtn.addEventListener("click", function (e) {
+        doneBtn.addEventListener("click", async function (e) {
             e.stopPropagation();
-            doneEditMode();
+            if (await doneEditMode()) focusEditButton();
         });
     }
 
@@ -712,7 +825,9 @@ document.addEventListener("DOMContentLoaded", function () {
             if (e.target !== favGrid) return;
             e.preventDefault();
             const fromId = e.dataTransfer ? e.dataTransfer.getData("text/plain") : null;
-            if (!fromId) return;
+            // Only accept drops that originate from the current in-panel drag
+            if (!fromId || !dragSrcEl || dragSrcEl.dataset.appId !== fromId) return;
+            dragSrcEl = null;
             const fromIdx = favoriteIds.indexOf(fromId);
             if (fromIdx > -1) {
                 favoriteIds.splice(fromIdx, 1);
