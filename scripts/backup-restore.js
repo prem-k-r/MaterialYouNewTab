@@ -49,28 +49,17 @@ async function backupData() {
 // Validate and restore data from a backup file
 async function validateAndRestoreData(event) {
     const file = event.target.files[0];
+    event.target.value = "";
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.onload = async (e) => {
-        try {
-            const backup = JSON.parse(e.target.result);
-
-            // Validate the structure of the JSON file
-            if (!isValidBackupFile(backup)) {
-                await alertPrompt(translations[currentLanguage]?.invalidBackup || translations["en"].invalidBackup);
-                return;
-            }
-
-            await restoreData(backup);
-
-            await alertPrompt(translations[currentLanguage]?.restorecompleted || translations["en"].restorecompleted);
-            location.reload();
-        } catch (error) {
-            await alertPrompt(translations[currentLanguage]?.restorefailed || translations["en"].restorefailed + error.message);
-        }
-    };
-    reader.readAsText(file);
+    try {
+        const backup = JSON.parse(await file.text());
+        await restoreData(backup);
+        await alertPrompt(getTranslation("restorecompleted"));
+        location.reload();
+    } catch (error) {
+        await alertPrompt(getTranslation("restorefailed") + error.message);
+    }
 }
 
 // True only for plain objects (rejects null, arrays, and other non-plain types)
@@ -78,13 +67,6 @@ function isPlainObject(value) {
     if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
     const proto = Object.getPrototypeOf(value);
     return proto === Object.prototype || proto === null;
-}
-
-function isValidBackupFile(backup) {
-    // The backup itself and both sections must be plain objects
-    return isPlainObject(backup) &&
-        isPlainObject(backup.localStorage) &&
-        isPlainObject(backup.indexedDB);
 }
 
 // Backup IndexedDB: Extract data from ImageDB -> backgroundImages
@@ -114,6 +96,7 @@ async function backupIndexedDB() {
                             data[key] = { blob: reader.result, isBlob: true };
                             if (--pending === 0) resolve(data);
                         };
+                        reader.onerror = () => reject(reader.error);
                         reader.readAsDataURL(value);
                     } else {
                         data[key] = value;
@@ -127,63 +110,99 @@ async function backupIndexedDB() {
     });
 }
 
-// Restore IndexedDB: Clear and repopulate ImageDB -> backgroundImages
-async function restoreIndexedDB(data) {
-    const db = await openDatabase();
-    return new Promise((resolve, reject) => {
-        const transaction = db.transaction(storeName, "readwrite");
-        const store = transaction.objectStore(storeName);
+async function validateBackupWallpaper(wallpaper) {
+    const type = wallpaper.get(imageTypeKey);
+    const slideKeys = [...wallpaper.keys()].filter(key => key.startsWith(wallpaperSlidePrefix));
+    const image = wallpaper.get("backgroundImage");
+    const timestamp = wallpaper.get(timestampKey);
+    const slideshow = wallpaper.get(wallpaperSlideshowKey);
+    const invalid = () => new Error(getTranslation("invalidBackup"));
 
-        store.clear();
-        const entries = Object.entries(data);
-        let pending = entries.length;
-
-        if (pending === 0) {
-            resolve(); // If no data to restore, resolve immediately
-            return;
+    if (type === "slideshow") {
+        if (!isWallpaperSlideshow(slideshow) || typeof slideshow.folder !== "string" ||
+            typeof slideshow.shuffle !== "boolean" || wallpaper.has("backgroundImage") || wallpaper.has(timestampKey) ||
+            slideKeys.length !== slideshow.order.length || new Set(slideshow.order).size !== slideshow.order.length ||
+            !slideshow.order.every(index => Number.isInteger(index) && index >= 0 && index < slideKeys.length &&
+                wallpaper.has(wallpaperSlidePrefix + index))) {
+            throw invalid();
         }
+        for (const key of slideKeys) {
+            await validateBackupMedia(wallpaper.get(key), false);
+        }
+    } else {
+        if (slideKeys.length || wallpaper.has(wallpaperSlideshowKey)) throw invalid();
+        if (wallpaper.has("backgroundImage") || wallpaper.has(imageTypeKey) || wallpaper.has(timestampKey)) {
+            if ((type !== "upload" && type !== "random") || typeof timestamp !== "string" ||
+                !Number.isFinite(Date.parse(timestamp))) throw invalid();
+            await validateBackupMedia(image, type === "upload");
+        }
+    }
+}
 
-        entries.forEach(([key, value]) => {
-            if (value.isBlob) {
-                // Convert Base64 back to Blob
-                const blob = base64ToBlob(value.blob);
-                store.put(blob, key);
-            } else {
-                store.put(value, key);
-            }
+async function validateBackupMedia(blob, allowVideo) {
+    if (!(blob instanceof Blob) || !blob.size) throw new Error(getTranslation("invalidBackup"));
+    if (blob.type.startsWith("video/")) {
+        if (!allowVideo || !(await canLoadWallpaperVideo(blob))) throw new Error(getTranslation("invalidBackup"));
+        return;
+    }
 
-            if (--pending === 0) resolve();
-        });
+    const url = URL.createObjectURL(blob);
+    try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+    } catch {
+        throw new Error(getTranslation("invalidBackup"));
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+}
 
-        transaction.onerror = () => reject(transaction.error);
+function replaceSettings(entries) {
+    localStorage.clear();
+    for (const [key, value] of entries) {
+        localStorage.setItem(key, value);
+    }
+}
+
+async function restoreData(backup) {
+    if (!isPlainObject(backup) || !isPlainObject(backup.localStorage) || !isPlainObject(backup.indexedDB)) {
+        throw new Error(getTranslation("invalidBackup"));
+    }
+    const settings = Object.entries(backup.localStorage);
+    if (settings.some(([, value]) => typeof value !== "string")) {
+        throw new Error(getTranslation("invalidBackup"));
+    }
+    const wallpaper = new Map(Object.entries(backup.indexedDB).map(([key, value]) => [
+        key, value?.isBlob ? base64ToBlob(value.blob) : value
+    ]));
+    await validateBackupWallpaper(wallpaper);
+
+    await queueWallpaperOperation(async () => {
+        let previousSettings;
+        try {
+            await writeWallpaperData(store => {
+                store.clear();
+                for (const [key, value] of wallpaper) {
+                    store.put(value, key);
+                }
+                // Apply settings while IndexedDB can still abort if localStorage rejects a write.
+                previousSettings = Object.entries(localStorage);
+                replaceSettings(settings);
+            });
+        } catch (error) {
+            if (previousSettings) replaceSettings(previousSettings);
+            throw error;
+        }
+        notifyWallpaperChange();
     });
 }
 
-// Restore data for both localStorage and IndexedDB
-async function restoreData(backup) {
-    // Clear localStorage before restoring
-    localStorage.clear();
-
-    // Restore localStorage from backup
-    if (backup.localStorage) {
-        Object.keys(backup.localStorage).forEach(key => {
-            const value = backup.localStorage[key];
-            // Skip non-string values (setItem would coerce them to "null", "[object Object]", etc.)
-            if (typeof value !== "string") return;
-            localStorage.setItem(key, value);
-        });
-    }
-
-    // Restore IndexedDB from backup
-    if (backup.indexedDB) {
-        await restoreIndexedDB(backup.indexedDB);
-    }
-}
-
 // Helper: Convert Base64 string to Blob
-function base64ToBlob(base64) {
-    const [metadata, data] = base64.split(",");
-    const mime = metadata.match(/:(.*?);/)[1];
+function base64ToBlob(dataUrl) {
+    const parts = typeof dataUrl === "string" && /^data:([^,]*?);base64,([\s\S]*)$/i.exec(dataUrl);
+    if (!parts) throw new Error(getTranslation("invalidBackup"));
+    const [, mime, data] = parts;
     const binary = atob(data);
     const array = new Uint8Array(binary.length);
     for (let i = 0; i < binary.length; i++) {

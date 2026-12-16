@@ -31,7 +31,13 @@ function pageReset() {
     shortcutEditPage.style.display = "none";
 }
 
-const closeMenuBar = () => {
+const closeMenuBar = (immediate = false) => {
+    if (immediate) {
+        menuBar.style.display = "none";
+        menuBar.style.opacity = "0";
+        menuCont.style.transform = "translateX(100%)";
+        return;
+    }
     requestAnimationFrame(() => {
         optCont.style.opacity = "0"
         optCont.style.transform = "translateX(100%)"
@@ -57,6 +63,7 @@ const closeMenuBar = () => {
 }
 
 const openMenuBar = () => {
+    menuBar.dispatchEvent(new Event("settingsopen"));
     setTimeout(() => {
         menuBar.style.display = "block";
         pageReset();

@@ -27,7 +27,9 @@
     <script defer src="scripts/browser-utils.js"></script>
     <script defer src="scripts/alert-modal.js"></script>
     <script defer src="scripts/wallpaper.js"></script>
-    <script defer src="scripts/widgets-transparency.js"></script>
+    <script defer src="scripts/wallpaper-slideshow.js"></script>
+    <script defer src="scripts/theme-editor.js"></script>
+    <script defer src="scripts/widget-layout.js"></script>
     <script defer src="scripts/clock.js"></script>
     <script defer src="scripts/weather.js"></script>
     <script defer src="scripts/custom-text.js"></script>
@@ -80,6 +82,7 @@
 </head>
 
 <body data-bg="color">
+    <video id="wallpaperVideo" muted loop playsinline aria-hidden="true" hidden></video>
     <!-- --------------------- Loading Screen Starting --------------------- -->
     <img src="./images/Loading.png" id="LoadingScreen" fetchpriority="high" />
 
@@ -1030,6 +1033,7 @@
             <!-- ------end of weather stuff------------ -->
 
             <!-- ----------searchbar-------------- -->
+            <div id="widgetSearch">
             <div class="searchbar bgLightTint" id="searchbar">
 
                 <div class="searchIcon">
@@ -1157,6 +1161,7 @@
                 </div>
             </div>
             <div id="resultBox" class="resultBox bgLightTint" style="display: none;"></div>
+            </div>
             <!-- ----------end of searchbar-------------- -->
 
             <!-- Search Engine SVG Definitions -->
@@ -1343,6 +1348,15 @@
     </div>
 
     <!-- --------end of shortcuts------------------ -->
+    <dialog id="shortcutGroupDialog" aria-labelledby="shortcutGroupTitle">
+        <div class="shortcutGroupHeader">
+            <h2 id="shortcutGroupTitle"></h2>
+            <form method="dialog">
+                <button type="submit" class="uploadButton" id="closeShortcutGroup">Close</button>
+            </form>
+        </div>
+        <div id="shortcutGroupItems"></div>
+    </dialog>
 
     <!-- -----------AI-Tools------------------ -->
     <div class="aiToolsCont" id="aiToolsCont">
@@ -1703,6 +1717,17 @@
                                 </div>
 
                                 <div class="sectionInner">
+                                    <div class="widgetLayoutSettings">
+                                        <h3 id="widgetLayoutTitle">Widget layout</h3>
+                                        <div class="widgetLayoutActions">
+                                            <button type="button" class="uploadButton" id="widgetLayoutMove">Move widgets</button>
+                                            <button type="button" class="uploadButton" id="widgetLayoutResize">Resize widgets</button>
+                                            <button type="button" class="uploadButton" id="widgetLayoutVisibility"
+                                                aria-expanded="false" aria-controls="widgetLayoutVisibilityList">Show or hide widgets</button>
+                                            <button type="button" class="uploadButton" id="widgetLayoutReset">Reset layout</button>
+                                        </div>
+                                        <div id="widgetLayoutVisibilityList" hidden></div>
+                                    </div>
                                     <div class="ttcont">
                                         <div class="texts">
                                             <div class="bigText" id="bookmarksText">Bookmarks</div>
@@ -2131,6 +2156,55 @@
                                             <!-- ----End of Color Picker || ColorPicker---- -->
                                         </div>
                                     </div>
+                                    <details class="themeEditor">
+                                        <summary id="themeEditorTitle">Theme editor</summary>
+                                        <div class="themeEditorControls">
+                                            <label class="themeEditorSetting">
+                                                <span id="themeAutoAccentLabel">Match wallpaper automatically</span>
+                                                <span class="switch">
+                                                    <input type="checkbox" id="themeAutoAccent" role="switch" autocomplete="off">
+                                                    <span class="toggle" aria-hidden="true"></span>
+                                                </span>
+                                            </label>
+                                            <div id="themeWallpaperColors" hidden>
+                                                <div id="themeWallpaperColorsLabel">Wallpaper colors</div>
+                                                <div id="themeAccentSwatches" role="group" aria-labelledby="themeWallpaperColorsLabel"></div>
+                                            </div>
+                                            <p id="themeWallpaperHint">Wallpaper colors are available for images and slideshows.</p>
+                                            <label class="themeEditorSetting">
+                                                <span id="themeFontLabel">Font</span>
+                                                <select id="themeFont" autocomplete="off">
+                                                    <option value="default" id="themeDefaultFont">Default</option>
+                                                    <option value="poppins">Poppins</option>
+                                                    <option value="system" id="themeSystemFont">System</option>
+                                                    <option value="arial">Arial</option>
+                                                    <option value="georgia">Georgia</option>
+                                                    <option value="monospace" id="themeMonospaceFont">Monospace</option>
+                                                </select>
+                                            </label>
+                                            <label class="themeEditorRange">
+                                                <span id="themeRadiusLabel">Corner radius</span>
+                                                <output for="themeRadius" id="themeRadiusValue"></output>
+                                                <input type="range" id="themeRadius" min="0" max="48" value="30" autocomplete="off" aria-labelledby="themeRadiusLabel">
+                                            </label>
+                                            <label class="themeEditorRange">
+                                                <span id="themeSpacingLabel">Spacing</span>
+                                                <output for="themeSpacing" id="themeSpacingValue"></output>
+                                                <input type="range" id="themeSpacing" min="12" max="48" value="30" autocomplete="off" aria-labelledby="themeSpacingLabel">
+                                            </label>
+                                            <label class="themeEditorRange">
+                                                <span id="themeOpacityLabel">Widget opacity</span>
+                                                <output for="themeOpacity" id="themeOpacityValue"></output>
+                                                <input type="range" id="themeOpacity" min="20" max="100" value="90" autocomplete="off" aria-labelledby="themeOpacityLabel">
+                                            </label>
+                                            <label class="themeEditorRange">
+                                                <span id="themeBlurLabel">Widget blur</span>
+                                                <output for="themeBlur" id="themeBlurValue"></output>
+                                                <input type="range" id="themeBlur" min="0" max="24" value="0" autocomplete="off" aria-labelledby="themeBlurLabel">
+                                            </label>
+                                            <button type="button" class="uploadButton" id="themeResetStyles">Reset widget styles</button>
+                                        </div>
+                                    </details>
                                 </div>
 
                                 <!-- ----Custom Wallpaper uploading things------------- -->
@@ -2166,27 +2240,32 @@
                                         </button>
 
                                         <!-- Hidden File Input -->
-                                        <input type="file" id="imageUpload" accept="image/*" />
+                                        <input type="file" id="imageUpload" accept="image/*,video/*" />
+                                    </div>
+                                    <div class="wallpaperLibrary">
+                                        <button type="button" class="uploadButton" id="wallpaperFolderTrigger">Choose wallpaper folder</button>
+                                        <input type="file" id="wallpaperFolderInput" webkitdirectory multiple hidden>
+                                        <output id="wallpaperFolderStatus" aria-live="polite" hidden></output>
+                                        <fieldset id="wallpaperSlideshowControls" disabled>
+                                            <label for="wallpaperInterval" id="wallpaperIntervalLabel">Switch every</label>
+                                            <select id="wallpaperInterval" autocomplete="off">
+                                                <option value="1">1 min</option>
+                                                <option value="5">5 min</option>
+                                                <option value="15">15 min</option>
+                                                <option value="30">30 min</option>
+                                                <option value="60" selected>1 hr</option>
+                                                <option value="180">3 hr</option>
+                                                <option value="360">6 hr</option>
+                                                <option value="1440">24 hr</option>
+                                            </select>
+                                            <label class="wallpaperShuffle">
+                                                <input type="checkbox" id="wallpaperShuffle" autocomplete="off">
+                                                <span id="wallpaperShuffleLabel">Shuffle</span>
+                                            </label>
+                                        </fieldset>
                                     </div>
                                     <!-- ----End of Custom Wallpaper uploading thingsss------------- -->
 
-                                    <!-- Opacity Bar Control  -->
-                                    <div id="opacityBarControl" class="opacityBarControl">
-                                        <div class="ttcont" id="opacityTextContainer">
-                                            <div class="texts">
-                                                <div class="bigText" id="opacityTitle">Opacity</div>
-                                                <div class="infoText" id="adjustOpacityDesc">Adjust interface
-                                                    transparency</div>
-                                            </div>
-                                        </div>
-                                        <div class="opacityBar">
-                                            <div class="thinLine"></div>
-                                            <div class="opacitySlider" id="opacitySlider">
-                                                <div id="opacityLevel">90%</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- End of opacity Bar Control -->
                                 </div>
                             </div>
                         </div>
@@ -2369,6 +2448,15 @@
                     <div class="pageTitle" id="editShortcutsList">Saved Shortcuts</div>
                     <div id="editShortcutsListInfo">You can add new shortcuts by clicking the "+" icon or edit
                         existing ones by clicking on the shortcut name or URL</div>
+                    <details class="shortcutGroupSettings">
+                        <summary id="shortcutGroupsHeading">Shortcut groups</summary>
+                        <form id="newShortcutGroup">
+                            <input id="shortcutGroupName" type="text" maxlength="40" required
+                                aria-label="Group name" placeholder="Group name">
+                            <button type="submit" class="uploadButton" id="addShortcutGroup">Add group</button>
+                        </form>
+                        <div id="shortcutGroupsList"></div>
+                    </details>
                     <div id="shortcutList"></div>
                 </div>
             </div>
@@ -2376,6 +2464,13 @@
     </div>
     <!-- ------end of Menu-bar----------- -->
     <div id="menuButton"></div>
+    <div id="widgetLayoutEditor" hidden>
+        <div class="widgetLayoutToolbar">
+            <span id="widgetLayoutInstructions"></span>
+            <button type="button" id="widgetLayoutDone" class="uploadButton">Done</button>
+        </div>
+        <div id="widgetLayoutHandles"></div>
+    </div>
     <!-- ending-of-body -->
 
 </body>

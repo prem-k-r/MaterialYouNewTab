@@ -18,8 +18,8 @@ let lastGreetingString = null;
 const leftDiv = document.getElementById("leftDiv");
 const rightDiv = document.getElementById("rightDiv");
 const hideClockCheckbox = document.getElementById("hideClock");
-const clockHidden = document.getElementById("clockHidden");
 const clockOptions = document.querySelector(".clockOptions");
+let clockInitialized = false;
 
 function toggleHideState(isHidden) {
     clockOptions.classList.toggle("not-applicable", isHidden);
@@ -34,42 +34,21 @@ function applyClockState(isHidden) {
 }
 
 function handleClockVisibility() {
-    if (window.matchMedia("(max-width: 500px)").matches) {
+    const isHidden = hideClockCheckbox.checked;
+    applyClockState(isHidden);
+    toggleHideState(isHidden);
+    if (!isHidden && !clockInitialized) {
+        clockInitialized = true;
         initializeClock();
-
-        clockOptions.classList.remove("not-applicable");
-        clockOptions.inert = false;
-        rightDiv.classList.remove("clock-padding-adjusted");
-    }
-    else {
-        // Retrieve saved state from localStorage
-        const isClockHidden = localStorage.getItem("hideClockVisible") === "true";
-        hideClockCheckbox.checked = isClockHidden;
-
-        // Apply initial state
-        applyClockState(isClockHidden);
-        toggleHideState(isClockHidden);
-
-        if (!isClockHidden) {
-            initializeClock();
-        }
-
-        hideClockCheckbox.addEventListener("change", function () {
-            const isChecked = hideClockCheckbox.checked;
-            localStorage.setItem("hideClockVisible", isChecked);
-            applyClockState(isChecked);
-            toggleHideState(isChecked);
-
-            if (!isChecked) {
-                initializeClock();
-            }
-        });
     }
 }
 
+hideClockCheckbox.checked = localStorage.getItem("hideClockVisible") === "true";
 handleClockVisibility();
-// Update on window resize
-window.addEventListener("resize", handleClockVisibility);
+hideClockCheckbox.addEventListener("change", () => {
+    localStorage.setItem("hideClockVisible", hideClockCheckbox.checked);
+    handleClockVisibility();
+});
 
 // ---------------------- Clock func ----------------------
 /**

@@ -47,11 +47,15 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
 
 - **Integrated Search**: Search directly from the New Tab using your preferred search engine — Google, DuckDuckGo, Bing, Brave Search, YouTube, Wikipedia, and more, with integrated voice typing.
 - **Customizable Themes**: Choose from a selection of themes or use the built-in color picker to match your style.
-- **Wallpaper**: Upload your own wallpapers or enable daily random images sourced from [Lorem Picsum](https://picsum.photos).
+- **Theme editor**: Under **Appearance**, choose a color from the current image or enable **Match wallpaper automatically** to follow each static wallpaper, including slideshow images. The editor also controls font, corner radius, spacing, opacity, and blur. Live videos use the selected manual accent.
+- **Wallpaper**: Use **Upload Wallpaper** to select an image or a video your browser can play, such as MP4 or WebM. Videos are stored locally and loop silently on the new tab. You can also enable daily random images from [Lorem Picsum](https://picsum.photos).
+- **Wallpaper slideshow**: Use **Choose wallpaper folder** to import images from a folder and its subfolders. Choose a switching interval from 1 minute to 24 hours and turn on **Shuffle** to play the images in random order. MYNT stores a local copy of the images and shares the slideshow across new tabs. Choosing another wallpaper or clearing the background removes the imported slideshow.
+- **Widget layout**: In **Settings → Personalization**, move or resize widgets, or hide the standalone date and search bar. Use the existing Clock, Search, Weather, and Shortcuts settings for the other visibility controls. MYNT saves changes automatically and includes them in settings backups.
 - **Personalized Greeting**: Add a custom message or your name, so you're greeted each time you open a new tab.
 - **Clock & Time Display**: Choose between a modern analog or digital clock.
 - **Live Weather Updates**: View real-time temperature, conditions, humidity, feels like, and max-min temperature values. Supports °C and °F with location customization.
 - **Quick Shortcuts**: Access common platforms (YouTube, Email, WhatsApp, etc.) or add your own shortcuts for instant navigation.
+- **Shortcut groups**: Create a group in the shortcut editor, then select it on the shortcuts you want to group. Open the folder from the dock to see its shortcuts. Each group can display a custom icon and an optional name below it.
 - **AI Tools**: Open ChatGPT, Gemini, Copilot, Perplexity, Claude, DeepSeek, and more with one click.
 - **To-Do List**: Manage daily tasks, pin important ones, and enjoy automatic cleanup at the start of each day (pinned tasks reset to pending).
 - **Sidebar Bookmarks**: View, delete, and organize bookmarks in either list or grid layout.

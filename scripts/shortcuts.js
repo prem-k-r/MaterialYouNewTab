@@ -315,11 +315,134 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Cache for shortcuts data
     let shortcutsCache = [];
+    const groupsKey = "shortcutGroups";
+    let shortcutGroups = readShortcutGroups();
+    const groupsList = document.getElementById("shortcutGroupsList");
+    const groupForm = document.getElementById("newShortcutGroup");
+    const groupNameInput = document.getElementById("shortcutGroupName");
+    const groupDialog = document.getElementById("shortcutGroupDialog");
+    const groupTitle = document.getElementById("shortcutGroupTitle");
+    const groupItems = document.getElementById("shortcutGroupItems");
 
     // Initialization
     loadSettings();
     setupEventListeners();
     loadShortcuts();
+    setupDragAndDrop();
+    renderShortcutGroupSettings();
+
+    function readShortcutGroups() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(groupsKey));
+            return Array.isArray(saved) ? saved.filter(group =>
+                typeof group?.id === "string" && group.id && typeof group.name === "string" && group.name.trim()
+            ) : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function saveShortcutGroups(groups) {
+        try {
+            localStorage.setItem(groupsKey, JSON.stringify(groups));
+            shortcutGroups = groups;
+            return true;
+        } catch (error) {
+            console.error("Could not save shortcut groups:", error);
+            alertPrompt(getTranslation("shortcutGroupSaveError"));
+            return false;
+        }
+    }
+
+    function updateShortcutGroupSelect(entry, groupId = entry.querySelector(".shortcutGroupSelect").value) {
+        const select = entry.querySelector(".shortcutGroupSelect");
+        const name = entry.querySelector(".shortcutName").value;
+        select.setAttribute("aria-label", getTranslation("shortcutGroupAssignment").replace("{shortcut}", () => name));
+        select.replaceChildren(
+            new Option(getTranslation("shortcutGroupUngrouped"), ""),
+            ...shortcutGroups.map(group => new Option(group.name, group.id))
+        );
+        select.value = shortcutGroups.some(group => group.id === groupId) ? groupId : "";
+        select.hidden = shortcutGroups.length === 0;
+    }
+
+    function refreshShortcutGroupSelects() {
+        dom.shortcutSettingsContainer.querySelectorAll(".shortcutSettingsEntry").forEach(entry => updateShortcutGroupSelect(entry));
+    }
+
+    function renderShortcutGroupSettings() {
+        const nameLabel = getTranslation("shortcutGroupName");
+        const iconLabel = getTranslation("shortcutGroupIcon");
+        groupNameInput.placeholder = nameLabel;
+        groupNameInput.setAttribute("aria-label", nameLabel);
+        groupsList.replaceChildren();
+
+        shortcutGroups.forEach(group => {
+            const row = document.createElement("div");
+            row.className = "shortcutGroupSettingsRow";
+            const name = document.createElement("input");
+            name.value = group.name;
+            name.maxLength = groupNameInput.maxLength;
+            name.setAttribute("aria-label", nameLabel);
+
+            const icon = document.createElement("input");
+            icon.value = typeof group.icon === "string" ? group.icon : "";
+            icon.placeholder = iconLabel;
+            icon.setAttribute("aria-label", iconLabel);
+
+            const label = document.createElement("label");
+            const showName = document.createElement("input");
+            showName.type = "checkbox";
+            showName.checked = group.showName !== false;
+            label.append(showName, getTranslation("shortcutGroupShowName"));
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "uploadButton";
+            remove.textContent = getTranslation("shortcutGroupDelete");
+            remove.addEventListener("click", () => deleteShortcutGroup(group.id));
+
+            const update = () => {
+                const current = shortcutGroups.find(item => item.id === group.id);
+                if (!current) return;
+                name.value = name.value.trim() || current.name;
+                const next = { id: group.id, name: name.value, icon: icon.value.trim(), showName: showName.checked };
+                if (!saveShortcutGroups(shortcutGroups.map(item => item.id === group.id ? next : item))) {
+                    name.value = current.name;
+                    icon.value = current.icon || "";
+                    showName.checked = current.showName !== false;
+                    return;
+                }
+                refreshShortcutGroupSelects();
+                renderAllShortcuts();
+            };
+            name.addEventListener("change", update);
+            icon.addEventListener("change", () => {
+                validateIconInput(icon);
+                update();
+            });
+            showName.addEventListener("change", update);
+            row.append(name, icon, label, remove);
+            groupsList.append(row);
+        });
+    }
+
+    async function deleteShortcutGroup(groupId) {
+        const group = shortcutGroups.find(item => item.id === groupId);
+        if (!group || !(await confirmPrompt(getTranslation("shortcutGroupDeleteConfirm").replace("{group}", () => group.name)))) {
+            return;
+        }
+        if (!saveShortcutGroups(shortcutGroups.filter(item => item.id !== groupId))) return;
+        shortcutsCache.forEach((item, index) => {
+            if (item.groupId === groupId) {
+                item.groupId = "";
+                localStorage.removeItem(`shortcutGroup${index}`);
+            }
+        });
+        refreshShortcutGroupSelects();
+        renderShortcutGroupSettings();
+        renderAllShortcuts();
+    }
 
     // Loads all settings from localStorage and applies them
     function loadSettings() {
@@ -353,6 +476,20 @@ document.addEventListener("DOMContentLoaded", function () {
         // Button events
         dom.newShortcutButton.addEventListener("click", handleNewShortcutClick);
         dom.resetShortcutsButton.addEventListener("click", resetShortcuts);
+        groupForm.addEventListener("submit", event => {
+            event.preventDefault();
+            const name = groupNameInput.value.trim();
+            if (!name) return;
+            if (!saveShortcutGroups([...shortcutGroups, { id: crypto.randomUUID(), name, icon: "", showName: true }])) return;
+            groupForm.reset();
+            renderShortcutGroupSettings();
+            refreshShortcutGroupSelects();
+            groupNameInput.focus();
+        });
+        document.getElementById("languageSelector").addEventListener("change", () => {
+            renderShortcutGroupSettings();
+            refreshShortcutGroupSelects();
+        });
     }
 
     // Handles the new shortcut button click with animation and focus
@@ -391,14 +528,13 @@ document.addEventListener("DOMContentLoaded", function () {
             const name = localStorage.getItem(`shortcutName${i}`) || (presets[i] ? presets[i].name : PLACEHOLDER.name);
             const url = localStorage.getItem(`shortcutURL${i}`) || (presets[i] ? presets[i].url : PLACEHOLDER.url);
             const icon = localStorage.getItem(`shortcutIcon${i}`) || "";
+            const savedGroup = localStorage.getItem(`shortcutGroup${i}`);
+            const groupId = shortcutGroups.some(group => group.id === savedGroup) ? savedGroup : "";
 
-            shortcutsCache.push({ name, url, icon });
+            shortcutsCache.push({ name, url, icon, groupId });
 
-            const entry = createShortcutEntry(name, url, icon, deleteInactive, i);
+            const entry = createShortcutEntry(name, url, icon, deleteInactive, i, groupId);
             dom.shortcutSettingsContainer.appendChild(entry);
-            if (dom.shortcutsCheckbox.checked) {
-                renderShortcut(name, url, icon, i);
-            }
         }
 
         // Disable new shortcut button if max reached
@@ -406,12 +542,11 @@ document.addEventListener("DOMContentLoaded", function () {
             dom.newShortcutButton.classList.add("inactive");
         }
 
-        setupDragAndDrop();
-        loadMostVisitedShortcuts();
+        renderAllShortcuts();
     }
 
     // Creates a shortcut entry element for the settings panel
-    function createShortcutEntry(name, url, iconUrl, deleteInactive, index) {
+    function createShortcutEntry(name, url, iconUrl, deleteInactive, index, groupId = "") {
         const entry = document.createElement("div");
         entry.className = "shortcutSettingsEntry";
         entry.draggable = true;
@@ -438,6 +573,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2M8.5 13.5l2.5 3.01L14.5 12l4.5 6H5z"/></svg>
                     <input class="iconURL" placeholder="${PLACEHOLDER.inputIcon}" value="${escapeHtml(iconUrl || "")}">
                 </div>
+                <select class="shortcutGroupSelect" hidden></select>
             </div>
             <div class="shortcutActions">
                 <button type="button" class="uploadCustomIconButton has-tooltip">
@@ -461,8 +597,14 @@ document.addEventListener("DOMContentLoaded", function () {
         const fileInput = entry.querySelector(".iconFileInput");
         const iconInput = entry.querySelector(".iconURL");
         const deleteBtn = entry.querySelector(".shortcutDelete button");
+        const groupSelect = entry.querySelector(".shortcutGroupSelect");
 
         attachInputListeners(inputs, entry);
+        updateShortcutGroupSelect(entry, groupId);
+        groupSelect.addEventListener("change", () => {
+            saveShortcut(entry);
+            renderAllShortcuts();
+        });
 
         // Tooltip and accessible name
         [[uploadButton, "uploadIcon"], [deleteBtn, "deleteShortcut"]].forEach(([button, key]) => {
@@ -483,12 +625,7 @@ document.addEventListener("DOMContentLoaded", function () {
             iconInput.value = iconValue;
             try {
                 saveShortcut(entry);
-                renderShortcut(
-                    entry.querySelector(".shortcutName").value,
-                    entry.querySelector(".URL").value,
-                    iconInput.value,
-                    entry._index
-                );
+                renderAllShortcuts();
             } catch (err) {
                 console.error("Failed to save icon:", err);
                 iconInput.value = "";
@@ -529,19 +666,6 @@ document.addEventListener("DOMContentLoaded", function () {
         shortcut.appendChild(link);
 
         return shortcut;
-    }
-
-    // Renders a shortcut in the main view
-    function renderShortcut(name, url, icon, index) {
-        if (!dom.shortcutsCheckbox.checked) return;
-        const shortcut = createShortcutElement(name, url, icon, index);
-        const existing = dom.shortcutsContainer.children[index];
-
-        if (existing && !existing.classList.contains("most-visited-shortcut")) {
-            dom.shortcutsContainer.replaceChild(shortcut, existing);
-        } else {
-            dom.shortcutsContainer.insertBefore(shortcut, dom.shortcutsContainer.querySelector(".most-visited-shortcut"));
-        }
     }
 
     // Escapes HTML to prevent XSS
@@ -588,13 +712,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 saveShortcut(entry);
-                renderShortcut(
-                    entry.querySelector(".shortcutName").value,
-                    entry.querySelector(".URL").value,
-                    entry.querySelector(".iconURL").value,
-                    entry._index
-                );
-                loadMostVisitedShortcuts();
+                renderAllShortcuts();
             });
             input.addEventListener("focus", e => e.target.select());
         });
@@ -867,7 +985,8 @@ document.addEventListener("DOMContentLoaded", function () {
         const newOrder = Array.from(entries).map(entry => ({
             name: entry.querySelector(".shortcutName").value,
             url: entry.querySelector(".URL").value,
-            icon: entry.querySelector(".iconURL").value
+            icon: entry.querySelector(".iconURL").value,
+            groupId: entry.querySelector(".shortcutGroupSelect").value
         }));
 
         // Only save if order has changed
@@ -876,6 +995,7 @@ document.addEventListener("DOMContentLoaded", function () {
             newOrder.forEach((item, index) => {
                 localStorage.setItem(`shortcutName${index}`, item.name);
                 localStorage.setItem(`shortcutURL${index}`, item.url);
+                saveShortcutGroupId(index, item.groupId);
 
                 // Try to save icon, skip/clear if quota exceeded
                 try {
@@ -894,7 +1014,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             shortcutsCache = newOrder;
-            renderAllShortcuts(newOrder);
+            renderAllShortcuts();
         }
     }
 
@@ -904,17 +1024,61 @@ document.addEventListener("DOMContentLoaded", function () {
 
         return newOrder.some((item, index) => {
             const cached = shortcutsCache[index];
-            return item.name !== cached.name || item.url !== cached.url || (item.icon || "") !== (cached.icon || "");
+            return item.name !== cached.name || item.url !== cached.url ||
+                (item.icon || "") !== (cached.icon || "") || item.groupId !== cached.groupId;
         });
     }
 
-    // Renders all shortcuts in the main view
-    function renderAllShortcuts(order) {
-        dom.shortcutsContainer.innerHTML = "";
+    function createShortcutGroupTile(group, index) {
+        const tile = document.createElement("div");
+        tile.className = "shortcuts shortcutGroupTile";
+        tile.classList.toggle("shortcutGroupNamed", group.showName !== false);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "shortcutGroupButton";
+        button.setAttribute("aria-label", group.name);
+        button.setAttribute("aria-haspopup", "dialog");
+        if (index < 9) button.dataset.shortcut = index + 1;
+
+        const icon = document.createElement("span");
+        icon.className = "shortcutLogoContainer";
+        if (group.icon) {
+            icon.append(getLogoHtml(group.name, "", group.icon));
+        } else {
+            icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8z"/></svg>';
+        }
+        const name = document.createElement("span");
+        name.className = "shortcut-name";
+        name.textContent = group.name;
+        button.append(icon, name);
+        button.addEventListener("click", () => {
+            groupTitle.textContent = group.name;
+            groupItems.replaceChildren(...shortcutsCache
+                .filter(item => item.groupId === group.id)
+                .map((item, position) => createShortcutElement(item.name, item.url, item.icon, position)));
+            groupDialog.showModal();
+        });
+        tile.append(button);
+        return tile;
+    }
+
+    // A group takes the dock position of its first member.
+    function renderAllShortcuts() {
+        if (groupDialog.open) groupDialog.close();
+        dom.shortcutsContainer.replaceChildren();
         if (dom.shortcutsCheckbox.checked) {
             const fragment = document.createDocumentFragment();
-            order.forEach((item, index) => {
-                fragment.appendChild(createShortcutElement(item.name, item.url, item.icon, index));
+            const groups = new Map(shortcutGroups.map(group => [group.id, group]));
+            const rendered = new Set();
+            shortcutsCache.forEach(item => {
+                const group = groups.get(item.groupId);
+                const index = fragment.childElementCount;
+                if (!group) {
+                    fragment.append(createShortcutElement(item.name, item.url, item.icon, index));
+                } else if (!rendered.has(group.id)) {
+                    rendered.add(group.id);
+                    fragment.append(createShortcutGroupTile(group, index));
+                }
             });
             dom.shortcutsContainer.appendChild(fragment);
         }
@@ -1007,6 +1171,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const showManual = dom.shortcutsCheckbox.checked;
             const manualCount = showManual ? (parseInt(localStorage.getItem("shortcutAmount")) || shortcutsCache.length) : 0;
+            const manualTiles = dom.shortcutsContainer.childElementCount;
             const manualKeys = new Set();
             if (showManual) {
                 for (let i = 0; i < manualCount; i++) {
@@ -1025,7 +1190,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 try {
                     fallbackTitle = new URL(site.url).hostname.replace(/^www\./i, "");
                 } catch { /* ignore */ }
-                const el = createShortcutElement(site.title || fallbackTitle, site.url, "", manualCount + i);
+                const el = createShortcutElement(site.title || fallbackTitle, site.url, "", manualTiles + i);
                 el.classList.add("most-visited-shortcut");
                 fragment.appendChild(el);
             });
@@ -1062,7 +1227,7 @@ document.addEventListener("DOMContentLoaded", function () {
         saveActiveStatus("shortcutEditField", isChecked ? "active" : "inactive");
 
         updateMostVisitedUI();
-        renderAllShortcuts(shortcutsCache);
+        renderAllShortcuts();
     }
 
     // Handles the adaptive icon toggle checkbox change
@@ -1100,8 +1265,7 @@ document.addEventListener("DOMContentLoaded", function () {
         dom.shortcutSettingsContainer.appendChild(entry);
 
         saveShortcut(entry);
-        renderShortcut(name, url, "", currentAmount);
-        loadMostVisitedShortcuts();
+        renderAllShortcuts();
     }
 
     // Deletes a shortcut
@@ -1111,10 +1275,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const index = entry._index;
         entry.remove();
-        const rendered = dom.shortcutsContainer.children[index];
-        if (dom.shortcutsCheckbox.checked && rendered && !rendered.classList.contains("most-visited-shortcut")) {
-            dom.shortcutsContainer.removeChild(rendered);
-        }
 
         // Update localStorage
         localStorage.setItem("shortcutAmount", (currentAmount - 1).toString());
@@ -1127,6 +1287,7 @@ document.addEventListener("DOMContentLoaded", function () {
         localStorage.removeItem(`shortcutName${currentAmount - 1}`);
         localStorage.removeItem(`shortcutURL${currentAmount - 1}`);
         localStorage.removeItem(`shortcutIcon${currentAmount - 1}`);
+        localStorage.removeItem(`shortcutGroup${currentAmount - 1}`);
 
         if (currentAmount - 1 === 1) {
             document.querySelectorAll(".shortcutDelete button").forEach(b => {
@@ -1135,7 +1296,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         dom.newShortcutButton.classList.remove("inactive");
-        loadMostVisitedShortcuts();
+        renderAllShortcuts();
     }
 
     // Resets all shortcuts to default
@@ -1152,12 +1313,16 @@ document.addEventListener("DOMContentLoaded", function () {
         svg.classList.add("rotate-animation");
 
         // Clear storage
-        for (let i = 0; i < (localStorage.getItem("shortcutAmount") || 0); i++) {
+        for (let i = 0; i < shortcutsCache.length; i++) {
             localStorage.removeItem(`shortcutName${i}`);
             localStorage.removeItem(`shortcutURL${i}`);
             localStorage.removeItem(`shortcutIcon${i}`);
+            localStorage.removeItem(`shortcutGroup${i}`);
         }
         localStorage.removeItem("shortcutAmount");
+        localStorage.removeItem(groupsKey);
+        shortcutGroups = [];
+        renderShortcutGroupSettings();
 
         // Wait for animations of shortcut elements to complete
         await new Promise(resolve => setTimeout(resolve, 300));
@@ -1179,9 +1344,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const url = entry.querySelector(".URL").value;
         const iconInput = entry.querySelector(".iconURL");
         const icon = iconInput.value || "";
+        const groupSelect = entry.querySelector(".shortcutGroupSelect");
+        const groupId = groupSelect.value;
 
         localStorage.setItem(`shortcutName${index}`, name);
         localStorage.setItem(`shortcutURL${index}`, url);
+        saveShortcutGroupId(index, groupId);
+        groupSelect.setAttribute("aria-label", getTranslation("shortcutGroupAssignment").replace("{shortcut}", () => name));
 
         // Try to save icon separately to handle quota errors gracefully
         try {
@@ -1199,7 +1368,12 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        shortcutsCache[index] = { name, url, icon: iconInput.value || "" };
+        shortcutsCache[index] = { name, url, icon: iconInput.value || "", groupId };
+    }
+
+    function saveShortcutGroupId(index, groupId) {
+        if (groupId) localStorage.setItem(`shortcutGroup${index}`, groupId);
+        else localStorage.removeItem(`shortcutGroup${index}`);
     }
 
     // Used by "Add to shortcuts" in bookmarks.js

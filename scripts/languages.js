@@ -148,6 +148,9 @@ function applyLanguage(lang) {
         "shortcutsInfoText",
         "editShortcutsList",
         "editShortcutsListInfo",
+        "shortcutGroupsHeading",
+        "addShortcutGroup",
+        "closeShortcutGroup",
         "adaptiveIconText",
         "adaptiveIconInfoText",
         "mostVisitedText",
@@ -230,6 +233,15 @@ function applyLanguage(lang) {
         "googleAppsHover",
         "todoListHover",
         "uploadWallpaperText",
+        "wallpaperFolderTrigger",
+        "wallpaperIntervalLabel",
+        "wallpaperShuffleLabel",
+        "widgetLayoutTitle",
+        "widgetLayoutMove",
+        "widgetLayoutResize",
+        "widgetLayoutVisibility",
+        "widgetLayoutReset",
+        "widgetLayoutDone",
         "backupText",
         "restoreText",
         "rangColor",
@@ -282,8 +294,19 @@ function applyLanguage(lang) {
         "dontShowTips",
         "aiSettingsIntro",
         "resetAISettingsBtn",
-        "opacityTitle",
-        "adjustOpacityDesc",
+        "themeEditorTitle",
+        "themeAutoAccentLabel",
+        "themeWallpaperColorsLabel",
+        "themeWallpaperHint",
+        "themeFontLabel",
+        "themeDefaultFont",
+        "themeSystemFont",
+        "themeMonospaceFont",
+        "themeRadiusLabel",
+        "themeSpacingLabel",
+        "themeOpacityLabel",
+        "themeBlurLabel",
+        "themeResetStyles",
         "footerToastTitle",
         "footerToastMessage",
         "personalizationSectionTitle",
@@ -446,18 +469,18 @@ function applyLanguage(lang) {
     const commonFontStack = "'poppins', 'Poppins', sans-serif";
     if (lang === "vi") {
         loadFont("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro&display=swap");
-        root.style.setProperty("--main-font-family", `"Be Vietnam Pro", ${commonFontStack}`);
+        root.style.setProperty("--locale-font-family", `"Be Vietnam Pro", ${commonFontStack}`);
     } else if (lang === "ur") {
         loadFont("https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic&display=swap");
-        root.style.setProperty("--main-font-family", `"Noto Sans Arabic", ${commonFontStack}`);
+        root.style.setProperty("--locale-font-family", `"Noto Sans Arabic", ${commonFontStack}`);
     } else if (lang === "fa") {
         loadFont("https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap"); // Using Vazirmatn for Farsi
-        root.style.setProperty("--main-font-family", `"Vazirmatn", ${commonFontStack}`);
+        root.style.setProperty("--locale-font-family", `"Vazirmatn", ${commonFontStack}`);
     } else if (lang === "hy") {
         loadFont("https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian&display=swap"); // Poppins has no Armenian glyphs; Latin text keeps Poppins
-        root.style.setProperty("--main-font-family", "'poppins', 'Poppins', 'Noto Sans Armenian', sans-serif");
+        root.style.setProperty("--locale-font-family", "'poppins', 'Poppins', 'Noto Sans Armenian', sans-serif");
     } else {
-        root.style.setProperty("--main-font-family", commonFontStack);
+        root.style.setProperty("--locale-font-family", commonFontStack);
     }
 
     // Apply the direction attribute to specific selectors for RTL languages

@@ -17,6 +17,12 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 
 ### Added
 
+- Added local video uploads for muted, looping new-tab wallpapers.
+- Added wallpaper slideshows from local image folders, with shuffle and adjustable switching intervals.
+- Added controls to move, resize, and hide individual dashboard widgets.
+- Added shortcut groups with custom icons and optional dock labels.
+- Added a theme editor with wallpaper accents, automatic slideshow accents, and adjustable widget styles.
+
 - Added support for touch-swipe and mouse-wheel gestures on the search engine icon to switch search engines when they are hidden ([@prem-k-r](https://github.com/prem-k-r)) ([#145](https://github.com/prem-k-r/MaterialYouNewTab/pull/145))
 - Added support for custom shortcut icons via upload, URL, or pasted SVG ([@smurf11k](https://github.com/smurf11k)), ([@prem-k-r](https://github.com/prem-k-r)) ([#187](https://github.com/prem-k-r/MaterialYouNewTab/pull/187/)), ([#199](https://github.com/prem-k-r/MaterialYouNewTab/pull/199/))
 - Added Daily Quote option to show one quote per day instead of refreshing on every new tab ([@KomeshBathula](https://github.com/KomeshBathula)) ([#141](https://github.com/prem-k-r/MaterialYouNewTab/pull/141))
@@ -46,6 +52,8 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 
 ### Fixed
 
+- Fixed backup restore so malformed wallpaper data leaves the current wallpaper and settings intact.
+- Fixed a first-scroll hitch in Chrome when the Peach color swatch enters the Settings sidebar's viewport.
 - Fixed an issue where rapid clicks on the AI Tools icon caused race conditions, leading to inconsistent shortcuts panel visibility. ([@prem-k-r](https://github.com/prem-k-r)) ([#118](https://github.com/prem-k-r/MaterialYouNewTab/pull/118))
 - Fixed shortcut name and URLs hover behavior by replacing ellipsis with clipped text for improved readability ([@prem-k-r](https://github.com/prem-k-r)) ([283f78d](https://github.com/prem-k-r/MaterialYouNewTab/pull/199/changes/283f78d6e4b202a075ca3d670c1b30cbc701c3a4))
 - Fixed wallpaper disappearing on load due to blob URL being revoked too early ([@prem-k-r](https://github.com/prem-k-r)) ([#209](https://github.com/prem-k-r/MaterialYouNewTab/pull/209))

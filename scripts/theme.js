@@ -7,9 +7,8 @@
 const themeStorageKey = "selectedTheme";
 const customThemeStorageKey = "customThemeColor";
 const darkModeCheckboxKey = "enableDarkModeCheckboxState";
-const storedTheme = localStorage.getItem(themeStorageKey);
-const storedCustomColor = localStorage.getItem(customThemeStorageKey);
-const radioButtons = document.querySelectorAll(".colorPlate");
+const wallpaperAccentKey = "wallpaperAutoAccent";
+const radioButtons = document.querySelectorAll("input.colorPlate");
 const colorPicker = document.getElementById("colorPicker");
 const colorPickerLabel = document.getElementById("rangColor");
 
@@ -85,26 +84,7 @@ syncThemeChange(systemTheme);
 })();
 
 document.addEventListener("DOMContentLoaded", () => {
-    // Check for custom color
-    const storedCustomColor = localStorage.getItem(customThemeStorageKey);
-    if (storedCustomColor) {
-        applyCustomTheme(storedCustomColor);
-        // Uncheck all radio buttons
-        radioButtons.forEach(radio => {
-            radio.checked = false;
-        });
-    }
-    // Check for regular theme
-    else {
-        const storedTheme = localStorage.getItem(themeStorageKey);
-        if (storedTheme) {
-            applySelectedTheme(storedTheme);
-            const selectedRadioButton = document.querySelector(`.colorPlate[value="${storedTheme}"]`);
-            if (selectedRadioButton) {
-                selectedRadioButton.checked = true;
-            }
-        }
-    }
+    applySavedAccent();
 
     // Remove Loading Screen when the DOM and the theme has loaded
     document.getElementById("LoadingScreen").style.display = "none";
@@ -156,9 +136,7 @@ const applySelectedTheme = (colorValue) => {
         document.documentElement.style.setProperty("--darkColor-blue", `var(--darkColor-${prefix})`);
         document.documentElement.style.setProperty("--textColorDark-blue", `var(--textColorDark-${prefix})`);
 
-        if (!isDarkMode) {
-            document.documentElement.style.setProperty("--whitishColor-blue", `var(--whitishColor-${colorValue})`);
-        }
+        document.documentElement.style.setProperty("--whitishColor-blue", `var(--whitishColor-${prefix})`);
     }
 
     // Handle dark mode specific changes
@@ -192,26 +170,38 @@ function changeFaviconColor() {
 changeFaviconColor();
 
 // --------------------- Color Picker ---------------------
-const applyCustomTheme = (color) => {
-    let adjustedColor = window.ThemeHelpers.isNearWhite(color) ? "#696969" : color;
-
-    const lighterColorHex = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.7);
-    const lightTin = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.9);
-    const darkerColorHex = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.3, false);
-    const darkTextColor = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.8, false);
-
-    document.documentElement.style.setProperty("--bg-color-blue", lighterColorHex);
-    document.documentElement.style.setProperty("--accentLightTint-blue", lightTin);
-    document.documentElement.style.setProperty("--darkerColor-blue", darkerColorHex);
-    document.documentElement.style.setProperty("--darkColor-blue", adjustedColor);
-    document.documentElement.style.setProperty("--textColorDark-blue", darkTextColor);
-    document.documentElement.style.setProperty("--whitishColor-blue", "#ffffff");
+function applyCustomTheme(color) {
+    resetDarkTheme();
+    window.ThemeHelpers.applyCustomPalette(color);
     colorPickerLabel.style.borderColor = color;
-    document.getElementById("dfChecked").checked = false;
+    radioButtons.forEach(radio => { radio.checked = false; });
 
     changeFaviconColor();
     ApplyLoadingColor();
-};
+}
+
+function applySavedAccent() {
+    const color = localStorage.getItem(customThemeStorageKey);
+    if (window.ThemeHelpers.isAccentColor(color)) {
+        colorPicker.value = color.length === 4
+            ? "#" + [...color.slice(1)].map(channel => channel.repeat(2)).join("")
+            : color;
+        applyCustomTheme(color);
+        return;
+    }
+    const storedTheme = localStorage.getItem(themeStorageKey);
+    const preset = Array.from(radioButtons).find(radio => radio.value === storedTheme)?.value || "blue";
+    radioButtons.forEach(radio => { radio.checked = radio.value === preset; });
+    applySelectedTheme(preset);
+}
+
+function setManualAccent(color) {
+    localStorage.setItem(customThemeStorageKey, color);
+    localStorage.removeItem(themeStorageKey);
+    localStorage.removeItem(wallpaperAccentKey);
+    applySavedAccent();
+    document.dispatchEvent(new Event("accentpreferencechange"));
+}
 
 // Handle radio button changes
 const handleThemeChange = function () {
@@ -219,7 +209,9 @@ const handleThemeChange = function () {
         const colorValue = this.value;
         localStorage.setItem(themeStorageKey, colorValue);
         localStorage.removeItem(customThemeStorageKey); // Clear custom theme
+        localStorage.removeItem(wallpaperAccentKey);
         applySelectedTheme(colorValue);
+        document.dispatchEvent(new Event("accentpreferencechange"));
     }
 };
 
@@ -231,16 +223,7 @@ radioButtons.forEach(radioButton => {
 
 // Handle color picker changes
 const handleColorPickerChange = function (event) {
-    const selectedColor = event.target.value;
-    resetDarkTheme(); // Clear dark theme if active
-    localStorage.setItem(customThemeStorageKey, selectedColor); // Save custom color
-    localStorage.removeItem(themeStorageKey); // Clear predefined theme
-    applyCustomTheme(selectedColor);
-
-    // Uncheck all radio buttons
-    radioButtons.forEach(radio => {
-        radio.checked = false;
-    });
+    setManualAccent(event.target.value);
 };
 
 // Throttle for performance optimization

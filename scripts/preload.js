@@ -20,23 +20,6 @@
         localStorage.getItem('LoadingScreenColor') || '#bbd6fd'
     );
 
-    // --- Widget transparency ---
-    const savedOpacity = localStorage.getItem('bgOpacity');
-    if (savedOpacity) {
-        root.style.setProperty('--transparency', `${Math.round(Number(savedOpacity))}%`);
-    }
-
-    // Watch for the <body> to be created and instantly set it to "wallpaper" before the screen paints
-    // if (localStorage.getItem('hasWallpaper') === 'true') {
-    //     const observer = new MutationObserver(function () {
-    //         if (document.body) {
-    //             document.body.setAttribute('data-bg', 'wallpaper');
-    //             observer.disconnect(); // Stop watching once the job is done
-    //         }
-    //     });
-    //     observer.observe(document.documentElement, { childList: true });
-    // }
-
     // --- Light/Dark/System mode preference ---
     const preferredTheme = localStorage.getItem('preferredTheme');
     // Migrate legacy dark mode checkbox
@@ -60,7 +43,48 @@
     const storedTheme = localStorage.getItem('selectedTheme');
     const storedCustomColor = localStorage.getItem('customThemeColor');
 
+    const widgetThemeFonts = {
+        poppins: '"poppins", "Poppins", sans-serif',
+        system: 'system-ui, sans-serif',
+        arial: 'Arial, sans-serif',
+        georgia: 'Georgia, serif',
+        monospace: 'ui-monospace, monospace'
+    };
+    const widgetThemeRanges = {
+        themeRadius: { property: '--theme-radius', min: 0, max: 48, unit: 'px' },
+        themeSpacing: { property: '--theme-spacing', min: 12, max: 48, unit: 'px' },
+        bgOpacity: { property: '--transparency', min: 20, max: 100, unit: '%' },
+        themeBlur: { property: '--theme-widget-blur', min: 0, max: 24, unit: 'px' }
+    };
+
+    function readWidgetThemeRange(key) {
+        const saved = localStorage.getItem(key);
+        if (saved === null || !saved.trim()) return null;
+        const value = Number(saved);
+        const { min, max } = widgetThemeRanges[key];
+        return Number.isFinite(value) ? Math.max(min, Math.min(max, Math.round(value))) : null;
+    }
+
+    function applyWidgetTheme() {
+        const font = localStorage.getItem('themeFont');
+        if (Object.hasOwn(widgetThemeFonts, font)) {
+            root.style.setProperty('--theme-font', widgetThemeFonts[font]);
+        } else {
+            root.style.removeProperty('--theme-font');
+        }
+        for (const [key, { property, unit }] of Object.entries(widgetThemeRanges)) {
+            const value = readWidgetThemeRange(key);
+            if (value === null) root.style.removeProperty(property);
+            else root.style.setProperty(property, `${value}${unit}`);
+        }
+        root.toggleAttribute('data-widget-blur', readWidgetThemeRange('themeBlur') > 0);
+    }
+
     window.ThemeHelpers = {
+        widgetThemeFonts,
+        readWidgetThemeRange,
+        applyWidgetTheme,
+        isAccentColor: color => /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(color),
         adjustHexColor: function (hex, factor, isLighten = true) {
             hex = hex.replace('#', '');
             if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
@@ -84,25 +108,21 @@
             let g = parseInt(hex.substring(2, 4), 16);
             let b = parseInt(hex.substring(4, 6), 16);
             return r > threshold && g > threshold && b > threshold;
+        },
+        applyCustomPalette(color) {
+            const adjusted = this.isNearWhite(color) ? '#696969' : color;
+            root.style.setProperty('--bg-color-blue', this.adjustHexColor(adjusted, 0.7));
+            root.style.setProperty('--accentLightTint-blue', this.adjustHexColor(adjusted, 0.9));
+            root.style.setProperty('--darkerColor-blue', this.adjustHexColor(adjusted, 0.3, false));
+            root.style.setProperty('--darkColor-blue', adjusted);
+            root.style.setProperty('--textColorDark-blue', this.adjustHexColor(adjusted, 0.8, false));
+            root.style.setProperty('--whitishColor-blue', '#ffffff');
         }
     };
+    applyWidgetTheme();
 
-    if (storedCustomColor) {
-        // --- Custom color theme ---
-        var adjustedColor = window.ThemeHelpers.isNearWhite(storedCustomColor) ? '#696969' : storedCustomColor;
-
-        var lighterColorHex = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.7);
-        var lightTin = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.9);
-        var darkerColorHex = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.3, false);
-        var darkTextColor = window.ThemeHelpers.adjustHexColor(adjustedColor, 0.8, false);
-
-        root.style.setProperty('--bg-color-blue', lighterColorHex);
-        root.style.setProperty('--accentLightTint-blue', lightTin);
-        root.style.setProperty('--darkerColor-blue', darkerColorHex);
-        root.style.setProperty('--darkColor-blue', adjustedColor);
-        root.style.setProperty('--textColorDark-blue', darkTextColor);
-        root.style.setProperty('--whitishColor-blue', '#ffffff');
-
+    if (window.ThemeHelpers.isAccentColor(storedCustomColor)) {
+        window.ThemeHelpers.applyCustomPalette(storedCustomColor);
     } else if (storedTheme && storedTheme !== 'blue') {
         // --- Predefined theme (not blue, since blue is the CSS default) ---
         var isDarkMode = storedTheme === 'dark';

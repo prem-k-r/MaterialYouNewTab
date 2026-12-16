@@ -504,7 +504,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     syncCommandBadges();
 
+    const shortcutGroupDialog = document.getElementById("shortcutGroupDialog");
+    const shortcutGroupItems = document.getElementById("shortcutGroupItems");
+
     function getActiveShortcutContainer() {
+        if (shortcutGroupDialog.open) return shortcutGroupItems;
         if (aiToolsCheckbox?.checked && aiToolsCont?.dataset.open === "true") return toolsCont;
         if ((shortcutsCheckbox?.checked || mostVisitedCheckbox?.checked) && shortcutsSection?.style.display !== "none") return shortcutsContainer;
         return null;
@@ -530,12 +534,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const links = container === toolsCont
             ? [...toolsCont.querySelectorAll("a")].filter(link => link.style.display !== "none")
-            : shortcutsContainer.querySelectorAll(".shortcuts a");
+            : container.querySelectorAll(".shortcuts a, .shortcutGroupButton");
         const link = links[num - 1];
 
         if (link?.href) {
             e.preventDefault();
             window.location.href = link.href;
+        } else if (link) {
+            e.preventDefault();
+            link.click();
         }
     });
 
@@ -554,7 +561,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function hideShortcutNumbers() {
         clearTimeout(altHoldTimer);
-        [shortcutsContainer, toolsCont, ...Object.values(COMMAND_TARGETS).map(t => t.el)]
+        [shortcutsContainer, shortcutGroupItems, toolsCont, ...Object.values(COMMAND_TARGETS).map(t => t.el)]
             .forEach(el => el?.classList.remove("show-shortcut-numbers"));
     }
 
