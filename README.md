@@ -59,7 +59,7 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
 - **AI Tools**: Open ChatGPT, Gemini, Copilot, Perplexity, Claude, DeepSeek, and more with one click.
 - **To-Do List**: Manage daily tasks, pin important ones, and enjoy automatic cleanup at the start of each day (pinned tasks reset to pending).
 - **Sidebar Bookmarks**: View, delete, and organize bookmarks in either list or grid layout.
-- **Google Apps**: Quickly launch Gmail, Drive, Docs, and other Google services.
+- **Google Apps**: Open **Settings → Google Apps** to enable the launcher, choose which Google services appear, and reorder them with the up and down arrows. Your selection and order are saved across new tabs.
 - **Backup & Reset**: Save or restore your setup anytime. **Reset Settings** clears your preferences and keeps your saved wallpaper.
 - **Language Support**: Use the extension in your preferred language for better accessibility.
 - **Browser Compatibility**: Supports all Chromium-based browsers, including **Chrome**, **Edge**, **Brave**, and **Opera**, as well as Firefox-based browsers like **Firefox** and **Zen**.
