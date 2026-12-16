@@ -221,6 +221,10 @@ const en = {
     "googleAppsHover": "Google Apps",    // Keep this shorter
     "googleAppsMenuText": "Google Apps",
     "googleAppsMenuInfo": "Show shortcuts for Google Apps",
+    "googleAppsSettingsHint": "Choose which apps appear and use the arrows to change their order.",
+    "googleAppsEmpty": "No apps selected. Choose apps in Google Apps settings.",
+    "googleAppsMoveUp": "Move {app} up",
+    "googleAppsMoveDown": "Move {app} down",
 
     // Clock
     "clockSectionTitle": "Clock",

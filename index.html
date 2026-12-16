@@ -565,6 +565,7 @@
 
     <!-- Centered Icon Container -->
     <div id="iconContainer" class="icon-container" style="display: none;">
+        <p class="googleAppsEmpty" id="googleAppsEmpty" hidden>No apps selected. Choose apps in Google Apps settings.</p>
         <a href="https://myaccount.google.com/" class="icon-item">
             <div class="menuicon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 24 24">
@@ -1770,18 +1771,6 @@
 
                                     <div class="ttcont">
                                         <div class="texts">
-                                            <div class="bigText" id="googleAppsMenuText">Google Apps</div>
-                                            <div class="infoText" id="googleAppsMenuInfo">Show shortcuts for Google Apps
-                                            </div>
-                                        </div>
-                                        <label class="switch">
-                                            <input id="googleAppsCheckbox" type="checkbox">
-                                            <span class="toggle"></span>
-                                        </label>
-                                    </div>
-
-                                    <div class="ttcont">
-                                        <div class="texts">
                                             <div class="bigText" id="todoListText">To Do List</div>
                                             <div class="infoText" id="todoListInfo">Show a daily To Do list</div>
                                         </div>
@@ -1796,6 +1785,27 @@
                         </div>
 
                         <!-- ---🟡--- -->
+
+                        <div class="section" id="googleAppsSettings">
+                            <div class="sectionOuter">
+                                <button type="button" class="sectionHeader" id="googleAppsSettingsHeader"
+                                    aria-expanded="false" aria-controls="googleAppsSettingsBody">
+                                    <span class="sectionTitle" id="googleAppsMenuText">Google Apps</span>
+                                    <span class="sectionChevron" aria-hidden="true"></span>
+                                </button>
+                                <div class="sectionInner" id="googleAppsSettingsBody" inert>
+                                    <label class="ttcont googleAppsSettingsToggle">
+                                        <span class="bigText" id="googleAppsMenuInfo">Show shortcuts for Google Apps</span>
+                                        <span class="switch">
+                                            <input id="googleAppsCheckbox" type="checkbox" role="switch" autocomplete="off">
+                                            <span class="toggle" aria-hidden="true"></span>
+                                        </span>
+                                    </label>
+                                    <p class="infoText" id="googleAppsSettingsHint">Choose which apps appear and use the arrows to change their order.</p>
+                                    <ul id="googleAppsSettingsList" aria-labelledby="googleAppsMenuText"></ul>
+                                </div>
+                            </div>
+                        </div>
 
                         <div class="section expanded">
                             <div class="sectionOuter">

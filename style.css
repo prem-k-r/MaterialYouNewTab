@@ -485,6 +485,18 @@ body[data-bg="wallpaper"] .tooltip-text {
 	/* Ensure separator spans across all columns */
 }
 
+#iconContainer > [hidden] {
+	display: none;
+}
+
+.googleAppsEmpty {
+	grid-column: 1 / -1;
+	max-width: 16rem;
+	padding: 8px;
+	text-align: center;
+	font-size: 0.875rem;
+}
+
 /* Icon Container Styling (Placed Below Dot Icon) */
 .icon-container {
 	display: grid;
@@ -2057,6 +2069,7 @@ body #bookmarkButton.bookmark-button.rotate {
 /* Keep the native checkbox focusable in the bookmark menu and the custom settings panels. */
 .bookmark-menu .switch input,
 .themeEditor .switch input,
+#googleAppsSettings .switch input,
 #widgetLayoutVisibilityList .switch input {
 	display: block;
 	position: absolute;
@@ -2070,6 +2083,7 @@ body #bookmarkButton.bookmark-button.rotate {
 
 .bookmark-menu .switch input:focus-visible + .toggle,
 .themeEditor .switch input:focus-visible + .toggle,
+#googleAppsSettings .switch input:focus-visible + .toggle,
 #widgetLayoutVisibilityList .switch input:focus-visible + .toggle {
 	outline: 2px solid currentColor;
 	outline-offset: 2px;
@@ -5216,6 +5230,76 @@ input:checked + .toggle:before {
 	justify-content: space-between;
 	padding: 6px 19px;
 	cursor: pointer;
+}
+
+#googleAppsSettingsHeader {
+	width: 100%;
+	border: 0;
+	background: transparent;
+}
+
+.googleAppsSettingsToggle {
+	cursor: pointer;
+}
+
+#googleAppsSettingsHint {
+	margin: 10px 4px 4px;
+}
+
+#googleAppsSettingsList {
+	max-block-size: min(22rem, 50vh);
+	padding: 0 4px;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	list-style: none;
+}
+
+#googleAppsSettingsList li,
+#googleAppsSettingsList label,
+.googleAppsOrderActions {
+	display: flex;
+	align-items: center;
+}
+
+#googleAppsSettingsList li {
+	justify-content: space-between;
+	gap: 8px;
+	padding-block: 4px;
+}
+
+#googleAppsSettingsList li + li {
+	border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+
+#googleAppsSettingsList label {
+	flex: 1;
+	gap: 8px;
+	padding-block: 4px;
+	font-size: 0.875rem;
+	cursor: pointer;
+}
+
+#googleAppsSettingsList input {
+	accent-color: var(--darkerColor-blue);
+}
+
+.googleAppsOrderActions {
+	gap: 4px;
+}
+
+.googleAppsOrderActions button {
+	width: 34px;
+	height: 34px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--bg-color-blue);
+	color: var(--textColorDark-blue);
+	cursor: pointer;
+}
+
+.googleAppsOrderActions button:disabled {
+	opacity: 0.4;
+	cursor: default;
 }
 
 /* Header title */

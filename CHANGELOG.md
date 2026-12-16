@@ -22,6 +22,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Added controls to move, resize, and hide individual dashboard widgets.
 - Added shortcut groups with custom icons and optional dock labels.
 - Added a theme editor with wallpaper accents, automatic slideshow accents, and adjustable widget styles.
+- Added a Google Apps settings section for choosing and reordering launcher apps.
 
 - Added support for touch-swipe and mouse-wheel gestures on the search engine icon to switch search engines when they are hidden ([@prem-k-r](https://github.com/prem-k-r)) ([#145](https://github.com/prem-k-r/MaterialYouNewTab/pull/145))
 - Added support for custom shortcut icons via upload, URL, or pasted SVG ([@smurf11k](https://github.com/smurf11k)), ([@prem-k-r](https://github.com/prem-k-r)) ([#187](https://github.com/prem-k-r/MaterialYouNewTab/pull/187/)), ([#199](https://github.com/prem-k-r/MaterialYouNewTab/pull/199/))

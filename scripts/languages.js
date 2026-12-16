@@ -163,6 +163,8 @@ function applyLanguage(lang) {
         "aiToolsSettingsInfo",
         "googleAppsMenuText",
         "googleAppsMenuInfo",
+        "googleAppsSettingsHint",
+        "googleAppsEmpty",
         "todoListText",
         "todoListInfo",
         "fahrenheitCelsiusCheckbox",
