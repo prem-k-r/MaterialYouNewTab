@@ -3986,6 +3986,14 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 	height: 56%;
 }
 
+.shortcutGroupButton .shortcut-name {
+	/* Keep the label within the dock's bottom padding at compact widths. */
+	inset-block-start: calc(100% + 2px);
+	inset-block-end: auto;
+	font-size: 0.875rem;
+	line-height: 18px;
+}
+
 .shortcutGroupNamed .shortcut-name,
 .shortcutGroupButton:focus-visible .shortcut-name {
 	visibility: visible;

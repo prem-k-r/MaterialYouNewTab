@@ -52,6 +52,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 
 ### Fixed
 
+- Fixed clipping of shortcut-group labels at the bottom of the Firefox dock.
 - Fixed backup restore so malformed wallpaper data leaves the current wallpaper and settings intact.
 - Fixed a first-scroll hitch in Chrome when the Peach color swatch enters the Settings sidebar's viewport.
 - Fixed an issue where rapid clicks on the AI Tools icon caused race conditions, leading to inconsistent shortcuts panel visibility. ([@prem-k-r](https://github.com/prem-k-r)) ([#118](https://github.com/prem-k-r/MaterialYouNewTab/pull/118))
