@@ -300,6 +300,8 @@ const en = {
     "uploadWallpaperText": "Upload Wallpaper",    // Keep this short
     "opacityTitle": "Opacity",
     "adjustOpacityDesc": "Adjust interface transparency",
+    "dimWallpaperTitle": "Dim Wallpaper",
+    "dimWallpaperInfo": "Darken or tint the wallpaper behind widgets",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Would you like to set a new image as your wallpaper for the day?",
