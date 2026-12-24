@@ -54,6 +54,7 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
 - **Quick Shortcuts**: Access common platforms (YouTube, Email, WhatsApp, etc.) or add your own shortcuts for instant navigation.
 - **AI Tools**: Open ChatGPT, Gemini, Copilot, Perplexity, Claude, DeepSeek, and more with one click.
 - **To-Do List**: Manage daily tasks, pin important ones, and enjoy automatic cleanup at the start of each day (pinned tasks reset to pending).
+- **Spotify Player**: Play a Spotify playlist, album, or song from your New Tab with shuffle, skip, and a song list. In Chromium-based browsers, music keeps playing while you search and browse ([guide](https://prem-k-r.github.io/MaterialYouNewTab/docs/Spotify_Player.html)).
 - **Sidebar Bookmarks**: View, delete, and organize bookmarks in either list or grid layout.
 - **Google Apps**: Quickly launch Gmail, Drive, Docs, and other Google services.
 - **Backup & Reset**: Save or restore your setup anytime, or reset everything to default with one click.

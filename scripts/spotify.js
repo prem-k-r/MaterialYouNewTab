@@ -1,0 +1,396 @@
+/*
+ * Material You New Tab
+ * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+ * Licensed under the GNU General Public License v3.0 (GPL-3.0)
+ * You should have received a copy of the GNU General Public License along with this program.
+ * If not, see <https://www.gnu.org/licenses/>.
+ */
+
+// ------------------------------ Spotify Player ------------------------------
+// Remote control for the player engine (spotify-engine.js).
+// Chromium: the engine runs in an offscreen page, so music keeps playing when this tab
+// navigates (e.g. after a search) or closes, and tabs don't show a "playing audio" icon.
+// Other browsers: the engine runs hidden inside this page.
+
+const SPOTIFY_HOST_PERMISSION = { origins: ["https://open.spotify.com/*"] };
+const spotifyUsesOffscreen = Boolean(globalThis.chrome?.offscreen?.createDocument && globalThis.chrome?.runtime?.id);
+const spotifyIsExtension = Boolean(globalThis.chrome?.runtime?.id || globalThis.browser?.runtime?.id);
+
+const spotifyCont = document.getElementById("spotifyCont");
+const spotifyContainer = document.getElementById("spotifyContainer");
+const spotifyEmptyText = document.getElementById("spotifyEmptyText");
+const spotifyCloseBtn = document.getElementById("spotifyClose");
+const spotifyUi = {
+    player: document.getElementById("spotifyPlayer"),
+    art: document.getElementById("spotifyArt"),
+    name: document.getElementById("spotifyTrackName"),
+    artist: document.getElementById("spotifyTrackArtist"),
+    source: document.getElementById("spotifySourceName"),
+    elapsed: document.getElementById("spotifyElapsed"),
+    duration: document.getElementById("spotifyDuration"),
+    seek: document.getElementById("spotifySeek"),
+    shuffle: document.getElementById("spotifyShuffle"),
+    prev: document.getElementById("spotifyPrev"),
+    playPause: document.getElementById("spotifyPlayPause"),
+    playIcon: document.getElementById("spotifyPlayIcon"),
+    pauseIcon: document.getElementById("spotifyPauseIcon"),
+    next: document.getElementById("spotifyNext"),
+    openLink: document.getElementById("spotifyOpenLink"),
+    message: document.getElementById("spotifyMessage"),
+    list: document.getElementById("spotifyTrackList")
+};
+
+let spotifyLocalPlayer = null;
+let spotifyRenderedLink = null;
+let spotifyCurrentUri = null;
+let spotifyIsSeeking = false;
+
+function formatSpotifyTime(ms) {
+    const totalSeconds = Math.max(0, Math.floor((ms || 0) / 1000));
+    return `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, "0")}`;
+}
+
+function showSpotifyMessage(key) {
+    spotifyUi.message.textContent = key ? getTranslation(key) : "";
+    spotifyUi.message.hidden = !key;
+}
+
+// ---------- Player host ----------
+async function ensureSpotifyOffscreen() {
+    if (chrome.runtime.getContexts) {
+        const contexts = await chrome.runtime.getContexts({ contextTypes: ["OFFSCREEN_DOCUMENT"] });
+        if (contexts.length) return;
+    }
+    try {
+        await chrome.offscreen.createDocument({
+            url: "spotify-player.html",
+            // With AUDIO_PLAYBACK alone, Chromium closes the page after 30 seconds without detected sound,
+            // e.g. while a song loads slowly. The page closes itself when idle (see spotify-offscreen.js).
+            reasons: ["AUDIO_PLAYBACK", "IFRAME_SCRIPTING"],
+            justification: "Controls the embedded Spotify player in the background, so music keeps playing when a new tab navigates."
+        });
+    } catch (error) {
+        if (!String(error?.message).includes("single offscreen")) throw error; // Already created by another tab
+    }
+}
+
+async function spotifyOffscreenExists() {
+    if (!chrome.runtime.getContexts) return true; // Older Chromium: just try sending
+    const contexts = await chrome.runtime.getContexts({ contextTypes: ["OFFSCREEN_DOCUMENT"] });
+    return contexts.length > 0;
+}
+
+function getSpotifyLocalPlayer() {
+    if (!spotifyLocalPlayer) {
+        const host = document.createElement("div");
+        host.className = "spotifyHiddenHost";
+        host.setAttribute("aria-hidden", "true");
+        document.body.appendChild(host);
+        spotifyLocalPlayer = new SpotifyPlayer(host, renderSpotifyState);
+    }
+    return spotifyLocalPlayer;
+}
+
+async function sendSpotifyCommand(cmd, args = {}) {
+    try {
+        if (spotifyUsesOffscreen) {
+            await ensureSpotifyOffscreen();
+            const state = await chrome.runtime.sendMessage({ target: "spotify-player", cmd, args });
+            renderSpotifyState(state);
+            return state;
+        }
+        const state = getSpotifyLocalPlayer().command(cmd, args);
+        renderSpotifyState(state);
+        return state;
+    } catch (error) {
+        console.warn("Spotify player error:", error);
+        showSpotifyMessage("spotifyPlaybackError");
+        return null;
+    }
+}
+
+// Current state without starting the background player
+async function getSpotifyPlayerState() {
+    if (!spotifyUsesOffscreen) return spotifyLocalPlayer?.getState() || null;
+    try {
+        if (!(await spotifyOffscreenExists())) return null;
+        return await chrome.runtime.sendMessage({ target: "spotify-player", cmd: "state" });
+    } catch {
+        return null;
+    }
+}
+
+async function stopSpotifyPlayer() {
+    if (spotifyUsesOffscreen) {
+        if (await spotifyOffscreenExists().catch(() => false)) {
+            await chrome.runtime.sendMessage({ target: "spotify-player", cmd: "stop" }).catch(() => { });
+            await chrome.offscreen.closeDocument().catch(() => { });
+        }
+    } else {
+        spotifyLocalPlayer?.stop();
+    }
+}
+
+if (spotifyUsesOffscreen) {
+    chrome.runtime.onMessage.addListener((message) => {
+        if (message?.target === "spotify-ui") renderSpotifyState(message.state);
+    });
+}
+
+// ---------- Rendering ----------
+function renderSpotifyList(queue) {
+    spotifyUi.list.replaceChildren();
+    queue.tracks.forEach((track, index) => {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "spotifyTrack";
+        button.dataset.index = index;
+
+        const number = document.createElement("span");
+        number.className = "spotifyTrackNumber";
+        number.textContent = index + 1;
+
+        const texts = document.createElement("span");
+        texts.className = "spotifyTrackTexts";
+        const title = document.createElement("span");
+        title.className = "spotifyTrackTitle";
+        title.textContent = track.title;
+        const artist = document.createElement("span");
+        artist.className = "spotifyTrackSub";
+        artist.textContent = track.artist;
+        texts.append(title, artist);
+
+        const time = document.createElement("span");
+        time.className = "spotifyTrackTime";
+        time.textContent = formatSpotifyTime(track.duration);
+
+        button.append(number, texts, time);
+        button.addEventListener("click", () => sendSpotifyCommand("playTrack", { index }));
+        li.appendChild(button);
+        spotifyUi.list.appendChild(li);
+    });
+
+    spotifyUi.source.textContent = queue.name;
+    const item = parseSpotifyLink(queue.link);
+    spotifyUi.openLink.href = item ? `${SPOTIFY_ORIGIN}/${item.type}/${item.id}` : SPOTIFY_ORIGIN;
+    spotifyRenderedLink = queue.link;
+    spotifyCurrentUri = null;
+}
+
+function renderSpotifyState(state) {
+    const queue = getSpotifyQueue();
+
+    // Music icon shows a dot (and says so to screen readers) while music plays, even with the panel closed
+    const playingTrack = state?.isPlaying && queue?.tracks.find(item => item.uri === state.uri);
+    spotifyCont.classList.toggle("playing", Boolean(state?.isPlaying));
+    spotifyCont.setAttribute("aria-label", playingTrack ? `Spotify: ${playingTrack.title}` : "Spotify");
+
+    // Nothing else is visible: don't build the list or load covers in every new tab
+    if (spotifyContainer.style.display !== "block") return;
+
+    spotifyEmptyText.hidden = Boolean(queue);
+    spotifyUi.player.hidden = !queue;
+    if (!queue) return;
+    if (spotifyRenderedLink !== queue.link) renderSpotifyList(queue);
+
+    const order = state?.order?.length ? state.order : queue.order;
+    const pos = state?.pos ?? queue.pos;
+    const trackIndex = order[pos] ?? 0;
+    const track = queue.tracks[trackIndex];
+    const isPlaying = Boolean(state?.isPlaying);
+    const position = state ? state.position : queue.position || 0;
+    const duration = state?.duration || track.duration;
+
+    // Song details: update only when the song changes, so the live region isn't repeated every second
+    if (spotifyCurrentUri !== track.uri) {
+        spotifyCurrentUri = track.uri;
+        spotifyUi.name.textContent = track.title;
+        spotifyUi.artist.textContent = track.artist;
+        spotifyUi.art.hidden = !queue.cover;
+        if (queue.cover) spotifyUi.art.src = queue.cover;
+        fetchSpotifyCover(track.uri).then((url) => {
+            if (url && spotifyCurrentUri === track.uri) {
+                spotifyUi.art.src = url;
+                spotifyUi.art.hidden = false;
+            }
+        });
+        spotifyUi.list.querySelectorAll(".spotifyTrack").forEach((button) => {
+            const isCurrent = Number(button.dataset.index) === trackIndex;
+            button.classList.toggle("active", isCurrent);
+            if (isCurrent) {
+                button.setAttribute("aria-current", "true");
+                button.scrollIntoView({ block: "nearest" });
+            } else {
+                button.removeAttribute("aria-current");
+            }
+        });
+    }
+
+    spotifyUi.seek.max = duration;
+    if (!spotifyIsSeeking) {
+        spotifyUi.seek.value = Math.min(position, duration);
+        spotifyUi.elapsed.textContent = formatSpotifyTime(position);
+    }
+    spotifyUi.duration.textContent = formatSpotifyTime(duration);
+
+    // SVG elements have no "hidden" property, so toggle the attribute
+    spotifyUi.playIcon.toggleAttribute("hidden", isPlaying);
+    spotifyUi.pauseIcon.toggleAttribute("hidden", !isPlaying);
+    spotifyUi.playPause.classList.toggle("loading", Boolean(state?.isLoading));
+    spotifyUi.playPause.setAttribute("aria-label", getTranslation(isPlaying ? "spotifyPause" : "spotifyPlay"));
+
+    const shuffle = state ? state.shuffle : queue.shuffle;
+    spotifyUi.shuffle.setAttribute("aria-pressed", String(Boolean(shuffle)));
+    spotifyUi.shuffle.classList.toggle("active", Boolean(shuffle));
+
+    if (state?.error) showSpotifyMessage("spotifyPlaybackError");
+    else if (state) showSpotifyMessage(null);
+}
+
+async function refreshSpotifyPanel() {
+    let state = await getSpotifyPlayerState();
+    // The saved queue was replaced (e.g. a backup was restored) while another song was playing
+    const queue = getSpotifyQueue();
+    if (state?.uri && state.uri !== queue?.tracks[queue.order[queue.pos]].uri) {
+        await stopSpotifyPlayer();
+        state = null;
+    }
+    renderSpotifyState(state);
+}
+
+// ---------- Panel ----------
+function toggleSpotifyPanel(forceOpen) {
+    const isOpen = spotifyContainer.style.display === "block";
+    const shouldOpen = forceOpen ?? !isOpen;
+    spotifyContainer.style.display = shouldOpen ? "block" : "none";
+    spotifyCont.setAttribute("aria-expanded", String(shouldOpen));
+    spotifyCont.classList.toggle("menu-open", shouldOpen); // Hide tooltip
+
+    if (shouldOpen) {
+        spotifyContainer.style.animation = "panelScaleIn 200ms cubic-bezier(0.4, 0, 0.2, 1) forwards";
+        spotifyCurrentUri = null; // Re-scroll the list to the current song
+        refreshSpotifyPanel();
+        spotifyCloseBtn.focus({ preventScroll: true }); // Move keyboard focus into the dialog
+    }
+}
+
+// Close and return focus to the button that opened the panel
+function closeSpotifyPanelAndRefocus() {
+    toggleSpotifyPanel(false);
+    spotifyCont.focus();
+}
+
+spotifyCont.addEventListener("click", () => toggleSpotifyPanel());
+spotifyCloseBtn.addEventListener("click", closeSpotifyPanelAndRefocus);
+spotifyUi.playPause.addEventListener("click", () => sendSpotifyCommand("toggle"));
+spotifyUi.next.addEventListener("click", () => sendSpotifyCommand("next"));
+spotifyUi.prev.addEventListener("click", () => sendSpotifyCommand("previous"));
+spotifyUi.shuffle.addEventListener("click", () => {
+    sendSpotifyCommand("shuffle", { on: spotifyUi.shuffle.getAttribute("aria-pressed") !== "true" });
+});
+
+spotifyUi.seek.addEventListener("input", () => {
+    spotifyIsSeeking = true;
+    spotifyUi.elapsed.textContent = formatSpotifyTime(Number(spotifyUi.seek.value));
+});
+spotifyUi.seek.addEventListener("change", () => {
+    spotifyIsSeeking = false;
+    sendSpotifyCommand("seek", { ms: Number(spotifyUi.seek.value) });
+});
+
+// Close when keyboard focus moves outside the panel (e.g. tabbing past the song list)
+document.addEventListener("focusin", (event) => {
+    if (spotifyContainer.style.display !== "block") return;
+    if (spotifyContainer.contains(event.target) || spotifyCont.contains(event.target)) return;
+    if (event.target.closest?.("#prompt-modal-container")) return; // Alert dialogs
+    toggleSpotifyPanel(false);
+});
+
+// Close when clicking outside or pressing Escape
+document.addEventListener("click", (event) => {
+    if (spotifyContainer.style.display !== "block") return;
+    if (spotifyContainer.contains(event.target) || spotifyCont.contains(event.target)) return;
+    if (event.target.closest?.("#prompt-modal-blur, #prompt-modal-container")) return; // Alert dialogs
+    toggleSpotifyPanel(false);
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && spotifyContainer.style.display === "block") {
+        closeSpotifyPanelAndRefocus();
+    }
+});
+
+// ---------- Settings ----------
+document.addEventListener("DOMContentLoaded", function () {
+    const spotifyCheckbox = document.getElementById("spotifyCheckbox");
+    const linkField = document.getElementById("spotifyLinkField");
+    const linkInput = document.getElementById("spotifyLinkInput");
+    const saveLinkBtn = document.getElementById("saveSpotifyLink");
+
+    linkInput.value = localStorage.getItem(SPOTIFY_LINK_KEY) || "";
+
+    function applySpotifyVisibility() {
+        const display = spotifyCheckbox.checked ? "flex" : "none";
+        spotifyCont.style.display = display;
+        linkField.style.display = spotifyCheckbox.checked ? "block" : "none";
+        saveDisplayStatus("spotifyDisplayStatus", display);
+        if (!spotifyCheckbox.checked) {
+            toggleSpotifyPanel(false);
+            stopSpotifyPlayer(); // Turning the player off stops the music
+        }
+    }
+
+    spotifyCheckbox.addEventListener("change", function () {
+        saveCheckboxState("spotifyCheckboxState", spotifyCheckbox);
+        applySpotifyVisibility();
+    });
+
+    saveLinkBtn.addEventListener("click", async () => {
+        const value = linkInput.value.trim();
+        const item = parseSpotifyLink(value);
+        if (value && !item) {
+            await alertPrompt(getTranslation("spotifyInvalidLink"));
+            return;
+        }
+
+        if (!value) {
+            await stopSpotifyPlayer();
+            localStorage.removeItem(SPOTIFY_LINK_KEY);
+            saveSpotifyQueue(null);
+            renderSpotifyState(null);
+            await alertPrompt(getTranslation("spotifyLinkSaved"));
+            return;
+        }
+
+        // Reading the song list needs access to open.spotify.com; ask from the click (user gesture)
+        if (spotifyIsExtension && !(await requestOptionalPermission(SPOTIFY_HOST_PERMISSION))) {
+            await alertPrompt(getTranslation("spotifyPermissionNeeded"));
+            return;
+        }
+
+        try {
+            saveLinkBtn.disabled = true;
+            const source = await fetchSpotifySource(item);
+            await stopSpotifyPlayer();
+            localStorage.setItem(SPOTIFY_LINK_KEY, value);
+            saveSpotifyQueue(createSpotifyQueue(value, source));
+            spotifyRenderedLink = null; // Rebuild the list, even for the same link (its songs may have changed)
+            renderSpotifyState(null);
+            await alertPrompt(getTranslation("spotifyLinkSaved"));
+        } catch (error) {
+            console.warn("Could not load the Spotify link:", error);
+            await alertPrompt(getTranslation("spotifyLoadFailed"));
+        } finally {
+            saveLinkBtn.disabled = false;
+        }
+    });
+
+    linkInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") saveLinkBtn.click();
+    });
+
+    loadCheckboxState("spotifyCheckboxState", spotifyCheckbox);
+    applySpotifyVisibility();
+    if (spotifyCheckbox.checked) refreshSpotifyPanel(); // Show if music is already playing in the background
+});

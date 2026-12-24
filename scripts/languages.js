@@ -162,6 +162,11 @@ function applyLanguage(lang) {
         "googleAppsMenuInfo",
         "todoListText",
         "todoListInfo",
+        "spotifyText",
+        "spotifyInfo",
+        "spotifyLinkText",
+        "spotifyLinkInfo",
+        "spotifyEmptyText",
         "fahrenheitCelsiusCheckbox",
         "fahrenheitCelsiusText",
         "minMaxTempText",
@@ -229,6 +234,7 @@ function applyLanguage(lang) {
         "github",
         "googleAppsHover",
         "todoListHover",
+        "spotifyHover",
         "uploadWallpaperText",
         "backupText",
         "restoreText",
@@ -302,6 +308,7 @@ function applyLanguage(lang) {
         { id: "userAPI", key: "userAPI" },
         { id: "searchQ", key: "searchPlaceholder" },
         { id: "todoInput", key: "todoPlaceholder" },
+        { id: "spotifyLinkInput", key: "spotifyLinkPlaceholder" },
         { id: "bookmarkSearch", key: "bookmarkSearch" },
         { id: "editBookmarkName", key: "editBookmarkName" },
         { id: "editBookmarkURL", key: "editBookmarkURL" }
@@ -310,6 +317,8 @@ function applyLanguage(lang) {
     // Mapping of elements and their different translation keys
     const elementsMap = [
         { id: "todoListHeading", key: "todoListText" },
+        { id: "saveSpotifyLink", key: "saveAPI" },
+        { id: "spotifyLearnMore", key: "LearnMoreButton" },
         { id: "defaultEngineDD", key: "defaultEngine" },
         { id: "googleEngineDD", key: "googleEngine" },
         { id: "duckEngineDD", key: "duckEngine" },
@@ -350,7 +359,13 @@ function applyLanguage(lang) {
     // Accessible names (aria-label)
     const ariaLabelMap = [
         { id: "mostVisitedMinus", key: "decrease" },
-        { id: "mostVisitedPlus", key: "increase" }
+        { id: "mostVisitedPlus", key: "increase" },
+        { id: "spotifyClose", key: "menuCloseText" },
+        { id: "spotifyShuffle", key: "spotifyShuffle" },
+        { id: "spotifyPrev", key: "spotifyPrevious" },
+        { id: "spotifyNext", key: "spotifyNextTrack" },
+        { id: "spotifySeek", key: "spotifySeek" },
+        { id: "spotifyOpenLink", key: "spotifyOpenInSpotify" }
     ];
 
     // Function to apply translations
