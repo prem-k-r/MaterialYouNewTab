@@ -14,6 +14,7 @@
 
 const SPOTIFY_LINK_KEY = "spotifyLink";
 const SPOTIFY_QUEUE_KEY = "spotifyQueue";
+const SPOTIFY_ENABLED_KEY = "spotifyCheckboxState";
 const SPOTIFY_ORIGIN = "https://open.spotify.com";
 const SPOTIFY_TYPES = "track|album|playlist|artist|show|episode";
 // Give up on a song whose player never becomes ready (generous, for slow devices)
@@ -35,6 +36,20 @@ function parseSpotifyLink(text) {
         }
     }
     return match ? { type: match[1].toLowerCase(), id: match[2] } : null;
+}
+
+function isSpotifyEnabled() {
+    return localStorage.getItem(SPOTIFY_ENABLED_KEY) === "checked";
+}
+
+// Only load artwork from Spotify's image servers: a saved queue can come from a backup file
+function getSpotifyImageUrl(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:" && /\.(scdn\.co|spotifycdn\.com)$/.test(url.hostname) ? url.href : "";
+    } catch {
+        return "";
+    }
 }
 
 // Reads the song list from Spotify's embed page (needs the open.spotify.com host permission)
@@ -71,7 +86,7 @@ async function fetchSpotifyCover(uri) {
     const [, type, id] = uri.split(":");
     const request = fetch(`${SPOTIFY_ORIGIN}/oembed?url=${encodeURIComponent(`${SPOTIFY_ORIGIN}/${type}/${id}`)}`, { credentials: "omit" })
         .then(response => (response.ok ? response.json() : null))
-        .then(data => (typeof data?.thumbnail_url === "string" && data.thumbnail_url.startsWith("https://") ? data.thumbnail_url : ""))
+        .then(data => getSpotifyImageUrl(data?.thumbnail_url))
         .catch(() => "");
     spotifyCoverCache.set(uri, request);
     return request;
@@ -82,9 +97,11 @@ function getSpotifyQueue() {
     try {
         const queue = JSON.parse(localStorage.getItem(SPOTIFY_QUEUE_KEY));
         // Ignore incomplete data, e.g. from an edited backup file
-        const isValid = queue?.tracks?.length && queue.order?.length === queue.tracks.length
-            && queue.tracks.every(track => /^spotify:(track|episode):[A-Za-z0-9]+$/.test(track?.uri))
-            && queue.tracks[queue.order[queue.pos]];
+        const { tracks, order, pos } = queue;
+        const isIndex = value => Number.isInteger(value) && value >= 0 && value < tracks.length;
+        const isValid = typeof queue.id === "string" && Array.isArray(tracks) && Array.isArray(order) && isIndex(pos)
+            && tracks.every(track => /^spotify:(track|episode):[A-Za-z0-9]+$/.test(track?.uri))
+            && order.length === tracks.length && order.every(isIndex) && new Set(order).size === order.length;
         return isValid ? queue : null;
     } catch {
         return null;
@@ -98,6 +115,7 @@ function saveSpotifyQueue(queue) {
 
 function createSpotifyQueue(link, source) {
     return {
+        id: crypto.randomUUID(), // Tells saved lists apart, even for the same link
         link,
         name: source.name,
         cover: source.cover,
@@ -126,6 +144,7 @@ class SpotifyPlayer {
     constructor(container, onState) {
         this.container = container;
         this.onState = onState;
+        this.queue = null; // The playing queue. Its order and position belong to this player
         this.frame = null;
         this.frameUri = null;
         this.resumeAt = 0;
@@ -135,13 +154,29 @@ class SpotifyPlayer {
         this.failures = 0;
         this.state = { isPlaying: false, isLoading: false, position: 0, duration: 0, error: null };
         window.addEventListener("message", (event) => this.handleMessage(event));
+        // Another page turned the player off, or replaced, cleared or restored the saved queue
+        window.addEventListener("storage", (event) => {
+            const isRelevant = [null, SPOTIFY_QUEUE_KEY, SPOTIFY_ENABLED_KEY].includes(event.key);
+            if (isRelevant && this.frame && (event.key === null || !this.isCurrent())) this.stop();
+        });
+    }
+
+    // False once the player is turned off or its queue is no longer the saved one
+    isCurrent() {
+        return isSpotifyEnabled() && Boolean(this.queue) && getSpotifyQueue()?.id === this.queue.id;
+    }
+
+    // This player's own queue while it is current, otherwise the saved one
+    getQueue() {
+        return this.isCurrent() ? this.queue : getSpotifyQueue();
     }
 
     getState() {
-        const queue = getSpotifyQueue();
+        const queue = this.getQueue();
         return {
             ...this.state,
             uri: this.frameUri,
+            queueId: queue?.id,
             pos: queue?.pos ?? 0,
             order: queue?.order || [],
             shuffle: Boolean(queue?.shuffle),
@@ -159,8 +194,9 @@ class SpotifyPlayer {
 
     // Load and start the song at a position in the play order
     play(pos, resumeAt = 0) {
-        const queue = getSpotifyQueue();
-        if (!queue?.tracks?.length) return;
+        const queue = this.getQueue();
+        if (!queue) return;
+        this.queue = queue;
         queue.pos = ((pos % queue.order.length) + queue.order.length) % queue.order.length;
         queue.position = resumeAt;
         saveSpotifyQueue(queue);
@@ -187,7 +223,7 @@ class SpotifyPlayer {
     fail(canSkip) {
         clearTimeout(this.loadTimer);
         this.failures++;
-        if (canSkip && this.failures < SPOTIFY_MAX_FAILURES && getSpotifyQueue()?.tracks.length > 1) {
+        if (canSkip && this.failures < SPOTIFY_MAX_FAILURES && this.getQueue()?.tracks.length > 1) {
             this.next();
             return;
         }
@@ -195,13 +231,14 @@ class SpotifyPlayer {
         this.frame?.remove();
         this.frame = null; // The play button starts over from here
         this.frameUri = null;
+        this.queue = null;
         this.state = { ...this.state, isPlaying: false, isLoading: false, error: "playback" };
         this.emit();
     }
 
     toggle() {
         if (!this.frame) {
-            const queue = getSpotifyQueue();
+            const queue = this.getQueue();
             this.play(queue?.pos ?? 0, queue?.position || 0);
         } else {
             this.send({ command: this.state.isPlaying ? "pause" : "resume" });
@@ -209,13 +246,13 @@ class SpotifyPlayer {
     }
 
     next() {
-        this.play((getSpotifyQueue()?.pos ?? 0) + 1);
+        this.play((this.getQueue()?.pos ?? 0) + 1);
     }
 
     previous() {
         // Like most players: restart the song unless it has only just begun
         if (this.frame && this.state.position > 3000) this.seek(0);
-        else this.play((getSpotifyQueue()?.pos ?? 0) - 1);
+        else this.play((this.getQueue()?.pos ?? 0) - 1);
     }
 
     seek(ms) {
@@ -228,7 +265,7 @@ class SpotifyPlayer {
     }
 
     setShuffle(shuffle) {
-        const queue = getSpotifyQueue();
+        const queue = this.getQueue();
         if (!queue) return;
         const current = queue.order[queue.pos] ?? 0;
         queue.shuffle = shuffle;
@@ -238,10 +275,11 @@ class SpotifyPlayer {
         this.emit();
     }
 
-    // Play a specific song from the list (index in the track list)
-    playTrack(trackIndex) {
-        const queue = getSpotifyQueue();
-        if (!queue) return;
+    // Play a specific song from the list (index in the track list).
+    // Ignored if the page that sent it was still showing a list that has been replaced.
+    playTrack(trackIndex, queueId, uri) {
+        const queue = this.getQueue();
+        if (!queue || queue.id !== queueId || queue.tracks[trackIndex]?.uri !== uri) return;
         if (queue.shuffle) {
             queue.order = buildSpotifyOrder(queue.tracks.length, true, trackIndex);
             saveSpotifyQueue(queue);
@@ -255,6 +293,7 @@ class SpotifyPlayer {
         this.frame?.remove();
         this.frame = null;
         this.frameUri = null;
+        this.queue = null;
         this.state = { ...this.state, isPlaying: false, isLoading: false };
         this.emit();
     }
@@ -262,22 +301,22 @@ class SpotifyPlayer {
     savePosition(force = false) {
         const now = Date.now();
         if (!force && now - this.lastSaved < 5000) return;
-        const queue = getSpotifyQueue();
-        // Skip if nothing is loaded or the queue was replaced meanwhile
-        if (!this.frameUri || queue?.tracks[queue.order[queue.pos]].uri !== this.frameUri) return;
-        queue.position = this.state.position;
-        saveSpotifyQueue(queue);
+        if (!this.frame || !this.isCurrent()) return;
+        this.queue.position = this.state.position;
+        saveSpotifyQueue(this.queue);
         this.lastSaved = now;
     }
 
     command(name, args = {}) {
+        if (this.frame && !this.isCurrent()) this.stop();
+        if (!isSpotifyEnabled()) return this.getState();
         switch (name) {
             case "toggle": this.toggle(); break;
             case "next": this.next(); break;
             case "previous": this.previous(); break;
             case "seek": this.seek(args.ms); break;
             case "shuffle": this.setShuffle(Boolean(args.on)); break;
-            case "playTrack": this.playTrack(args.index); break;
+            case "playTrack": this.playTrack(args.index, args.queueId, args.uri); break;
             case "stop": this.stop(); break;
         }
         return this.getState();
@@ -285,6 +324,10 @@ class SpotifyPlayer {
 
     handleMessage(event) {
         if (!this.frame || event.source !== this.frame.contentWindow || event.origin !== SPOTIFY_ORIGIN) return;
+        if (!this.isCurrent()) {
+            this.stop();
+            return;
+        }
         const { type, payload } = event.data || {};
 
         if (type === "ready") {
