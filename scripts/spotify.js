@@ -16,6 +16,17 @@ const SPOTIFY_HOST_PERMISSION = { origins: ["https://open.spotify.com/*"] };
 const spotifyUsesOffscreen = Boolean(globalThis.chrome?.offscreen?.createDocument && globalThis.chrome?.runtime?.id);
 const spotifyIsExtension = Boolean(globalThis.chrome?.runtime?.id || globalThis.browser?.runtime?.id);
 
+// Must be called directly from a click, so the browser can show its permission prompt
+async function ensureSpotifyPermission() {
+    if (!spotifyIsExtension) {
+        await alertPrompt(getTranslation("spotifyExtensionOnly")); // Live website or deploy preview
+        return false;
+    }
+    const granted = await requestOptionalPermission(SPOTIFY_HOST_PERMISSION);
+    if (!granted) await alertPrompt(getTranslation("spotifyPermissionNeeded"));
+    return granted;
+}
+
 const spotifyCont = document.getElementById("spotifyCont");
 const spotifyContainer = document.getElementById("spotifyContainer");
 const spotifyEmptyText = document.getElementById("spotifyEmptyText");
@@ -96,6 +107,11 @@ async function sendSpotifyCommand(cmd, args = {}) {
     try {
         if (spotifyUsesOffscreen) {
             await ensureSpotifyOffscreen();
+            // Another tab may have turned the player off while the page was being created
+            if (!isSpotifyEnabled()) {
+                await stopSpotifyPlayer(false);
+                return null;
+            }
             const state = await chrome.runtime.sendMessage({ target: "spotify-player", cmd, args });
             renderSpotifyState(state);
             return state;
@@ -121,14 +137,15 @@ async function getSpotifyPlayerState() {
     }
 }
 
-async function stopSpotifyPlayer() {
+// Pass false when the saved queue was or will be replaced, so this player doesn't write its position to it
+async function stopSpotifyPlayer(savePosition = true) {
     if (spotifyUsesOffscreen) {
         if (await spotifyOffscreenExists().catch(() => false)) {
-            await chrome.runtime.sendMessage({ target: "spotify-player", cmd: "stop" }).catch(() => { });
+            await chrome.runtime.sendMessage({ target: "spotify-player", cmd: "stop", args: { savePosition } }).catch(() => { });
             await chrome.offscreen.closeDocument().catch(() => { });
         }
     } else {
-        spotifyLocalPlayer?.stop();
+        spotifyLocalPlayer?.stop(savePosition);
     }
 }
 
@@ -256,7 +273,7 @@ async function refreshSpotifyPanel() {
     // The saved queue was replaced (e.g. a backup was restored) while another song was playing
     const queue = getSpotifyQueue();
     if (state?.uri && state.queueId !== queue?.id) {
-        await stopSpotifyPlayer();
+        await stopSpotifyPlayer(false);
         state = null;
     }
     renderSpotifyState(state);
@@ -343,7 +360,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    spotifyCheckbox.addEventListener("change", function () {
+    spotifyCheckbox.addEventListener("change", async function () {
+        if (spotifyCheckbox.checked) spotifyCheckbox.checked = await ensureSpotifyPermission();
         saveCheckboxState(SPOTIFY_ENABLED_KEY, spotifyCheckbox);
         applySpotifyVisibility();
     });
@@ -365,11 +383,8 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Reading the song list needs access to open.spotify.com; ask from the click (user gesture)
-        if (spotifyIsExtension && !(await requestOptionalPermission(SPOTIFY_HOST_PERMISSION))) {
-            await alertPrompt(getTranslation("spotifyPermissionNeeded"));
-            return;
-        }
+        // Usually granted already, but it can be missing, e.g. after restoring a backup
+        if (!(await ensureSpotifyPermission())) return;
 
         try {
             saveLinkBtn.disabled = true;

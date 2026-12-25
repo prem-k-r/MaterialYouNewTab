@@ -162,7 +162,7 @@ async function restoreIndexedDB(data) {
 // Restore data for both localStorage and IndexedDB
 async function restoreData(backup) {
     // Stop music first, so the running player can't overwrite the restored song list
-    await stopSpotifyPlayer();
+    await stopSpotifyPlayer(false);
 
     // Clear localStorage before restoring
     localStorage.clear();

@@ -157,7 +157,7 @@ class SpotifyPlayer {
         // Another page turned the player off, or replaced, cleared or restored the saved queue
         window.addEventListener("storage", (event) => {
             const isRelevant = [null, SPOTIFY_QUEUE_KEY, SPOTIFY_ENABLED_KEY].includes(event.key);
-            if (isRelevant && this.frame && (event.key === null || !this.isCurrent())) this.stop();
+            if (isRelevant && this.frame && (event.key === null || !this.isCurrent())) this.stop(false);
         });
     }
 
@@ -175,6 +175,8 @@ class SpotifyPlayer {
         const queue = this.getQueue();
         return {
             ...this.state,
+            // Nothing loaded: show where the saved song will resume
+            ...(this.frame ? {} : { position: queue?.position || 0, duration: 0 }),
             uri: this.frameUri,
             queueId: queue?.id,
             pos: queue?.pos ?? 0,
@@ -256,9 +258,18 @@ class SpotifyPlayer {
     }
 
     seek(ms) {
-        if (!this.frame) return;
+        const queue = this.getQueue();
+        if (!queue) return;
+        const duration = this.frame ? this.state.duration : queue.tracks[queue.order[queue.pos]].duration;
         // Stay just before the end, so dragging a paused song to the end doesn't start the next one
-        ms = Math.max(0, Math.min(ms, this.state.duration - 1000));
+        ms = Math.max(0, Math.min(ms, duration - 1000));
+        if (!this.frame) {
+            // Closed after being idle: keep the position for the next time play is pressed
+            queue.position = ms;
+            saveSpotifyQueue(queue);
+            this.emit();
+            return;
+        }
         this.send({ command: "seek", timestamp: ms / 1000 });
         this.state.position = ms;
         this.emit();
@@ -287,8 +298,8 @@ class SpotifyPlayer {
         this.play(queue.order.indexOf(trackIndex));
     }
 
-    stop() {
-        this.savePosition(true);
+    stop(savePosition = true) {
+        if (savePosition) this.savePosition(true);
         clearTimeout(this.loadTimer);
         this.frame?.remove();
         this.frame = null;
@@ -303,12 +314,16 @@ class SpotifyPlayer {
         if (!force && now - this.lastSaved < 5000) return;
         if (!this.frame || !this.isCurrent()) return;
         this.queue.position = this.state.position;
-        saveSpotifyQueue(this.queue);
         this.lastSaved = now;
+        try {
+            saveSpotifyQueue(this.queue);
+        } catch (error) {
+            console.warn("Could not save the Spotify position:", error); // e.g. storage is full; keep playing
+        }
     }
 
     command(name, args = {}) {
-        if (this.frame && !this.isCurrent()) this.stop();
+        if (this.frame && !this.isCurrent()) this.stop(false);
         if (!isSpotifyEnabled()) return this.getState();
         switch (name) {
             case "toggle": this.toggle(); break;
@@ -317,7 +332,7 @@ class SpotifyPlayer {
             case "seek": this.seek(args.ms); break;
             case "shuffle": this.setShuffle(Boolean(args.on)); break;
             case "playTrack": this.playTrack(args.index, args.queueId, args.uri); break;
-            case "stop": this.stop(); break;
+            case "stop": this.stop(args.savePosition); break;
         }
         return this.getState();
     }
@@ -325,7 +340,7 @@ class SpotifyPlayer {
     handleMessage(event) {
         if (!this.frame || event.source !== this.frame.contentWindow || event.origin !== SPOTIFY_ORIGIN) return;
         if (!this.isCurrent()) {
-            this.stop();
+            this.stop(false);
             return;
         }
         const { type, payload } = event.data || {};
