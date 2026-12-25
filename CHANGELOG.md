@@ -29,6 +29,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Added customizable keyboard shortcuts for AI Tools (`Alt + A`), To-Do list (`Alt + T`), Settings (`Alt + O`), Google Apps, and Voice Search, with `Alt`-hold badges and `Alt + 1`–`9` support for expanded AI Tools ([@prem-k-r](https://github.com/prem-k-r)) ([#287](https://github.com/prem-k-r/MaterialYouNewTab/pull/287))
 - Added a **Reading List** section to the bookmarks sidebar (with Unread/Read folders) ([@prem-k-r](https://github.com/prem-k-r)) ([#291](https://github.com/prem-k-r/MaterialYouNewTab/pull/291))
 - Added an option to show **Most Visited** sites in the shortcuts dock ([@prem-k-r](https://github.com/prem-k-r)) ([#292](https://github.com/prem-k-r/MaterialYouNewTab/pull/292))
+- Added a **Spotify Player** to play playlists, albums, and songs from a pasted link, with shuffle, skip, a song list, and background playback in Chromium-based browsers ([@Aniketkole27](https://github.com/Aniketkole27)) ([#305](https://github.com/prem-k-r/MaterialYouNewTab/pull/305))
 
 ### Improved
 
