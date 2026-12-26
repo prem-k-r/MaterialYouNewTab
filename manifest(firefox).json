@@ -1,7 +1,7 @@
 {
 	"manifest_version": 2,
 	"name": "MYNT: Material You New Tab",
-	"version": "3.3.1123",
+	"version": "3.3.1209",
 	"description": "A Simple New Tab (browser's home page) inspired by Google's 'Material You' design.",
 	"permissions": [
 		"search",
@@ -12,6 +12,7 @@
 		"https://*.wikipedia.org/w/api.php?action=opensearch&search=*",
 		"https://www.bing.com/*"
 	],
+	"optional_permissions": ["topSites"],
 	"background": {
 		"scripts": ["scripts/background.js"]
 	},
@@ -21,6 +22,30 @@
 				"default": "Alt+B"
 			},
 			"description": "Open bookmarks"
+		},
+		"toggle-ai-tools": {
+			"suggested_key": {
+				"default": "Alt+A"
+			},
+			"description": "Toggle AI tools"
+		},
+		"toggle-todo": {
+			"suggested_key": {
+				"default": "Alt+T"
+			},
+			"description": "Toggle to-do list"
+		},
+		"toggle-settings": {
+			"suggested_key": {
+				"default": "Alt+O"
+			},
+			"description": "Open settings"
+		},
+		"toggle-google-apps": {
+			"description": "Toggle Google apps"
+		},
+		"voice-search": {
+			"description": "Start voice search"
 		}
 	},
 	"icons": {

@@ -36,3 +36,25 @@ const isMac = /Macintosh|MacIntel|MacPPC|Mac68K/.test(navigator.platform);
 
 // Check if the device is a desktop (not mobile)
 const isDesktop = !/Android|iPhone|iPad|iPod/.test(navigator.userAgent);
+
+/**
+ * Requests an optional extension permission or host origin.
+ * Calls permissions.request() directly without a prior await so Firefox preserves user-gesture status.
+ */
+async function requestOptionalPermission(permissionRequest, unsupportedKey = null) {
+    const permApi = isFirefox ? browser?.permissions : (isChromiumBased ? chrome?.permissions : null);
+    if (!permApi?.request) {
+        if (unsupportedKey) await alertPrompt(getTranslation(unsupportedKey));
+        return false;
+    }
+    try {
+        return isFirefox
+            ? Boolean(await permApi.request(permissionRequest))
+            : await new Promise(resolve => permApi.request(permissionRequest, granted => {
+                resolve(chrome.runtime.lastError ? false : Boolean(granted));
+            }));
+    } catch {
+        if (unsupportedKey) await alertPrompt(getTranslation(unsupportedKey));
+        return false;
+    }
+}

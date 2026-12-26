@@ -10,19 +10,17 @@
 const aiToolsRaw = [
     { id: "chatGPT", visible: true, order: 0 },
     { id: "gemini", visible: true, order: 1 },
-    { id: "copilot", visible: true, order: 2 },
-    { id: "claude", visible: true, order: 3 },
-    { id: "deepseek", visible: true, order: 4 },
+    { id: "claude", visible: true, order: 2 },
+    { id: "deepseek", visible: true, order: 3 },
+    { id: "copilot", visible: true, order: 4 },
     { id: "perplexity", visible: false, order: 5 },
     { id: "grok", visible: false, order: 6 },
-    { id: "metaAI", visible: false, order: 7 },
-    { id: "qwen", visible: false, order: 8 },
-    { id: "firefly", visible: false, order: 9 }
+    { id: "metaAI", visible: false, order: 7 }
 ];
 // Translations for AI tools
 const aiTools = aiToolsRaw.map(tool => ({
     ...tool,
-    label: translations[currentLanguage]?.[tool.id] || translations["en"][tool.id]
+    label: getTranslation(tool.id, tool.id)
 }));
 
 // DOM Elements
@@ -245,6 +243,20 @@ function applyAIToolsSettings() {
         if (toolElement) {
             toolElement.style.display = isVisible ? "flex" : "none";
             aiToolName.appendChild(toolElement);
+        }
+    });
+
+    updateAIToolShortcutBadges();
+}
+
+// Assigns 1-9 shortcut badge indices to visible AI tool links in rendered order
+function updateAIToolShortcutBadges() {
+    let visibleIndex = 0;
+    aiToolName.querySelectorAll("a").forEach(link => {
+        if (link.style.display !== "none" && visibleIndex < 9) {
+            link.dataset.shortcut = String(++visibleIndex);
+        } else {
+            delete link.dataset.shortcut;
         }
     });
 }
@@ -532,6 +544,7 @@ function toggleAITools(event) {
         }
 
         delete aiToolsCont.dataset.open;
+        aiToolName.classList.remove("show-shortcut-numbers");
         aiToolName.style.opacity = "0";
         aiToolName.style.gap = "0";
         aiToolName.style.transform = "translateX(-100%)";
