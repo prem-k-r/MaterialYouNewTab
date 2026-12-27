@@ -563,9 +563,17 @@ async function getWeatherData() {
                 // Initialize content on load
                 updateLocationText();
 
-                // Return the toggle icon based on the state
-                function getToggleIcon() {
-                    return isLocationHidden ? "./svgs/location-show.svg" : "./svgs/location-hide.svg";
+                // Return the toggle icon symbol based on the state
+                const locationIconUse = locationIcon.querySelector("use");
+                function setLocationIcon(symbolId, viewBox) {
+                    locationIcon.setAttribute("viewBox", viewBox);
+                    if (locationIconUse) {
+                        locationIconUse.setAttribute("href", `#${symbolId}`);
+                    }
+                }
+
+                function setToggleIcon() {
+                    setLocationIcon(isLocationHidden ? "mynt-location-show" : "mynt-location-hide", "0 0 20 20");
                 }
 
                 // Switch icon on hover
@@ -573,13 +581,13 @@ async function getWeatherData() {
 
                 locationTile.addEventListener("mouseenter", () => {
                     hoverTimeout = setTimeout(() => {
-                        locationIcon.src = getToggleIcon();
+                        setToggleIcon();
                     }, 120);
                 });
 
                 locationTile.addEventListener("mouseleave", () => {
                     clearTimeout(hoverTimeout);
-                    locationIcon.src = "./svgs/location.svg";
+                    setLocationIcon("mynt-location", "0 0 29 29");
                 });
 
                 // Toggle on click
@@ -591,7 +599,7 @@ async function getWeatherData() {
 
                     // Update icon immediately
                     if (locationTile.matches(":hover")) {
-                        locationIcon.src = getToggleIcon();
+                        setToggleIcon();
                     }
                 });
             }
