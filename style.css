@@ -286,7 +286,7 @@ html:has(
 body[data-bg="wallpaper"]:has(.menuBar .themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	)
-	> *:not(.menuBar, #bookmarksContainer),
+	> *:not(.menuBar, #bookmarksContainer, #bg-img),
 body[data-bg="wallpaper"]:has(.menuBar .themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	)
@@ -294,7 +294,7 @@ body[data-bg="wallpaper"]:has(.menuBar .themeSegment[data-active="dark"]):not(
 body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.menuBar .themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked))
-	> *:not(.menuBar, #bookmarksContainer),
+	> *:not(.menuBar, #bookmarksContainer, #bg-img),
 body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.menuBar .themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked))

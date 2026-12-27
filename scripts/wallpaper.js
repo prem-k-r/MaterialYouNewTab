@@ -14,6 +14,8 @@ const timestampKey = "lastUpdateTime"; // Key to store last update time
 const imageTypeKey = "imageType"; // Key to store the type of image ("random" or "upload")
 
 let currentBgUrl = null;
+let pendingBgUrl = null;
+let bgLoadToken = 0;
 let pendingSavePromise = null;
 let bgOpId = 0;
 let activeAutoRefreshOpId = null;
@@ -40,7 +42,13 @@ function setBackground(blob, bgType) {
     const img = document.getElementById("bg-img");
     const previousUrl = currentBgUrl;
     const newUrl = URL.createObjectURL(blob);
+    const loadToken = ++bgLoadToken;
     const fadeEnabled = isWallpaperFadeEnabled();
+
+    if (pendingBgUrl) {
+        URL.revokeObjectURL(pendingBgUrl);
+        pendingBgUrl = null;
+    }
 
     if (bgType) {
         updateBackgroundType(bgType);
@@ -53,28 +61,40 @@ function setBackground(blob, bgType) {
     }
 
     img.onload = () => {
-        if (img.src !== newUrl) {
+        if (loadToken !== bgLoadToken) {
             URL.revokeObjectURL(newUrl);
             return;
         }
         if (!fadeEnabled) {
             currentBgUrl = newUrl;
+            pendingBgUrl = null;
             img.classList.add("bg-visible");
             if (previousUrl) URL.revokeObjectURL(previousUrl);
             return;
         }
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
-                if (img.src !== newUrl) {
+                if (loadToken !== bgLoadToken) {
                     URL.revokeObjectURL(newUrl);
                     return;
                 }
                 currentBgUrl = newUrl;
+                pendingBgUrl = null;
                 img.classList.add("bg-visible"); // fade in only the image
                 if (previousUrl) URL.revokeObjectURL(previousUrl);
             });
         });
     };
+
+    img.onerror = () => {
+        if (loadToken !== bgLoadToken) return;
+        URL.revokeObjectURL(newUrl);
+        pendingBgUrl = null;
+        localStorage.removeItem("hasWallpaper");
+        updateBackgroundType("color");
+    };
+
+    pendingBgUrl = newUrl;
     img.src = newUrl;
 }
 
@@ -578,8 +598,16 @@ document.getElementById("clearImage").addEventListener("click", async function (
                 displayedRandomInfo = null;
 
                 const img = document.getElementById("bg-img");
+                bgLoadToken++;
+                img.onload = null;
+                img.onerror = null;
+                img.removeAttribute("src");
                 img.classList.remove("bg-visible");
 
+                if (pendingBgUrl) {
+                    URL.revokeObjectURL(pendingBgUrl);
+                    pendingBgUrl = null;
+                }
                 if (currentBgUrl) {
                     URL.revokeObjectURL(currentBgUrl);
                     currentBgUrl = null;
