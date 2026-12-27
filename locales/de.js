@@ -200,6 +200,8 @@ const de = {
     "clearbackgroundimage": "Möchten Sie das Hintergrundbild wirklich entfernen?",
 
     // Settings
+    "whatsNewText": "Neuigkeiten",
+    "whatsNewInfo": "Nach einem Update die Änderungen anzeigen",
     "backupText": "Sicherung",
     "restoreText": "Wiederherstellen",
     "resetsettings": "Einstellungen zurücksetzen",
