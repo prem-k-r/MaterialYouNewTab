@@ -625,7 +625,8 @@ loadCheckboxState("hideWeatherCardState", hideWeatherCard);
 loadCheckboxState("fahrenheitCheckboxState", fahrenheitCheckbox);
 
 // Handle min-max temp checkbox state change
-minMaxTempCheckbox.addEventListener("change", () => {
+const minMaxTempCheckbox = document.getElementById("minMaxTempCheckbox");
+minMaxTempCheckbox?.addEventListener("change", () => {
     const isChecked = minMaxTempCheckbox.checked;
     localStorage.setItem("minMaxTempEnabled", isChecked);
     location.reload();

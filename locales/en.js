@@ -335,13 +335,14 @@ const en = {
     "clearSearch": "Clear search",
     "noMatchingSettings": "No matching settings",
     "languageTitle": "Language",
+    "updatesTitle": "Updates",
+    "whatsNewText": "What's New",
+    "whatsNewInfo": "Open the changelog after an update",
     "backupResetTitle": "Backup & Reset",
     "backupText": "Backup",
     "restoreText": "Restore",
     "resetsettings": "Reset Settings",
     "menuCloseText": "Close",
-    "whatsNewText": "What's New",
-    "whatsNewInfo": "Open the changelog after an update",
 
     // Backup and Restore Alerts
     "failedbackup": "Backup failed: ",

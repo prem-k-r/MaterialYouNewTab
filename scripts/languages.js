@@ -363,6 +363,7 @@ function applyLanguage(lang) {
         { id: "randomWallpaperTitle", key: "dailyRefreshTitle" },
         { id: "randomWallpaperDesc", key: "dailyRefreshDesc" },
         { id: "languageSubGroupLabel", key: "languageTitle" },
+        { id: "updatesSubGroupLabel", key: "updatesTitle" },
         { id: "backupResetSubGroupLabel", key: "backupResetTitle" }
     ];
 

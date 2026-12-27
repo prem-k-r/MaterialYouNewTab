@@ -5676,6 +5676,10 @@ html[dir="rtl"] .subPageBackBtn svg {
 	padding: 18px 14px;
 }
 
+#generalSettingsPage .sectionInner:has(.ttcont) {
+	padding: 2px 14px;
+}
+
 #generalSettingsPage .languageSection {
 	margin: 0;
 	height: auto;

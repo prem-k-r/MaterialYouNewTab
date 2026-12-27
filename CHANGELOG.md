@@ -31,6 +31,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Added an option to show **Most Visited** sites in the shortcuts dock ([@prem-k-r](https://github.com/prem-k-r)) ([#292](https://github.com/prem-k-r/MaterialYouNewTab/pull/292))
 - Added a **Download Wallpaper** button and optional **Photographer Attribution** pill for random wallpapers ([@mian196](https://github.com/mian196)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
 - Added **Bing Wallpaper** as a random wallpaper source and quality options (`720p`, `1080p`, `Original`) ([@mian196](https://github.com/mian196)), ([@prem-k-r](https://github.com/prem-k-r)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
+- Added a **What's New** toggle in Settings to control whether the changelog opens after updates ([@CuteNikki](https://github.com/CuteNikki)) ([#286](https://github.com/prem-k-r/MaterialYouNewTab/pull/286))
 
 ### Improved
 

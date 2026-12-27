@@ -619,5 +619,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     loadCheckboxState("whatsNewCheckboxState", whatsNewCheckbox, true);
-    syncWhatsNewSetting(); // Also picks up reset and restored settings
+    if (typeof chrome !== "undefined" && !chrome.extension?.inIncognitoContext) {
+        syncWhatsNewSetting(); // Also picks up reset and restored settings
+    }
 });
