@@ -133,6 +133,8 @@
 	--max-shortcut-bar-width: 60vw;
 	--shortcut-bar-gap-and-padding: 10px;
 	--shortcut-size: 50px;
+	--shortcut-rows: 1;
+	--shortcut-row-gap: 1.875rem;
 	--always-show-dock-background: 0;
 
 	/* standard: Smooth start and end */
@@ -141,6 +143,7 @@
 	--md-motion-decelerate: cubic-bezier(0, 0, 0.2, 1);
 	/* exiting: Slow start, fast end (Pushes out quickly at the end) */
 	--md-motion-accelerate: cubic-bezier(0.4, 0, 1, 1);
+	--md-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* Theme */
@@ -153,6 +156,10 @@
 .bgLightTint {
 	fill: var(--accentLightTint-blue);
 	background-color: var(--accentLightTint-blue);
+}
+
+svg.bgLightTint {
+	background-color: transparent;
 }
 
 .lessDark {
@@ -180,14 +187,6 @@ body[data-bg="wallpaper"] .bgLightTint:not(.notTargeted) {
 
 .shortcutLogoContainer .bgLightTint {
 	fill: var(--accentLightTint-blue) !important;
-}
-
-body[data-bg="wallpaper"] .lessDark.targeted {
-	fill: color-mix(
-		in srgb,
-		var(--bg-color-blue) calc(var(--transparency) * 1.5),
-		transparent
-	);
 }
 
 /* ⚫🟣🟡🔵🔴🟠⚪🟢 */
@@ -233,6 +232,18 @@ body {
 	opacity: 1;
 }
 
+/* Early-paint dark mode: applied by preload.js before deferred scripts run.
+   Uses data attributes on <html> set synchronously in <head>. */
+html[data-preferred-theme="dark"]:not(:has(#darkTheme:checked)),
+html[data-preferred-theme="system"][data-system-dark="true"]:not(
+		:has(#darkTheme:checked)
+	) {
+	filter: invert(1) hue-rotate(180deg);
+	-webkit-filter: invert(1) hue-rotate(180deg);
+
+	--whitishColor-blue: #f2f2f2;
+}
+
 /* Apply dark mode when: Dark Mode is selected manually, OR System Theme is selected */
 html:has(body[data-bg="color"] .menuBar .themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
@@ -249,7 +260,7 @@ html:has(
 	& .favicon,
 	& #wIcon,
 	&:not(:has(#adaptiveIconToggle:checked))
-		.shortcutLogoContainer
+		:is(.shortcutLogoContainer, .customToolIcon)
 		img[data-icon-type="default"] {
 		filter: invert(1) hue-rotate(180deg);
 		-webkit-filter: invert(1) hue-rotate(180deg);
@@ -291,7 +302,7 @@ body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 	& .favicon,
 	& #wIcon,
 	&:not(:has(#adaptiveIconToggle:checked))
-		.shortcutLogoContainer
+		:is(.shortcutLogoContainer, .customToolIcon)
 		img[data-icon-type="default"] {
 		filter: invert(1) hue-rotate(180deg);
 		-webkit-filter: invert(1) hue-rotate(180deg);
@@ -590,7 +601,7 @@ body[data-bg="wallpaper"] .tooltip-text {
 /* Customize scrollbar to appear on the border */
 /* For Chrome, Edge, Safari */
 .icon-container::-webkit-scrollbar {
-	width: 5px;
+	width: 6px;
 }
 
 .icon-container::-webkit-scrollbar-track {
@@ -600,12 +611,15 @@ body[data-bg="wallpaper"] .tooltip-text {
 
 .icon-container::-webkit-scrollbar-thumb {
 	background-color: var(--darkColor-blue);
-	border-radius: 3px;
+	border-radius: 10px;
+	border: 0 solid transparent;
+	border-left-width: 1px;
+	background-clip: content-box;
 }
 
 .icon-container::-webkit-scrollbar-thumb:hover {
 	background-color: var(--darkerColor-blue);
-	border-radius: 3px;
+	border-left-width: 0;
 }
 
 /* For Firefox */
@@ -617,7 +631,7 @@ body[data-bg="wallpaper"] .tooltip-text {
 }
 /* ----------------- End of Google App Menu ----------------- */
 
-/* ----------------- Start of Bookmark System ----------------- */
+/* ----------------- Start of Bookmarks ----------------- */
 #bookmarksContainer {
 	background-color: #0000004f;
 	backdrop-filter: blur(15px) saturate(160%);
@@ -665,7 +679,6 @@ body[data-bg="wallpaper"] .bookmark-button {
 	inset-inline-end: calc(2 * var(--gap) + 36px);
 }
 
-/* Show tooltip on hover */
 .bookmark-button:hover .tooltip-text {
 	visibility: visible;
 	opacity: 1;
@@ -675,29 +688,52 @@ body[data-bg="wallpaper"] .bookmark-button {
 	fill: var(--darkColor-blue);
 }
 
+/* SIDEBAR WIDTH 450px is repeated in 3 places: width here, the hidden offset (inset-inline-end: -450px)
+      below, and `#bookmarkButton.bookmark-button.rotate` (450px + 30px corner = 480px). Change all three. */
 .bookmark-sidebar {
-	width: min(420px, 100vw);
+	width: min(450px, 100vw);
 	position: fixed;
-	inset-inline-end: max(-420px, -100vw);
+	/* must equal the width above */
+	inset-inline-end: max(-450px, -100vw);
 	top: 0;
 	height: 100%;
 	background-color: var(--accentLightTint-blue);
 	color: white;
 	transition: inset-inline-end 0.3s var(--md-motion-ease);
 	z-index: 5;
-	display: block;
+	display: flex;
+	flex-direction: column;
 	border-end-start-radius: var(--round);
 	box-sizing: border-box;
 }
 
-.bookmark-sidebar .topOutRoundCorner {
+/* Inverted round corner above the sidebar's top edge (30px = --round). The SVG is a mask so the colour can stay
+   a CSS variable. It is drawn 1px wider (viewBox 31 x 30): the last column overlaps the sidebar (the header there
+   has the same colour), so no hairline gap can open at any zoom level / sub-pixel position. */
+.bookmark-sidebar::before,
+.menuBar .menuCont::before {
+	content: "";
 	position: absolute;
-	width: 30px;
-	height: 30px;
+	top: 0;
 	inset-inline-start: -30px;
+	width: 31px;
+	height: 30px;
+	pointer-events: none;
+	z-index: 1;
+	background-color: var(--bg-color-blue);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2031%2030'%3E%3Cpath%20d='M31%200H0C16.5685%200%2030%2013.4315%2030%2030H31Z'/%3E%3C/svg%3E")
+		0 0 / 100% 100% no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2031%2030'%3E%3Cpath%20d='M31%200H0C16.5685%200%2030%2013.4315%2030%2030H31Z'/%3E%3C/svg%3E")
+		0 0 / 100% 100% no-repeat;
+}
+
+[dir="rtl"] .bookmark-sidebar::before,
+[dir="rtl"] .menuBar .menuCont::before {
+	transform: scaleX(-1);
 }
 
 .bookmark-sidebar-header {
+	flex: none;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -711,7 +747,8 @@ body[data-bg="wallpaper"] .bookmark-button {
 
 body #bookmarkButton.bookmark-button.rotate {
 	color: var(--accentLightTint-blue);
-	inset-inline-end: 450px;
+	/* 480px = sidebar width (450px) + 30px (corner, .bookmark-sidebar::before); update with .bookmark-sidebar */
+	inset-inline-end: 480px;
 	z-index: 5;
 }
 
@@ -724,37 +761,49 @@ body #bookmarkButton.bookmark-button.rotate {
 
 .bookmark-search-container {
 	position: relative;
+	flex: none;
 	width: 100%;
-	padding: 10px;
+	box-sizing: border-box;
+	padding: 10px 16px;
 	padding-top: 25px;
 	border-radius: var(--round);
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	gap: 8px;
 	background-color: var(--accentLightTint-blue);
 	margin-top: -30px;
 }
 
-.bookmark-search-container::after {
-	content: "";
-	background: url("./svgs/bookmarksSearch.svg") no-repeat center / contain;
-	width: 18px;
-	filter: invert(1);
-	height: 18px;
-	opacity: 0.5;
-	inset-inline-start: 9%;
-	top: calc(50% + 8px);
-	transform: translateY(-50%);
+.bookmark-search-field {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+}
+
+.bm-search-icon {
 	position: absolute;
+	inset-inline-start: 14px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 16px;
+	height: 16px;
+	fill: currentColor;
+	color: var(--textColorDark-blue);
+	opacity: 0.7;
+	pointer-events: none;
 }
 
 #bookmarkSearch {
-	width: 95%;
-	padding-block: 10px;
-	padding-inline-start: 43px;
-	padding-inline-end: 36px;
+	width: 100%;
+	box-sizing: border-box;
+	padding-block: 8px;
+	padding-inline-start: 40px;
+	padding-inline-end: 34px;
 	border-radius: var(--round);
-	font-size: 16px;
+	font-size: 14px;
 	background-color: var(--whitishColor-blue);
 	color: var(--textColorDark-blue);
 	outline: none !important;
@@ -772,14 +821,62 @@ body #bookmarkButton.bookmark-button.rotate {
 
 #clearSearchButton {
 	position: absolute;
-	inset-inline-end: 9%;
-	top: calc(50% + 7px);
+	inset-inline-end: 10px;
+	top: 50%;
 	transform: translateY(-50%);
 	background: none;
 	border: none;
 	color: var(--textColorDark-blue);
 	cursor: pointer;
-	display: none; /* Hidden by default */
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	padding: 0;
+}
+
+#clearSearchButton .bm-icon {
+	width: 18px;
+	height: 18px;
+	fill: currentColor;
+	pointer-events: none;
+}
+
+/* Three-dots button next to the search bar */
+.bookmark-icon-button {
+	flex: none;
+	align-self: stretch;
+	aspect-ratio: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background-color: var(--whitishColor-blue);
+	color: var(--darkColor-blue);
+	cursor: pointer;
+	/* A scale other than exactly 1 makes the browser paint the button (circle + dots) as one layer at its sub-pixel
+	   position, like while pressed. Otherwise they snap to whole device pixels separately (worst at 125% / 150%
+	   zoom) and the dots sit ~1px up / left. */
+	scale: 1.0001;
+	transition:
+		background-color 0.2s,
+		color 0.2s,
+		scale 0.2s var(--md-motion-ease);
+}
+
+.bookmark-icon-button svg {
+	width: 20px;
+	height: 20px;
+	fill: currentColor;
+}
+
+.bookmark-icon-button:hover,
+.bookmark-icon-button[aria-expanded="true"] {
+	background-color: var(--darkColor-blue);
+	color: white;
 }
 
 #bookmarkList {
@@ -787,14 +884,16 @@ body #bookmarkButton.bookmark-button.rotate {
 	padding: 0;
 	margin: 0;
 	text-align: start;
-	height: calc(100% - 242px);
-	overflow-y: auto; /* Add vertical scrollbar */
+	flex: 1 1 0;
+	min-height: 0;
+	overflow-y: auto;
 	scroll-behavior: smooth;
 	overflow-x: hidden;
+	border-end-start-radius: var(--round);
 }
 
 #bookmarkList::-webkit-scrollbar {
-	width: 6px;
+	width: 8px;
 }
 
 #bookmarkList::-webkit-scrollbar-track {
@@ -803,27 +902,21 @@ body #bookmarkButton.bookmark-button.rotate {
 
 #bookmarkList::-webkit-scrollbar-thumb {
 	background-color: var(--darkColor-blue);
-	border-radius: 3px;
+	border-radius: 10px;
+	border: 1px solid transparent;
+	background-clip: content-box;
 }
 
 #bookmarkList::-webkit-scrollbar-thumb:hover {
 	background-color: var(--darkerColor-blue);
-	border-radius: 3px;
+	border-width: 0;
 }
 
-/* For Firefox */
 @-moz-document url-prefix() {
 	#bookmarkList {
 		scrollbar-width: thin;
 		scrollbar-color: var(--darkColor-blue) transparent;
 	}
-}
-
-.bookmark-controls-container {
-	display: flex;
-	justify-content: space-between;
-	gap: 40px; /* Space between Sort by and View as sections */
-	padding: 6px 32px;
 }
 
 .bookmark-control-group {
@@ -840,141 +933,406 @@ body #bookmarkButton.bookmark-button.rotate {
 	text-align: center;
 }
 
+/* Segmented control (Sort by / View as): the pill slides to the active option */
 .button-group {
-	display: inline-flex;
+	--count: 2;
+	--i: 0;
+	position: relative;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+	isolation: isolate;
+	width: 100%;
+	box-sizing: border-box;
 	border: 2px solid var(--bg-color-blue);
 	border-radius: 100px;
 	background-color: rgba(255, 255, 255, 0.8);
 	padding: 2px;
 }
 
+.button-group::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	top: 2px;
+	bottom: 2px;
+	inset-inline-start: 2px;
+	width: calc((100% - 4px) / var(--count));
+	border-radius: 100px;
+	background-color: var(--darkColor-blue);
+	transform: translateX(calc(var(--i) * 100%));
+	transition: transform 0.35s var(--md-motion-ease);
+}
+
+[dir="rtl"] .button-group::before {
+	transform: translateX(calc(var(--i) * -100%));
+}
+
+/* --count = number of buttons in the group in index.html (5 sort, 2 view). The sliding pill is
+   (100% - 4px) / --count wide and moved by --i, which bookmarks.js sets (updateSortButtons / updateViewButtons). */
+#bookmarkSortGroup {
+	--count: 5;
+}
+
+#bookmarkViewGroup {
+	--count: 2;
+}
+
 .bookmark-sort-button,
 .bookmark-view-as-button {
-	background: transparent;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	padding: 6px 0;
 	border: none;
 	border-radius: 100px;
-	font-size: 0.75rem;
-	cursor: pointer;
-	width: 64px;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	padding: 4px 8px;
+	background: transparent;
 	color: var(--darkColor-blue);
+	font-size: 0;
+	line-height: 0;
+	cursor: pointer;
+	transition: color 0.3s var(--md-motion-ease);
+}
+
+.bm-icon-btn::before {
+	content: "";
+	width: 18px;
+	height: 18px;
+	background-color: currentColor;
+	-webkit-mask: var(--bm-ico) center / contain no-repeat;
+	mask: var(--bm-ico) center / contain no-repeat;
+}
+
+.bm-icon-btn[data-icon="default"] {
+	--bm-ico: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M9.5%206h11.5M9.5%2012h11.5M9.5%2018h7'/%3E%3Ccircle%20cx='4'%20cy='6'%20r='1.3'%20fill='black'/%3E%3Ccircle%20cx='4'%20cy='12'%20r='1.3'%20fill='black'/%3E%3Ccircle%20cx='4'%20cy='18'%20r='1.3'%20fill='black'/%3E%3C/svg%3E");
+}
+
+.bm-icon-btn[data-icon="az"] {
+	--bm-ico: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M2.5%2010L5.8%203l3.3%207M3.8%207.6h4'/%3E%3Cpath%20d='M2.8%2014.5h6L2.8%2021h6'/%3E%3Cpath%20d='M17.5%204v16M14%2016.5l3.5%203.5%203.5-3.5'/%3E%3C/svg%3E");
+}
+
+.bm-icon-btn[data-icon="za"] {
+	--bm-ico: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M2.8%203.5h6L2.8%2010h6'/%3E%3Cpath%20d='M2.5%2021l3.3-7%203.3%207M3.8%2018.6h4'/%3E%3Cpath%20d='M17.5%204v16M14%2016.5l3.5%203.5%203.5-3.5'/%3E%3C/svg%3E");
+}
+
+.bm-icon-btn[data-icon="old-new"] {
+	--bm-ico: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='6'%20cy='6.5'%20r='3.2'/%3E%3Ccircle%20cx='6'%20cy='17.5'%20r='3.2'%20fill='black'/%3E%3Cpath%20d='M17.5%204v16M14%2016.5l3.5%203.5%203.5-3.5'/%3E%3C/svg%3E");
+}
+
+.bm-icon-btn[data-icon="new-old"] {
+	--bm-ico: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='6'%20cy='6.5'%20r='3.2'%20fill='black'/%3E%3Ccircle%20cx='6'%20cy='17.5'%20r='3.2'/%3E%3Cpath%20d='M17.5%204v16M14%2016.5l3.5%203.5%203.5-3.5'/%3E%3C/svg%3E");
+}
+
+.bm-icon-btn[data-icon="grid"] {
+	--bm-ico: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='3'%20y='3'%20width='7'%20height='7'%20rx='2'/%3E%3Crect%20x='14'%20y='3'%20width='7'%20height='7'%20rx='2'/%3E%3Crect%20x='3'%20y='14'%20width='7'%20height='7'%20rx='2'/%3E%3Crect%20x='14'%20y='14'%20width='7'%20height='7'%20rx='2'/%3E%3C/svg%3E");
+}
+
+.bm-icon-btn[data-icon="list"] {
+	--bm-ico: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M9.5%206h11.5M9.5%2012h11.5M9.5%2018h11.5'/%3E%3Ccircle%20cx='4'%20cy='6'%20r='1.3'%20fill='black'/%3E%3Ccircle%20cx='4'%20cy='12'%20r='1.3'%20fill='black'/%3E%3Ccircle%20cx='4'%20cy='18'%20r='1.3'%20fill='black'/%3E%3C/svg%3E");
+}
+
+/* Tooltip (text is filled from the button label by JS) */
+.has-tooltip {
+	position: relative;
+}
+
+.bm-icon-btn::after,
+.bm-folder-action::after,
+.has-tooltip::after {
+	content: attr(data-tooltip);
+	position: absolute;
+	bottom: calc(100% + 10px);
+	inset-inline-start: 50%;
+	z-index: 5;
+	padding: 5px 9px;
+	border-radius: 8px;
+	background: var(--darkerColor-blue);
+	color: #fff;
+	font-size: 0.72rem;
+	line-height: 1.2;
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+	transform: translate(var(--bm-tip-x, -50%), 4px);
 	transition:
-		background-color 0.2s,
-		color 0.2s;
+		opacity 0.15s,
+		transform 0.15s;
 }
 
-#sortAlphabetical {
-	width: 45px;
+/* In RTL the tooltip shifts the other way to stay centred; hover / focus use the same variable
+   (a plain transform there would override the RTL offset) */
+[dir="rtl"] .bm-icon-btn,
+[dir="rtl"] .bm-folder-action,
+[dir="rtl"] .has-tooltip {
+	--bm-tip-x: 50%;
 }
 
-#sortTimeAdded {
-	width: 90px;
+.black-theme :is(.bm-icon-btn, .bm-folder-action, .has-tooltip)::after {
+	background: rgba(25, 25, 25, 0.92);
 }
 
-.bookmark-sort-button:hover,
-.bookmark-view-as-button:hover {
-	white-space: normal;
+.bm-icon-btn:hover::after,
+.bm-icon-btn:focus-visible::after,
+.bm-folder-action:hover::after,
+.bm-folder-action:focus-visible::after,
+.has-tooltip:hover::after,
+.has-tooltip:focus-visible::after {
+	opacity: 1;
+	transform: translate(var(--bm-tip-x, -50%), 0);
+	transition-delay: 0.35s;
 }
 
-/* Active states */
+/* Top bar buttons: the menu clips above them, so the tooltip opens below, aligned to the button's end edge (the menu clips the sides too) */
+.topBar .has-tooltip::after {
+	bottom: auto;
+	top: calc(100% + 10px);
+	inset-inline-start: auto;
+	inset-inline-end: 0;
+	transform: translateY(-4px);
+}
+
+.topBar .has-tooltip:hover::after,
+.topBar .has-tooltip:focus-visible::after {
+	transform: translateY(0);
+}
+
+/* Delete button sits at the end of the row, so its tooltip is aligned to its end edge as well */
+.shortcutDelete .has-tooltip::after {
+	inset-inline-start: auto;
+	inset-inline-end: 0;
+	transform: translateY(4px);
+}
+
+.shortcutDelete .has-tooltip:hover::after,
+.shortcutDelete .has-tooltip:focus-visible::after {
+	transform: translateY(0);
+}
+
+.bm-icon-btn[data-tooltip=""]::after,
+.bm-folder-action[data-tooltip=""]::after {
+	display: none;
+}
+
 .bookmark-sort-button.active,
-#bookmarkGridCheckbox:checked ~ #bookmarkViewGrid,
-#bookmarkGridCheckbox:not(:checked) ~ #bookmarkViewList {
-	background-color: var(--darkColor-blue);
+.bookmark-view-as-button.active {
 	color: white;
 }
 
+@media (prefers-reduced-motion: reduce) {
+	.button-group::before {
+		transition: none;
+	}
+}
+
+/* ----- Bookmark list: sections, rows, folders ----- */
+#bookmarkList {
+	--bm-tile-bg: var(--whitishColor-blue);
+	--bm-hover-bg: color-mix(in srgb, var(--bg-color-blue) 55%, transparent);
+	padding-bottom: 10px;
+}
+
 #bookmarkList ul {
-	padding: 7px 0;
-	padding-inline-start: 10px;
+	margin: 0;
+	padding: 0 10px;
 	list-style-type: none;
 	font-weight: normal;
 }
 
 #bookmarkList li {
-	padding: 2px;
-	border: none;
 	position: relative;
+	margin: 0;
+	padding: 0;
+	border: none;
 }
 
-#bookmarkList li:not(.folder) {
+#bookmarkList li[data-url] {
 	display: flex;
-	width: calc(100% - 10px);
+	/* Rows far from the viewport skip style/layout/paint; the size below stands in for them
+	   ("auto" remembers the real height once a row has been rendered) */
+	content-visibility: auto;
+	/* 56px = list row height = 40px tile (#bookmarkList .favicon) + 2 x 8px padding-block (#bookmarkList li a).
+	   If any of those change, update this number too, or the scrollbar will jump. */
+	contain-intrinsic-size: auto 56px;
 }
 
-#bookmarkList:is(.grid-view) ul:not(.hidden),
-#bookmarkList:is(.grid-view) .folder.open > ul {
-	display: grid;
-	grid-template-columns: 25% 25% 25% 25%;
-
-	.folder {
-		grid-column: span 4;
-	}
+.bm-section + .bm-section {
+	margin-top: 8px;
 }
 
-#bookmarkList:is(.grid-view) li:not(.folder) {
-	width: 100%;
-	padding-bottom: 6px;
-}
-
-#bookmarkList:is(.grid-view) li a {
-	padding: 2px;
-	flex-direction: column;
-}
-
-#bookmarkList:is(.grid-view) li a .favicon {
-	margin: 20px auto 24px auto;
-}
-
-#bookmarkList:is(.grid-view) li a:has(.favicon)::after,
-#bookmarkList:is(.grid-view) li a:has(.favicon)::before {
-	content: "";
-	background: var(--bg-color-blue);
-	position: absolute;
-	width: 48px;
-	height: 48px;
-	z-index: -1;
-	left: 50%;
-	transform: translateX(-50%);
-	opacity: 0.35;
-	top: 12px;
+/* Section header: [title + count (grows)] [dots, Recent only] [chevron]. The 32px chevron button ends 18px from the
+   sidebar edge (10px list padding + 8px), the same column as folder chevrons and bookmark dots; the dots button
+   sits one 32px button further left. */
+.bm-section-header {
+	display: flex;
+	align-items: center;
 	box-sizing: border-box;
-	border-radius: 32px;
+	padding: 6px 18px 2px 10px;
+	color: var(--darkerColor-blue);
+	font-size: 0.85rem;
+	font-weight: 500;
 }
 
-#bookmarkList:is(.grid-view) li a:has(.favicon)::before {
+.bm-section-toggle {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 0 8px 10px;
+	border: none;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.bm-section-toggle:focus-visible,
+.bm-chevron-btn:focus-visible {
+	outline: 2px solid var(--darkColor-blue);
+	border-radius: 10px;
+}
+
+.bm-chevron-btn {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background: none;
+	color: var(--darkColor-blue);
+	cursor: pointer;
+	transition: background-color 0.15s;
+}
+
+.bm-chevron-btn:hover {
+	background-color: var(--bg-color-blue);
+}
+
+/* Rows hidden by the search */
+.bm-hidden {
+	display: none !important;
+}
+
+/* .closing keeps the list displayed while its height animates down (animateList in bookmarks.js) */
+#bookmarkList .bm-section.collapsed:not(.closing) > ul,
+#bookmarkList.grid-view .bm-section.collapsed:not(.closing) > ul {
+	display: none;
+}
+
+.bm-section.folded > .bm-section-header .bm-chevron {
+	transform: rotate(-90deg);
+}
+
+[dir="rtl"] .bm-section.folded > .bm-section-header .bm-chevron {
+	transform: rotate(90deg);
+}
+
+.bm-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 22px;
+	height: 22px;
+	box-sizing: border-box;
+	/* Poppins digits sit ~1.25px above the middle of the line box; 2px top padding moves the text down 1px
+	   (text snaps to whole pixels, so it moves in 1px steps). */
+	padding: 2px 7px 0;
+	border-radius: 11px;
 	background: var(--bg-color-blue);
-	width: 36px;
-	height: 36px;
-	opacity: 1;
-	top: 18px;
+	color: var(--textColorDark-blue);
+	font-size: 0.72rem;
+	font-weight: 600;
+}
+
+.bm-section-header .bookmark-more-button {
+	position: static;
+	flex: none;
+	transform: none;
+}
+
+/* Row (bookmark link or folder header) */
+#bookmarkList li a,
+.folder-toggle {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+	box-sizing: border-box;
+	/* Row height (56px) is estimated in `li[data-url] { contain-intrinsic-size }`; padding-block counts there. */
+	padding-block: 8px;
+	color: var(--textColorDark-blue);
+	text-decoration: none;
 }
 
 #bookmarkList li a {
-	color: var(--textColorDark-blue);
-	text-decoration: none;
-	/* word-break: break-word; */
-	padding: 8px;
-	padding-inline-end: 24px;
-	border-radius: 8px;
 	width: 100%;
+	border-radius: 18px;
+	/* 46px = 8px dots inset + 32px dots button + 6px gap (see .bookmark-more-button). The 10px start padding is
+	   also used by the folder guide line (29px, see .folder > ul::before). */
+	padding-inline: 10px 46px;
+	transition: background-color 0.2s;
+}
+
+.folder-toggle {
+	flex: 1;
+	padding-inline: 10px 8px;
+	border: none;
+	background: none;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.folder-toggle .bm-badge {
+	flex: none;
+	margin-inline-start: -6px;
+}
+
+#bookmarkList li a:hover,
+#bookmarkList li:has(> .bookmark-more-button.active) > a,
+.folder-row:hover,
+.folder-row:has(.bookmark-more-button.active) {
+	background: var(--bm-hover-bg);
+}
+
+#bookmarkList li a:focus-visible,
+.folder-toggle:focus-visible {
+	outline: 2px solid var(--darkColor-blue);
+	outline-offset: -2px;
+}
+
+/* Name + URL */
+.bm-text {
 	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	min-width: 0;
+	text-align: start;
+}
+
+.bm-title,
+.bm-url {
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 
-#bookmarkList li a span {
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+.bm-title {
+	font-size: 0.9rem;
+	font-weight: 400;
+	line-height: 1.45;
 }
 
-#bookmarkList:is(.grid-view) li a span {
-	text-align: center;
+.bm-url {
+	font-size: 0.76rem;
+	line-height: 1.25;
+	opacity: 0.65;
 }
 
 .favicon {
@@ -985,16 +1343,211 @@ body #bookmarkButton.bookmark-button.rotate {
 	filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.3));
 }
 
-#bookmarkList:is(.grid-view) .favicon {
-	width: 24px;
-	height: 24px;
+#bookmarkList .favicon {
+	flex: none;
+	width: 40px;
+	height: 40px;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 8px;
+	border-radius: 0;
+	background: none;
+	object-fit: contain;
+	filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.3));
 }
 
-.folder {
-	cursor: pointer;
-	font-weight: bolder;
-	color: var(--textColorDark-blue);
+/* List view: two concentric circles behind the icon, like the grid view but smaller (32px / 40px; grid 36px /
+   48px). The icon centre is 10px row padding + 20px (half of the 40px icon box) = 30px from the row start,
+   so the inset is 30px - radius: 14px (32px circle), 10px (40px circle). Centred vertically with auto margins. */
+#bookmarkList:not(.grid-view) li a {
 	position: relative;
+	isolation: isolate;
+}
+
+#bookmarkList:not(.grid-view) li a::before,
+#bookmarkList:not(.grid-view) li a::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset-block: 0;
+	margin-block: auto;
+	border-radius: 50%;
+	background: var(--bg-color-blue);
+}
+
+#bookmarkList:not(.grid-view) li a::after {
+	inset-inline-start: 10px;
+	width: 40px;
+	height: 40px;
+	opacity: 0.35;
+}
+
+#bookmarkList:not(.grid-view) li a::before {
+	inset-inline-start: 14px;
+	width: 32px;
+	height: 32px;
+}
+
+/* 40px tile: same size as #bookmarkList .favicon; the folder guide line (29px = 10px + 40px / 2 - 1px)
+   depends on it. */
+.bm-folder-tile {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 14px;
+	background: var(--bg-color-blue);
+	color: var(--darkerColor-blue);
+}
+
+.bm-folder-tile svg {
+	width: 22px;
+	height: 22px;
+	fill: var(--darkColor-blue);
+}
+
+/* Folder row: [icon + name (grows)] [dots] [chevron]; padding-inline-end 8px puts the chevron button
+   in the same column as the dots of bookmark rows */
+.folder-row {
+	position: relative;
+	display: flex;
+	align-items: center;
+	padding-inline-end: 8px;
+	border-radius: 18px;
+	transition: background-color 0.2s;
+}
+
+.folder-row > .bookmark-more-button {
+	position: static;
+	flex: none;
+	transform: none;
+}
+
+.bm-chevron {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	fill: currentColor;
+	transform-origin: 50% 46.7%;
+	translate: 0 0.5px;
+	transition: transform 0.25s var(--md-motion-ease);
+}
+
+.folder:not(.open) > .folder-row .bm-chevron {
+	transform: rotate(-90deg);
+}
+
+[dir="rtl"] .folder:not(.open) > .folder-row .bm-chevron {
+	transform: rotate(90deg);
+}
+
+/* Sticky folder names: a folder's row stays pinned at the top of the list while the folder is on screen. A
+   sub-folder pins right under its parent (top = parent row height), up to 3 levels deep; deeper ones scroll normally.
+   --bm-folder-row-h = 40px tile + 2 x 8px padding (.folder-toggle); update it if either changes.
+   --bm-sticky-bg must match the sidebar background (.bookmark-sidebar) so scrolled rows hide behind the pinned one;
+   --bm-sticky-hover-bg is --bm-hover-bg already blended onto it (it has to be opaque). */
+#bookmarkList {
+	--bm-folder-row-h: 56px;
+	--bm-sticky-bg: var(--accentLightTint-blue);
+	--bm-sticky-hover-bg: color-mix(
+		in srgb,
+		var(--bg-color-blue) 55%,
+		var(--accentLightTint-blue)
+	);
+}
+
+.black-theme #bookmarkList {
+	--bm-sticky-hover-bg: color-mix(
+		in srgb,
+		var(--darkerColor-dark) 10%,
+		var(--accentLightTint-dark)
+	);
+}
+
+/* The row is transparent and painted in two layers, so rows scrolling underneath don't show through its rounded
+   corners: ::before is a square opaque backing in the sidebar colour, ::after the rounded fill (hover colour).
+   isolation keeps both layers behind the row's content, also for the non-sticky level. */
+#bookmarkList .folder > .folder-row {
+	position: sticky;
+	top: 0;
+	z-index: 3;
+	isolation: isolate;
+	background-color: transparent;
+}
+
+#bookmarkList .folder > .folder-row::before,
+#bookmarkList .folder > .folder-row::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+#bookmarkList .folder > .folder-row::before {
+	z-index: -2;
+	background-color: var(--bm-sticky-bg);
+}
+
+#bookmarkList .folder > .folder-row::after {
+	z-index: -1;
+	border-radius: inherit;
+	background-color: transparent;
+	transition: background-color 0.2s;
+}
+
+#bookmarkList .folder > .folder-row:hover,
+#bookmarkList .folder > .folder-row:has(.bookmark-more-button.active) {
+	background-color: transparent;
+}
+
+#bookmarkList .folder > .folder-row:hover::after,
+#bookmarkList .folder > .folder-row:has(.bookmark-more-button.active)::after {
+	background-color: var(--bm-sticky-hover-bg);
+}
+
+#bookmarkList .folder .folder > .folder-row {
+	top: var(--bm-folder-row-h);
+	z-index: 2;
+}
+
+#bookmarkList .folder .folder .folder > .folder-row {
+	top: calc(var(--bm-folder-row-h) * 2);
+	z-index: 1;
+}
+
+#bookmarkList .folder .folder .folder .folder > .folder-row {
+	position: relative;
+	top: auto;
+	z-index: auto;
+}
+
+/* The guide line is drawn 29px in = the centre of the 40px folder tile (10px row padding + 20px) */
+#bookmarkList .folder > ul {
+	display: none;
+	position: relative;
+	margin: 0;
+	padding: 2px 0 6px;
+	/* 40px = child indent. The guide line (::before) is placed independently, see below. */
+	padding-inline-start: 40px;
+}
+
+#bookmarkList .folder > ul::before {
+	content: "";
+	position: absolute;
+	inset-block: 0 6px;
+	/* 29px = 10px row padding (.folder-toggle) + 20px (half of the 40px .bm-folder-tile) - 1px (half line width);
+	   change it with the tile size or row padding so the line stays centred under the folder icon. */
+	inset-inline-start: 29px;
+	width: 2px;
+	border-radius: 1px;
+	background: color-mix(in srgb, var(--bg-color-blue) 65%, transparent);
+}
+
+/* .closing keeps the list displayed while its height animates down (animateFolderList in bookmarks.js) */
+#bookmarkList .folder.open > ul,
+#bookmarkList .folder.closing > ul {
+	display: block;
 }
 
 .hidden {
@@ -1003,56 +1556,579 @@ body #bookmarkButton.bookmark-button.rotate {
 
 .ui {
 	display: block;
-	pointer-events: none; /* Make ui class button unclickable */
+	pointer-events: none;
 }
 
-.folder svg {
-	margin-inline-end: 5px; /* Adjust this value for more or less space */
-	vertical-align: middle; /* Aligns the icon with the text */
+/* Grid view */
+#bookmarkList.grid-view .bm-section > ul,
+#bookmarkList.grid-view .folder.open > ul,
+#bookmarkList.grid-view .folder.closing > ul {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.folder.open > ul {
+#bookmarkList.grid-view .folder {
+	grid-column: 1 / -1;
+}
+
+/* Narrower indent than list view (grid cells are small); the guide line still sits at 29px. */
+#bookmarkList.grid-view .folder > ul {
+	padding-inline-start: 36px;
+}
+
+#bookmarkList.grid-view li[data-url] {
 	display: block;
+	/* 92px = measured grid cell: a padding-top 2 + favicon margin-top 18 + 24px icon + margin-bottom 24
+	   + ~16px title line + padding-bottom 8. Update if the grid favicon size/margins, title font-size or
+	   `li a` padding change. */
+	contain-intrinsic-size: auto 92px;
 }
 
-.folder::before {
+#bookmarkList.grid-view li a {
+	position: relative;
+	isolation: isolate;
+	flex-direction: column;
+	justify-content: flex-start;
+	gap: 0;
+	padding: 2px 4px 8px;
+}
+
+/* Two concentric circles behind the icon */
+#bookmarkList.grid-view li a::before,
+#bookmarkList.grid-view li a::after {
 	content: "";
-	display: inline-block;
-	width: 0;
-	height: 0;
-	margin-right: 8px;
-	vertical-align: middle;
-	border-left: 5px solid transparent;
-	border-right: 5px solid transparent;
-	border-top: 5px solid currentColor;
-	transition: transform 0.2s ease;
+	position: absolute;
+	z-index: -1;
+	inset-inline-start: 50%;
+	transform: translateX(-50%);
+	border-radius: 50%;
+	background: var(--bg-color-blue);
 }
 
-.folder:not(.open)::before {
-	transform: rotate(-90deg);
+[dir="rtl"] #bookmarkList.grid-view li a::before,
+[dir="rtl"] #bookmarkList.grid-view li a::after {
+	transform: translateX(50%);
 }
 
-#bookmarkList:is(.grid-view) .bookmark-delete-button {
-	top: 12px;
-	inset-inline-end: 6px;
+/* Circle tops centre them on the 24px icon: icon centre = a padding-top 2 + favicon margin-top 18 + 12
+   = 32px; outer top = 32 - 48/2 = 8px, inner top = 32 - 36/2 = 14px. Change them with the favicon margins. */
+#bookmarkList.grid-view li a::after {
+	top: 8px;
+	width: 48px;
+	height: 48px;
+	opacity: 0.35;
 }
 
-.bookmark-delete-button {
+#bookmarkList.grid-view li a::before {
+	top: 14px;
+	width: 36px;
+	height: 36px;
+}
+
+#bookmarkList.grid-view .favicon {
+	width: 24px;
+	height: 24px;
+	/* 18px / 24px margins and the 24px size feed the circle tops (8px / 14px) and the 92px grid height estimate */
+	margin: 18px auto 24px;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.3));
+}
+
+#bookmarkList.grid-view li[data-url] .bm-text {
+	align-items: center;
+	width: 100%;
+	text-align: center;
+}
+
+#bookmarkList.grid-view li[data-url] .bm-title {
+	max-width: 100%;
+	font-size: 0.74rem;
+	font-weight: 400;
+	padding-inline: 4px;
+}
+
+#bookmarkList.grid-view .bm-url {
+	display: none;
+}
+
+/* Three-dots button (bookmark, folder and "Recent" header) */
+.bookmark-more-button {
+	position: absolute;
+	/* 8px inset + 32px width (+ 6px gap) = the 46px padding-inline-end of bookmark rows (#bookmarkList li a);
+	   .bm-chevron-btn is also 32px. Change them together. */
+	inset-inline-end: 8px;
+	/* Centred with auto margins, not top: 50% + translateY(-50%): on a row with an odd or fractional height
+	   that put the button (and its dots) on a half pixel, which looked off-centre and blurry */
+	inset-block: 0;
+	margin-block: auto;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	background: none;
 	border: none;
+	border-radius: 50%;
 	color: var(--darkColor-blue);
 	cursor: pointer;
-	position: absolute;
-	inset-inline-end: 10px; /* Position it to the right */
-	top: 50%;
-	transform: translateY(-50%);
+	scale: 1.0001; /* see .bookmark-icon-button: paints the dots at their exact centre */
+	transition:
+		opacity 0.15s,
+		background-color 0.15s,
+		scale 0.2s var(--md-motion-ease);
+}
+
+.bookmark-icon-button:active,
+.bookmark-more-button:active {
+	scale: 0.85;
+	transition-duration: 0.1s;
+}
+
+.bookmark-more-button svg {
+	width: 20px;
+	height: 20px;
+	fill: currentColor;
+	pointer-events: none;
+}
+
+.bookmark-more-button:hover,
+.bookmark-more-button.active {
+	background-color: var(--bg-color-blue);
+}
+
+/* Grid view: the button sits on the tile's corner and shows on hover */
+#bookmarkList.grid-view li[data-url] > .bookmark-more-button {
+	top: 2px;
+	bottom: auto;
+	margin-block: 0;
+	inset-inline-end: 2px;
 	opacity: 0;
 	pointer-events: none;
 }
 
-:hover > .bookmark-delete-button {
+#bookmarkList.grid-view li[data-url]:hover > .bookmark-more-button,
+#bookmarkList.grid-view li[data-url]:focus-within > .bookmark-more-button,
+#bookmarkList.grid-view li[data-url] > .bookmark-more-button.active {
 	opacity: 1;
 	pointer-events: auto;
+}
+
+/* Touch screens have no hover, so keep the button visible there */
+@media (hover: none) {
+	#bookmarkList.grid-view li[data-url] > .bookmark-more-button {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+/* Set by updateViewButtons() while list <-> grid switches, so nothing animates (e.g. the dots button fading) */
+#bookmarkList.view-switching,
+#bookmarkList.view-switching * {
+	transition: none !important;
+}
+
+/* Dropdown menus (options menu + per-bookmark menu) */
+.bookmark-menu {
+	display: flex;
+	position: absolute;
+	z-index: 10;
+	flex-direction: column;
+	gap: 2px;
+	box-sizing: border-box;
+	padding: 8px;
+	text-align: start;
+	background: var(--whitishColor-blue);
+	color: var(--textColorDark-blue);
+	border-radius: 18px;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+
+	/* Width follows the labels (they differ per language) between a minimum and a maximum; beyond the
+	   maximum a label wraps to a second line. 100% is the sidebar, so a menu never gets wider than it. */
+	width: max-content;
+	min-width: min(200px, calc(100% - 16px));
+	max-width: min(320px, calc(100% - 16px));
+
+	/* On a short window the menu scrolls instead of running off the screen (100% = the sidebar) */
+	max-height: calc(100% - 16px);
+	overflow-x: hidden;
+	overflow-y: auto;
+
+	/* Closed: invisible and not clickable, but still laid out (display: none cannot animate). visibility flips
+	   after the fade-out, so a closed menu cannot be focused. It grows out of the corner of its button. */
+	visibility: hidden;
+	opacity: 0;
+	transform: scale(0.92) translateY(-6px);
+	transform-origin: top right;
+	pointer-events: none;
+	transition:
+		opacity 0.15s ease,
+		transform 0.2s var(--md-motion-ease),
+		visibility 0s linear 0.2s;
+}
+
+[dir="rtl"] .bookmark-menu {
+	transform-origin: top left;
+}
+
+/* Flipped above its button (see positionBookmarkMenu): grow upwards instead */
+.bookmark-menu.above {
+	transform: scale(0.92) translateY(6px);
+	transform-origin: bottom right;
+}
+
+[dir="rtl"] .bookmark-menu.above {
+	transform-origin: bottom left;
+}
+
+.bookmark-menu > * {
+	flex-shrink: 0;
+}
+
+.bookmark-menu.open,
+.bookmark-menu.above.open {
+	visibility: visible;
+	opacity: 1;
+	transform: none;
+	pointer-events: auto;
+	transition:
+		opacity 0.15s ease,
+		transform 0.2s var(--md-motion-ease),
+		visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bookmark-menu,
+	.bookmark-menu.open {
+		transition: none;
+	}
+}
+
+/* Options menu: its minimum is the Display panel: 2 x 8px menu padding + 2 x 14px panel padding + 208px button
+   group + label (~62px) + 8px gap = about 320px. If a translated label is longer, it wraps above its
+   button group (see .bookmark-control-group) instead of widening the menu when Display is opened. */
+#bookmarkMenu {
+	inset-inline-end: 16px;
+	top: calc(100% - 4px);
+	min-width: min(320px, calc(100% - 16px));
+	max-width: min(400px, calc(100% - 16px));
+
+	/* Hangs from the search bar (position: relative), so 100% would be the bar: use the viewport.
+	   180px = header + search bar above the menu, plus a margin. */
+	max-height: calc(100vh - 180px);
+	max-height: calc(100dvh - 180px);
+}
+
+.bookmark-item-menu {
+	top: 0;
+	left: 0;
+}
+
+/* The Recent menu has a stepper row (label + 84px stepper), which needs a wider minimum */
+#bookmarkRecentMenu {
+	min-width: min(236px, calc(100% - 16px));
+}
+
+/* Recent menu only: at least 16px between the "Recent count" text and the minus button (10px row gap + 6px).
+   A margin on the label keeps this in any language: a long label wraps instead of widening the menu. */
+#bookmarkRecentMenu .bookmark-menu-row > span:not(.bm-icon-spacer) {
+	margin-inline-end: 6px;
+}
+
+/* Move up / Move down only show for items inside Favorites; folders get favorite, Add bookmark and Delete folder;
+   reading list items get shortcut, Mark as read/unread and Remove from reading list */
+.bookmark-item-menu:not(.in-favorites) .bm-action-move,
+.bookmark-item-menu.is-folder .bm-action-bookmark,
+.bookmark-item-menu:not(.is-folder) .bm-action-folder,
+.bookmark-item-menu:not(.is-reading-list) .bm-action-reading,
+.bookmark-item-menu.is-reading-list
+	.bm-action-bookmark:not(.bm-action-reading-shortcut),
+.bookmark-item-menu.is-reading-list [data-action="favorite"],
+.bookmark-item-menu.is-reading-list .bm-action-move,
+.bookmark-item-menu.is-reading-list .bm-action-folder,
+.bookmark-item-menu:not(.can-add-reading) [data-action="addReading"],
+.bookmark-item-menu:not(.is-rl-unread) .bm-action-rl-unread,
+.bookmark-item-menu:not(.is-rl-read) .bm-action-rl-read,
+.bookmark-item-menu.is-virtual-folder [data-action="favorite"],
+.bookmark-item-menu.is-virtual-folder .bm-action-bookmark,
+.bookmark-item-menu.is-virtual-folder .bm-action-folder {
+	display: none;
+}
+
+/* Reading list read / unread indicator */
+#bookmarkList li.bm-reading-item:not(.bm-reading-read) .bm-title {
+	font-weight: 500;
+}
+
+#bookmarkList li.bm-reading-item:not(.bm-reading-read) .bm-title::before {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background-color: var(--darkColor-blue);
+	vertical-align: middle;
+	transform: translateY(-0.06em);
+	margin-inline-end: 6px;
+}
+
+#bookmarkList.grid-view
+	li.bm-reading-item:not(.bm-reading-read)
+	.bm-title::before {
+	width: 6px;
+	height: 6px;
+	transform: none;
+	margin-inline-end: 4px;
+}
+
+.black-theme
+	#bookmarkList
+	li.bm-reading-item:not(.bm-reading-read)
+	.bm-title::before {
+	background-color: var(--textColorDark-blue, #ffffff);
+}
+
+#bookmarkList li.bm-reading-item.bm-reading-read > a {
+	opacity: 0.65;
+}
+
+.bookmark-menu-item:disabled {
+	opacity: 0.4;
+	cursor: default;
+	pointer-events: none;
+}
+
+.bookmark-menu-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 9px 10px;
+	border: none;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-size: 0.9rem;
+	text-align: start;
+	border-radius: 12px;
+	cursor: pointer;
+}
+
+.bookmark-menu-item:hover {
+	background: var(--accentLightTint-blue);
+}
+
+.bookmark-menu-item
+	> span:not(.bookmark-menu-chevron):not(.bm-icon-spacer):not(.switch) {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-menu-item svg.bm-icon {
+	width: 18px;
+	height: 18px;
+	flex: none;
+	fill: currentColor;
+}
+
+.bm-icon-spacer {
+	width: 18px;
+	flex: none;
+}
+
+.bookmark-menu .bm-star {
+	fill: none !important;
+	stroke: currentColor;
+	stroke-width: 4;
+	stroke-linejoin: round;
+}
+
+.bookmark-item-menu.is-favorite .bm-star {
+	fill: currentColor !important;
+}
+
+.bookmark-menu-item.danger {
+	color: var(--darkerColor-blue);
+}
+
+.bookmark-menu-divider {
+	height: 1px;
+	margin: 4px 6px;
+	background: var(--bg-color-blue);
+}
+
+.bookmark-menu-item svg.bm-icon.bookmark-menu-chevron {
+	width: 17px;
+	height: 17px;
+	color: var(--darkColor-blue);
+	transition: transform 0.25s var(--md-motion-ease);
+}
+
+#bookmarkMenuDisplay[aria-expanded="true"] .bookmark-menu-chevron {
+	transform: rotate(180deg);
+}
+
+/* The Display panel opens and closes by animating its row height 0fr <-> 1fr, so the menu grows and shrinks with
+   it. While closed it is visibility: hidden (after the collapse), so its buttons cannot be focused. */
+.bookmark-menu-sub {
+	display: grid;
+	grid-template-rows: 0fr;
+	visibility: hidden;
+	transition:
+		grid-template-rows 0.3s var(--md-motion-ease),
+		visibility 0s linear 0.3s;
+}
+
+.bookmark-menu-sub.open {
+	grid-template-rows: 1fr;
+	visibility: inherit; /* follows the menu: a closed menu must not leave focusable buttons behind */
+	transition:
+		grid-template-rows 0.3s var(--md-motion-ease),
+		visibility 0s;
+}
+
+.bookmark-menu-sub-inner {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-height: 0;
+	overflow: hidden;
+	/* Same 14px on both sides, so the button groups end as far from the menu edge as the labels start */
+	padding: 0 14px;
+	transition: padding 0.3s var(--md-motion-ease);
+}
+
+.bookmark-menu-sub.open .bookmark-menu-sub-inner {
+	padding: 6px 14px 10px;
+}
+
+.bookmark-menu-sub.open.settled .bookmark-menu-sub-inner {
+	overflow: visible; /* fully open: let the icon button tooltips show */
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bookmark-menu-sub,
+	.bookmark-menu-sub-inner {
+		transition: none;
+	}
+}
+
+.bookmark-menu-sub .bookmark-control-group {
+	flex-direction: row;
+	flex-wrap: wrap; /* a long translated label moves above the buttons instead of widening the menu */
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px 8px;
+}
+
+/* Both groups are exactly 208px wide (200px of buttons + 2 x 2px padding + 2 x 2px border), so Sort by and
+   View as line up: 5 x 40px buttons / 2 x 100px buttons. With the label they fit the min-width of #bookmarkMenu. */
+.bookmark-menu-sub .button-group {
+	width: 208px;
+	flex: none;
+	grid-auto-columns: minmax(0, 1fr);
+}
+
+.bookmark-menu-sub .bookmark-control-group h3 {
+	font-size: 0.8rem;
+	text-align: start;
+}
+
+.bookmark-menu-toggle {
+	cursor: pointer;
+}
+
+.bookmark-menu-row {
+	cursor: default;
+}
+
+.bookmark-menu-row:hover {
+	background: none;
+}
+
+#bookmarkRecentCountRow.disabled {
+	opacity: 0.45;
+	pointer-events: none;
+}
+
+/* Toggles reuse the app's .switch / .toggle, scaled down for the menu (60x34 -> 46x26).
+   The sizes below depend on each other: knob 12px at 7px = (26 - 12) / 2; checked knob 18px at 4px;
+   translateX(20px) = 46 - 4 - 18 - 4. Change width/height, knob sizes, offsets and the shift together. */
+.bookmark-menu .switch {
+	flex: none;
+	min-width: 46px;
+	width: 46px;
+	height: 26px;
+	margin-inline-start: 8px;
+}
+
+.bookmark-menu .switch input:focus-visible + .toggle {
+	outline-color: currentColor;
+}
+
+.bookmark-menu button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}
+
+.bookmark-menu .toggle:before {
+	height: 12px;
+	width: 12px;
+	inset-inline-start: 7px;
+	bottom: 7px;
+}
+
+.bookmark-menu input:checked + .toggle:before {
+	height: 18px;
+	width: 18px;
+	inset-inline-start: 4px;
+	bottom: 4px;
+	transform: translateX(20px);
+}
+
+.bookmark-menu .toggle:after {
+	width: 12px;
+	height: 12px;
+	inset-inline-start: 7px;
+	bottom: 7px;
+}
+
+.bookmark-stepper {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.bookmark-stepper button {
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background: var(--accentLightTint-blue);
+	color: var(--darkerColor-blue);
+	font-size: 1rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.bookmark-stepper button:hover {
+	background: var(--bg-color-blue);
+}
+
+.bookmark-stepper button:disabled {
+	opacity: 0.4;
+	pointer-events: none;
+}
+
+.bookmark-stepper span {
+	min-width: 24px;
+	text-align: center;
+	font-size: 0.9rem;
 }
 
 /* Modal Styling */
@@ -1074,7 +2150,7 @@ body #bookmarkButton.bookmark-button.rotate {
 #editBookmarkModal .modal-content {
 	display: flex;
 	flex-direction: column;
-	gap: 20px;
+	gap: 18px;
 }
 
 #editBookmarkModal h2 {
@@ -1086,18 +2162,20 @@ body #bookmarkButton.bookmark-button.rotate {
 
 #editBookmarkFavicon {
 	display: block;
-	margin: 0 auto 5px;
+	margin: 0 auto;
 	width: 32px;
 	height: 32px;
 	border-radius: 2px;
 }
 
+/* margin-top 12px is mirrored by `#editBookmarkModal .bm-folder-action` (margin-top, height 44px) */
 .floating-label-field {
 	position: relative;
 	margin-top: 12px;
 }
 
-.floating-label-field input {
+.floating-label-field input,
+.floating-label-field select {
 	width: 100%;
 	padding: 12px 16px;
 	font-size: 0.9rem;
@@ -1105,10 +2183,18 @@ body #bookmarkButton.bookmark-button.rotate {
 	border-radius: 14px;
 	outline: none;
 	background-color: var(--accentLightTint-blue);
+	color: var(--textColorDark-blue);
+	font-family: inherit;
 	transition: border-color 0.2s;
 }
 
-.floating-label-field input:focus {
+.floating-label-field select {
+	cursor: pointer;
+	text-overflow: ellipsis;
+}
+
+.floating-label-field input:focus,
+.floating-label-field select:focus {
 	border-color: var(--darkColor-blue);
 }
 
@@ -1124,18 +2210,118 @@ body #bookmarkButton.bookmark-button.rotate {
 	color: color-mix(in srgb, var(--darkColor-blue) 75%, white);
 	font-size: 0.9rem;
 	border-radius: 5px;
-	transition: 0.2s ease all;
+	transition:
+		top 0.2s ease,
+		inset-inline-start 0.2s ease,
+		font-size 0.2s ease,
+		color 0.2s ease;
 	pointer-events: none;
 }
 
-/* Float label when focused or has content */
+/* Float label when focused or has content (needs placeholder=" " on the input).
+   It sits fully above the input, so it needs no background. A <select> always has a value. */
 .floating-label-field input:focus + label,
-.floating-label-field input:not(:placeholder-shown) + label {
+.floating-label-field input:not(:placeholder-shown) + label,
+.floating-label-field select + label {
 	top: -19px;
 	inset-inline-start: 12px;
 	font-size: 0.8rem;
 	color: var(--darkColor-blue);
-	background-color: var(--bg-color-blue);
+}
+
+/* Folder picker */
+#editBookmarkModal .folder-field-row,
+#editBookmarkModal .new-folder-controls {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+#editBookmarkModal .folder-field-row .floating-label-field,
+#editBookmarkModal .new-folder-controls .floating-label-field {
+	flex: 1;
+	min-width: 0;
+}
+
+/* The new-folder row opens with a height animation instead of snapping: the track goes 0fr -> 1fr.
+   .new-folder-inner clips it (it must have no padding, or it could not shrink to 0); the 20px top space,
+   which matches the modal's gap, lives in .new-folder-content. */
+#editBookmarkModal .new-folder {
+	display: grid;
+	grid-template-rows: 0fr;
+	visibility: hidden; /* keeps the collapsed controls out of the tab order */
+	opacity: 0;
+	transition:
+		grid-template-rows 0.3s var(--md-motion-ease),
+		opacity 0.2s,
+		visibility 0s 0.3s;
+}
+
+#editBookmarkModal .new-folder.open {
+	grid-template-rows: 1fr;
+	visibility: visible;
+	opacity: 1;
+	transition:
+		grid-template-rows 0.3s var(--md-motion-ease),
+		opacity 0.25s 0.05s,
+		visibility 0s;
+}
+
+#editBookmarkModal .new-folder-inner {
+	min-height: 0;
+	overflow: hidden;
+}
+
+#editBookmarkModal .new-folder.open.settled .new-folder-inner {
+	overflow: visible; /* fully open: let the create / cancel tooltips show */
+}
+
+#editBookmarkModal .new-folder-content {
+	padding-top: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#editBookmarkModal .new-folder,
+	#editBookmarkModal .new-folder.open {
+		transition: none;
+	}
+}
+
+#editBookmarkModal .bm-folder-action {
+	position: relative;
+	flex: none;
+	/* margin-top 12px = .floating-label-field margin-top; 44px = height of the field next to it
+	   (12px + 12px padding + text), so the button lines up with the input / select. Keep them in sync. */
+	width: 44px;
+	height: 44px;
+	margin-top: 12px;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	border-radius: 14px;
+}
+
+#editBookmarkModal .bm-folder-action > span {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+#editBookmarkModal .bm-folder-action svg {
+	width: 20px;
+	height: 20px;
+	fill: currentColor;
+	pointer-events: none;
+}
+
+#editBookmarkModal .new-folder-hint {
+	margin-top: 6px;
+	padding-inline-start: 6px;
+	font-size: 0.78rem;
+	opacity: 0.75;
 }
 
 #editBookmarkModal .modal-buttons {
@@ -1146,7 +2332,6 @@ body #bookmarkButton.bookmark-button.rotate {
 }
 
 #editBookmarkModal button {
-	/* min-width: 120px; */
 	flex: 1;
 	padding: 10px 16px;
 	font-size: 0.96rem;
@@ -1166,7 +2351,7 @@ body #bookmarkButton.bookmark-button.rotate {
 #editBookmarkModal button:hover {
 	background: var(--darkerColor-blue);
 }
-/* ----------------- End of Bookmark System ----------------- */
+/* ----------------- End of Bookmarks ----------------- */
 
 /* ------------------ To Do List Section -------------------- */
 .todoListCont {
@@ -1216,7 +2401,7 @@ body #bookmarkButton.bookmark-button.rotate {
 }
 
 .todo-container::-webkit-scrollbar {
-	width: 5px;
+	width: 6px;
 }
 
 .todo-container::-webkit-scrollbar-track {
@@ -1227,12 +2412,15 @@ body #bookmarkButton.bookmark-button.rotate {
 
 .todo-container::-webkit-scrollbar-thumb {
 	background-color: var(--darkColor-blue);
-	border-radius: 3px;
+	border-radius: 10px;
+	border: 0 solid transparent;
+	border-left-width: 1px;
+	background-clip: content-box;
 }
 
 .todo-container::-webkit-scrollbar-thumb:hover {
 	background-color: var(--darkerColor-blue);
-	border-radius: 3px;
+	border-left-width: 0;
 }
 
 /* For Firefox */
@@ -1682,7 +2870,9 @@ html[lang="ta"] .digiclock {
 .clockOptions,
 .proxyOptions,
 .weatherOptions,
-.quotesOptions {
+.quotesOptions,
+.shortcutsOptions,
+.mostVisitedOptions {
 	overflow: hidden;
 	max-height: 800px;
 	opacity: 1;
@@ -1697,7 +2887,9 @@ html[lang="ta"] .digiclock {
 	pointer-events: none;
 }
 
-.quotesOptions:not(:last-child) .ttcont:last-child {
+.quotesOptions:not(:last-child) .ttcont:last-child,
+.shortcutsOptions:not(:last-child) .ttcont:last-child,
+.mostVisitedOptions:not(:last-child) .ttcont:last-child {
 	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
@@ -1809,26 +3001,128 @@ html[lang="ta"] .digiclock {
 
 .opacityBarControl {
 	opacity: 0;
+	visibility: hidden;
 	transform: translateY(20px);
 	pointer-events: none;
 	position: relative;
 	height: auto;
 	max-height: 0;
+	padding-bottom: 0;
 	overflow: hidden;
+	border-top: 0 solid transparent;
 	transition:
-		opacity 0.3s ease,
+		opacity 0.15s var(--md-motion-accelerate),
+		visibility 0.3s ease,
 		transform 0.5s ease,
-		max-height 0.4s ease;
+		max-height 0.3s var(--md-motion-accelerate) 0.05s,
+		padding-bottom 0.3s var(--md-motion-accelerate) 0.05s,
+		margin-top 0.3s var(--md-motion-accelerate) 0.05s,
+		border-color 0.15s var(--md-motion-accelerate);
 }
 
 body[data-bg="wallpaper"] .opacityBarControl {
 	opacity: 1;
+	visibility: visible;
 	transform: translateY(0);
 	pointer-events: auto;
-	max-height: 150px;
+	max-height: 180px;
 	overflow: hidden;
-	margin-top: 20px;
+	margin-top: 14px;
+	padding-top: 0;
+	padding-bottom: 6px;
+	margin-bottom: -6px;
 	border-top: 1px solid rgba(0, 0, 0, 0.06);
+	border-bottom: none;
+	transition:
+		opacity 0.3s var(--md-motion-decelerate) 0.05s,
+		visibility 0.3s ease,
+		transform 0.5s ease,
+		max-height 0.35s var(--md-motion-decelerate),
+		padding-bottom 0.35s var(--md-motion-decelerate),
+		margin-top 0.35s var(--md-motion-decelerate),
+		border-color 0.3s var(--md-motion-decelerate);
+}
+
+.black-theme body[data-bg="wallpaper"] .opacityBarControl {
+	border-top: 1px solid #ffffff1a;
+	border-bottom: none;
+}
+
+/* Wallpaper Options */
+.appearanceSection .innerSurface .wallpaperOptionRow,
+.appearanceSection .innerSurface #randomWallpaperRow {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	max-height: 0;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	overflow: hidden;
+	border-bottom: 0 solid transparent;
+	transition:
+		opacity 0.15s var(--md-motion-accelerate),
+		max-height 0.3s var(--md-motion-accelerate) 0.05s,
+		padding 0.3s var(--md-motion-accelerate) 0.05s,
+		border-color 0.15s var(--md-motion-accelerate),
+		visibility 0s linear 0.35s;
+}
+
+body:not([data-bg-type="random"])
+	.appearanceSection
+	.innerSurface
+	.wallpaperOptionRow,
+body:not([data-bg-type="random"])
+	.appearanceSection
+	.innerSurface
+	#randomWallpaperRow {
+	border-bottom: 0 solid transparent;
+}
+
+body[data-bg-type="random"]
+	.appearanceSection
+	.innerSurface
+	.wallpaperOptionRow,
+body[data-bg-type="random"]
+	.appearanceSection
+	.innerSurface
+	#randomWallpaperRow {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	max-height: 80px;
+	padding: 14px 0 !important;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+	transition:
+		opacity 0.3s var(--md-motion-decelerate) 0.05s,
+		max-height 0.35s var(--md-motion-decelerate),
+		padding 0.35s var(--md-motion-decelerate),
+		border-color 0.3s var(--md-motion-decelerate),
+		visibility 0s linear 0s;
+}
+
+body[data-bg-type="random"]
+	.appearanceSection
+	.innerSurface
+	.wallpaperOptionRow:last-child {
+	border-bottom: none !important;
+}
+
+.black-theme
+	body[data-bg-type="random"]
+	.appearanceSection
+	.innerSurface
+	.wallpaperOptionRow,
+.black-theme
+	body[data-bg-type="random"]
+	.appearanceSection
+	.innerSurface
+	#randomWallpaperRow {
+	border-bottom: 1px solid #ffffff1a;
+}
+
+/* When custom wallpaper is uploaded, opacity bar is the bottom-most item in the card */
+body[data-bg-type="upload"] .opacityBarControl {
+	border-bottom-color: transparent !important;
 }
 
 .humidityBar,
@@ -1841,8 +3135,24 @@ body[data-bg="wallpaper"] .opacityBarControl {
 }
 
 .opacityBar {
-	margin: 8px 0 0;
+	margin: 6px 0 0;
+	height: 46px;
 	cursor: grab;
+	user-select: none;
+	touch-action: none;
+}
+
+.opacityBar.dragging {
+	cursor: grabbing;
+}
+
+.opacityBar:focus-visible {
+	outline: none;
+}
+
+.opacityBar:focus-visible .opacityHandle {
+	box-shadow: 0 0 0 4px
+		color-mix(in srgb, var(--darkColor-blue) 22%, transparent);
 }
 
 .humidityBar::after {
@@ -1876,7 +3186,28 @@ body[data-bg="wallpaper"] .opacityBarControl {
 }
 
 .opacityBar .thinLine {
-	width: 100%;
+	width: max(0px, calc(100% - var(--slider-pos, 90%) - 8px));
+	height: 16px;
+	inset-inline-start: auto;
+	inset-inline-end: 0;
+	background-color: var(--accentLightTint-blue);
+	border-start-start-radius: 2px;
+	border-end-start-radius: 2px;
+	border-start-end-radius: 8px;
+	border-end-end-radius: 8px;
+	overflow: hidden;
+}
+
+.opacityBar .thinLine::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	inset-inline-end: 8px;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background-color: var(--darkColor-blue);
+	transform: translateY(-50%);
 }
 
 .humidityBar .slider,
@@ -1906,11 +3237,43 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 }
 
 .opacityBar .opacitySlider {
-	min-width: 20%;
+	top: 50%;
+	transform: translateY(-50%);
+	inset-inline-start: 0;
+	height: 16px;
+	min-width: 0;
+	width: max(0px, calc(var(--slider-pos, 90%) - 8px));
+	border-start-start-radius: 8px;
+	border-end-start-radius: 8px;
+	border-start-end-radius: 2px;
+	border-end-end-radius: 2px;
 }
 
-#humidityLevel,
-#opacityLevel {
+.opacityBar .opacityHandle {
+	position: absolute;
+	top: 50%;
+	inset-inline-start: clamp(
+		0px,
+		calc(var(--slider-pos, 90%) - 2px),
+		calc(100% - 4px)
+	);
+	transform: translateY(-50%);
+	width: 4px;
+	height: 44px;
+	border-radius: 999px;
+	background-color: var(--darkColor-blue);
+	pointer-events: none;
+	transition:
+		width 0.16s var(--md-motion-decelerate),
+		margin-inline-start 0.16s var(--md-motion-decelerate);
+}
+
+.opacityBar.dragging .opacityHandle {
+	width: 2px;
+	margin-inline-start: 1px;
+}
+
+#humidityLevel {
 	color: var(--whitishColor-blue);
 	width: fit-content;
 	position: absolute;
@@ -1922,9 +3285,21 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 	font-size: 1rem;
 }
 
+#opacityLevel {
+	color: var(--darkColor-blue);
+	font-size: 0.92rem;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	flex-shrink: 0;
+}
+
 #opacityTextContainer {
 	border-bottom: 0;
-	padding: 8px 4px 6px;
+	padding: 8px 0 4px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
 }
 /* End of _____________________- */
 
@@ -2083,7 +3458,8 @@ body[data-bg="wallpaper"] #searchQ::placeholder {
 
 /* --------- .micIcon------------- */
 
-.micIcon {
+.micIcon,
+.aiModeIcon {
 	width: 40px;
 	height: 40px;
 	margin-inline-end: 10px;
@@ -2149,6 +3525,92 @@ body[data-bg="wallpaper"] .micIcon {
 }
 
 /* ---------End of .micIcon------------- */
+
+/* --------- .aiModeIcon------------- */
+
+.aiModeIcon {
+	padding: 6px;
+	background-color: transparent;
+	border: none;
+	opacity: 1;
+	transform: scale(1);
+	transform-origin: center center;
+	transition:
+		width 0.35s var(--md-motion-decelerate),
+		margin-inline-end 0.35s var(--md-motion-decelerate),
+		padding 0.35s var(--md-motion-decelerate),
+		opacity 0.3s var(--md-motion-decelerate) 0.05s,
+		transform 0.35s var(--md-motion-decelerate),
+		background-color 0.2s var(--md-motion-ease);
+}
+
+.aiModeIcon::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background-color: var(--whitishColor-blue);
+	z-index: 0;
+	transform: scale(1);
+	transform-origin: center center;
+	transition:
+		transform 0.3s var(--md-motion-ease),
+		background-color 0.3s var(--md-motion-ease);
+}
+
+.aiModeIcon.hidden {
+	width: 0;
+	margin-inline-end: 0;
+	padding: 0;
+	opacity: 0;
+	transform: scale(0.5);
+	pointer-events: none;
+	transition:
+		opacity 0.15s var(--md-motion-accelerate),
+		transform 0.2s var(--md-motion-accelerate),
+		width 0.3s var(--md-motion-accelerate) 0.1s,
+		margin-inline-end 0.3s var(--md-motion-accelerate) 0.1s,
+		padding 0.3s var(--md-motion-accelerate) 0.1s,
+		background-color 0.2s var(--md-motion-ease);
+}
+
+.aiModeIcon svg {
+	flex-shrink: 0;
+	min-width: 24px;
+	position: relative;
+	z-index: 1;
+}
+
+body[data-bg="wallpaper"] .aiModeIcon::before {
+	background-color: color-mix(
+		in srgb,
+		var(--whitishColor-blue) calc(var(--transparency) * 2),
+		transparent
+	);
+}
+
+.black-theme body[data-bg="wallpaper"] .aiModeIcon::before {
+	background-color: var(--whitishColor-dark);
+}
+
+.aiModeIcon:not(.hidden):hover::before {
+	transform: scale(1.1);
+	background-color: color-mix(
+		in srgb,
+		var(--whitishColor-blue) calc(var(--transparency) * 3),
+		transparent
+	);
+}
+
+.aiModeIcon:not(.hidden):active::before {
+	transform: scale(0.95);
+}
+
+.theme-transition .aiModeIcon {
+	transition: all 0.5s;
+}
+
+/* ---------End of .aiModeIcon------------- */
 
 #enterBtn {
 	height: 40px;
@@ -2308,35 +3770,87 @@ body[data-bg="wallpaper"] .searchWithCont .hint:hover {
 }
 
 /* ----------- Quotes ------------ */
+/* Children overhang --overhang past this clip to prevent sub-pixel edge fringing;
+   overflow: clip avoids creating a scroll container. */
 .quotesCont {
+	--overhang: 4px;
 	margin-top: var(--gap);
 	position: relative;
 	display: flex;
 	font-size: 1rem;
-	direction: ltr; /* Remove when multilingual quote is supported */
 	unicode-bidi: isolate;
+	border-radius: 20px;
+	overflow: clip;
 }
 
 .quotesContainer {
 	position: relative;
 	background-color: var(--accentLightTint-blue);
-	height: 100px;
-	width: 100%;
-	border-radius: 20px;
-	padding: 20px;
+	margin: calc(var(--overhang) * -1);
+	width: calc(100% + var(--overhang) * 2);
+	height: calc(100px + var(--overhang) * 2);
+	padding: calc(20px + var(--overhang));
 	line-height: 28px;
 }
 
+body:not([data-bg="wallpaper"]) .quotesContainer {
+	border-end-end-radius: 44px;
+}
+
+/* Single masked element (pill + 20px concave fillets) so semi-transparent
+   wallpaper backgrounds have no overlapping seam lines. */
 .authorWrapper {
+	--inline-start: left;
+	--inline-end: right;
+	--fillet-x: 0%;
+	--corner-x: 40px;
 	position: absolute;
-	bottom: 0;
-	inset-inline-end: 0;
+	bottom: calc(var(--overhang) * -1);
+	inset-inline-end: calc(var(--overhang) * -1);
 	display: flex;
 	align-items: flex-end;
+	justify-content: flex-end;
+	box-sizing: content-box;
+	padding-block: 20px var(--overhang);
+	padding-inline: 20px var(--overhang);
+	background: var(--bg-color-blue);
+	--notch-mask:
+		linear-gradient(#fff, #fff) var(--inline-start) 40px top 20px /
+			calc(100% - 40px) calc(100% - 20px),
+		linear-gradient(#fff, #fff) var(--inline-start) 20px top 40px /
+			calc(100% - 20px) calc(100% - 40px),
+		radial-gradient(
+				circle 20px at var(--corner-x) 40px,
+				#fff 0 20px,
+				transparent 20px
+			)
+			0 0 / 100% 100%,
+		radial-gradient(
+				circle 20px at var(--fillet-x) 0,
+				transparent 0 20px,
+				#fff 20px
+			)
+			var(--inline-start) 0 top 40px / 60px calc(100% - 40px),
+		radial-gradient(
+				circle 20px at var(--fillet-x) 0,
+				transparent 0 20px,
+				#fff 20px
+			)
+			var(--inline-end) 0 top 0 / calc(20px + var(--overhang)) 40px;
+	-webkit-mask: var(--notch-mask);
+	mask: var(--notch-mask);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+}
+
+.quotesCont[dir="rtl"] .authorWrapper {
+	--inline-start: right;
+	--inline-end: left;
+	--fillet-x: 100%;
+	--corner-x: calc(100% - 40px);
 }
 
 .authorName {
-	background: var(--bg-color-blue);
 	position: relative;
 	padding: 6px 16px;
 	display: flex;
@@ -2344,8 +3858,6 @@ body[data-bg="wallpaper"] .searchWithCont .hint:hover {
 	justify-content: center;
 	height: 40px;
 	width: 40px;
-	border-start-start-radius: 20px;
-	border-end-end-radius: 20px;
 	white-space: nowrap;
 	overflow: hidden;
 	transition: width 0.4s var(--md-motion-ease);
@@ -2355,23 +3867,6 @@ body[data-bg="wallpaper"] .searchWithCont .hint:hover {
 .authorName span {
 	display: inline-block;
 	padding: 0;
-}
-
-.qtRounder {
-	position: absolute;
-	width: 20px;
-	height: 20px;
-	inset-inline-start: -20px;
-	transform: rotate(90deg);
-}
-
-.qtRounder2 {
-	position: absolute;
-	width: 20px;
-	height: 20px;
-	inset-inline-end: 0;
-	top: -20px;
-	transform: rotate(90deg);
 }
 
 body[data-bg="wallpaper"] .quotesContainer {
@@ -2387,7 +3882,7 @@ body[data-bg="wallpaper"] .quotesContainer {
 	text-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
 }
 
-body[data-bg="wallpaper"] .authorName {
+body[data-bg="wallpaper"] .authorWrapper {
 	background-color: color-mix(
 		in srgb,
 		var(--bg-color-blue) calc(var(--transparency) * 1.5),
@@ -2395,22 +3890,19 @@ body[data-bg="wallpaper"] .authorName {
 	);
 }
 
-html[lang="ur"] .qtRounder {
-	left: -18.5px;
-}
-
-html[lang="ur"] .qtRounder2 {
-	right: -1.5px;
-}
-
 /* ----------Shortcuts----------------- */
 
 #shortcuts-section {
 	pointer-events: none;
+	z-index: 1;
 	display: flex;
 	justify-content: center;
 	width: 100%;
-	height: calc(var(--shortcut-size) + var(--gap) * 2);
+	height: auto;
+	max-height: calc(
+		var(--shortcut-size) * var(--shortcut-rows) + var(--shortcut-row-gap) *
+			(var(--shortcut-rows) - 1) + var(--gap) + max(var(--gap), 26px)
+	);
 	position: fixed;
 	/* background: gold; */
 	inset-inline-start: 0;
@@ -2419,6 +3911,30 @@ html[lang="ur"] .qtRounder2 {
 	overflow: scroll;
 	scrollbar-width: none;
 	margin: auto;
+}
+
+@media screen and (min-width: 501px) and (max-width: 1200px) and (min-height: 1050px) {
+	:root {
+		--shortcut-rows: 2;
+	}
+}
+
+@media screen and (min-width: 501px) and (max-width: 1200px) and (min-height: 1135px) {
+	:root {
+		--shortcut-rows: 3;
+	}
+}
+
+@media screen and (min-width: 1201px) and (min-height: 750px) {
+	:root {
+		--shortcut-rows: 2;
+	}
+}
+
+@media screen and (min-width: 1201px) and (min-height: 900px) {
+	:root {
+		--shortcut-rows: 3;
+	}
 }
 
 #shortcuts-section::-webkit-scrollbar {
@@ -2457,6 +3973,10 @@ html[lang="ur"] .qtRounder2 {
 	pointer-events: auto;
 	transition: transform 0.5s;
 	margin-top: calc(var(--gap) - var(--shortcut-bar-gap-and-padding));
+	margin-bottom: max(
+		calc(var(--gap) - var(--shortcut-bar-gap-and-padding)),
+		16px
+	);
 	max-width: calc(
 		var(--max-shortcut-bar-width) -
 			mod(
@@ -2470,7 +3990,8 @@ html[lang="ur"] .qtRounder2 {
 	justify-content: center;
 	width: fit-content;
 	/* gap: var(--gap) var(--shortcut-bar-gap-and-padding); */
-	gap: 2rem;
+	row-gap: var(--shortcut-row-gap);
+	column-gap: 2rem;
 }
 
 .shortcutsContainer::before {
@@ -2494,7 +4015,7 @@ html[lang="ur"] .qtRounder2 {
 
 .shortcutsContainer .shortcuts {
 	position: relative;
-	transition: all 0.3s;
+	transition: transform 0.3s;
 	isolation: isolate;
 }
 
@@ -2553,6 +4074,7 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 	display: block;
 	height: var(--shortcut-size);
 	width: var(--shortcut-size);
+	position: relative;
 }
 
 .shortcutsContainer .shortcuts a:has(svg) {
@@ -2566,6 +4088,106 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 .shortcutsContainer .shortcuts a svg {
 	height: 100%;
 	width: 100%;
+}
+
+.shortcuts a[data-shortcut]::after,
+.aiToolsCont .toolsCont a[data-shortcut]::after,
+.aiToolsCont .hangno[data-shortcut]::after,
+.bookmark-button[data-shortcut]::after,
+.todoListCont[data-shortcut]::after,
+.googleAppsCont[data-shortcut]::after,
+#menuButton[data-shortcut]::after,
+.micIcon[data-shortcut]::before {
+	content: attr(data-shortcut);
+	position: absolute;
+	top: -7px;
+	inset-inline-end: -7px;
+	width: 19px;
+	height: 18px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 11px;
+	font-weight: 600;
+	padding-top: 1px;
+	color: var(--darkColor-blue);
+	background-color: var(--accentLightTint-blue);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+	pointer-events: none;
+	opacity: 0;
+	visibility: hidden;
+	transform: scale(0.8);
+	transform-origin: center center;
+	transition:
+		opacity 0.18s var(--md-motion-accelerate),
+		transform 0.18s var(--md-motion-accelerate),
+		visibility 0s linear 0.18s;
+}
+
+.aiToolsCont .toolsCont a[data-shortcut]::after,
+.aiToolsCont .hangno[data-shortcut]::after,
+.bookmark-button[data-shortcut]::after,
+.todoListCont[data-shortcut]::after,
+.googleAppsCont[data-shortcut]::after,
+#menuButton[data-shortcut]::after,
+.micIcon[data-shortcut]::before {
+	color: var(--accentLightTint-blue);
+	background-color: var(--darkColor-blue);
+}
+
+.aiToolsCont .toolsCont a[data-shortcut]::after,
+.aiToolsCont .hangno[data-shortcut]::after {
+	top: -6px;
+	inset-inline-end: 0;
+}
+
+#menuButton[data-shortcut]::after {
+	top: -12px;
+	inset-inline-end: -12px;
+}
+
+.micIcon[data-shortcut]::before {
+	top: -6px;
+	inset-inline-end: -6px;
+	z-index: 1;
+}
+
+.black-theme .shortcuts a[data-shortcut]::after,
+.black-theme .aiToolsCont .toolsCont a[data-shortcut]::after,
+.black-theme .aiToolsCont .hangno[data-shortcut]::after,
+.black-theme .bookmark-button[data-shortcut]::after,
+.black-theme .todoListCont[data-shortcut]::after,
+.black-theme .googleAppsCont[data-shortcut]::after,
+.black-theme #menuButton[data-shortcut]::after,
+.black-theme .micIcon[data-shortcut]::before {
+	background-color: #bfbfbf;
+}
+
+.black-theme .aiToolsCont .toolsCont a[data-shortcut]::after,
+.black-theme .aiToolsCont .hangno[data-shortcut]::after,
+.black-theme .bookmark-button[data-shortcut]::after,
+.black-theme .todoListCont[data-shortcut]::after,
+.black-theme .googleAppsCont[data-shortcut]::after,
+.black-theme #menuButton[data-shortcut]::after,
+.black-theme .micIcon[data-shortcut]::before {
+	color: #1f1f1f;
+}
+
+.shortcutsContainer.show-shortcut-numbers .shortcuts a[data-shortcut]::after,
+.aiToolsCont .toolsCont.show-shortcut-numbers a[data-shortcut]::after,
+.aiToolsCont .hangno.show-shortcut-numbers[data-shortcut]::after,
+.bookmark-button.show-shortcut-numbers[data-shortcut]::after,
+.todoListCont.show-shortcut-numbers[data-shortcut]::after,
+.googleAppsCont.show-shortcut-numbers[data-shortcut]::after,
+#menuButton.show-shortcut-numbers[data-shortcut]::after,
+.micIcon.show-shortcut-numbers[data-shortcut]::before {
+	opacity: 1;
+	visibility: visible;
+	transform: scale(1);
+	transition:
+		opacity 0.18s var(--md-motion-decelerate),
+		transform 0.18s var(--md-motion-decelerate);
 }
 
 .shortcutsContainer .shortcuts .shortcutLogoContainer {
@@ -2588,8 +4210,7 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 
 /* Adaptive Icons styling */
 .adaptive-icons
-	.shortcuts
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="default"] {
 	height: calc(100% * 0.7071) !important;
 	width: calc(100% * 0.7071) !important;
@@ -2599,69 +4220,63 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 
 html:has(.themeSegment[data-active="dark"]):not(:has(#darkTheme:checked))
 	.adaptive-icons
-	.shortcuts
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="default"],
 html:has(body[sysTheme="systemDark"] .themeSegment[data-active="system"]):not(
 		:has(#darkTheme:checked)
 	)
 	.adaptive-icons
-	.shortcuts
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="default"],
 body[data-bg="wallpaper"]:has(.themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	)
 	.adaptive-icons
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="default"],
 body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked))
 	.adaptive-icons
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="default"] {
 	filter: grayscale(1) invert(1) !important;
 }
 
-.shortcutLogoContainer img[data-icon-type="custom"] {
+:is(.shortcutLogoContainer, .customToolIcon) img[data-icon-type="custom"] {
 	filter: none !important;
 	mix-blend-mode: normal !important;
 	border-radius: 10% !important;
 }
 
 html:has(.themeSegment[data-active="dark"]):not(:has(#darkTheme:checked))
-	.shortcuts
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="custom"],
 html:has(body[sysTheme="systemDark"] .themeSegment[data-active="system"]):not(
 		:has(#darkTheme:checked)
 	)
-	.shortcuts
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="custom"],
 body[data-bg="wallpaper"]:has(.themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	)
-	.shortcuts
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="custom"],
 body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked))
-	.shortcuts
-	.shortcutLogoContainer
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
 	img[data-icon-type="custom"] {
 	filter: invert(1) hue-rotate(180deg) !important;
 	mix-blend-mode: normal !important;
 }
 
-.adaptive-icons .shortcuts .shortcutLogoContainer img[data-icon-type="custom"] {
+.adaptive-icons :is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon) img[data-icon-type="custom"] {
 	height: calc(100% * 0.7071) !important;
 	width: calc(100% * 0.7071) !important;
 }
 
-.adaptive-icons .shortcuts .shortcutLogoContainer img[data-icon-type="letter"] {
+.adaptive-icons :is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon) img[data-icon-type="letter"] {
 	height: 100% !important;
 	width: 100% !important;
 	filter: none !important;
@@ -2672,9 +4287,10 @@ body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 
 /* -----------Ai-Tools----------------- */
 .aiToolsCont {
-	height: 50px;
+	height: 58px;
+	padding-top: 8px;
+	padding-inline-end: 4px;
 	width: fit-content;
-	border-radius: 100px;
 	position: fixed;
 	inset-inline-start: var(--gap);
 	bottom: var(--gap);
@@ -2693,12 +4309,13 @@ body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 }
 
 .aiToolsCont .hangno {
+	position: relative;
 	background-color: var(--accentLightTint-blue);
 	height: 100%;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 0 16px;
+	padding: 12px 13px;
 	border-radius: 100px;
 	z-index: 2;
 	cursor: pointer;
@@ -2713,17 +4330,28 @@ body[data-bg="wallpaper"] .aiToolsCont .hangno {
 }
 
 .aiToolsCont .hangno .icon {
-	width: 26px;
-	height: 26px;
-	margin-inline-end: 12px;
+	width: 24px;
+	height: 24px;
 }
 
-.aiToolsCont .hangno .label {
-	font-size: 1rem;
-	color: var(--textColorDark-blue);
-	cursor: pointer;
-	width: fit-content;
-	text-wrap-mode: nowrap;
+/* Tooltip sits outside .aiToolsCont, which clips its overflow */
+.aiToolsTooltip {
+	position: fixed;
+	top: auto;
+	bottom: calc(var(--gap) + 58px);
+	inset-inline-start: calc(var(--gap) + 25px);
+	pointer-events: none;
+}
+
+.aiToolsCont:not([data-open]):has(.hangno:hover) + .aiToolsTooltip {
+	visibility: visible;
+	opacity: 1;
+}
+
+@media (hover: none) {
+	.aiToolsTooltip {
+		display: none;
+	}
 }
 
 .aiToolsCont .toolsCont {
@@ -2756,6 +4384,7 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont::before {
 }
 
 .aiToolsCont .toolsCont a {
+	position: relative;
 	background-color: var(--accentLightTint-blue);
 	height: 100%;
 	display: flex;
@@ -2791,6 +4420,28 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	margin-inline-end: 10px;
 }
 
+/* Custom tool icon, shared by the tools bar and the editor preview */
+.customToolIcon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	border-radius: 50%;
+	overflow: hidden;
+	background-color: var(--darkColor-blue);
+}
+
+.customToolIcon img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	border-radius: 50%;
+}
+
+.customToolIcon img[data-icon-type="custom"] {
+	border-radius: 10%;
+}
+
 /* Settings Modal Styles */
 .ai-settings-modal {
 	position: fixed;
@@ -2803,7 +4454,7 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	padding: 30px 35px;
 	box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 	z-index: 1001;
-	width: 380px;
+	width: 400px;
 }
 
 .ai-settings-modal .ai-modal-header {
@@ -2832,7 +4483,7 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 }
 
 .ai-settings-modal .ai-tools-list::-webkit-scrollbar {
-	width: 5px;
+	width: 6px;
 }
 
 .ai-settings-modal .ai-tools-list::-webkit-scrollbar-track {
@@ -2841,12 +4492,15 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 
 .ai-settings-modal .ai-tools-list::-webkit-scrollbar-thumb {
 	background-color: var(--darkColor-blue);
-	border-radius: 3px;
+	border-radius: 10px;
+	border: 0 solid transparent;
+	border-left-width: 1px;
+	background-clip: content-box;
 }
 
 .ai-settings-modal .ai-tools-list::-webkit-scrollbar-thumb:hover {
 	background-color: var(--darkerColor-blue);
-	border-radius: 3px;
+	border-left-width: 0;
 }
 
 @-moz-document url-prefix() {
@@ -2880,17 +4534,163 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	accent-color: var(--darkColor-blue);
 	height: 15px;
 	width: 15px;
+	flex-shrink: 0;
 }
 
-.ai-settings-modal .ai-modal-footer {
+.ai-settings-modal .ai-tool-controls {
 	display: flex;
-	justify-content: space-between;
-	margin-top: 22px;
+	align-items: center;
+	min-width: 0;
 }
 
-.ai-settings-modal .ai-reset-button,
-.ai-settings-modal .ai-save-button {
-	width: 140px;
+.ai-settings-modal .ai-tool-controls label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Add/edit view: replaces the list while open */
+.ai-settings-modal .ai-tool-editor {
+	display: none;
+	flex-direction: column;
+	gap: 0;
+	margin-top: 4px;
+}
+
+.ai-settings-modal[data-view="editor"] .ai-tool-editor {
+	display: flex;
+}
+
+.ai-settings-modal[data-view="editor"]
+	:is(#aiSettingsIntro, .ai-tools-list, .ai-add-button, .ai-modal-footer) {
+	display: none;
+}
+
+.ai-settings-modal .ai-tool-editor h4 {
+	margin: 0 0 10px;
+	font-size: 0.94rem;
+	font-weight: 500;
+	opacity: 0.96;
+}
+
+/* Text field whose label sits inside the box, then moves above and outside it on focus or when filled */
+.ai-settings-modal .ai-field {
+	position: relative;
+	display: block;
+	flex: 1;
+	min-width: 0;
+	padding-top: 24px;
+}
+
+.ai-settings-modal .ai-field input {
+	width: 100%;
+	height: 48px;
+	box-sizing: border-box;
+	padding: 0 12px;
+	border: 1.5px solid transparent;
+	border-radius: 12px;
+	outline: none;
+	background-color: var(--accentLightTint-blue);
+	color: var(--textColorDark-blue);
+	font-size: 0.95rem;
+	text-overflow: ellipsis;
+	transition: border-color 0.2s;
+}
+
+.ai-settings-modal .ai-field input:focus {
+	border-color: var(--darkColor-blue);
+}
+
+.ai-settings-modal .ai-field input.invalid {
+	border-color: #d93025;
+}
+
+.ai-settings-modal .ai-field label {
+	position: absolute;
+	inset-inline: 12px;
+	top: 48px; /* vertical centre of the box: 24px padding + half of 48px */
+	transform: translateY(-50%);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 0.95rem;
+	color: var(--textColorDark-blue);
+	opacity: 0.6;
+	pointer-events: none;
+	transition: all 0.2s ease;
+}
+
+.ai-settings-modal .ai-field input:focus + label,
+.ai-settings-modal .ai-field input:not(:placeholder-shown) + label {
+	top: 4px;
+	inset-inline: 4px;
+	transform: none;
+	font-size: 0.75rem;
+}
+
+.ai-settings-modal .ai-field input:focus + label {
+	color: var(--darkColor-blue);
+	opacity: 1;
+}
+
+.ai-settings-modal .ai-field input.invalid + label {
+	color: #d93025;
+	opacity: 1;
+}
+
+.ai-settings-modal .ai-tool-icon-row .ai-field input {
+	height: 40px;
+	font-size: 0.75rem;
+}
+
+.ai-settings-modal .ai-tool-icon-row .ai-field label {
+	top: 44px; /* vertical centre of the box: 24px padding + half of 40px */
+	font-size: 0.75rem;
+}
+
+.ai-settings-modal .ai-tool-icon-row {
+	display: flex;
+	align-items: flex-end; /* line up with the input box, not its label space */
+	gap: 10px;
+}
+
+.ai-settings-modal .ai-tool-preview {
+	width: 40px;
+	height: 40px;
+}
+
+.ai-settings-modal .ai-icon-upload {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border: none;
+	border-radius: 12px;
+	background-color: var(--accentLightTint-blue);
+	fill: var(--textColorDark-blue);
+	cursor: pointer;
+	transition: 0.3s all;
+}
+
+.ai-settings-modal .ai-icon-upload:hover {
+	background-color: var(--darkColor-blue);
+	fill: var(--whitishColor-blue);
+}
+
+.ai-settings-modal .ai-icon-upload svg {
+	pointer-events: none;
+}
+
+.ai-settings-modal .ai-tool-editor-actions {
+	display: flex;
+	gap: 20px;
+	margin-top: 24px;
+}
+
+.ai-settings-modal .ai-editor-button {
+	flex: 1;
 	padding: 10px 15px;
 	font-size: 0.9rem;
 	border-radius: 20px;
@@ -2898,11 +4698,89 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	color: var(--whitishColor-blue);
 	border: none;
 	cursor: pointer;
+	transition: 0.2s;
+}
+
+.ai-settings-modal .ai-add-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	width: 100%;
+	margin-top: 16px;
+	padding: 9px 15px;
+	font-size: 0.9rem;
+	border-radius: 20px;
+	background: none;
+	color: var(--darkColor-blue);
+	border: 1.5px dashed var(--darkColor-blue);
+	cursor: pointer;
+	transition: 0.3s all;
+}
+
+.ai-settings-modal .ai-add-button svg {
+	width: 14px;
+	height: 14px;
+	fill: currentColor;
+}
+
+.ai-settings-modal .ai-editor-button:hover,
+.ai-settings-modal .ai-add-button:hover,
+.ai-settings-modal .ai-add-button:active,
+.ai-settings-modal .ai-add-button:focus-visible {
+	background: var(--darkerColor-blue);
+	color: var(--whitishColor-blue);
+	border-color: var(--darkerColor-blue);
+}
+
+.ai-settings-modal .ai-add-button:hover,
+.ai-settings-modal .ai-add-button:active,
+.ai-settings-modal .ai-add-button:focus-visible {
+	border-style: solid;
+}
+
+.ai-settings-modal .ai-add-button:disabled {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+.ai-settings-modal .ai-modal-footer {
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+	margin-top: 16px;
+}
+
+.ai-settings-modal .ai-reset-button,
+.ai-settings-modal .ai-save-button {
+	flex: 1;
+	padding: 10px 15px;
+	font-size: 0.9rem;
+	border-radius: 20px;
+	background: var(--darkColor-blue);
+	color: var(--whitishColor-blue);
+	border: none;
+	cursor: pointer;
+	transition: 0.2s;
 }
 
 .ai-settings-modal .ai-reset-button:hover,
 .ai-settings-modal .ai-save-button:hover {
 	background: var(--darkerColor-blue);
+}
+
+#editBookmarkModal #cancelBookmarkEdit,
+.ai-settings-modal .ai-reset-button,
+.ai-settings-modal #aiToolEditorCancelBtn {
+	background: var(--accentLightTint-blue);
+	color: var(--textColorDark-blue);
+}
+
+#editBookmarkModal #cancelBookmarkEdit:hover,
+.ai-settings-modal .ai-reset-button:hover,
+.ai-settings-modal #aiToolEditorCancelBtn:hover {
+	background: var(--darkColor-blue);
+	color: var(--whitishColor-blue);
 }
 
 #aiToolsForm .ai-tool-reorder {
@@ -3027,10 +4905,7 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 }
 
 .menuBar .menuCont .topRounder {
-	width: var(--round);
-	height: var(--round);
-	position: absolute;
-	inset-inline-start: -30px;
+	display: none;
 }
 
 .menuCont .topDiv {
@@ -3087,7 +4962,7 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 /* -----------Scrollbar for menu---------------- */
 /* For WebKit browsers (Chrome, Safari) */
 .menuCont .optCont::-webkit-scrollbar {
-	width: 6px;
+	width: 7px;
 	/* Width of the scrollbar */
 }
 
@@ -3101,13 +4976,16 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 .menuCont .optCont::-webkit-scrollbar-thumb {
 	background: var(--darkColor-blue);
 	/* Color of the scrollbar handle */
-	border-radius: 3px;
+	border-radius: 10px;
 	/* Rounded corners for the scrollbar handle */
+	border: 0 solid transparent;
+	border-left-width: 1px;
+	background-clip: content-box;
 }
 
 .menuCont .optCont::-webkit-scrollbar-thumb:hover {
 	background: var(--darkerColor-blue);
-	border-radius: 3px;
+	border-left-width: 0;
 }
 
 /* For Firefox */
@@ -3163,18 +5041,56 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 
 #shortcutEditButton,
 #aiToolsEditButton {
+	color: var(--darkerColor-blue);
 	fill: var(--darkerColor-blue);
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	border: none;
-	border-radius: 34px;
+	border-radius: 50%;
 	cursor: pointer;
-	transition: 0.3s all;
-	margin: 0 auto;
-	background: none;
-	height: 100%;
-	width: 100%;
+	will-change: transform;
+	transition:
+		background-color 0.2s var(--md-motion-ease),
+		transform 0.2s var(--md-motion-ease);
+	margin: -2px auto 0;
+	background: color-mix(
+		in srgb,
+		var(--bg-color-blue) 55%,
+		var(--accentLightTint-blue)
+	);
+	height: 36px;
+	width: 36px;
+}
+
+#shortcutEditButton:hover,
+#aiToolsEditButton:hover {
+	background: color-mix(
+		in srgb,
+		var(--bg-color-blue) 85%,
+		var(--accentLightTint-blue)
+	);
+}
+
+#shortcutEditButton:active,
+#aiToolsEditButton:active {
+	transform: scale(0.94);
+}
+
+html[dir="rtl"] #shortcutEditButton svg {
+	transform: scaleX(-1);
+}
+
+.black-theme #shortcutEditButton,
+.black-theme #aiToolsEditButton {
+	color: #e8e8e8;
+	fill: #e8e8e8;
+	background: #2b2b2b;
+}
+
+.black-theme #shortcutEditButton:hover,
+.black-theme #aiToolsEditButton:hover {
+	background: #3a3a3a;
 }
 
 .toggleTextsCont .ttcont.inactive {
@@ -3186,14 +5102,29 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 .switch {
 	position: relative;
 	display: inline-block;
-	min-width: 60px;
-	height: 34px;
+	min-width: 52px;
+	height: 32px;
 	margin-inline-start: 8px;
 }
 
-/* Hide the default checkbox input */
+/* Keep the checkbox in layout (invisible) so all switches are keyboard/screen-reader accessible */
 .switch input {
-	display: none;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.switch input:focus-visible + .toggle {
+	outline: 2px solid var(--darkColor-blue);
+	outline-offset: 2px;
+}
+
+.black-theme .switch input:focus-visible + .toggle {
+	outline-color: #f0f0f0;
 }
 
 /* Styling for the slider */
@@ -3203,38 +5134,69 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	inset: 0;
 	background-color: var(--bg-color-blue);
 	/* Background color when off */
-	transition: 0.4s;
-	border-radius: 34px;
+	transition: background-color 0.25s var(--md-motion-ease);
+	border-radius: 999px;
 	direction: ltr;
 	unicode-bidi: isolate;
 }
 
-/* Styling for the slider when it's in the "on" position */
+/* Thumb */
 .toggle:before {
 	position: absolute;
 	content: "";
 	height: 16px;
 	width: 16px;
-	inset-inline-start: 9px;
-	bottom: 9px;
+	inset-inline-start: 8px;
+	bottom: 8px;
 	background-color: var(--accentLightTint-blue);
-	/* Slider color when on */
-	transition: 0.175s;
+	transition:
+		transform 0.22s var(--md-spring),
+		width 0.18s var(--md-motion-ease),
+		height 0.18s var(--md-motion-ease),
+		inset-inline-start 0.18s var(--md-motion-ease),
+		bottom 0.18s var(--md-motion-ease),
+		background-color 0.2s var(--md-motion-ease);
 	border-radius: 50%;
+}
+
+/* Checkmark inside ON thumb */
+.toggle:after {
+	position: absolute;
+	content: "";
+	width: 16px;
+	height: 16px;
+	inset-inline-start: 8px;
+	bottom: 8px;
+	background-color: var(--darkColor-blue);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+		center/contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+		center/contain no-repeat;
+	transform: translateX(20px) scale(0);
+	opacity: 0;
+	transition:
+		transform 0.22s var(--md-spring),
+		opacity 0.15s ease;
+	pointer-events: none;
 }
 
 /* Apply styles when the input is checked (on) */
 input:checked + .toggle {
 	background-color: var(--darkColor-blue);
-	/* Background color when on */
 }
 
 input:checked + .toggle:before {
 	height: 24px;
 	width: 24px;
-	inset-inline-start: 5px;
-	bottom: 5px;
-	transform: translateX(26px);
+	inset-inline-start: 4px;
+	bottom: 4px;
+	background-color: color-mix(in srgb, var(--accentLightTint-blue) 60%, white);
+	transform: translateX(20px);
+}
+
+input:checked + .toggle:after {
+	transform: translateX(20px) scale(1);
+	opacity: 1;
 }
 
 /* --- END OF 🔴⚪🟡style for toggle buttons---- */
@@ -3268,15 +5230,15 @@ input:checked + .toggle:before {
 }
 
 .ttcont .texts .bigText {
-	font-size: 1.2rem;
+	font-size: 1.05rem;
 	color: var(--textColorDark-blue);
 }
 
 .ttcont .texts .infoText {
-	font-size: 0.9rem;
+	font-size: 0.84rem;
 	color: var(--textColorDark-blue);
 	opacity: 0.86;
-	margin-top: -3px;
+	margin-top: 1px;
 }
 
 .bottom {
@@ -3322,7 +5284,7 @@ input:checked + .toggle:before {
 }
 
 .location-suggestion-box::-webkit-scrollbar {
-	width: 4px;
+	width: 5px;
 }
 
 .location-suggestion-box::-webkit-scrollbar-track {
@@ -3332,12 +5294,15 @@ input:checked + .toggle:before {
 
 .location-suggestion-box::-webkit-scrollbar-thumb {
 	background-color: var(--darkColor-blue);
-	border-radius: 2px;
+	border-radius: 10px;
+	border: 0 solid transparent;
+	border-left-width: 1px;
+	background-clip: content-box;
 }
 
 .location-suggestion-box::-webkit-scrollbar-thumb:hover {
 	background-color: var(--darkerColor-blue);
-	border-radius: 2px;
+	border-left-width: 0;
 }
 
 @-moz-document url-prefix() {
@@ -3374,6 +5339,926 @@ input:checked + .toggle:before {
 /* ===== Unified Section ===== */
 .section + .section {
 	margin-top: 22px;
+}
+
+/* ===== Overview Search Bar ===== */
+.settingsSearchWrap {
+	position: relative;
+	display: flex;
+	align-items: center;
+	margin-top: 10px;
+}
+
+.settingsSearchIcon {
+	position: absolute;
+	inset-inline-start: 14px;
+	color: var(--textColorDark-blue);
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.settingsSearchInput {
+	width: 100%;
+	height: 38px;
+	padding: 0 32px 0 38px;
+	border: 1.5px solid transparent;
+	border-radius: 999px;
+	background-color: color-mix(in srgb, var(--accentLightTint-blue) 55%, white);
+	color: var(--textColorDark-blue);
+	font-family: inherit;
+	font-size: 0.86rem;
+	outline: none;
+	box-sizing: border-box;
+	transition:
+		background-color 0.2s var(--md-motion-ease),
+		border-color 0.2s var(--md-motion-ease);
+}
+
+html[dir="rtl"] .settingsSearchInput {
+	padding: 0 38px 0 32px;
+}
+
+.settingsSearchInput::placeholder {
+	color: var(--textColorDark-blue);
+	opacity: 0.55;
+}
+
+.settingsSearchInput::-webkit-search-cancel-button {
+	display: none;
+}
+
+.settingsSearchInput:focus {
+	background-color: color-mix(in srgb, var(--accentLightTint-blue) 30%, white);
+	border-color: color-mix(in srgb, var(--darkColor-blue) 50%, transparent);
+	box-shadow: none;
+}
+
+.settingsSearchClear {
+	position: absolute;
+	inset-inline-end: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border: none;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--textColorDark-blue);
+	opacity: 0.7;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		opacity 0.15s ease;
+}
+
+.settingsSearchClear:hover {
+	background-color: color-mix(in srgb, var(--bg-color-blue) 70%, transparent);
+	opacity: 1;
+}
+
+.settingsSearchResults {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.settingsSearchResult {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	width: 100%;
+	padding: 12px 16px;
+	border: none;
+	border-radius: 18px;
+	background-color: color-mix(
+		in srgb,
+		var(--accentLightTint-blue) 60%,
+		var(--bg-color-blue)
+	);
+	color: var(--textColorDark-blue);
+	font-family: inherit;
+	text-align: start;
+	cursor: pointer;
+	transition:
+		background-color 0.2s var(--md-motion-ease),
+		transform 0.15s var(--md-motion-ease);
+}
+
+.settingsSearchResult:hover {
+	background-color: color-mix(
+		in srgb,
+		var(--accentLightTint-blue) 35%,
+		var(--bg-color-blue)
+	);
+}
+
+.settingsSearchResult:active {
+	transform: scale(0.985);
+}
+
+.settingsSearchResultTitle {
+	font-size: 0.92rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.settingsSearchResultCategory {
+	font-size: 0.78rem;
+	opacity: 0.65;
+}
+
+.settingsSearchEmpty {
+	padding: 20px 14px;
+	text-align: center;
+	font-size: 0.88rem;
+	color: var(--textColorDark-blue);
+	opacity: 0.65;
+}
+
+@keyframes settingsHighlightPulse {
+	0% {
+		background-color: color-mix(in srgb, var(--bg-color-blue) 55%, transparent);
+	}
+	100% {
+		background-color: transparent;
+	}
+}
+
+.settingsSearchHighlight {
+	position: relative;
+	isolation: isolate;
+}
+
+.settingsSearchHighlight::before {
+	content: "";
+	position: absolute;
+	inset: 0 -12px;
+	border-radius: 20px;
+	z-index: -1;
+	pointer-events: none;
+	animation: settingsHighlightPulse 1.4s ease-out;
+}
+
+/* ===== Overview Category Navigation List (M3 Expressive Grouped) ===== */
+.settingsNavList {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	margin-top: 12px;
+	padding: 6px;
+	border-radius: 26px;
+	background-color: color-mix(
+		in srgb,
+		var(--accentLightTint-blue) 65%,
+		var(--bg-color-blue)
+	);
+}
+
+.settingsNavItem {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 9px 14px 9px 10px;
+	border: none;
+	border-radius: 6px;
+	background-color: color-mix(in srgb, var(--accentLightTint-blue) 62%, white);
+	color: var(--textColorDark-blue);
+	font-family: inherit;
+	font-size: 0.9rem;
+	font-weight: 500;
+	text-align: start;
+	cursor: pointer;
+	transition:
+		background-color 0.18s var(--md-motion-ease),
+		border-radius 0.18s var(--md-motion-ease),
+		transform 0.15s var(--md-motion-ease);
+}
+
+html[dir="rtl"] .settingsNavItem {
+	padding: 9px 10px 9px 14px;
+}
+
+.settingsNavItem:first-child {
+	border-top-left-radius: 20px;
+	border-top-right-radius: 20px;
+}
+
+.settingsNavItem:last-child {
+	border-bottom-left-radius: 20px;
+	border-bottom-right-radius: 20px;
+}
+
+.settingsNavItem:hover {
+	background-color: color-mix(in srgb, var(--accentLightTint-blue) 25%, white);
+	border-radius: 14px;
+}
+
+.settingsNavItem:active {
+	transform: scale(0.965);
+}
+
+.settingsNavIcon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	flex-shrink: 0;
+	background-color: color-mix(
+		in srgb,
+		var(--bg-color-blue) 65%,
+		var(--accentLightTint-blue)
+	);
+	color: var(--darkerColor-blue);
+}
+
+.settingsNavIcon svg {
+	width: 20px;
+	height: 20px;
+}
+
+.settingsNavLabel {
+	flex: 1;
+	min-width: 0;
+	line-height: 1.5;
+	padding-block: 2px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.settingsNavChevron {
+	width: 7px;
+	height: 7px;
+	flex-shrink: 0;
+	border-right: 2px solid var(--textColorDark-blue);
+	border-bottom: 2px solid var(--textColorDark-blue);
+	transform: rotate(-45deg);
+	opacity: 0.5;
+	transition:
+		transform 0.2s var(--md-motion-ease),
+		opacity 0.2s var(--md-motion-ease);
+}
+
+html[dir="rtl"] .settingsNavChevron {
+	transform: rotate(135deg);
+}
+
+.settingsNavItem:hover .settingsNavChevron {
+	transform: translateX(2px) rotate(-45deg);
+	opacity: 0.9;
+}
+
+html[dir="rtl"] .settingsNavItem:hover .settingsNavChevron {
+	transform: translateX(-2px) rotate(135deg);
+	opacity: 0.9;
+}
+
+/* ===== Sub-page Layout ===== */
+.settingsSubPage .topBar {
+	justify-content: flex-start;
+	gap: 12px;
+	margin-bottom: 6px;
+}
+
+.subPageBackBtn {
+	fill: var(--textColorDark-blue);
+	border: none;
+	background: none;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6px;
+	margin-inline-start: -6px;
+	border-radius: 50%;
+	transition: background-color 0.2s ease;
+}
+
+.subPageBackBtn:hover {
+	background-color: color-mix(in srgb, var(--bg-color-blue) 70%, transparent);
+}
+
+html[dir="rtl"] .subPageBackBtn svg {
+	transform: scaleX(-1);
+}
+
+.subPageHeaderTitle {
+	font-size: 1.15rem;
+	font-weight: 600;
+	color: var(--textColorDark-blue);
+}
+
+.settingsSubPage .sectionHeader {
+	display: none;
+}
+
+.settingsSubPage .sectionInner {
+	margin-top: 0;
+}
+
+.settingsSubPage .subGroupLabel {
+	margin: 20px 0 10px 14px;
+}
+
+.settingsSubPage .topBar + .subGroupLabel,
+.settingsSubPage .topBar + .toggleTextsCont > .subGroupLabel:first-child {
+	margin-top: 8px;
+}
+
+#generalSettingsPage .sectionInner {
+	padding: 18px 14px;
+}
+
+#generalSettingsPage .sectionInner:has(.ttcont) {
+	padding: 2px 14px;
+}
+
+#generalSettingsPage .languageSection {
+	margin: 0;
+	height: auto;
+	align-items: center;
+	gap: 12px;
+}
+
+#generalSettingsPage .languageIcon {
+	width: 44px;
+	height: 44px;
+	min-width: 44px;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+}
+
+#generalSettingsPage .backupRestoreContainer {
+	margin: 0 0 16px;
+}
+
+#generalSettingsPage .resetbtn {
+	margin: 0;
+}
+
+.subGroupLabel {
+	margin: 18px 0 8px 14px;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	color: var(--darkerColor-blue);
+	opacity: 0.85;
+}
+
+.black-theme .subGroupLabel {
+	color: #d8d8d8;
+}
+
+html[dir="rtl"] .subGroupLabel {
+	margin: 18px 14px 8px 0;
+}
+
+/* ===== Header Layout (Title + GitHub/Feedback pills) ===== */
+.menuCont .topDiv .topDivInner {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	height: calc(100% - var(--gap));
+	padding: 0 20px;
+}
+
+.menuCont .topDiv .topDivInner h1 {
+	position: static;
+	transform: none;
+	margin: 0;
+	font-size: 1.45rem;
+}
+
+.menuCont .topDiv .tilesCont {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	height: auto;
+	margin: 0;
+}
+
+.menuCont .topDiv .tilesCont .tiles {
+	height: 36px;
+	padding: 0 14px 0 8px;
+	border-radius: 999px;
+	font-size: 0.85rem;
+	gap: 6px;
+	display: flex;
+	align-items: center;
+}
+
+html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
+	padding: 0 8px 0 14px;
+}
+
+.menuCont .topDiv .tilesCont .tiles .icon {
+	width: 20px;
+	height: 20px;
+	margin: 0;
+}
+
+.menuCont .topDiv #menuCloseButton {
+	position: relative;
+	width: 36px;
+	height: 36px;
+	min-width: 36px;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background-color: transparent;
+	color: var(--textColorDark-blue);
+	opacity: 0.72;
+	transition:
+		background-color 0.2s var(--md-motion-ease),
+		opacity 0.2s ease,
+		transform 0.2s var(--md-motion-ease);
+}
+
+.menuCont .topDiv #menuCloseButton:hover {
+	width: 36px;
+	background-color: color-mix(in srgb, var(--darkColor-blue) 16%, transparent);
+	opacity: 1;
+	transform: rotate(90deg);
+}
+
+.menuCont .topDiv #menuCloseButton .icon {
+	position: static;
+	width: 20px;
+	height: 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: none;
+}
+
+.menuCont .topDiv #menuCloseButton:hover .icon {
+	transform: none;
+}
+
+.black-theme .menuCont .topDiv #menuCloseButton {
+	background-color: transparent;
+	color: #e8e8e8;
+}
+
+.black-theme .menuCont .topDiv #menuCloseButton:hover {
+	background-color: #ffffff1f;
+	opacity: 1;
+}
+
+.black-theme .menuCont .topDiv #menuCloseButton .icon {
+	background: none;
+}
+
+.black-theme .menuCont .topDiv #menuCloseButton #closeBtnX {
+	border: none;
+	border-radius: 0;
+}
+
+.black-theme .menuCont .topDiv #menuCloseButton #menuCloseBtnIcon {
+	fill: none;
+}
+
+@media (max-width: 720px) {
+	.menuCont .topDiv #menuCloseButton {
+		position: absolute;
+		top: 12px;
+		inset-inline-end: 14px;
+		width: 34px;
+		height: 34px;
+		min-width: 34px;
+	}
+
+	.menuCont .topDiv #menuCloseButton:hover {
+		width: 34px;
+	}
+
+	.menuCont .topDiv #menuCloseButton .icon {
+		width: 20px;
+		height: 20px;
+		background: none;
+	}
+
+	#overviewPage {
+		z-index: 2;
+	}
+
+	#overviewPage .tilesCont.railFooterLinks {
+		margin-top: 0;
+		margin-bottom: 16px;
+	}
+
+	#overviewPage .settingsSearchWrap {
+		margin-top: 0;
+		margin-bottom: 14px;
+	}
+
+	#overviewPage .settingsNavList {
+		margin-top: 0;
+		margin-bottom: 14px;
+	}
+
+	#overviewPage .tips {
+		margin-top: 0;
+	}
+}
+
+@media (max-width: 523px) {
+	.menuBar .menuCont {
+		width: 100vw;
+		border-end-start-radius: 0;
+	}
+}
+
+/* ===== Widened Desktop Sidebar Rail Layout ===== */
+.settingsPagesStage {
+	width: 100%;
+	height: 100%;
+	position: relative;
+	pointer-events: none;
+}
+
+.settingsPagesStage .page {
+	pointer-events: auto;
+}
+
+@media (min-width: 721px) {
+	.menuBar .menuCont {
+		width: min(658px, calc(100vw - 24px));
+	}
+
+	.menuCont .topDiv {
+		height: 104px;
+	}
+
+	.menuCont .topDiv::after {
+		height: 26px;
+		border-top-left-radius: var(--round);
+		border-top-right-radius: var(--round);
+	}
+
+	.menuCont .topDiv .topDivInner {
+		position: relative;
+		flex-direction: row;
+		justify-content: center;
+		align-items: center;
+		height: calc(100% - 26px);
+		padding: 0 64px;
+	}
+
+	.menuCont .topDiv .topDivInner #menuCloseButton {
+		position: absolute;
+		inset-inline-end: 24px;
+	}
+
+	.menuCont .topDiv .topDivInner h1 {
+		font-size: 1.45rem;
+	}
+
+	.menuCont .optCont {
+		height: calc(100% - 104px);
+		display: flex;
+		flex-direction: row;
+		overflow: hidden;
+	}
+
+	.menuCont .optCont #overviewPage {
+		position: relative;
+		width: 214px;
+		flex-shrink: 0;
+		height: 100%;
+		padding: 0 12px 16px 14px;
+		overflow-y: auto;
+		overflow-x: hidden;
+		display: block !important;
+		opacity: 1 !important;
+		transform: none !important;
+	}
+
+	.menuCont .optCont #overviewPage::after {
+		content: "";
+		position: absolute;
+		top: 10px;
+		bottom: 0;
+		inset-inline-end: 0;
+		width: 1px;
+		background-color: rgba(0, 0, 0, 0.08);
+		pointer-events: none;
+	}
+
+	.black-theme .menuCont .optCont #overviewPage::after {
+		background-color: #ffffff1a;
+	}
+
+	.menuCont .optCont #overviewPage::-webkit-scrollbar {
+		width: 4px;
+	}
+
+	.menuCont .optCont #overviewPage::-webkit-scrollbar-thumb {
+		background: color-mix(in srgb, var(--darkColor-blue) 45%, transparent);
+		border-radius: 10px;
+	}
+
+	.menuCont .optCont #overviewPage .tilesCont.railFooterLinks {
+		display: flex;
+		flex-direction: column;
+		height: auto;
+		gap: 0;
+		margin-top: 12px;
+		margin-bottom: 0;
+		padding-top: 10px;
+		border-top: 1px solid rgba(0, 0, 0, 0.07);
+	}
+
+	.black-theme .menuCont .optCont #overviewPage .tilesCont.railFooterLinks {
+		border-top-color: #ffffff14;
+	}
+
+	.menuCont .optCont #overviewPage .tilesCont.railFooterLinks .tiles {
+		width: 100%;
+		height: auto;
+		padding: 6px 10px;
+		gap: 10px;
+		border-radius: 999px;
+		font-size: 0.86rem;
+		font-weight: 500;
+		justify-content: flex-start;
+		background-color: transparent;
+		color: var(--textColorDark-blue);
+		opacity: 0.78;
+		box-shadow: none;
+		transition:
+			background-color 0.18s var(--md-motion-ease),
+			opacity 0.18s ease;
+	}
+
+	.menuCont .optCont #overviewPage .tilesCont.railFooterLinks .tiles::after {
+		content: "";
+		margin-inline-start: auto;
+		margin-inline-end: 2px;
+		width: 16px;
+		height: 16px;
+		flex-shrink: 0;
+		background-color: currentColor;
+		-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E")
+			center/contain no-repeat;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E")
+			center/contain no-repeat;
+		opacity: 0;
+		transform: translate(-3px, 3px);
+		transition:
+			opacity 0.18s var(--md-motion-ease),
+			transform 0.22s var(--md-motion-decelerate);
+	}
+
+	.menuCont
+		.optCont
+		#overviewPage
+		.tilesCont.railFooterLinks
+		.tiles:hover::after {
+		opacity: 0.7;
+		transform: translate(0, 0);
+	}
+
+	.menuCont .optCont #overviewPage .tilesCont.railFooterLinks .tiles:hover {
+		background-color: color-mix(in srgb, var(--bg-color-blue) 45%, transparent);
+		opacity: 1;
+	}
+
+	.menuCont .optCont #overviewPage .tilesCont.railFooterLinks .tiles .icon {
+		width: 30px;
+		height: 30px;
+		margin: 0;
+		flex-shrink: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.menuCont .optCont #overviewPage .tilesCont.railFooterLinks .tiles .icon svg {
+		width: 20px;
+		height: 20px;
+		color: currentColor;
+		fill: none;
+	}
+
+	.menuCont .optCont #overviewPage .settingsSearchWrap {
+		margin-top: 2px;
+		margin-bottom: 10px;
+		padding: 0;
+	}
+
+	.menuCont .optCont #overviewPage .settingsSearchInput {
+		padding: 0 30px 0 38px;
+		font-size: 0.84rem;
+	}
+
+	html[dir="rtl"] .menuCont .optCont #overviewPage .settingsSearchInput {
+		padding: 0 38px 0 30px;
+	}
+
+	.menuCont .optCont #overviewPage .settingsSearchIcon {
+		inset-inline-start: 14px;
+		width: 15px;
+		height: 15px;
+	}
+
+	.menuCont .optCont #overviewPage .settingsNavList {
+		margin-top: 14px;
+		padding: 0;
+		gap: 3px;
+		background: transparent;
+		border-radius: 0;
+	}
+
+	.menuCont .optCont #overviewPage .settingsNavItem,
+	.menuCont .optCont #overviewPage .settingsNavItem:first-child,
+	.menuCont .optCont #overviewPage .settingsNavItem:last-child {
+		height: 46px;
+		padding: 0 10px;
+		gap: 10px;
+		border-radius: 999px;
+		background: transparent;
+		font-size: 0.86rem;
+		font-weight: 500;
+		line-height: 1.45;
+		text-align: start;
+		will-change: transform;
+		transition:
+			background-color 0.32s var(--md-motion-decelerate),
+			color 0.32s var(--md-motion-decelerate),
+			transform 0.35s var(--md-spring);
+	}
+
+	.menuCont .optCont #overviewPage .settingsNavItem:hover {
+		background-color: color-mix(in srgb, var(--bg-color-blue) 45%, transparent);
+	}
+
+	.menuCont .optCont #overviewPage .settingsNavItem.active {
+		background-color: color-mix(
+			in srgb,
+			var(--bg-color-blue) 80%,
+			var(--accentLightTint-blue)
+		);
+		color: var(--darkerColor-blue);
+	}
+
+	.menuCont .optCont #overviewPage .settingsNavItem.active:hover {
+		background-color: color-mix(
+			in srgb,
+			var(--bg-color-blue) 92%,
+			var(--accentLightTint-blue)
+		);
+	}
+
+	.menuCont .optCont #overviewPage .settingsNavItem:active {
+		transform: scale(0.965);
+	}
+
+	.black-theme .menuCont .optCont #overviewPage .settingsNavItem,
+	.black-theme
+		.menuCont
+		.optCont
+		#overviewPage
+		.tilesCont.railFooterLinks
+		.tiles {
+		background: transparent;
+		box-shadow: none;
+	}
+
+	.black-theme .menuCont .optCont #overviewPage .settingsNavItem:hover,
+	.black-theme
+		.menuCont
+		.optCont
+		#overviewPage
+		.tilesCont.railFooterLinks
+		.tiles:hover {
+		background-color: #2c2c2c;
+		opacity: 1;
+	}
+
+	.black-theme
+		.menuCont
+		.optCont
+		#overviewPage
+		.tilesCont.railFooterLinks
+		.tiles {
+		color: #d8d8d8;
+	}
+
+	.black-theme .menuCont .optCont #overviewPage .settingsNavItem.active {
+		background-color: #222222;
+		color: #f0f0f0;
+	}
+
+	.black-theme .menuCont .optCont #overviewPage .settingsNavItem.active:hover {
+		background-color: #282828;
+	}
+
+	.menuCont .optCont #overviewPage .settingsNavIcon {
+		width: 30px;
+		height: 30px;
+		background: transparent;
+		color: var(--textColorDark-blue);
+		opacity: 0.8;
+		transition:
+			background-color 0.32s var(--md-motion-decelerate),
+			color 0.16s var(--md-motion-ease),
+			opacity 0.16s var(--md-motion-ease),
+			transform 0.4s var(--md-spring);
+	}
+
+	.menuCont .optCont #overviewPage .settingsNavItem.active .settingsNavIcon {
+		background-color: var(--darkColor-blue);
+		color: var(--accentLightTint-blue);
+		opacity: 1;
+	}
+
+	.black-theme
+		.menuCont
+		.optCont
+		#overviewPage
+		.settingsNavItem.active
+		.settingsNavIcon {
+		background-color: #b8b8b8;
+		color: #1f1f1f;
+	}
+
+	.menuCont .optCont #overviewPage .settingsNavChevron {
+		display: none;
+	}
+
+	.settingsPagesStage #tipsPage {
+		min-height: 100%;
+		align-content: safe center;
+		padding-bottom: 24px;
+	}
+
+	.settingsPagesStage #tipsPage .tips {
+		margin-top: 0;
+	}
+
+	.settingsPagesStage {
+		flex: 1;
+		min-width: 0;
+		height: 100%;
+		overflow-y: auto;
+		overflow-x: hidden;
+		pointer-events: auto;
+	}
+
+	.settingsPagesStage::-webkit-scrollbar {
+		width: 7px;
+	}
+
+	.settingsPagesStage::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	.settingsPagesStage::-webkit-scrollbar-thumb {
+		background: var(--darkColor-blue);
+		border-radius: 10px;
+		border: 0 solid transparent;
+		border-left-width: 1px;
+		background-clip: content-box;
+	}
+
+	.settingsPagesStage::-webkit-scrollbar-thumb:hover {
+		background: var(--darkerColor-blue);
+		border-left-width: 0;
+	}
+
+	.settingsPagesStage .page {
+		padding: 0 20px 24px 18px;
+		transition:
+			opacity 0.18s var(--md-motion-ease),
+			transform 0.35s var(--md-motion-decelerate);
+	}
+
+	.settingsPagesStage .settingsSubPage .subPageBackBtn {
+		display: none;
+	}
+
+	.settingsPagesStage .settingsSubPage .topBar {
+		padding-inline-start: 4px;
+	}
+
+	.settingsPagesStage .settingsSubPage .subPageHeaderTitle {
+		font-size: 1.2rem;
+	}
 }
 
 /* OUTER container */
@@ -3436,11 +6321,11 @@ input:checked + .toggle:before {
 	background-color: rgba(255, 255, 255, 0.9);
 	background-color: color-mix(in srgb, var(--accentLightTint-blue) 60%, white);
 	border-radius: 22px;
-	padding: 6px 14px;
+	padding: 2px 14px;
 	margin-top: 10px;
 
 	overflow: hidden;
-	max-height: 1000px; /* large enough */
+	max-height: 2000px; /* large enough for all expanded rows */
 	opacity: 1;
 	transition:
 		max-height 0.4s var(--md-motion-ease),
@@ -3457,6 +6342,9 @@ input:checked + .toggle:before {
 
 .sectionInner .ttcont:not(:last-child) {
 	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+	transition:
+		border-bottom-color 0.15s ease,
+		border-bottom-width 0s 0s;
 }
 
 /* Collapse */
@@ -3467,6 +6355,7 @@ input:checked + .toggle:before {
 .section:not(.expanded) .sectionInner {
 	max-height: 0;
 	opacity: 0;
+	visibility: hidden;
 	margin-top: 0;
 	padding-top: 0;
 	padding-bottom: 0;
@@ -3475,13 +6364,15 @@ input:checked + .toggle:before {
 		max-height 0.3s cubic-bezier(0.2, 0, 0, 1),
 		opacity 0.2s var(--md-motion-ease),
 		margin-top 0.23s var(--md-motion-ease),
-		padding 0.23s var(--md-motion-ease);
+		padding 0.23s var(--md-motion-ease),
+		visibility 0s linear 0.3s;
 }
 
 .appearanceSection .sectionInner {
 	background-color: transparent;
 	border-radius: 0;
 	padding: 0;
+	max-height: 2000px;
 }
 
 .appearanceSection .innerSurface {
@@ -3492,31 +6383,309 @@ input:checked + .toggle:before {
 }
 
 .appearanceSection .innerSurface:last-child {
-	padding: 18px 14px;
+	padding: 18px 14px 22px;
 	margin-bottom: 0;
 }
 
+.appearanceSection .innerSurface:has(.wallpaperRow) {
+	padding: 2px 14px;
+}
+
+.appearanceSection .innerSurface.wallpaperPrimarySurface {
+	padding: 16px 14px;
+}
+
+.appearanceSection .innerSurface.wallpaperRandomSurface {
+	padding: 16px 14px;
+}
+
+body[data-bg-type="random"]
+	.appearanceSection
+	.innerSurface.wallpaperRandomSurface {
+	padding: 16px 14px 2px;
+}
+
+.wallpaperActionBar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.wallpaperActionBar svg {
+	width: 22px;
+	height: 22px;
+}
+
+.wallpaperActionBar .downloadButton svg,
+.wallpaperActionBar .uploadButton svg {
+	width: 24px;
+	height: 24px;
+}
+
+.wallpaperActionBar .randomButton svg,
+.wallpaperActionBar .clearButton svg {
+	width: 23px;
+	height: 23px;
+}
+
+.randomActionBar {
+	padding-bottom: 0;
+	border-bottom: 0 solid transparent;
+	transition:
+		padding-bottom 0.3s var(--md-motion-decelerate),
+		border-color 0.25s var(--md-motion-decelerate);
+}
+
+body[data-bg-type="random"] .randomActionBar {
+	padding-bottom: 14px;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.black-theme body[data-bg-type="random"] .randomActionBar {
+	border-bottom-color: #ffffff1a;
+}
+
+.wallpaperActionBar .uploadButton,
+.wallpaperActionBar .randomButton {
+	flex: 1;
+	justify-content: center;
+	height: 42px;
+	border-radius: 999px;
+}
+
+.wallpaperActionBar .randomButton.is-loading {
+	cursor: progress;
+	opacity: 0.9;
+	pointer-events: none;
+	background-color: var(--whitishColor-blue);
+	color: var(--darkColor-blue);
+}
+
+.black-theme .wallpaperActionBar .randomButton.is-loading {
+	background-color: #454545;
+	color: #f0f0f0;
+}
+
+.wallpaperActionBar .randomButton .m3Spinner {
+	display: none;
+	width: 20px;
+	height: 20px;
+	flex-shrink: 0;
+}
+
+.wallpaperActionBar .randomButton.is-loading svg:not(.m3Spinner) {
+	display: none;
+}
+
+.wallpaperActionBar .randomButton.is-loading .m3Spinner {
+	display: block;
+	animation: m3SpinnerRotate 2s linear infinite;
+}
+
+.wallpaperActionBar .randomButton.is-loading .m3Spinner circle {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.5;
+	stroke-linecap: round;
+	stroke-dasharray: 15 85;
+	stroke-dashoffset: 0;
+	animation: m3SpinnerDash 1.5s ease-in-out infinite;
+}
+
+@keyframes m3SpinnerRotate {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes m3SpinnerDash {
+	0% {
+		stroke-dasharray: 15 85;
+		stroke-dashoffset: 0;
+	}
+	50% {
+		stroke-dasharray: 70 30;
+		stroke-dashoffset: -20;
+	}
+	100% {
+		stroke-dasharray: 15 85;
+		stroke-dashoffset: -100;
+	}
+}
+
+.wallpaperActionBar .uploadButton:hover {
+	background-color: var(--darkerColor-blue);
+	opacity: 1;
+}
+
+.wallpaperActionBar .tonalPillButton {
+	background-color: var(--whitishColor-blue);
+	color: var(--darkColor-blue);
+}
+
+.wallpaperActionBar .tonalPillButton:hover {
+	background-color: var(--darkColor-blue);
+	color: var(--whitishColor-blue);
+	opacity: 1;
+}
+
+.black-theme .wallpaperActionBar .uploadButton {
+	background-color: #1c1c1c;
+	color: #ececec;
+}
+
+.black-theme .wallpaperActionBar .uploadButton:hover {
+	background-color: #262626;
+	color: #ffffff;
+}
+
+.black-theme .wallpaperActionBar .tonalPillButton,
+.black-theme .wallpaperActionBar .downloadButton,
+.black-theme .wallpaperActionBar .destructiveBtn {
+	background-color: #454545;
+	color: #f0f0f0;
+}
+
+.black-theme .wallpaperActionBar .tonalPillButton:hover,
+.black-theme .wallpaperActionBar .downloadButton:hover,
+.black-theme .wallpaperActionBar .destructiveBtn:hover {
+	background-color: #525252;
+	color: #ffffff;
+}
+
+.wallpaperActionBar .iconButton {
+	width: 42px;
+	height: 42px;
+	flex-shrink: 0;
+}
+
+.wallpaperActionBar .destructiveBtn {
+	background-color: var(--whitishColor-blue);
+	color: var(--darkColor-blue);
+}
+
+.wallpaperActionBar .destructiveBtn:hover {
+	background-color: var(--darkColor-blue);
+	color: var(--whitishColor-blue);
+}
+
+.wallpaperActionBar .destructiveBtn:active {
+	background-color: var(--darkerColor-blue);
+	color: var(--whitishColor-blue);
+}
+
+.black-theme .wallpaperActionBar .destructiveBtn:active {
+	background-color: #383838;
+}
+
+.downloadButton {
+	opacity: 1;
+	transform: scale(1);
+	transform-origin: center center;
+	overflow: hidden;
+	transition:
+		width 0.35s var(--md-motion-decelerate),
+		margin-inline-start 0.35s var(--md-motion-decelerate),
+		padding 0.35s var(--md-motion-decelerate),
+		opacity 0.3s var(--md-motion-decelerate) 0.05s,
+		transform 0.35s var(--md-motion-decelerate),
+		background-color 0.25s ease,
+		color 0.25s ease;
+}
+
+.downloadButton svg {
+	flex-shrink: 0;
+	min-width: 18px;
+}
+
+.downloadButton.hidden,
+body:not([data-bg-type="random"]) .downloadButton {
+	width: 0;
+	margin-inline-start: -8px;
+	padding: 0;
+	opacity: 0;
+	transform: scale(0.5);
+	pointer-events: none;
+	box-shadow: none;
+}
+
+.wallpaperRandomSurface .ttcont {
+	padding-inline: 0 !important;
+}
+
+.wallpaperOptionRow .cs-trigger {
+	min-width: 110px;
+}
+
+.wallpaperOptionRow .cs-value {
+	text-align: center;
+}
+
+.wallpaperOptionRow .cs-chevron {
+	width: 17px;
+	height: 17px;
+}
+
 .black-theme .sectionOuter,
-.black-theme .appearanceSection .sectionInner {
+.black-theme .appearanceSection .sectionInner,
+.black-theme .settingsNavList,
+.black-theme .settingsNavIcon,
+.black-theme .settingsSearchInput,
+.black-theme .settingsSearchResult,
+.black-theme .tips {
 	background-color: #222222;
 }
 
 .black-theme .sectionOuter:hover,
-.black-theme .appearanceSection .sectionInner:hover {
+.black-theme .appearanceSection .sectionInner:hover,
+.black-theme .settingsSearchInput:focus,
+.black-theme .settingsSearchResult:hover,
+.black-theme .themeIndicator {
 	background-color: #1e1e1e;
 }
 
+.black-theme .settingsSearchInput:focus {
+	border-color: #ffffff38;
+}
+
 .black-theme .sectionInner,
-.black-theme .appearanceSection .innerSurface {
+.black-theme .appearanceSection .innerSurface,
+.black-theme .settingsNavItem,
+.black-theme .button-group,
+.black-theme .tips .ttcont {
 	background-color: #333333;
+}
+
+.black-theme .settingsNavItem:hover {
+	background-color: #3d3d3d;
+}
+
+.black-theme .settingsNavIcon {
+	color: #f0f0f0;
 }
 
 .black-theme .sectionInner .ttcont:not(:last-child) {
 	border-bottom: 1px solid #ffffff1a;
 }
 
-.black-theme .sectionInner .quotesOptions:not(:last-child) .ttcont:last-child {
+.black-theme .sectionInner .quotesOptions:not(:last-child) .ttcont:last-child,
+.black-theme
+	.sectionInner
+	.shortcutsOptions:not(:last-child)
+	.ttcont:last-child,
+.black-theme
+	.sectionInner
+	.mostVisitedOptions:not(:last-child)
+	.ttcont:last-child {
 	border-bottom: 1px solid #ffffff1a;
+}
+
+.sectionInner .ttcont:has(+ .not-applicable:last-child) {
+	border-bottom-color: transparent;
+	border-bottom-width: 0;
+	transition:
+		border-bottom-color 0.15s ease,
+		border-bottom-width 0s 0.18s;
 }
 
 .black-theme body[data-bg="wallpaper"] .opacityBarControl {
@@ -3573,15 +6742,63 @@ input:checked + .toggle:before {
 #newShortcutButton {
 	fill: var(--textColorDark-blue);
 	border: none;
-	background: color-mix(in srgb, var(--bg-color-blue) 80%, transparent);
-	height: 40px;
-	width: 40px;
-	padding: 8px;
-	border-radius: 7px;
+	background: color-mix(
+		in srgb,
+		var(--bg-color-blue) 65%,
+		var(--accentLightTint-blue)
+	);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 36px;
+	width: 36px;
+	padding: 0;
+	border-radius: 12px;
 	cursor: pointer;
 	transition:
-		background-color 0.3s ease,
-		fill 0.3s ease;
+		background-color 0.2s var(--md-motion-ease),
+		fill 0.2s var(--md-motion-ease);
+}
+
+#resetButton svg,
+#newShortcutButton svg {
+	width: 21px;
+	height: 21px;
+}
+
+.shortcutEditTopBar {
+	gap: 8px;
+}
+
+.shortcutEditTopBar .topBarLeft {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+.shortcutEditTopBar #backButton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6px;
+	margin-inline-start: -6px;
+	border-radius: 50%;
+	transition: background-color 0.2s ease;
+}
+
+.shortcutEditTopBar #backButton:hover {
+	background-color: color-mix(in srgb, var(--bg-color-blue) 60%, transparent);
+}
+
+.shortcutEditTopBar .pageTitle {
+	margin-top: 0;
+	width: auto;
+	font-size: 1.25rem;
+	font-weight: 600;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 #resetButton:hover,
@@ -3638,11 +6855,13 @@ input:checked + .toggle:before {
 }
 
 #editShortcutsListInfo {
-	font-size: 0.74rem;
-	margin-top: 5px;
-	margin-bottom: 24px;
-	text-align: justify;
-	font-style: italic;
+	font-size: 0.78rem;
+	line-height: 1.4;
+	margin-top: 6px;
+	margin-bottom: 18px;
+	text-align: start;
+	font-style: normal;
+	opacity: 0.72;
 }
 
 /* 
@@ -3661,13 +6880,15 @@ input:checked + .toggle:before {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	margin-bottom: 14px;
-	background-color: var(--bg-color-blue);
-	border-radius: 13px;
-	padding: 9px 10px 10px;
-	padding-inline-start: 6px;
+	margin-bottom: 10px;
+	background-color: color-mix(in srgb, var(--accentLightTint-blue) 62%, white);
+	border: 1px solid color-mix(in srgb, var(--bg-color-blue) 45%, transparent);
+	border-radius: 18px;
+	padding: 10px 10px 10px 6px;
 	position: relative;
-	transition: transform 0.3s var(--md-motion-ease) opacity 0.2s ease;
+	transition:
+		transform 0.3s var(--md-motion-ease),
+		opacity 0.2s ease;
 	/* Enable hardware acceleration */
 	will-change: transform, opacity;
 }
@@ -3805,13 +7026,13 @@ input:checked + .toggle:before {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 42px;
-	height: 42px;
-	background: rgba(255, 255, 255, 0.4);
+	width: 38px;
+	height: 38px;
+	background: color-mix(in srgb, var(--bg-color-blue) 45%, transparent);
 	border: none;
-	border-radius: 7px;
+	border-radius: 12px;
 	cursor: pointer;
-	transition: 0.3s all;
+	transition: 0.2s all;
 }
 
 /* Shared hover state for action buttons */
@@ -3901,7 +7122,7 @@ option:checked {
 
 /* Scrollbar styles for Chrome, Edge, Safari */
 .languageSelector::-webkit-scrollbar {
-	width: 6px;
+	width: 7px;
 }
 
 .languageSelector::-webkit-scrollbar-track {
@@ -3910,7 +7131,15 @@ option:checked {
 
 .languageSelector::-webkit-scrollbar-thumb {
 	background-color: var(--darkColor-blue);
-	border-radius: 3px;
+	border-radius: 10px;
+	border: 0 solid transparent;
+	border-left-width: 1px;
+	background-clip: content-box;
+}
+
+.languageSelector::-webkit-scrollbar-thumb:hover {
+	background-color: var(--darkerColor-blue);
+	border-left-width: 0;
 }
 
 .languageSelector:hover,
@@ -3953,10 +7182,6 @@ option:checked {
 	background: #2a2a2a;
 }
 
-.black-theme .themeIndicator {
-	background: #1e1e1e;
-}
-
 /* Segment buttons */
 .themeSegBtn {
 	position: relative;
@@ -3982,6 +7207,7 @@ option:checked {
 	top: 6px;
 	bottom: 6px;
 	width: 1px;
+	border-radius: 1px;
 	background: #ffffffe6;
 	opacity: 0;
 	transition: opacity 0.2s var(--md-motion-ease);
@@ -4012,7 +7238,6 @@ option:checked {
 	height: 50px;
 	display: flex;
 	justify-content: space-evenly;
-	gap: 20px;
 }
 
 .colorsContainer {
@@ -4101,7 +7326,9 @@ option:checked {
 
 .themingStuff .btn {
 	background-color: var(--whitishColor-blue);
-	height: 100%;
+	height: 46px;
+	width: 46px;
+	flex-shrink: 0;
 	aspect-ratio: 1/1;
 	inset-inline-end: 0;
 	border-radius: 100%;
@@ -4121,91 +7348,181 @@ option:checked {
 }
 
 .languageIcon svg {
-	padding: 2px;
+	padding: 3px;
 }
 
-/* --------- Styling for Upload/Random/Clear Buttons --------- */
-/* Upload/Clear Buttons */
-.uploadClearContainer {
-	display: flex;
-	justify-content: space-between;
-	gap: 10px;
-}
-
-.uploadButton {
-	font-size: 0.95rem;
+/* --------- Styling for Wallpaper Section --------- */
+.customWallpaperActions {
 	display: flex;
 	align-items: center;
+	gap: 8px;
+}
+
+.customWallpaperActions,
+.randomControlsGroup {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.iconButton {
+	display: inline-flex;
+	align-items: center;
 	justify-content: center;
-	gap: 9px; /* Space between SVG and text */
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	border: none;
 	background-color: var(--whitishColor-blue);
 	color: var(--darkColor-blue);
-	width: -webkit-fill-available;
-	width: -moz-available;
-	padding: 10px 12px;
-	/*white-space: nowrap; */
-	border: none;
-	border-radius: 23px;
 	cursor: pointer;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+	will-change: transform;
 	transition:
-		background-color 0.3s,
-		color 0.3s;
+		background-color 0.25s ease,
+		transform 0.32s var(--md-spring),
+		color 0.25s ease,
+		opacity 0.25s ease;
 }
 
-.randomButton {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	background-color: var(--whitishColor-blue);
-	color: var(--darkColor-blue);
-	border: none;
-	border-radius: 26px;
-	cursor: pointer;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-	transition:
-		background-color 0.3s,
-		color 0.3s;
-	padding: 10px;
-}
-
-.clearButton {
-	padding: 10px;
-	color: var(--whitishColor-blue);
-	background-color: var(--darkColor-blue);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border: none;
-	border-radius: 26px;
-	cursor: pointer;
-	transition:
-		background-color 0.3s,
-		color 0.3s;
-}
-
-/* Hover Effects */
-.uploadButton:hover,
-.randomButton:hover {
+.iconButton:hover {
 	background-color: var(--darkColor-blue);
 	color: var(--whitishColor-blue);
+	transform: scale(1.05);
 }
 
-.uploadButton:active,
-.randomButton:active {
+.iconButton:active {
+	transform: scale(0.95);
 	background-color: var(--darkerColor-blue);
 }
 
-.clearButton:hover {
-	color: var(--darkColor-blue);
+.destructiveBtn {
+	color: var(--whitishColor-blue);
+	background-color: var(--darkColor-blue);
+}
+
+.clearButton {
+	opacity: 1;
+	transform: scale(1);
+	transform-origin: center center;
+	overflow: hidden;
+	transition:
+		width 0.35s var(--md-motion-decelerate),
+		margin-inline-start 0.35s var(--md-motion-decelerate),
+		padding 0.35s var(--md-motion-decelerate),
+		opacity 0.3s var(--md-motion-decelerate) 0.05s,
+		transform 0.35s var(--md-motion-decelerate),
+		background-color 0.25s ease,
+		color 0.25s ease;
+}
+
+.clearButton svg {
+	flex-shrink: 0;
+	min-width: 18px;
+}
+
+.clearButton.hidden,
+body:not([data-bg="wallpaper"]) .clearButton {
+	width: 0;
+	margin-inline-start: -8px;
+	padding: 0;
+	opacity: 0;
+	transform: scale(0.5);
+	pointer-events: none;
+	box-shadow: none;
+	transition:
+		opacity 0.15s var(--md-motion-accelerate),
+		transform 0.2s var(--md-motion-accelerate),
+		width 0.3s var(--md-motion-accelerate) 0.1s,
+		margin-inline-start 0.3s var(--md-motion-accelerate) 0.1s,
+		padding 0.3s var(--md-motion-accelerate) 0.1s,
+		background-color 0.25s ease;
+}
+
+.m3PillButton {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 18px;
+	border-radius: 20px;
+	font-size: 0.9rem;
+	font-weight: 500;
+	border: none;
+	background-color: var(--darkColor-blue);
+	color: var(--whitishColor-blue);
+	cursor: pointer;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+	will-change: transform;
+	transition:
+		background-color 0.25s ease,
+		transform 0.32s var(--md-spring),
+		opacity 0.2s ease;
+}
+
+.m3PillButton:hover {
+	opacity: 0.92;
+}
+
+.m3PillButton:active {
+	transform: scale(0.98);
+}
+
+.m3Select {
+	padding: 7px 14px;
+	border-radius: 12px;
+	border: 1px solid rgba(0, 0, 0, 0.1);
 	background-color: var(--whitishColor-blue);
+	color: var(--textColorDark-blue);
+	font-size: 0.85rem;
+	font-family: inherit;
+	cursor: pointer;
+	outline: none;
+	transition:
+		border-color 0.2s ease,
+		box-shadow 0.2s ease;
 }
 
-.clearButton:active {
-	color: var(--darkerColor-blue);
+.m3Select:focus {
+	border-color: var(--darkColor-blue);
 }
 
-/* File input remains hidden */
+/* Appearance section inner surface rows */
+.appearanceSection .innerSurface .ttcont {
+	padding: 14px 4px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.appearanceSection .innerSurface .ttcont:not(:last-child) {
+	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.black-theme .iconButton {
+	background-color: var(--darkColor-blue);
+	color: var(--whitishColor-dark);
+}
+
+.black-theme .iconButton:hover {
+	background-color: var(--darkerColor-blue);
+	color: #fff;
+}
+
+.black-theme .m3PillButton {
+	background-color: var(--darkColor-blue);
+	color: var(--whitishColor-dark);
+}
+
+.black-theme .m3Select {
+	background-color: #2a2a2a;
+	color: var(--whitishColor-dark);
+	border-color: rgba(255, 255, 255, 0.15);
+}
+
+.black-theme .appearanceSection .innerSurface .ttcont:not(:last-child) {
+	border-bottom: 1px solid #ffffff1a;
+}
+
 #imageUpload {
 	display: none;
 }
@@ -4288,6 +7605,25 @@ option:checked {
 	cursor: pointer;
 }
 
+body[data-bg="wallpaper"] #menuButton {
+	--menu-tint: color-mix(
+		in srgb,
+		var(--accentLightTint-blue) min(100%, calc(var(--transparency) + 10%)),
+		transparent
+	);
+	--menu-core: var(--darkColor-blue);
+	--menu-ring: var(--darkColor-blue);
+	border: none;
+	box-shadow: none;
+	background: radial-gradient(
+		circle closest-side,
+		var(--menu-core) 0 9.1px,
+		var(--menu-tint) 9.5px 14.8px,
+		var(--menu-ring) 15.2px 18.8px,
+		var(--menu-tint) 19.2px 100%
+	);
+}
+
 /* ---------------------- */
 #menuCloseButton {
 	position: relative;
@@ -4316,30 +7652,6 @@ option:checked {
 #menuCloseButton:hover {
 	width: 100%;
 	background-color: var(--whitishColor-blue);
-}
-
-#menuCloseButton::after {
-	content: attr(data-lang);
-	white-space: nowrap;
-	opacity: 0;
-	transform: translateX(-20px);
-	width: 0;
-	max-width: fit-content;
-	padding-inline-end: 0;
-	z-index: 1;
-	transition: all 0.4s ease;
-	overflow: hidden;
-}
-
-:dir(rtl) #menuCloseButton::after {
-	transform: translateX(20px);
-}
-
-#menuCloseButton:hover::after {
-	width: 100%;
-	opacity: 1;
-	padding-inline-end: 11px;
-	transform: translateX(0px);
 }
 
 #menuCloseButton .icon {
@@ -4400,7 +7712,7 @@ option:checked {
 }
 
 .dropdown-content::-webkit-scrollbar {
-	width: 4px;
+	width: 5px;
 }
 
 .dropdown-content::-webkit-scrollbar-track {
@@ -4410,12 +7722,15 @@ option:checked {
 
 .dropdown-content::-webkit-scrollbar-thumb {
 	background-color: var(--darkColor-blue);
-	border-radius: 2px;
+	border-radius: 10px;
+	border: 0 solid transparent;
+	border-left-width: 1px;
+	background-clip: content-box;
 }
 
 .dropdown-content::-webkit-scrollbar-thumb:hover {
 	background-color: var(--darkerColor-blue);
-	border-radius: 2px;
+	border-left-width: 0;
 }
 
 /* For Firefox */
@@ -4608,7 +7923,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 
 	.rightDiv {
 		/* position: relative;
-        width: 640px; */
+		width: 640px; */
 		transform: translateX(0px);
 		/* background-color: rgba(0, 0, 255, 0.159); */
 	}
@@ -4626,11 +7941,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 		margin-inline-start: var(--gap);
 		margin-inline-end: auto;
 	}
-	.shortcutsContainer {
-		row-gap: 2rem;
-	}
 	#shortcuts-section {
-		padding-inline-start: 30px;
 		margin: 0 auto;
 		overflow-x: scroll;
 		scrollbar-width: none;
@@ -4673,18 +7984,29 @@ body[data-bg="wallpaper"] .dropdown-content {
 @media screen and (max-width: 720px) {
 	:root {
 		--gap: 1rem;
+		--shortcut-row-gap: 2.25rem;
 	}
 	#shortcuts-section {
 		position: fixed;
-		bottom: 62px;
+		bottom: 60px;
 		width: 100%;
 		max-width: none;
-		overflow-x: scroll;
-		overflow-y: clip;
+		max-height: calc(
+			var(--shortcut-size) * var(--shortcut-rows) + var(--shortcut-row-gap) *
+				(var(--shortcut-rows) - 1) + 34px
+		);
+		padding-inline: 16px;
+		padding-block: 12px 22px;
+		box-sizing: border-box;
+		overflow-x: hidden;
+		overflow-y: auto;
 	}
 	.shortcutsContainer {
-		max-width: none;
-		flex-wrap: nowrap;
+		max-width: 100%;
+		flex-wrap: wrap;
+		margin-inline: auto;
+		margin-block: 0;
+		padding-block: 0;
 	}
 	#shortcuts-section .wrapper {
 		width: 100%;
@@ -4692,7 +8014,12 @@ body[data-bg="wallpaper"] .dropdown-content {
 	#shortcuts-section:has(~ .menuBar #shortcut_switchcheckbox:checked)
 		.shortcutsContainer {
 		margin-top: 0;
-		flex-wrap: nowrap;
+	}
+	@media (min-width: 501px) {
+		#shortcuts-section:has(~ .menuBar #shortcut_switchcheckbox:checked)
+			.shortcutsContainer {
+			flex-wrap: wrap;
+		}
 	}
 	.menuBar {
 		--gap: 30px;
@@ -4712,6 +8039,16 @@ body[data-bg="wallpaper"] .dropdown-content {
 		justify-content: center;
 		position: relative;
 		top: 30px;
+	}
+	@media (min-width: 501px) {
+		.centerDiv {
+			padding-top: 24px;
+		}
+		.leftDiv {
+			scale: 0.75;
+			top: 0;
+			margin: -20px 0 -60px;
+		}
 	}
 	.clock-hidden-left {
 		display: none;
@@ -4746,6 +8083,9 @@ body[data-bg="wallpaper"] .dropdown-content {
 		& #searchQ {
 			min-width: 0;
 		}
+	}
+	.searchbar-content {
+		padding-inline-end: 0;
 	}
 	#enterBtn {
 		display: none;
@@ -4790,6 +8130,10 @@ body[data-bg="wallpaper"] .dropdown-content {
 		transform-origin: bottom left;
 		scale: 0.8;
 		max-width: calc(100% - 30px);
+	}
+	.aiToolsTooltip {
+		bottom: calc(var(--gap) + 48px);
+		inset-inline-start: calc(var(--gap) + 20px);
 	}
 	.leftDiv {
 		display: flex;
@@ -4857,7 +8201,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 				width: 45%;
 				aspect-ratio: 1;
 				height: auto;
-				bottom: 20rem;
+				bottom: 21rem;
 				/* scale: 1.2; */
 				transform-origin: center;
 			}
@@ -4875,12 +8219,20 @@ body[data-bg="wallpaper"] .dropdown-content {
 	.toggleTextsCont .ttcont:has(#hideWeatherBox) {
 		display: flex;
 	}
-	.toggleTextsCont .ttcont:has(#hideClock) {
+	.toggleTextsCont .ttcont:has(#hideClock),
+	#clockPage .section:has(#clockHidden) {
 		display: none;
 	}
 	.toggleTextsCont .ttcont:has(#shortcut_switchcheckbox) {
 		display: none;
 	}
+	.toggleTextsCont
+		.sectionInner
+		.ttcont:has(+ .ttcont #shortcut_switchcheckbox) {
+		border-bottom: none;
+	}
+	#quotesSubGroupLabel,
+	#searchPage .section:has(#quotesToggle),
 	.toggleTextsCont .ttcont:has(#motivationalQuotesCheckbox) {
 		display: none;
 	}
@@ -4939,23 +8291,8 @@ body[data-bg="wallpaper"] .dropdown-content {
 	.shortcutsContainer[style="display: none;"] {
 		display: flex !important;
 	}
-	.hangno:has(
-		+ :is(
-			.toolsCont[style="display: flex; opacity: 1; transform: translateX(0px); gap: 12px;"],
-			.toolsCont[style="display: flex; opacity: 0; transform: translateX(-100%); gap: 0;"]
-		)
-	) {
-		& .icon {
-			margin: 0;
-		}
-		& .label {
-			width: 0;
-			opacity: 0;
-			pointer-events: none;
-		}
-	}
 	.shortcutsContainer {
-		margin: 0;
+		margin: 0 auto;
 		width: fit-content;
 		gap: 1.8rem;
 		flex-wrap: nowrap;
@@ -4963,12 +8300,16 @@ body[data-bg="wallpaper"] .dropdown-content {
 		padding: 20px 0;
 	}
 	#shortcuts-section {
-		padding-left: 30px;
+		padding-inline: 16px;
+		padding-block: 0;
+		box-sizing: border-box;
 		overflow-x: scroll;
+		overflow-y: clip;
 		scrollbar-width: none;
 		position: fixed;
 		bottom: 62px;
 		max-width: unset;
+		max-height: none;
 		left: 0;
 	}
 	#shortcuts-section .wrapper {
@@ -5012,7 +8353,12 @@ body[data-bg="wallpaper"] .dropdown-content {
 .black-theme .languageIcon,
 .black-theme .languageSelector {
 	background-color: var(--darkColor-dark);
-	scrollbar-color: var(--darkerColor-blue) transparent;
+}
+
+@-moz-document url-prefix() {
+	.black-theme .languageSelector {
+		scrollbar-color: var(--darkerColor-blue) transparent;
+	}
 }
 
 .black-theme .languageSelector::-webkit-scrollbar-thumb,
@@ -5030,6 +8376,14 @@ body[data-bg="wallpaper"] .dropdown-content {
 
 .black-theme input:checked + .toggle {
 	background-color: #aaaaaa;
+}
+
+.black-theme input:checked + .toggle:before {
+	background-color: #262626;
+}
+
+.black-theme .toggle:after {
+	background-color: #e8e8e8;
 }
 
 .black-theme .tilesCont .tiles {
@@ -5092,9 +8446,29 @@ body[data-bg="wallpaper"] .dropdown-content {
 	background-color: var(--darkColor-dark) !important;
 }
 
-.black-theme .humidityBar .thinLine,
-.black-theme .opacityBar .thinLine {
+.black-theme .humidityBar .thinLine {
 	background-color: #aaaaaa;
+}
+
+.black-theme .opacityBar .thinLine {
+	background-color: #4a4a4a;
+}
+
+.black-theme .opacityBar .opacitySlider {
+	background-color: #d4d4d4;
+}
+
+.black-theme .opacityBar .thinLine::after,
+.black-theme .opacityBar .opacityHandle {
+	background-color: #f0f0f0;
+}
+
+.black-theme .opacityBar:focus-visible .opacityHandle {
+	box-shadow: 0 0 0 4px rgba(240, 240, 240, 0.22);
+}
+
+.black-theme #opacityLevel {
+	color: #f0f0f0;
 }
 
 .black-theme .search-engine .search-engine-icon,
@@ -5126,7 +8500,8 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme .uploadButton,
-.black-theme .randomButton {
+.black-theme .randomButton,
+.black-theme .downloadButton {
 	background-color: var(--darkColor-blue);
 	color: var(--whitishColor-dark);
 }
@@ -5151,12 +8526,14 @@ body[data-bg="wallpaper"] .dropdown-content {
 .black-theme .backupRestoreBtn:hover,
 .black-theme .uploadButton:hover,
 .black-theme .randomButton:hover,
+.black-theme .downloadButton:hover,
 .black-theme #todoAdd:hover {
 	background-color: var(--bg-color-dark);
 }
 
 .black-theme .uploadButton:active,
 .black-theme .randomButton:active,
+.black-theme .downloadButton:active,
 .black-theme .backupRestoreBtn:active,
 .black-theme .resetbtn:active {
 	background-color: #0e0e0e;
@@ -5181,40 +8558,190 @@ body[data-bg="wallpaper"] .dropdown-content {
 .black-theme .bookmark-view-as-button,
 .black-theme .bookmark-sort-button {
 	color: var(--darkerColor-dark);
-	border-color: var(--darkColor-blue);
 }
 
-.black-theme #bookmarkViewGrid.active,
-.black-theme #bookmarkViewList.active,
+.black-theme .bookmark-view-as-button.active,
 .black-theme .bookmark-sort-button.active {
-	background: var(--darkColor-blue);
-	color: white !important;
+	color: white;
 }
 
 .black-theme #bookmarkSearch {
 	background-color: var(--darkColor-dark) !important;
 }
 
-.black-theme .bookmark-search-container::after {
-	filter: none;
+.black-theme .bm-search-icon {
+	fill: white;
+	opacity: 0.7;
 }
 
 .black-theme .bookmark-button svg {
 	fill: var(--textColorDark-blue);
 }
 
-.black-theme .button-group {
-	background-color: #333333;
+.black-theme .bookmark-icon-button {
+	background-color: var(--darkColor-dark);
+	color: var(--darkerColor-dark);
 }
 
-.black-theme #bookmarkList:is(.grid-view) li a:has(.favicon)::after,
-.black-theme #bookmarkList:is(.grid-view) li a:has(.favicon)::before {
+/* The hover colour used to be --accentLightTint-dark, which is the sidebar colour itself, so it looked like
+   nothing happened; a lighter grey stands out from both the button and the sidebar */
+.black-theme .bookmark-icon-button:hover,
+.black-theme .bookmark-icon-button[aria-expanded="true"] {
+	background-color: color-mix(
+		in srgb,
+		var(--darkerColor-dark) 30%,
+		var(--darkColor-dark)
+	);
+}
+
+.black-theme .bookmark-menu {
+	background: var(--darkColor-dark);
+	color: var(--textColorDark-dark);
+}
+
+.black-theme .bookmark-menu-item.danger {
+	color: var(--darkerColor-dark);
+}
+
+.black-theme .bookmark-menu-item:hover,
+.black-theme .bookmark-more-button:hover,
+.black-theme .bookmark-more-button.active {
+	background: var(--accentLightTint-dark);
+}
+
+.black-theme .bookmark-menu-row:hover {
+	background: none;
+}
+
+.black-theme .bookmark-more-button,
+.black-theme .bm-chevron-btn,
+.black-theme .bookmark-menu-item svg.bm-icon.bookmark-menu-chevron {
+	color: var(--darkerColor-dark);
+}
+
+.black-theme .bookmark-menu-divider {
+	background: var(--accentLightTint-dark);
+}
+
+.black-theme .bookmark-stepper button {
+	background: var(--accentLightTint-dark);
+	color: var(--darkerColor-dark);
+}
+
+.black-theme .bookmark-stepper button:hover {
+	background: color-mix(
+		in srgb,
+		var(--darkerColor-dark) 16%,
+		var(--accentLightTint-dark)
+	);
+}
+
+.black-theme .bookmark-menu-sub .bookmark-control-group h3 {
+	color: var(--textColorDark-dark);
+}
+
+.black-theme #bookmarkList {
+	--bm-tile-bg: var(--darkColor-dark);
+	--bm-hover-bg: color-mix(
+		in srgb,
+		var(--darkerColor-dark) 10%,
+		var(--accentLightTint-dark)
+	);
+}
+
+.black-theme .bm-badge,
+.black-theme .bm-folder-tile {
+	/* The sidebar and the rows are --accentLightTint-dark, so these need the darker card colour to show
+	   (same colour as the bookmark tiles, --bm-tile-bg) */
+	background: var(--darkColor-dark);
+	color: var(--darkerColor-dark);
+}
+
+.black-theme .bm-folder-tile svg {
+	fill: var(--textColorDark-dark);
+}
+
+.black-theme .bm-section-header {
+	color: var(--textColorDark-dark);
+}
+
+.black-theme #bookmarkList .folder > ul::before {
+	/* The sidebar is --accentLightTint-dark, so the guide line needs a lighter colour to show */
+	background: color-mix(
+		in srgb,
+		var(--darkerColor-dark) 25%,
+		var(--accentLightTint-dark)
+	);
+}
+
+.black-theme #bookmarkList.grid-view li a::before,
+.black-theme #bookmarkList.grid-view li a::after,
+.black-theme #bookmarkList:not(.grid-view) li a::before,
+.black-theme #bookmarkList:not(.grid-view) li a::after {
 	background: var(--darkColor-dark);
 }
 
+.black-theme #bookmarkList .favicon,
+.black-theme #bookmarkList.grid-view .favicon {
+	filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.3));
+}
+
+.black-theme #editBookmarkModal button,
+.black-theme .ai-settings-modal .ai-save-button,
+.black-theme .ai-settings-modal #aiToolEditorSaveBtn {
+	background: var(--accentLightTint-dark);
+	color: var(--textColorDark-dark);
+}
+
+.black-theme #editBookmarkModal button:hover,
+.black-theme .ai-settings-modal .ai-save-button:hover,
+.black-theme .ai-settings-modal #aiToolEditorSaveBtn:hover {
+	background: #4e4e4e;
+}
+
+.black-theme #editBookmarkModal #cancelBookmarkEdit,
+.black-theme .ai-settings-modal .ai-reset-button,
+.black-theme .ai-settings-modal #aiToolEditorCancelBtn {
+	background: var(--darkColor-dark);
+	color: var(--textColorDark-dark);
+}
+
+.black-theme #editBookmarkModal #cancelBookmarkEdit:hover,
 .black-theme .ai-settings-modal .ai-reset-button:hover,
-.black-theme .ai-settings-modal .ai-save-button:hover {
+.black-theme .ai-settings-modal #aiToolEditorCancelBtn:hover {
+	background: var(--accentLightTint-dark);
+	color: var(--textColorDark-dark);
+}
+
+.black-theme .ai-settings-modal .ai-icon-upload:hover,
+.black-theme .ai-settings-modal .ai-add-button:hover,
+.black-theme .ai-settings-modal .ai-add-button:active,
+.black-theme .ai-settings-modal .ai-add-button:focus-visible {
 	background: #353535;
+}
+
+.black-theme .ai-settings-modal .ai-add-button {
+	color: var(--textColorDark-dark);
+	border-color: var(--textColorDark-dark);
+}
+
+.black-theme .ai-settings-modal .ai-add-button:hover,
+.black-theme .ai-settings-modal .ai-add-button:active,
+.black-theme .ai-settings-modal .ai-add-button:focus-visible {
+	color: var(--whitishColor-dark);
+	border-color: #353535;
+}
+
+.black-theme .ai-settings-modal .ai-field input:focus {
+	border-color: var(--textColorDark-dark);
+}
+
+.black-theme .ai-settings-modal .ai-field input:focus + label {
+	color: var(--textColorDark-dark);
+}
+
+.black-theme .customToolIcon {
+	background-color: var(--accentLightTint-blue);
 }
 
 .black-theme .aiToolsCont .toolsCont a:hover {
@@ -5235,8 +8762,14 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme .micIcon,
-.black-theme .floating-label-field input {
+.black-theme .aiModeIcon::before,
+.black-theme .floating-label-field input,
+.black-theme .floating-label-field select {
 	background-color: var(--whitishColor-dark);
+}
+
+.black-theme .floating-label-field select {
+	color: var(--textColorDark-dark);
 }
 
 .black-theme body[data-bg="wallpaper"] .micIcon {
@@ -5252,16 +8785,9 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme .floating-label-field input:focus + label,
-.black-theme .floating-label-field input:not(:placeholder-shown) + label {
+.black-theme .floating-label-field input:not(:placeholder-shown) + label,
+.black-theme .floating-label-field select + label {
 	color: var(--textColorDark-dark);
-}
-
-.black-theme #editBookmarkModal button {
-	background-color: var(--accentLightTint-dark);
-}
-
-.black-theme #editBookmarkModal button:hover {
-	background-color: #353535;
 }
 
 .black-theme #minute,
@@ -5284,6 +8810,13 @@ body[data-bg="wallpaper"] .dropdown-content {
 		inset 0 0 0 4px #858585,
 		inset 0 0 0 9.7px var(--accentLightTint-blue),
 		inset 0 0 0 40px #bfbfbf;
+}
+
+.black-theme body[data-bg="wallpaper"] #menuButton {
+	--menu-core: #bfbfbf;
+	--menu-ring: #858585;
+	border: none;
+	box-shadow: none;
 }
 
 .black-theme #menuCloseButton,
@@ -5334,25 +8867,31 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme .shortcutSettingsEntry {
-	background-color: var(--bg-color-dark);
+	background-color: #262626;
+	border-color: #ffffff14;
+}
+
+.black-theme .shortcutEditTopBar #backButton:hover {
+	background-color: #ffffff1a;
 }
 
 .black-theme #resetButton,
 .black-theme #newShortcutButton,
 .black-theme .shortcutDelete button,
 .black-theme .uploadCustomIconButton {
-	background: #232221;
+	background: #363636;
+}
+
+.black-theme #resetButton:hover,
+.black-theme #newShortcutButton:hover,
+.black-theme .uploadCustomIconButton:hover,
+.black-theme .shortcutDelete button:hover {
+	background: #444444;
 }
 
 .black-theme #resetButton:hover,
 .black-theme #newShortcutButton:hover {
 	fill: #e4e4e4;
-	background: #282828;
-}
-
-.black-theme .uploadCustomIconButton:hover,
-.black-theme .shortcutDelete button:hover {
-	background: #404040;
 }
 
 .black-theme .prompt-modal-ok {
@@ -5487,25 +9026,50 @@ body[data-bg="wallpaper"] .dropdown-content {
 /* ---------------- End of Alert & Confirm Modal ---------------- */
 
 .tips {
-	margin-top: 30px;
-	display: grid;
-	gap: 12px;
+	margin-top: 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
 	max-height: 900px;
 	overflow: hidden;
-	background-color: var(--bg-color-blue);
 	background-color: color-mix(
 		in srgb,
-		var(--accentLightTint-blue) 40%,
+		var(--accentLightTint-blue) 60%,
 		var(--bg-color-blue)
 	);
-	padding: 18px 20px;
-	border-radius: 20px;
+	padding: 7px;
+	border-radius: 26px;
 	opacity: 1;
 	transition:
 		max-height 0.35s var(--md-motion-decelerate),
 		padding 0.35s ease,
 		margin 0.35s ease,
 		opacity 0.25s ease;
+}
+
+.tips .ttcont {
+	margin: 0;
+	padding: 15px 18px;
+	border-radius: 6px;
+	border: none;
+	background-color: color-mix(in srgb, var(--accentLightTint-blue) 62%, white);
+}
+
+.tips .ttcont .texts {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+.tips .ttcont:first-child {
+	border-top-left-radius: 20px;
+	border-top-right-radius: 20px;
+}
+
+.tips .ttcont:has(+ #dontShowTips),
+.tips .ttcont:has(+ #firefoxHomepage[style*="none"]) {
+	border-bottom-left-radius: 20px;
+	border-bottom-right-radius: 20px;
 }
 
 .tips.tips-hidden {
@@ -5519,51 +9083,34 @@ body[data-bg="wallpaper"] .dropdown-content {
 
 #dontShowTips {
 	position: relative;
-	overflow: hidden;
+	width: calc(100% - 8px);
+	margin: 2px 4px 2px;
+	padding: 10px 18px;
 	border: none;
 	display: block;
-	padding: 6px 10px;
 	background-color: var(--darkColor-blue);
-	color: white;
-	border-radius: 16px;
-	margin-top: 5px;
-}
-
-#dontShowTips::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(
-		90deg,
-		transparent,
-		rgba(255, 255, 255, 0.25),
-		transparent
-	);
-	transform: translateX(-100%);
-	animation: dontShowTipsShine 3s infinite;
-	pointer-events: none;
-}
-
-.tips.tips-hidden #dontShowTips::before {
-	animation: none;
+	color: var(--whitishColor-blue);
+	border-radius: 999px;
+	font-size: 0.86rem;
+	font-weight: 400;
+	cursor: pointer;
+	transition: background-color 0.2s var(--md-motion-ease);
 }
 
 #dontShowTips:hover {
 	background-color: var(--darkerColor-blue);
 }
 
-@keyframes dontShowTipsShine {
-	100% {
-		transform: translateX(100%);
-	}
-}
-
 .tips .ttcont .texts .bigText {
-	font-size: 1rem;
+	font-size: 0.96rem;
+	font-weight: 500;
+	margin-bottom: 0;
 }
 
 .tips .ttcont .texts .infoText {
-	font-size: 0.8rem;
+	font-size: 0.82rem;
+	line-height: 1.4;
+	opacity: 0.8;
 }
 
 /* ----------------- Toast ----------------- */
@@ -5723,7 +9270,276 @@ body[data-bg="wallpaper"] .dropdown-content {
 	opacity: 0.85;
 }
 
+/* Wallpaper Source Attribution Pill */
+#wallpaperSource {
+	position: fixed;
+	inset-inline-end: calc(var(--gap) + 50px);
+	bottom: 5px;
+	font-size: 0.7rem;
+	line-height: 1.25;
+	z-index: 0;
+	opacity: 0.85;
+	transition:
+		opacity 0.3s ease,
+		background-color 0.3s ease;
+	background: color-mix(
+		in srgb,
+		var(--accentLightTint-blue) max(10%, calc(var(--transparency) - 10%)),
+		transparent
+	);
+	color: var(--darkColor-blue);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	padding: 3px 9px;
+	border-radius: 8px;
+	pointer-events: auto;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+	max-inline-size: min(250px, 45dvw);
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+}
+
+#wallpaperSource:hover {
+	opacity: 1;
+	background: color-mix(
+		in srgb,
+		var(--accentLightTint-blue) 60%,
+		rgba(255, 255, 255, 0.6)
+	);
+}
+
+#wallpaperSource a {
+	color: inherit;
+	text-decoration: underline;
+	font-weight: 500;
+	transition: color 0.3s ease;
+	display: inline-block;
+	max-inline-size: 150px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	vertical-align: bottom;
+}
+
+#wallpaperSource a:hover {
+	color: var(--darkerColor-blue);
+}
+
+/* Hide unless the active wallpaper came from the random flow */
+body:not([data-bg-type="random"]) #wallpaperSource {
+	display: none !important;
+}
+
+.black-theme #wallpaperSource {
+	background: rgba(30, 30, 30, 0.6);
+	color: var(--whitishColor-dark);
+}
+
+.black-theme #wallpaperSource:hover {
+	background: rgba(30, 30, 30, 0.8);
+}
+
 .black-theme .toast-close svg {
 	color: var(--darkColor-dark);
 }
 /* ------------ End of Toast---------- */
+
+/* ---------------- Custom select ---------------- */
+.cs-trigger {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	box-sizing: border-box;
+	line-height: normal;
+	text-align: start;
+	user-select: none;
+	-webkit-user-select: none;
+	cursor: pointer;
+	outline: none;
+	font-family: inherit;
+}
+
+.cs-trigger.cs-disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+.cs-value {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cs-chevron {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	fill: var(--darkColor-blue);
+	opacity: 0.9;
+	transition: transform 0.2s var(--md-motion-ease, ease);
+}
+
+.cs-trigger.cs-open .cs-chevron {
+	transform: rotate(180deg);
+}
+
+/* Looks of the native select inside a floating-label field (edit bookmark folder, ...) */
+.floating-label-field .cs-trigger {
+	width: 100%;
+	padding: 12px 16px;
+	font-size: 0.9rem;
+	border: 1px solid var(--bg-color-blue);
+	border-radius: 14px;
+	background-color: var(--accentLightTint-blue);
+	color: var(--textColorDark-blue);
+	transition: border-color 0.2s;
+}
+
+.floating-label-field .cs-trigger:focus,
+.floating-label-field .cs-trigger.cs-open {
+	border-color: var(--darkColor-blue);
+}
+
+.languageSelector.cs-open {
+	border: 2px solid var(--darkColor-blue);
+}
+
+/* The popup lives on <body> (position: fixed) so no modal or panel can clip it */
+.cs-menu {
+	--cs-bg: var(--accentLightTint-blue);
+	--cs-border: var(--bg-color-blue);
+	--cs-text: var(--textColorDark-blue);
+	--cs-hover: color-mix(in srgb, var(--bg-color-blue) 55%, transparent);
+	--cs-selected: var(--bg-color-blue);
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 100000;
+	box-sizing: border-box;
+	max-width: min(420px, calc(100vw - 16px));
+	padding: 6px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	background: var(--cs-bg);
+	color: var(--cs-text);
+	border: 1px solid var(--cs-border);
+	border-radius: 18px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+	font-family: var(--main-font-family, inherit);
+	font-size: 0.88rem;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translateY(-6px) scale(0.98);
+	transform-origin: top;
+	transition:
+		opacity 0.15s ease,
+		transform 0.18s var(--md-motion-ease, ease),
+		visibility 0s linear 0.18s;
+	scrollbar-color: var(--darkColor-blue) transparent;
+}
+
+.cs-menu.cs-above {
+	transform: translateY(6px) scale(0.98);
+	transform-origin: bottom;
+}
+
+.cs-menu.cs-visible {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: none;
+	transition-delay: 0s;
+}
+
+.cs-menu::-webkit-scrollbar {
+	width: 6px;
+}
+
+.cs-menu::-webkit-scrollbar-track {
+	background-color: transparent;
+}
+
+.cs-menu::-webkit-scrollbar-thumb {
+	background-color: var(--darkColor-blue);
+	border-radius: 3px;
+}
+
+.cs-option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 14px;
+	border-radius: 12px;
+	line-height: 1.5;
+	cursor: pointer;
+}
+
+.cs-option-text {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cs-option.cs-active {
+	background: var(--cs-hover);
+}
+
+.cs-option.cs-selected {
+	background: var(--cs-selected);
+	font-weight: 500;
+}
+
+.cs-option.cs-option-disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.cs-check {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	fill: var(--darkColor-blue);
+}
+
+.cs-option.cs-option-bold .cs-option-text {
+	font-weight: 700;
+}
+
+.black-theme .floating-label-field .cs-trigger {
+	background-color: var(--whitishColor-dark);
+	color: var(--darkColor-dark);
+}
+
+.black-theme .cs-menu {
+	--cs-bg: var(--darkColor-dark);
+	--cs-border: var(--accentLightTint-dark);
+	--cs-text: var(--textColorDark-dark);
+	--cs-hover: color-mix(in srgb, var(--accentLightTint-dark) 60%, transparent);
+	--cs-selected: var(--accentLightTint-dark);
+	scrollbar-color: var(--darkerColor-blue) transparent;
+}
+
+.black-theme .cs-menu::-webkit-scrollbar-thumb {
+	background-color: var(--darkerColor-blue);
+}
+
+.black-theme .cs-check,
+.black-theme .cs-chevron {
+	fill: #cdcdcd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cs-menu,
+	.cs-chevron {
+		transition: none;
+	}
+}
+/* ----------------- End of Custom select ----------------- */

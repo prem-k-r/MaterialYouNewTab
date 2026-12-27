@@ -14,15 +14,13 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
 
 <div align="center">
 
-![License](https://img.shields.io/github/license/prem-k-r/MaterialYouNewTab)
-![Last Commit](https://img.shields.io/github/last-commit/prem-k-r/MaterialYouNewTab)
-![GitHub contributors](https://img.shields.io/github/contributors/prem-k-r/MaterialYouNewTab)
-![GitHub stars](https://img.shields.io/github/stars/prem-k-r/MaterialYouNewTab)
-![GitHub forks](https://img.shields.io/github/forks/prem-k-r/MaterialYouNewTab)
+[![Release](https://shieldcn.dev/github/release/prem-k-r/MaterialYouNewTab.svg?label=Release&variant=secondary&logo=ri:FaTag&logoColor=4382ec&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/MaterialYouNewTab/releases/latest) [![Downloads](https://shieldcn.dev/github/dt/prem-k-r/MaterialYouNewTab.svg?label=Downloads&variant=secondary&logo=ri:FaDownload&logoColor=4382ec&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/MaterialYouNewTab/releases) [![Last Commit](https://shieldcn.dev/github/last-commit/prem-k-r/MaterialYouNewTab.svg?label=Last%20Commit&variant=secondary&logo=ri:FaClock&logoColor=4382ec&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/MaterialYouNewTab/commits) [![Contributors](https://shieldcn.dev/github/contributors/prem-k-r/MaterialYouNewTab.svg?label=Contributors&variant=secondary&logo=ri:FaUsers&logoColor=4382ec&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/MaterialYouNewTab/graphs/contributors) [![Stars](https://shieldcn.dev/github/stars/prem-k-r/MaterialYouNewTab.svg?label=Stars&variant=secondary&logo=ri:FaStar&logoColor=4382ec&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/MaterialYouNewTab/stargazers) [![Forks](https://shieldcn.dev/github/forks/prem-k-r/MaterialYouNewTab.svg?label=Forks&variant=secondary&logo=ri:FaCodeBranch&logoColor=4382ec&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/MaterialYouNewTab/forks) [![License](https://shieldcn.dev/badge/License-GPL_v3.svg?variant=secondary&logo=ri:FaBalanceScale&logoColor=4382ec&size=xs&theme=stone&split=true)](./LICENSE)
 
-[![](https://img.shields.io/chrome-web-store/v/jjpokbgpiljgndebfoljdeihhkpcpfgl.svg)](https://chrome.google.com/webstore/detail/mynt-material-you-new-tab/jjpokbgpiljgndebfoljdeihhkpcpfgl) [![](https://img.shields.io/chrome-web-store/rating/jjpokbgpiljgndebfoljdeihhkpcpfgl.svg)](https://chrome.google.com/webstore/detail/mynt-material-you-new-tab/jjpokbgpiljgndebfoljdeihhkpcpfgl) [![](https://img.shields.io/chrome-web-store/users/jjpokbgpiljgndebfoljdeihhkpcpfgl.svg)](https://chrome.google.com/webstore/detail/mynt-material-you-new-tab/jjpokbgpiljgndebfoljdeihhkpcpfgl) ▪️ [![](https://img.shields.io/amo/v/mynt.svg)](https://addons.mozilla.org/en-US/firefox/addon/mynt/) [![](https://img.shields.io/amo/rating/mynt.svg)](https://addons.mozilla.org/en-US/firefox/addon/mynt/) [![](https://img.shields.io/amo/users/mynt.svg)](https://addons.mozilla.org/en-US/firefox/addon/mynt/) ▪️ [![](https://img.shields.io/badge/dynamic/json?label=edge%20add-on&prefix=v&query=%24.version&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Flcgdmfjofmcblocogcabdpfidfbkblcd)](https://microsoftedge.microsoft.com/addons/detail/mynt-material-you-new-ta/lcgdmfjofmcblocogcabdpfidfbkblcd)
-[![](https://img.shields.io/badge/dynamic/json?label=rating&suffix=/5&query=%24.averageRating&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Flcgdmfjofmcblocogcabdpfidfbkblcd)](https://microsoftedge.microsoft.com/addons/detail/mynt-material-you-new-ta/lcgdmfjofmcblocogcabdpfidfbkblcd)
-[![](https://img.shields.io/badge/dynamic/json?label=users&query=%24.activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Flcgdmfjofmcblocogcabdpfidfbkblcd)](https://microsoftedge.microsoft.com/addons/detail/mynt-material-you-new-ta/lcgdmfjofmcblocogcabdpfidfbkblcd)
+[![Chrome Web Store Version](https://shieldcn.dev/badge/dynamic/json.svg?label=Chrome%20Web%20Store&query=%24.value&url=https%3A%2F%2Fimg.shields.io%2Fchrome-web-store%2Fv%2Fjjpokbgpiljgndebfoljdeihhkpcpfgl.json&variant=secondary&logo=ri:FaChrome&logoColor=25d669&size=xs&theme=stone&split=true)](https://chromewebstore.google.com/detail/mynt-material-you-new-tab/jjpokbgpiljgndebfoljdeihhkpcpfgl) [![Chrome Web Store Rating](https://shieldcn.dev/badge/dynamic/json.svg?label=Rating&query=%24.value&url=https%3A%2F%2Fimg.shields.io%2Fchrome-web-store%2Frating%2Fjjpokbgpiljgndebfoljdeihhkpcpfgl.json&variant=secondary&logo=ri:FaStar&logoColor=25d669&size=xs&theme=stone&split=true)](https://chromewebstore.google.com/detail/mynt-material-you-new-tab/jjpokbgpiljgndebfoljdeihhkpcpfgl) [![Chrome Web Store Users](https://shieldcn.dev/badge/dynamic/json.svg?label=Users&query=%24.value&url=https%3A%2F%2Fimg.shields.io%2Fchrome-web-store%2Fusers%2Fjjpokbgpiljgndebfoljdeihhkpcpfgl.json&variant=secondary&logo=ri:FaUsers&logoColor=25d669&size=xs&theme=stone&split=true)](https://chromewebstore.google.com/detail/mynt-material-you-new-tab/jjpokbgpiljgndebfoljdeihhkpcpfgl)
+
+[![Firefox Version](https://shieldcn.dev/amo/v/mynt.svg?label=Mozilla%20Add-on&variant=secondary&logo=ri:FaFirefoxBrowser&logoColor=f9c431&size=xs&theme=stone&split=true)](https://addons.mozilla.org/en-US/firefox/addon/mynt/) [![Firefox Rating](https://shieldcn.dev/amo/rating/mynt.svg?label=Rating&variant=secondary&logo=ri:FaStar&logoColor=f9c431&size=xs&theme=stone&split=true)](https://addons.mozilla.org/en-US/firefox/addon/mynt/) [![Firefox Users](https://shieldcn.dev/amo/users/mynt.svg?label=Users&variant=secondary&logo=ri:FaUsers&logoColor=f9c431&size=xs&theme=stone&split=true)](https://addons.mozilla.org/en-US/firefox/addon/mynt/)
+
+[![Edge Version](https://shieldcn.dev/badge/dynamic/json.svg?label=Edge%20Add-on&prefix=v&query=%24.version&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Flcgdmfjofmcblocogcabdpfidfbkblcd&variant=secondary&logo=ri:FaEdge&logoColor=0078d7&size=xs&theme=stone&split=true)](https://microsoftedge.microsoft.com/addons/detail/mynt-material-you-new-ta/lcgdmfjofmcblocogcabdpfidfbkblcd) [![Edge Rating](https://shieldcn.dev/badge/dynamic/json.svg?label=Rating&suffix=%2F5&query=%24.averageRating&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Flcgdmfjofmcblocogcabdpfidfbkblcd&variant=secondary&logo=ri:FaStar&logoColor=0078d7&size=xs&theme=stone&split=true)](https://microsoftedge.microsoft.com/addons/detail/mynt-material-you-new-ta/lcgdmfjofmcblocogcabdpfidfbkblcd) [![Edge Users](https://shieldcn.dev/badge/dynamic/json.svg?label=Users&query=%24.activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Flcgdmfjofmcblocogcabdpfidfbkblcd&variant=secondary&logo=ri:FaUsers&logoColor=0078d7&size=xs&theme=stone&split=true)](https://microsoftedge.microsoft.com/addons/detail/mynt-material-you-new-ta/lcgdmfjofmcblocogcabdpfidfbkblcd)
 
 </div>
 
@@ -30,12 +28,14 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
   <a href="#-features">Features</a> •
   <a href="#-installation-guide">Installation Guide</a> •
   <a href="#download">Download</a> •
-  <a href="#-currently-supported-languages-32">Currently Supported Languages</a>
+  <a href="#-building-from-source">Build</a> •
+  <a href="#-currently-supported-languages-33">Currently Supported Languages</a>
 <br>
   <a href="#-contributing">Contributing</a> •
   <a href="#-star-history">Star History</a> •
   <a href="#-issues-and-support">Issues and Support</a> •
   <a href="#-privacy-policy">Privacy Policy</a> •
+  <a href="#-support-me">Sponsor</a> •
   <a href="#-license">License</a>
 </p>
 
@@ -47,7 +47,7 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
 
 - **Integrated Search**: Search directly from the New Tab using your preferred search engine — Google, DuckDuckGo, Bing, Brave Search, YouTube, Wikipedia, and more, with integrated voice typing.
 - **Customizable Themes**: Choose from a selection of themes or use the built-in color picker to match your style.
-- **Wallpaper**: Upload your own wallpapers or enable daily random images sourced from [Lorem Picsum](https://picsum.photos).
+- **Wallpaper**: Upload custom wallpapers, download random wallpapers, or enable daily random wallpapers with customizable sources ([Lorem Picsum](https://picsum.photos), [Bing](https://www.bing.com)), resolution quality (720p, 1080p, Original), and optional photographer attribution.
 - **Personalized Greeting**: Add a custom message or your name, so you're greeted each time you open a new tab.
 - **Clock & Time Display**: Choose between a modern analog or digital clock.
 - **Live Weather Updates**: View real-time temperature, conditions, humidity, feels like, and max-min temperature values. Supports °C and °F with location customization.
@@ -92,7 +92,7 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
 
 ### Installation
 
-#### ![Chromium](https://img.icons8.com/?size=20&id=104996&format=png&color=000000) Chromium-Based Browsers
+#### <img height="18" src="https://upload.wikimedia.org/wikipedia/commons/2/28/Chromium_Logo.svg" alt="Chromium"/> Chromium-Based Browsers
 
 1. **Install from [Chrome Web Store](https://chromewebstore.google.com/detail/mynt-material-you-new-tab/jjpokbgpiljgndebfoljdeihhkpcpfgl) or [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mynt-material-you-new-ta/lcgdmfjofmcblocogcabdpfidfbkblcd)**:
 
@@ -107,13 +107,13 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
    - **Open Extensions Page**:
      Open your preferred browser and enter the following text in the address bar:
 
-     - ![Chrome](https://img.icons8.com/color/20/000000/chrome--v1.png) Chrome: `chrome://extensions`
+     - <img height="16" src="https://raw.githubusercontent.com/prem-k-r/CRXtract/main/svgs/chrome.svg" alt="Chrome"/> Chrome: `chrome://extensions`
 
-     - ![Edge](https://img.icons8.com/?size=20&id=dGm9KIZPpukc&format=png&color=000000) Edge: `edge://extensions`
+     - <img height="16" src="https://raw.githubusercontent.com/prem-k-r/CRXtract/main/svgs/edge.svg" alt="Edge"/> Edge: `edge://extensions`
 
-     - ![Brave](https://img.icons8.com/color/20/000000/brave-web-browser.png) Brave: `brave://extensions`
+     - <img height="17" src="https://cdn.simpleicons.org/brave" alt="Brave"/> Brave: `brave://extensions`
 
-     - ![Opera](https://img.icons8.com/color/20/000000/opera--v1.png) Opera: `opera://extensions`
+     - <img height="16" src="https://raw.githubusercontent.com/prem-k-r/CRXtract/main/svgs/opera.svg" alt="Opera"/> Opera: `opera://extensions`
 
    - **Enable Developer Mode**:
 
@@ -159,7 +159,7 @@ Below are screenshots of the process to guide you through each step visually.
 
 ---
 
-#### ![Firefox](https://img.icons8.com/color/20/000000/firefox--v1.png) Firefox
+#### <img height="18" src="https://raw.githubusercontent.com/prem-k-r/CRXtract/main/svgs/firefox.svg" alt="Firefox"/> Firefox
 
 1. **Install from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/mynt/)**
 
@@ -179,7 +179,7 @@ Below are screenshots of the process to guide you through each step visually.
      ```
 
    - This will update both your homepage and new tab to the extension.
-  
+
 3. **Additional Steps ONLY for Zen Browser** <img height="16" src="https://cdn.simpleicons.org/zenbrowser"/> :
 
    - Open a new tab and go to `about:config`.
@@ -214,12 +214,13 @@ For a step-by-step walkthrough, watch this [installation guide video](https://yo
 
 [![Watch the video](https://img.youtube.com/vi/P4ryQPixfw8/0.jpg)](https://youtu.be/P4ryQPixfw8) -->
 
-## 🌐 Currently Supported Languages (32)
+## 🌐 Currently Supported Languages (33)
 
 | Language                                                                                     | Code  | Translator(s)                                                                         |
 | -------------------------------------------------------------------------------------------- | :---: | ------------------------------------------------------------------------------------- |
-| <img src='https://flagcdn.com/us.svg' width=20> &nbsp; **English**                           |  en   | [XengShi](https://github.com/XengShi/), [Prem](https://github.com/prem-k-r/)          |
-| <img src='https://flagcdn.com/sa.svg' width=20> &nbsp; **Arabic** - العربية                     | ar-SA | [Mazen](https://github.com/Mazen3Alharbi)                                             |
+| <img src='https://flagcdn.com/us.svg' width=20> &nbsp; **English**                           |  en   | [XengShi](https://t.me/XengShi), [Prem](https://github.com/prem-k-r/)          |
+| <img src='https://flagcdn.com/sa.svg' width=20> &nbsp; **Arabic** - العربية                     | ar-SA | [Mazen](https://github.com/Mazen3Alharbi), [Moamen](https://github.com/moamen-ui)     |
+| <img src='https://flagcdn.com/am.svg' width=20> &nbsp; **Armenian** - Հայերեն              |  hy   | [Robert Levonyan](https://github.com/robertlevonyan)                                  |
 | <img src='https://flagcdn.com/az.svg' width=20> &nbsp; **Azerbaijani** - Azərbaycanca        |  az   | [Hasan Bakhtiar](https://github.com/hasanbakhtiar/)                                   |
 | <img src='https://flagcdn.com/bd.svg' width=20> &nbsp; **Bangla** - বাংলা                     |  bn   | [It'z RJ](https://github.com/itz-rj-here/), [Prem](https://github.com/prem-k-r/)      |
 | <img src='https://flagcdn.com/cn.svg' width=20> &nbsp; **Chinese** (Simplified) - 简体中文    | zh-CN | [Guy Berryman](https://github.com/Guy-Berryman), [Tianli](https://github.com/TIANLI0), [Konsento](http://github.com/kons10), [HdShare](https://github.com/HdShare) |
@@ -228,20 +229,20 @@ For a step-by-step walkthrough, watch this [installation guide video](https://yo
 | <img src='https://flagcdn.com/fr.svg' width=20> &nbsp; **French** - Français                 |  fr   | [422.io](https://github.com/iamwinner422)                                             |
 | <img src='https://flagcdn.com/de.svg' width=20> &nbsp; **German** - Deutsch                  |  de   | [Prem](https://github.com/prem-k-r/)                                                  |
 | <img src='https://flagcdn.com/gr.svg' width=20> &nbsp; **Greek** - Ελληνικά                  |  el   | [Lefteris T.](https://github.com/trlef19)                                             |
-| <img src='https://flagcdn.com/in.svg' width=20> &nbsp; **Hindi** - हिंदी                       |  hi   | [XengShi](https://github.com/XengShi/), [Prem](https://github.com/prem-k-r/)          |
+| <img src='https://flagcdn.com/in.svg' width=20> &nbsp; **Hindi** - हिंदी                       |  hi   | [XengShi](https://t.me/XengShi), [Prem](https://github.com/prem-k-r/)          |
 | <img src='https://flagcdn.com/hu.svg' width=20> &nbsp; **Hungarian** - Magyar                |  hu   | [Zan1456](https://github.com/Zan1456/), [smurf11k](https://github.com/smurf11k/)      |
 | <img src='https://flagcdn.com/id.svg' width=20> &nbsp; **Indonesian** - Bahasa Indonesia     |  idn  | [Ayyas-RF](https://github.com/Ayyas-RF/)                                              |
 | <img src='https://flagcdn.com/it.svg' width=20> &nbsp; **Italian** - Italiano                |  it   | [Claudio Di Maio](https://github.com/ZiClaud/)                                        |
-| <img src='https://flagcdn.com/jp.svg' width=20> &nbsp; **Japanese** - 日本語                 |  ja   | [XengShi](https://github.com/XengShi/), [S-H-Y-A](https://github.com/S-H-Y-A/), [Konsento](http://github.com/kons10) |
-| <img src='https://flagcdn.com/kr.svg' width=20> &nbsp; **Korean** - 한국어                   |  ko   | [XengShi](https://github.com/XengShi/), [eunsunglee0524](https://github.com/eunsunglee0524/) |
+| <img src='https://flagcdn.com/jp.svg' width=20> &nbsp; **Japanese** - 日本語                 |  ja   | [XengShi](https://t.me/XengShi), [S-H-Y-A](https://github.com/S-H-Y-A/), [Konsento](http://github.com/kons10) |
+| <img src='https://flagcdn.com/kr.svg' width=20> &nbsp; **Korean** - 한국어                   |  ko   | [XengShi](https://t.me/XengShi), [eunsunglee7385](https://github.com/eunsunglee7385/), [channel101](https://github.com/channel101/) |
 | <img src='https://flagcdn.com/in.svg' width=20> &nbsp; **Marathi** - मराठी                   |  mr   | [Prem](https://github.com/prem-k-r/), [Pratik Lokhande](https://github.com/konprtk), [Anand Naik Gaonkar](https://github.com/anndiy)   |
 | <img src='https://flagcdn.com/np.svg' width=20> &nbsp; **Nepali** - नेपाली                    |  ne   | [Bikash Shresha](https://github.com/sthaB-kash/)                                      |
-| <img src='https://flagcdn.com/ir.svg' width=20> &nbsp; **Persian** - فارسی                    |  fa   | [AMIRHOSSEIN](https://github.com/AMIRHOSSEIN-AHMADI-IR)                               |
+| <img src='https://flagcdn.com/ir.svg' width=20> &nbsp; **Persian** - فارسی                  |  fa   | [AMIRHOSSEIN](https://github.com/AMIRHOSSEIN-AHMADI-IRAN)                               |
 | <img src='https://flagcdn.com/pl.svg' width=20> &nbsp; **Polish** - Polski                  | pl | [Dawid Warkowski](https://github.com/dawid9707/)                                         |
-| <img src='https://flagcdn.com/br.svg' width=20> &nbsp; **Portuguese** - Português            | pt-BR | [Maycon Vitor Correa](https://github.com/MestreWalla/)                                |
+| <img src='https://flagcdn.com/br.svg' width=20> &nbsp; **Portuguese** - Português            | pt-BR | [Maycon Vitor Correa](https://github.com/MestreWalla/), [Arthur Guedes](https://github.com/arthurhguedes)    |
 | <img src='https://flagcdn.com/ru.svg' width=20> &nbsp; **Russian** - Русский                 |  ru   | [giwi](https://github.com/giwih/), [CodWiz](https://github.com/C0dwiz/)               |
 | <img src='https://flagcdn.com/si.svg' width=20> &nbsp; **Slovenian** - Slovenščina           | sl-SI | [Linux-Alex](https://github.com/Linux-Alex/)                                          |
-| <img src='https://flagcdn.com/es.svg' width=20> &nbsp; **Spanish** - Español                 | es-ES | [XengShi](https://github.com/XengShi/), [Isaac Vergara](https://github.com/zRaidev), [Saúl Palacios](https://github.com/palacios22c)  |
+| <img src='https://flagcdn.com/es.svg' width=20> &nbsp; **Spanish** - Español                 | es-ES | [XengShi](https://t.me/XengShi), [Isaac Vergara](https://github.com/zRaidev), [Saúl Palacios](https://github.com/palacios22c)  |
 | <img src='https://flagcdn.com/se.svg' width=20> &nbsp; **Swedish** - Svenska                 | sv | [HELLOEMPO](https://github.com/empohello-imamempogitub/)                                 |
 | <img src='https://flagcdn.com/in.svg' width=20> &nbsp; **Tamil** - தமிழ்                 | ta | [தமிழ்நேரம்](https://TamilNeram.github.io/)                                                |
 | <img src='https://flagcdn.com/th.svg' width=20> &nbsp; **Thai** - ภาษาไทย                 | th | [Prin](https://github.com/prinsasina)                                                |
@@ -255,27 +256,42 @@ Check the [Translation Status Page](https://prem-k-r.github.io/MaterialYouNewTab
 
 If you'd like to contribute quotes in any of the languages used in MYNT, check out [Multilingual Quotes](https://github.com/prem-k-r/multilingual-quotes-api).
 
+## 🛠 Building from Source
+
+To build packaged extension folders and ZIP archives for **Chrome** and **Firefox** on Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
+
+Outputs are written to `dist/`:
+
+- `dist/chrome/` and `dist/mynt-chrome-v<version>.zip` (uses `manifest.json`)
+- `dist/firefox/` and `dist/mynt-firefox-v<version>.zip` (uses `manifest(firefox).json` as `manifest.json`)
+
+If Node.js is installed, `minify.mjs` runs automatically during the build to minify `.js`, `.css`, `.html`, and `.json` files inside `dist/`.
+
 ## 🤝 Contributing
 
 Contributions are welcome! If you’d like to contribute:
 
 1. Follow the guidelines in the [CONTRIBUTING.md](./CONTRIBUTING.md) file.
 2. Fork the repository.
-3. Create a new branch: `git checkout -b feature/YourFeature`.
-4. Commit your changes: `git commit -m 'Add Your Feature'`.
-5. Push to the branch: `git push origin feature/YourFeature`.
+3. Create a new branch: `git checkout -b feat/your-feature`.
+4. Commit your changes following [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `git commit -m 'feat: add your feature'` (e.g., `feat:`, `fix:`, `docs:`, `build:`, `refactor(bookmarks):`, `l10n(cs):`).
+5. Push to the branch: `git push origin feat/your-feature`.
 6. Open a pull request.
 
 ## ⭐ Star History
 
 Here is the star history chart for the **MYNT: Material You New Tab** repository. It shows the growth of stars over time, reflecting the increasing interest and support for the project.
 
-<a href="https://star-history.com/#prem-k-r/MaterialYouNewTab&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=prem-k-r/MaterialYouNewTab&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=prem-k-r/MaterialYouNewTab&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=prem-k-r/MaterialYouNewTab&type=Date" />
- </picture>
+<a href="https://star-history.dera.page/prem-k-r/MaterialYouNewTab">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=prem-k-r/MaterialYouNewTab&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=prem-k-r/MaterialYouNewTab" />
+    <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=prem-k-r/MaterialYouNewTab" />
+  </picture>
 </a>
 
 ## ❓ Issues and Support
@@ -293,6 +309,16 @@ We make the following commitments:
 - **No access to personal information** — all settings, cache, and preferences are stored locally in your browser
 
 For more details, read our [Privacy Policy](https://prem-k-r.github.io/MaterialYouNewTab/privacy-policy.html).
+
+## 💖 Support Me
+
+MYNT is free, ad-free, and telemetry-free. If you enjoy using MYNT, consider supporting its development. Every contribution helps keep it maintained and growing:
+
+<p align="center">
+  <a href="https://github.com/sponsors/prem-k-r"><img src="https://shieldcn.dev/badge/GitHub%20Sponsors.svg?variant=branded&logo=githubsponsors&color=ea4aaa&size=sm" alt="GitHub Sponsors"></a>
+  <a href="https://www.buymeacoffee.com/prem_kr"><img src="https://shieldcn.dev/badge/Buy%20Me%20a%20Coffee.svg?variant=branded&logo=buymeacoffee&size=sm" alt="Buy Me a Coffee"></a>
+  <a href="https://prem-k-r.github.io/donate"><img src="https://shieldcn.dev/badge/Pay%20via%20UPI.svg?variant=branded&logo=ri:FaQrcode&color=16a34a&size=sm" alt="Pay via UPI"></a>
+</p>
 
 ## 📜 License
 

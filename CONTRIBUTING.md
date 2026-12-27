@@ -30,4 +30,7 @@ We welcome all developers to contribute to our extension! Your efforts are truly
 ## 8. Document Changes
 - If your changes introduce new functionality, update any relevant documentation or provide notes for other contributors.
 
+## 9. Use Conventional Commits
+- Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for commit messages and PR titles (e.g., `feat:`, `fix:`, `docs:`, `build:`, `refactor(bookmarks):`, `l10n(cs):`).
+
 By following these guidelines, we can maintain a clean and efficient codebase while making the review process faster and easier for everyone. Thank you for your contributions and for helping improve this project!
