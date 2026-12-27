@@ -249,17 +249,16 @@ html[data-preferred-theme="system"][data-system-dark="true"]:not(
 }
 
 /* Apply dark mode when: Dark Mode is selected manually, OR System Theme is selected */
-html:has(body[data-bg="color"] .menuBar .themeSegment[data-active="dark"]):not(
+html:has(.menuBar .themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	),
 html:has(
-		body[data-bg="color"][sysTheme="systemDark"]
-			.menuBar
-			.themeSegment[data-active="system"]
+		body[sysTheme="systemDark"] .menuBar .themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked)) {
 	filter: invert(1) hue-rotate(180deg);
 	-webkit-filter: invert(1) hue-rotate(180deg);
 
+	& #bg-img,
 	& #darkTheme,
 	& .favicon,
 	& #wIcon,
@@ -278,38 +277,6 @@ html:has(
 	& #prompt-modal-blur,
 	& .ai-modal-overlay {
 		background-color: #ffffff5f;
-	}
-
-	--whitishColor-blue: #f2f2f2;
-}
-
-body[data-bg="wallpaper"]:has(.menuBar .themeSegment[data-active="dark"]):not(
-		:has(#darkTheme:checked)
-	)
-	> *:not(.menuBar, #bookmarksContainer, #bg-img),
-body[data-bg="wallpaper"]:has(.menuBar .themeSegment[data-active="dark"]):not(
-		:has(#darkTheme:checked)
-	)
-	:is(.menuCont, .bookmark-sidebar),
-body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
-		.menuBar .themeSegment[data-active="system"]
-	):not(:has(#darkTheme:checked))
-	> *:not(.menuBar, #bookmarksContainer, #bg-img),
-body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
-		.menuBar .themeSegment[data-active="system"]
-	):not(:has(#darkTheme:checked))
-	:is(.menuCont, .bookmark-sidebar) {
-	filter: invert(1) hue-rotate(180deg);
-	-webkit-filter: invert(1) hue-rotate(180deg);
-
-	& #darkTheme,
-	& .favicon,
-	& #wIcon,
-	&:not(:has(#adaptiveIconToggle:checked))
-		:is(.shortcutLogoContainer, .customToolIcon)
-		img[data-icon-type="default"] {
-		filter: invert(1) hue-rotate(180deg);
-		-webkit-filter: invert(1) hue-rotate(180deg);
 	}
 
 	--whitishColor-blue: #f2f2f2;
