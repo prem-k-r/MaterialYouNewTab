@@ -51,7 +51,12 @@ async function requestOptionalPermission(permissionRequest, unsupportedKey = nul
         return isFirefox
             ? Boolean(await permApi.request(permissionRequest))
             : await new Promise(resolve => permApi.request(permissionRequest, granted => {
-                resolve(chrome.runtime.lastError ? false : Boolean(granted));
+                if (chrome.runtime.lastError) {
+                    console.warn("Optional permission request failed:", chrome.runtime.lastError.message);
+                    resolve(false);
+                    return;
+                }
+                resolve(Boolean(granted));
             }));
     } catch {
         if (unsupportedKey) await alertPrompt(getTranslation(unsupportedKey));

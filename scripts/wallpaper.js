@@ -15,6 +15,7 @@ const imageTypeKey = "imageType"; // Key to store the type of image ("random" or
 
 let currentBgUrl = null;
 let pendingSavePromise = null;
+let bgOpId = 0;
 
 // To set background image using a Blob
 function setBackground(blob, bgType) {
@@ -106,6 +107,7 @@ async function clearImageFromIndexedDB() {
 document.getElementById("imageUpload").addEventListener("change", function (event) {
     const file = event.target.files[0];
     if (file) {
+        const opId = ++bgOpId;
         const blob = file.slice(0, file.size, file.type);
         setBackground(blob, "upload");
         updateWallpaperSourceUI(null);
@@ -114,39 +116,76 @@ document.getElementById("imageUpload").addEventListener("change", function (even
 
         pendingSavePromise = saveImageToIndexedDB(blob, false)
             .catch(error => console.error("Error saving image:", error))
-            .finally(() => { pendingSavePromise = null; });
+            .finally(() => {
+                if (opId === bgOpId) pendingSavePromise = null;
+            });
     }
     event.target.value = "";
 });
 
 // Fetch Bing wallpaper using official Image Archive API with 8-day rotation
-async function fetchBingWallpaper() {
+async function fetchBingWallpaper(showAlert = true) {
+    const unsupportedKey = showAlert ? "bingWallpaperUnsupported" : null;
+    if (!isFirefox && !isChromiumBased) {
+        if (showAlert) {
+            await alertPrompt(getTranslation("bingWallpaperUnsupported", "Bing Wallpaper is only available in the browser extension, as it requires host permission for bing.com."));
+        }
+        return null;
+    }
     const hasPerm = await hasBingPermission();
     if (!hasPerm) {
-        const granted = await requestBingPermission();
+        if (!showAlert) return null;
+        const granted = await requestOptionalPermission({ origins: ["https://www.bing.com/*"] }, unsupportedKey);
         if (!granted) {
-            throw new Error("Bing host permission not granted");
+            return null;
         }
-    }
-
-    const archiveResponse = await fetch("https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=8&mkt=en-US");
-    if (!archiveResponse.ok) {
-        throw new Error(`Bing API returned status ${archiveResponse.status}`);
-    }
-    const archiveData = await archiveResponse.json();
-    const images = archiveData?.images;
-    if (!images || images.length === 0) {
-        throw new Error("No images found in Bing archive response");
     }
 
     const todayStr = new Date().toDateString();
     const lastBingDate = localStorage.getItem("bingWallpaperDate");
     const lastBingIndexStr = localStorage.getItem("bingWallpaperIndex");
 
+    let images = null;
+    if (lastBingDate === todayStr) {
+        try {
+            const cached = JSON.parse(localStorage.getItem("bingWallpaperArchive") || "null");
+            if (Array.isArray(cached) && cached.length > 0) {
+                images = cached;
+            }
+        } catch {
+            images = null;
+        }
+    }
+
+    let freshArchive = false;
+    if (!images) {
+        const archiveResponse = await fetch("https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=8&mkt=en-US");
+        if (!archiveResponse.ok) {
+            throw new Error(`Bing API returned status ${archiveResponse.status}`);
+        }
+        const archiveData = await archiveResponse.json();
+        if (!Array.isArray(archiveData?.images) || archiveData.images.length === 0) {
+            throw new Error("No images found in Bing archive response");
+        }
+        images = archiveData.images.map(({ urlbase, copyright, copyrightlink, quiz, title }) => ({
+            urlbase,
+            copyright,
+            copyrightlink,
+            quiz,
+            title
+        }));
+        freshArchive = true;
+        try {
+            localStorage.setItem("bingWallpaperArchive", JSON.stringify(images));
+        } catch {
+            // Ignore storage quota errors; rotation still works for this fetch
+        }
+    }
+
     let selectedIndex = 0;
     // First fetch should always select today's wallpaper (idx=0).
     // Subsequent random selections rotate through the available 8 images.
-    if (lastBingDate === todayStr && lastBingIndexStr !== null) {
+    if (!freshArchive && lastBingDate === todayStr && lastBingIndexStr !== null) {
         const prevIndex = parseInt(lastBingIndexStr, 10);
         selectedIndex = (!isNaN(prevIndex) ? (prevIndex + 1) : 1) % images.length;
     } else {
@@ -157,6 +196,9 @@ async function fetchBingWallpaper() {
     localStorage.setItem("bingWallpaperIndex", String(selectedIndex));
 
     const selectedImage = images[selectedIndex];
+    if (!selectedImage?.urlbase || !selectedImage.urlbase.startsWith("/")) {
+        throw new Error("Invalid Bing image URL base");
+    }
     const quality = localStorage.getItem("wallpaperQuality") || "1080p";
     const resSuffix = {
         "720p": "_1366x768.jpg",
@@ -221,17 +263,29 @@ async function applyRandomImage(showConfirmation = true) {
     ))) {
         return;
     }
+    const opId = ++bgOpId;
     try {
         const source = localStorage.getItem("wallpaperSource") || "picsum";
         let result;
         if (source === "bing") {
-            result = await fetchBingWallpaper();
+            result = await fetchBingWallpaper(Boolean(showConfirmation));
         } else {
             result = await fetchPicsumWallpaper();
+        }
+        if (!result || opId !== bgOpId) return;
+
+        if (pendingSavePromise) {
+            try {
+                await pendingSavePromise;
+            } catch (e) {
+                console.warn("Pending save error:", e);
+            }
+            if (opId !== bgOpId) return;
         }
 
         const { blob, infoData } = result;
         await saveImageToIndexedDB(blob, true, infoData);
+        if (opId !== bgOpId) return;
         setBackground(blob, "random");
         updateWallpaperSourceUI(infoData);
     } catch (error) {
@@ -277,6 +331,7 @@ function updateBackgroundType(bgType) {
     }
 
     const optionControls = [
+        document.getElementById("randomWallpaperToggle"),
         document.getElementById("wallpaperQuality"),
         document.getElementById("wallpaperSourceSelect"),
         document.getElementById("showAttributionCheckbox")
@@ -292,6 +347,16 @@ function updateBackgroundType(bgType) {
             }
         }
     });
+}
+
+function isSafeHttpUrl(urlStr) {
+    try {
+        if (!urlStr) return false;
+        const parsed = new URL(urlStr);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+    } catch {
+        return false;
+    }
 }
 
 // Helper function to validate Unsplash URLs
@@ -321,9 +386,14 @@ function updateWallpaperSourceUI(infoData) {
         const linkElement = document.getElementById("wallpaperSourceLink");
         const photoByText = translations[currentLanguage]?.photoBy || translations["en"].photoBy || "Photo by";
 
-        prefixElement.textContent = infoData.isBing ? "" : `${photoByText} `;
-        linkElement.textContent = infoData.author;
-        linkElement.href = infoData.url || "#";
+        const fullCredit = infoData.author;
+        const creditMatch = infoData.isBing ? fullCredit.match(/\(\s*©\s*([^)]+)\)/) : null;
+        const displayAuthor = creditMatch ? creditMatch[1].trim() : fullCredit;
+
+        prefixElement.textContent = infoData.isBing && !creditMatch ? "" : `${photoByText} `;
+        linkElement.textContent = displayAuthor;
+        linkElement.title = infoData.isBing ? fullCredit : "";
+        linkElement.href = isSafeHttpUrl(infoData.url) ? infoData.url : "#";
         sourceContainer.style.display = "block";
     } else {
         sourceContainer.style.display = "none";
@@ -349,12 +419,12 @@ function checkAndUpdateImage() {
                 return;
             }
 
+            setBackground(blob, "random");
+            updateWallpaperSourceUI(infoData);
+
             const autoDaily = localStorage.getItem("autoDailyWallpaper") !== "false";
             if (autoDaily && lastUpdate.toDateString() !== now.toDateString()) {
                 applyRandomImage(false);
-            } else {
-                setBackground(blob, "random");
-                updateWallpaperSourceUI(infoData);
             }
 
         })
@@ -389,6 +459,7 @@ document.getElementById("clearImage").addEventListener("click", async function (
 
         const confirmationMessage = translations[currentLanguage]?.clearbackgroundimage || translations["en"].clearbackgroundimage;
         if (await confirmPrompt(confirmationMessage)) {
+            ++bgOpId;
             try {
                 await clearImageFromIndexedDB();
                 if (currentBgUrl) {
@@ -403,13 +474,11 @@ document.getElementById("clearImage").addEventListener("click", async function (
 
                 localStorage.removeItem("autoDailyWallpaper");
                 localStorage.removeItem("wallpaperSource");
-                localStorage.removeItem("wallpaperQuality");
                 localStorage.removeItem("bingWallpaperIndex");
                 localStorage.removeItem("bingWallpaperDate");
+                localStorage.removeItem("bingWallpaperArchive");
                 const sourceSelect = document.getElementById("wallpaperSourceSelect");
-                const qualitySelect = document.getElementById("wallpaperQuality");
                 if (sourceSelect) sourceSelect.value = "picsum";
-                if (qualitySelect) qualitySelect.value = "1080p";
             } catch (error) {
                 console.error(error);
             }
@@ -456,25 +525,17 @@ if (qualitySelect) {
     });
 }
 
-// Helper to check and request host permissions for Bing (Chrome MV3 optional host permissions)
+// Helper to check host permissions for Bing (Chrome MV3 optional host permissions)
 async function hasBingPermission() {
-    const permissionsApi = window.chrome?.permissions || window.browser?.permissions;
-    if (!permissionsApi?.contains) return true;
-    return new Promise((resolve) => {
-        permissionsApi.contains({ origins: ["https://www.bing.com/*"] }, (granted) => {
-            resolve(Boolean(granted));
+    const permApi = isFirefox ? browser?.permissions : (isChromiumBased ? chrome?.permissions : null);
+    if (!permApi?.contains) return false;
+    return isFirefox
+        ? Boolean(await permApi.contains({ origins: ["https://www.bing.com/*"] }))
+        : new Promise((resolve) => {
+            permApi.contains({ origins: ["https://www.bing.com/*"] }, (granted) => {
+                resolve(chrome.runtime.lastError ? false : Boolean(granted));
+            });
         });
-    });
-}
-
-async function requestBingPermission() {
-    const permissionsApi = window.chrome?.permissions || window.browser?.permissions;
-    if (!permissionsApi?.request) return true;
-    return new Promise((resolve) => {
-        permissionsApi.request({ origins: ["https://www.bing.com/*"] }, (granted) => {
-            resolve(Boolean(granted));
-        });
-    });
 }
 
 const sourceSelect = document.getElementById("wallpaperSourceSelect");
@@ -483,13 +544,13 @@ if (sourceSelect) {
     sourceSelect.addEventListener("change", async (e) => {
         const previousSource = localStorage.getItem("wallpaperSource") || "picsum";
         if (e.target.value === "bing") {
-            const hasPerm = await hasBingPermission();
-            if (!hasPerm) {
-                const granted = await requestBingPermission();
-                if (!granted) {
-                    sourceSelect.value = previousSource;
-                    return;
-                }
+            const granted = await requestOptionalPermission(
+                { origins: ["https://www.bing.com/*"] },
+                "bingWallpaperUnsupported"
+            );
+            if (!granted) {
+                sourceSelect.value = previousSource;
+                return;
             }
         }
         localStorage.setItem("wallpaperSource", e.target.value);
@@ -538,11 +599,14 @@ async function downloadWallpaper() {
         const year = now.getFullYear();
         const month = String(now.getMonth() + 1).padStart(2, '0');
         const day = String(now.getDate()).padStart(2, '0');
-        const fileName = (infoData && infoData.isBing && infoData.title)
-            ? `bing-${infoData.title.toLowerCase().replace(/[^a-z0-9_-]+/g, "-")}.${extension}`
+        const sanitizedTitle = (infoData && infoData.isBing && infoData.title)
+            ? infoData.title.toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "")
+            : "";
+        const fileName = sanitizedTitle
+            ? `bing-${sanitizedTitle}.${extension}`
             : `wallpaper-${year}-${month}-${day}.${extension}`;
 
-        // Create temporary link and trigger download for custom local uploads
+        // Create temporary link and trigger download for blob fallback
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -550,7 +614,7 @@ async function downloadWallpaper() {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (error) {
         console.error("Error downloading wallpaper:", error);
     }

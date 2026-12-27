@@ -317,7 +317,7 @@ const en = {
     "wallpaperQualityDesc": "Image resolution",
     "wallpaperQualityOriginal": "Original",
     "wallpaperSourceSelectTitle": "Source",
-    "wallpaperSourceSelectDesc": "Image service",
+    "wallpaperSourceSelectDesc": "Image provider",
     "wallpaperAttributionTitle": "Photographer Attribution",
     "wallpaperAttributionDesc": "Show photographer name",
     "photoBy": "Photo by",
@@ -326,6 +326,7 @@ const en = {
     "confirmWallpaper": "Would you like to set a new image as your wallpaper for the day?",
     "Nobackgroundset": "No background image is currently set.",
     "clearbackgroundimage": "Are you sure you want to clear the background image?",
+    "bingWallpaperUnsupported": "Bing Wallpaper is only available in the browser extension, as it requires host permission for bing.com.",
 
     // Settings
     "settingsSectionTitle": "Settings",

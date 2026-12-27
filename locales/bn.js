@@ -318,7 +318,7 @@ const bn = {
     "wallpaperQualityDesc": "ছবির রেজোলিউশন",
     "wallpaperQualityOriginal": "মূল",
     "wallpaperSourceSelectTitle": "উৎস",
-    "wallpaperSourceSelectDesc": "ছবি পরিষেবা",
+    "wallpaperSourceSelectDesc": "ছবি সরবরাহকারী",
     "wallpaperAttributionTitle": "ফটোগ্রাফারের নাম",
     "wallpaperAttributionDesc": "ফটোগ্রাফারের নাম দেখান",
     "photoBy": "ছবি:",
@@ -327,6 +327,7 @@ const bn = {
     "confirmWallpaper": "আপনি কি আজকের জন্য একটি নতুন ছবি ওয়ালপেপার হিসেবে সেট করতে চান?",
     "Nobackgroundset": "বর্তমানে কোন ব্যাকগ্রাউন্ড ইমেজ সেট করা হয়নি।",
     "clearbackgroundimage": "আপনি কি ব্যাকগ্রাউন্ড ইমেজ মুছে ফেলতে চান?",
+    "bingWallpaperUnsupported": "Bing ওয়ালপেপার শুধুমাত্র ব্রাউজার এক্সটেনশনে উপলব্ধ, কারণ এর জন্য bing.com-এর অনুমতি প্রয়োজন।",
 
     // Settings
     "settingsSectionTitle": "সেটিংস",

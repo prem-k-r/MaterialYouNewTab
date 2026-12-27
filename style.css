@@ -3870,6 +3870,7 @@ body[data-bg="wallpaper"] .authorWrapper {
 
 #shortcuts-section {
 	pointer-events: none;
+	z-index: 1;
 	display: flex;
 	justify-content: center;
 	width: 100%;
@@ -6510,6 +6511,14 @@ body:not([data-bg-type="random"]) .downloadButton {
 	padding-inline: 0 !important;
 }
 
+.wallpaperOptionRow .cs-trigger {
+	min-width: 110px;
+}
+
+.wallpaperOptionRow .cs-value {
+	text-align: center;
+}
+
 .wallpaperOptionRow .cs-chevron {
 	width: 17px;
 	height: 17px;
@@ -9145,10 +9154,11 @@ body[data-bg="wallpaper"] .dropdown-content {
 /* Wallpaper Source Attribution Pill */
 #wallpaperSource {
 	position: fixed;
-	inset-inline-end: calc(var(--gap) + 60px);
-	bottom: calc(var(--gap) + 7px);
-	font-size: 0.78rem;
-	z-index: 10;
+	inset-inline-end: 12px;
+	bottom: 5px;
+	font-size: 0.7rem;
+	line-height: 1.25;
+	z-index: 0;
 	opacity: 0.7;
 	transition: opacity 0.3s ease, background-color 0.3s ease;
 	background: color-mix(
@@ -9159,8 +9169,8 @@ body[data-bg="wallpaper"] .dropdown-content {
 	color: var(--darkColor-blue);
 	backdrop-filter: blur(10px);
 	-webkit-backdrop-filter: blur(10px);
-	padding: 6px 12px;
-	border-radius: 12px;
+	padding: 3px 9px;
+	border-radius: 8px;
 	pointer-events: auto;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 	max-inline-size: min(250px, 45dvw);
@@ -9195,8 +9205,8 @@ body[data-bg="wallpaper"] .dropdown-content {
 	color: var(--darkerColor-blue);
 }
 
-/* Hide when color mode is active */
-body[data-bg="color"] #wallpaperSource {
+/* Hide unless the active wallpaper came from the random flow */
+body:not([data-bg-type="random"]) #wallpaperSource {
 	display: none !important;
 }
 

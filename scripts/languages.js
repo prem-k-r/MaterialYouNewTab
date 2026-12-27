@@ -432,29 +432,18 @@ function applyLanguage(lang) {
     document.querySelectorAll(".shortcutSettingsEntry .iconURL")
         .forEach(el => el.placeholder = translations[lang]?.shortcutInputIcon || translations["en"].shortcutInputIcon);
 
-    // Update title/tooltip for #downloadWallpaper
-    const downloadBtn = document.getElementById("downloadWallpaper");
-    if (downloadBtn) {
-        const hoverText = translations[lang]?.downloadWallpaperText || translations["en"].downloadWallpaperText;
-        downloadBtn.setAttribute("title", hoverText);
-        downloadBtn.setAttribute("aria-label", hoverText);
-    }
-
-    // Update title/tooltip for #randomImageTrigger
-    const randomBtn = document.getElementById("randomImageTrigger");
-    if (randomBtn) {
-        const hoverText = translations[lang]?.fetchRandomWallpaper || translations["en"].fetchRandomWallpaper;
-        randomBtn.setAttribute("title", hoverText);
-        randomBtn.setAttribute("aria-label", hoverText);
-    }
-
-    // Update title/tooltip for #clearImage
-    const clearBtn = document.getElementById("clearImage");
-    if (clearBtn) {
-        const hoverText = translations[lang]?.clearWallpaperText || translations["en"].clearWallpaperText;
-        clearBtn.setAttribute("title", hoverText);
-        clearBtn.setAttribute("aria-label", hoverText);
-    }
+    // Native title tooltips (also used as aria-label) for wallpaper action buttons
+    [
+        { id: "downloadWallpaper", key: "downloadWallpaperText" },
+        { id: "randomImageTrigger", key: "fetchRandomWallpaper" },
+        { id: "clearImage", key: "clearWallpaperText" }
+    ].forEach(({ id, key }) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        const text = translations[lang]?.[key] || translations["en"]?.[key] || "";
+        btn.setAttribute("title", text);
+        btn.setAttribute("aria-label", text);
+    });
 
     // Update the width of the menu container based on the language
     // On desktop rail (>720px), preserve each language's exact right-pane width + 214px left rail
