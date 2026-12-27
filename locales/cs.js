@@ -304,14 +304,30 @@ const cs = {
 
     // Wallpaper
     "wallpaperTitle": "Tapeta",
-    "uploadWallpaperText": "Nahrát tapetu",
+    "uploadWallpaperText": "Nahrát",
+    "clearWallpaperText": "Odstranit tapetu",
     "opacityTitle": "Průhlednost",
     "adjustOpacityDesc": "Upraví průhlednost uživatelského rozhraní",
+    "randomWallpaperText": "Náhodná tapeta",
+    "fetchRandomWallpaper": "Načíst náhodnou",
+    "fetchingWallpaper": "Načítání…",
+    "downloadWallpaperText": "Stáhnout tapetu",
+    "dailyRefreshTitle": "Denní obnovení",
+    "dailyRefreshDesc": "Každý den načte novou tapetu",
+    "wallpaperQualityTitle": "Kvalita",
+    "wallpaperQualityDesc": "Rozlišení obrázku",
+    "wallpaperQualityOriginal": "Původní",
+    "wallpaperSourceSelectTitle": "Zdroj",
+    "wallpaperSourceSelectDesc": "Poskytovatel obrázků",
+    "wallpaperAttributionTitle": "Uvedení fotografa",
+    "wallpaperAttributionDesc": "Zobrazí jméno fotografa",
+    "photoBy": "Autor(ka) fotografie:",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Přejete si nastavit nový obrázek jako denní tapetu?",
     "Nobackgroundset": "Aktuálně nemáte nastavený žádný obrázek na pozadí.",
     "clearbackgroundimage": "Opravdu si přejete odstranit obrázek z pozadí?",
+    "bingWallpaperUnsupported": "Tapety Bing jsou dostupné pouze v rozšíření prohlížeče, jelikož vyžadují oprávnění k bing.com.",
 
     // Settings
     "settingsSectionTitle": "Nastavení",
