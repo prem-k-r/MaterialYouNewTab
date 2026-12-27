@@ -58,7 +58,17 @@ async function requestOptionalPermission(permissionRequest, unsupportedKey = nul
                 }
                 resolve(Boolean(granted));
             }));
-    } catch {
+    } catch (error) {
+        if (isFirefox && permApi.contains) {
+            try {
+                if (await permApi.contains(permissionRequest)) {
+                    return true;
+                }
+            } catch {
+                // Fall through to warning/alert below
+            }
+        }
+        console.warn("Optional permission request failed:", error);
         if (unsupportedKey) await alertPrompt(getTranslation(unsupportedKey));
         return false;
     }
