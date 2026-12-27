@@ -256,6 +256,21 @@ Check the [Translation Status Page](https://prem-k-r.github.io/MaterialYouNewTab
 
 If you'd like to contribute quotes in any of the languages used in MYNT, check out [Multilingual Quotes](https://github.com/prem-k-r/multilingual-quotes-api).
 
+## 🛠 Building from Source
+
+To build packaged extension folders and ZIP archives for **Chrome** and **Firefox** on Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
+
+Outputs are written to `dist/`:
+
+- `dist/chrome/` and `dist/mynt-chrome-v<version>.zip` (uses `manifest.json`)
+- `dist/firefox/` and `dist/mynt-firefox-v<version>.zip` (uses `manifest(firefox).json` as `manifest.json`)
+
+If Node.js is installed, `minify.mjs` runs automatically during the build to minify `.js`, `.css`, `.html`, and `.json` files inside `dist/`.
+
 ## 🤝 Contributing
 
 Contributions are welcome! If you’d like to contribute:
