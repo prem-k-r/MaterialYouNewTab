@@ -2692,7 +2692,8 @@
                                                     daily</div>
                                             </div>
                                             <label class="switch">
-                                                <input id="randomWallpaperToggle" type="checkbox" checked>
+                                                <input id="randomWallpaperToggle" type="checkbox"
+                                                    aria-labelledby="randomWallpaperTitle" checked>
                                                 <span class="toggle"></span>
                                             </label>
                                         </div>
@@ -2700,7 +2701,8 @@
                                         <!-- Quality Setting Row -->
                                         <div class="ttcont wallpaperOptionRow">
                                             <div class="texts">
-                                                <div class="bigText" id="wallpaperQualityTitle">Quality</div>
+                                                <label class="bigText" id="wallpaperQualityTitle"
+                                                    for="wallpaperQuality">Quality</label>
                                                 <div class="infoText" id="wallpaperQualityDesc">Image resolution</div>
                                             </div>
                                             <select class="m3Select" id="wallpaperQuality" tabindex="-1"
@@ -2714,7 +2716,8 @@
                                         <!-- Source Setting Row -->
                                         <div class="ttcont wallpaperOptionRow">
                                             <div class="texts">
-                                                <div class="bigText" id="wallpaperSourceSelectTitle">Source</div>
+                                                <label class="bigText" id="wallpaperSourceSelectTitle"
+                                                    for="wallpaperSourceSelect">Source</label>
                                                 <div class="infoText" id="wallpaperSourceSelectDesc">Image provider</div>
                                             </div>
                                             <select class="m3Select" id="wallpaperSourceSelect" tabindex="-1"
@@ -2733,7 +2736,8 @@
                                                     name</div>
                                             </div>
                                             <label class="switch">
-                                                <input id="showAttributionCheckbox" type="checkbox" tabindex="-1"
+                                                <input id="showAttributionCheckbox" type="checkbox"
+                                                    aria-labelledby="wallpaperAttributionTitle" tabindex="-1"
                                                     aria-hidden="true">
                                                 <span class="toggle"></span>
                                             </label>

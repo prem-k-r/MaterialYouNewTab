@@ -16,6 +16,9 @@ const imageTypeKey = "imageType"; // Key to store the type of image ("random" or
 let currentBgUrl = null;
 let pendingSavePromise = null;
 let bgOpId = 0;
+let activeAutoRefreshOpId = null;
+let displayedRandomBlob = null;
+let displayedRandomInfo = null;
 
 // To set background image using a Blob
 function setBackground(blob, bgType) {
@@ -109,6 +112,8 @@ document.getElementById("imageUpload").addEventListener("change", function (even
     if (file) {
         const opId = ++bgOpId;
         const blob = file.slice(0, file.size, file.type);
+        displayedRandomBlob = null;
+        displayedRandomInfo = null;
         setBackground(blob, "upload");
         updateWallpaperSourceUI(null);
 
@@ -264,6 +269,9 @@ async function applyRandomImage(showConfirmation = true) {
         return;
     }
     const opId = ++bgOpId;
+    if (!showConfirmation) {
+        activeAutoRefreshOpId = opId;
+    }
     try {
         const source = localStorage.getItem("wallpaperSource") || "picsum";
         let result;
@@ -286,10 +294,14 @@ async function applyRandomImage(showConfirmation = true) {
         const { blob, infoData } = result;
         await saveImageToIndexedDB(blob, true, infoData);
         if (opId !== bgOpId) return;
+        displayedRandomBlob = blob;
+        displayedRandomInfo = infoData;
         setBackground(blob, "random");
         updateWallpaperSourceUI(infoData);
     } catch (error) {
         console.error("Error fetching random image:", error);
+    } finally {
+        if (activeAutoRefreshOpId === opId) activeAutoRefreshOpId = null;
     }
 }
 
@@ -402,23 +414,31 @@ function updateWallpaperSourceUI(infoData) {
 
 // Check and update image on page load
 function checkAndUpdateImage() {
+    const startOpId = bgOpId;
     loadImageAndDetails()
         .then(([blob, savedTimestamp, imageType, infoData]) => {
+            if (startOpId !== bgOpId) return;
             const now = new Date();
             const lastUpdate = new Date(savedTimestamp);
 
             if (!blob || !savedTimestamp || isNaN(lastUpdate)) {
+                displayedRandomBlob = null;
+                displayedRandomInfo = null;
                 updateBackgroundType("color");
                 updateWallpaperSourceUI(null);
                 return;
             }
 
             if (imageType === "upload") {
+                displayedRandomBlob = null;
+                displayedRandomInfo = null;
                 setBackground(blob, "upload");
                 updateWallpaperSourceUI(null);
                 return;
             }
 
+            displayedRandomBlob = blob;
+            displayedRandomInfo = infoData;
             setBackground(blob, "random");
             updateWallpaperSourceUI(infoData);
 
@@ -429,7 +449,10 @@ function checkAndUpdateImage() {
 
         })
         .catch((error) => {
+            if (startOpId !== bgOpId) return;
             console.warn("Unable to load image details:", error);
+            displayedRandomBlob = null;
+            displayedRandomInfo = null;
             updateBackgroundType("color");
             updateWallpaperSourceUI(null);
         });
@@ -462,6 +485,8 @@ document.getElementById("clearImage").addEventListener("click", async function (
             ++bgOpId;
             try {
                 await clearImageFromIndexedDB();
+                displayedRandomBlob = null;
+                displayedRandomInfo = null;
                 if (currentBgUrl) {
                     URL.revokeObjectURL(currentBgUrl);
                     currentBgUrl = null;
@@ -496,6 +521,10 @@ if (randomToggle) {
     randomToggle.checked = localStorage.getItem("autoDailyWallpaper") !== "false";
     randomToggle.addEventListener("change", (e) => {
         localStorage.setItem("autoDailyWallpaper", e.target.checked ? "true" : "false");
+        if (!e.target.checked && activeAutoRefreshOpId !== null && activeAutoRefreshOpId === bgOpId) {
+            ++bgOpId;
+            activeAutoRefreshOpId = null;
+        }
     });
 }
 
@@ -557,11 +586,12 @@ if (sourceSelect) {
     });
 }
 
-// Function to download the current background image
+// Function to download the current background image displayed in this tab
 async function downloadWallpaper() {
     try {
-        const [blob, savedTimestamp, imageType, infoData] = await loadImageAndDetails();
-        if (!blob || imageType !== "random") {
+        const blob = displayedRandomBlob;
+        const infoData = displayedRandomInfo;
+        if (!blob || document.body.getAttribute("data-bg-type") !== "random") {
             return;
         }
 

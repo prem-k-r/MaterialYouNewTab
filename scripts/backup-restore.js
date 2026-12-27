@@ -200,6 +200,9 @@ resetbtn.addEventListener("click", async () => {
     const confirmationMessage = translations[currentLanguage]?.confirmRestore || translations["en"].confirmRestore;
 
     if (await confirmPrompt(confirmationMessage)) {
+        if (typeof clearImageFromIndexedDB === "function") {
+            await clearImageFromIndexedDB().catch(() => {});
+        }
         localStorage.clear();
         location.reload();
     }

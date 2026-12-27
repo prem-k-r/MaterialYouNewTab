@@ -47,6 +47,10 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Added an option to show bookmark counts on folders in the bookmarks sidebar ([@prem-k-r](https://github.com/prem-k-r)) ([#295](https://github.com/prem-k-r/MaterialYouNewTab/pull/295))
 - Redesigned the settings menu with a responsive navigation rail on wide screens, split sub-pages, live search, Back/Forward navigation (`Alt + ← / →` or mouse buttons), tips card, wallpaper opacity slider, and refined toggles ([@prem-k-r](https://github.com/prem-k-r))
 
+### Changed
+
+- Resetting settings now also clears the stored wallpaper ([@prem-k-r](https://github.com/prem-k-r)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
+
 ### Fixed
 
 - Fixed an issue where rapid clicks on the AI Tools icon caused race conditions, leading to inconsistent shortcuts panel visibility. ([@prem-k-r](https://github.com/prem-k-r)) ([#118](https://github.com/prem-k-r/MaterialYouNewTab/pull/118))
