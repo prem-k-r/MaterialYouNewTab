@@ -320,7 +320,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         function step(from, dir) {
-            for (let i = from + dir; i >= 0 && i < select.options.length; i += dir) {
+            const len = select.options.length;
+            if (!len) return from;
+            for (let n = 1; n <= len; n++) {
+                const i = (from + dir * n + len) % len;
                 if (!select.options[i].disabled) return i;
             }
             return from;

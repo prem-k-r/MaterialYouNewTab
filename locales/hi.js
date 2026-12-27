@@ -311,6 +311,7 @@ const hi = {
     "adjustOpacityDesc": "इंटरफ़ेस की पारदर्शिता समायोजित करें",
     "randomWallpaperText": "रैंडम वॉलपेपर",
     "fetchRandomWallpaper": "नया वॉलपेपर लाएँ",
+    "fetchingWallpaper": "लाया जा रहा है...",
     "downloadWallpaperText": "वॉलपेपर डाउनलोड करें",
     "dailyRefreshTitle": "दैनिक रीफ़्रेश",
     "dailyRefreshDesc": "रोज़ नया वॉलपेपर लाएँ",

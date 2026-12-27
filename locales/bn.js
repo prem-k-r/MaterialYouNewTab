@@ -311,6 +311,7 @@ const bn = {
     "adjustOpacityDesc": "ইন্টারফেসের স্বচ্ছতা সামঞ্জস্য করুন",
     "randomWallpaperText": "র‍্যান্ডম ওয়ালপেপার",
     "fetchRandomWallpaper": "নতুন ওয়ালপেপার আনুন",
+    "fetchingWallpaper": "আনা হচ্ছে...",
     "downloadWallpaperText": "ওয়ালপেপার ডাউনলোড করুন",
     "dailyRefreshTitle": "দৈনিক রিফ্রেশ",
     "dailyRefreshDesc": "প্রতিদিন নতুন ওয়ালপেপার আনুন",

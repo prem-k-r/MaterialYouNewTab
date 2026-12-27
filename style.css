@@ -3047,7 +3047,7 @@ body[data-bg="wallpaper"] .opacityBarControl {
 	border-bottom: none;
 }
 
-/* Wallpaper Options (Daily Refresh, Quality, Source, Attribution) */
+/* Wallpaper Options */
 .appearanceSection .innerSurface .wallpaperOptionRow,
 .appearanceSection .innerSurface #randomWallpaperRow {
 	opacity: 0;
@@ -3066,13 +3066,25 @@ body[data-bg="wallpaper"] .opacityBarControl {
 		visibility 0s linear 0.35s;
 }
 
-body:not([data-bg-type="random"]) .appearanceSection .innerSurface .wallpaperOptionRow,
-body:not([data-bg-type="random"]) .appearanceSection .innerSurface #randomWallpaperRow {
+body:not([data-bg-type="random"])
+	.appearanceSection
+	.innerSurface
+	.wallpaperOptionRow,
+body:not([data-bg-type="random"])
+	.appearanceSection
+	.innerSurface
+	#randomWallpaperRow {
 	border-bottom: 0 solid transparent;
 }
 
-body[data-bg-type="random"] .appearanceSection .innerSurface .wallpaperOptionRow,
-body[data-bg-type="random"] .appearanceSection .innerSurface #randomWallpaperRow {
+body[data-bg-type="random"]
+	.appearanceSection
+	.innerSurface
+	.wallpaperOptionRow,
+body[data-bg-type="random"]
+	.appearanceSection
+	.innerSurface
+	#randomWallpaperRow {
 	opacity: 1;
 	visibility: visible;
 	pointer-events: auto;
@@ -3087,12 +3099,23 @@ body[data-bg-type="random"] .appearanceSection .innerSurface #randomWallpaperRow
 		visibility 0s linear 0s;
 }
 
-body[data-bg-type="random"] .appearanceSection .innerSurface .wallpaperOptionRow:last-child {
+body[data-bg-type="random"]
+	.appearanceSection
+	.innerSurface
+	.wallpaperOptionRow:last-child {
 	border-bottom: none !important;
 }
 
-.black-theme body[data-bg-type="random"] .appearanceSection .innerSurface .wallpaperOptionRow,
-.black-theme body[data-bg-type="random"] .appearanceSection .innerSurface #randomWallpaperRow {
+.black-theme
+	body[data-bg-type="random"]
+	.appearanceSection
+	.innerSurface
+	.wallpaperOptionRow,
+.black-theme
+	body[data-bg-type="random"]
+	.appearanceSection
+	.innerSurface
+	#randomWallpaperRow {
 	border-bottom: 1px solid #ffffff1a;
 }
 
@@ -6364,14 +6387,16 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 	padding: 16px 14px;
 }
 
-body[data-bg-type="random"] .appearanceSection .innerSurface.wallpaperRandomSurface {
+body[data-bg-type="random"]
+	.appearanceSection
+	.innerSurface.wallpaperRandomSurface {
 	padding: 16px 14px 2px;
 }
 
 .wallpaperActionBar {
 	display: flex;
 	align-items: center;
-	gap: 8px;
+	gap: 10px;
 }
 
 .wallpaperActionBar svg {
@@ -6412,8 +6437,73 @@ body[data-bg-type="random"] .randomActionBar {
 .wallpaperActionBar .randomButton {
 	flex: 1;
 	justify-content: center;
-	height: 44px;
+	height: 42px;
 	border-radius: 999px;
+}
+
+.wallpaperActionBar .randomButton.is-loading {
+	cursor: progress;
+	opacity: 0.9;
+	pointer-events: none;
+	background-color: var(--whitishColor-blue);
+	color: var(--darkColor-blue);
+}
+
+.black-theme .wallpaperActionBar .randomButton.is-loading {
+	background-color: #454545;
+	color: #f0f0f0;
+}
+
+.wallpaperActionBar .randomButton .m3Spinner {
+	display: none;
+	width: 20px;
+	height: 20px;
+	flex-shrink: 0;
+}
+
+.wallpaperActionBar .randomButton.is-loading svg:not(.m3Spinner) {
+	display: none;
+}
+
+.wallpaperActionBar .randomButton.is-loading .m3Spinner {
+	display: block;
+	animation: m3SpinnerRotate 2s linear infinite;
+}
+
+.wallpaperActionBar .randomButton.is-loading .m3Spinner circle {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.5;
+	stroke-linecap: round;
+	stroke-dasharray: 15 85;
+	stroke-dashoffset: 0;
+	animation: m3SpinnerDash 1.5s ease-in-out infinite;
+}
+
+@keyframes m3SpinnerRotate {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes m3SpinnerDash {
+	0% {
+		stroke-dasharray: 15 85;
+		stroke-dashoffset: 0;
+	}
+	50% {
+		stroke-dasharray: 70 30;
+		stroke-dashoffset: -20;
+	}
+	100% {
+		stroke-dasharray: 15 85;
+		stroke-dashoffset: -100;
+	}
+}
+
+.wallpaperActionBar .uploadButton:hover {
+	background-color: var(--darkerColor-blue);
+	opacity: 1;
 }
 
 .wallpaperActionBar .tonalPillButton {
@@ -6452,8 +6542,8 @@ body[data-bg-type="random"] .randomActionBar {
 }
 
 .wallpaperActionBar .iconButton {
-	width: 44px;
-	height: 44px;
+	width: 42px;
+	height: 42px;
 	flex-shrink: 0;
 }
 
@@ -7249,14 +7339,13 @@ option:checked {
 	padding: 3px;
 }
 
-/* --------- Styling for Wallpaper Section (M3 Layout) --------- */
+/* --------- Styling for Wallpaper Section --------- */
 .customWallpaperActions {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 }
 
-/* Material 3 Action Group */
 .customWallpaperActions,
 .randomControlsGroup {
 	display: flex;
@@ -7264,7 +7353,6 @@ option:checked {
 	gap: 8px;
 }
 
-/* Material 3 Icon Buttons */
 .iconButton {
 	display: inline-flex;
 	align-items: center;
@@ -7296,13 +7384,10 @@ option:checked {
 	background-color: var(--darkerColor-blue);
 }
 
-/* Destructive Button for Clearing Wallpaper */
 .destructiveBtn {
 	color: var(--whitishColor-blue);
 	background-color: var(--darkColor-blue);
 }
-
-/* --------- .clearButton show/hide animation ------------- */
 
 .clearButton {
 	opacity: 1;
@@ -7342,9 +7427,6 @@ body:not([data-bg="wallpaper"]) .clearButton {
 		background-color 0.25s ease;
 }
 
-/* --------- End of .clearButton ------------- */
-
-/* Material 3 Pill Button */
 .m3PillButton {
 	display: inline-flex;
 	align-items: center;
@@ -7373,7 +7455,6 @@ body:not([data-bg="wallpaper"]) .clearButton {
 	transform: scale(0.98);
 }
 
-/* Material 3 Select Dropdown */
 .m3Select {
 	padding: 7px 14px;
 	border-radius: 12px;
@@ -7405,7 +7486,6 @@ body:not([data-bg="wallpaper"]) .clearButton {
 	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-/* Black theme overrides */
 .black-theme .iconButton {
 	background-color: var(--darkColor-blue);
 	color: var(--whitishColor-dark);
@@ -7431,7 +7511,6 @@ body:not([data-bg="wallpaper"]) .clearButton {
 	border-bottom: 1px solid #ffffff1a;
 }
 
-/* File input remains hidden */
 #imageUpload {
 	display: none;
 }
@@ -8116,7 +8195,9 @@ body[data-bg="wallpaper"] .dropdown-content {
 	.toggleTextsCont .ttcont:has(#shortcut_switchcheckbox) {
 		display: none;
 	}
-	.toggleTextsCont .sectionInner .ttcont:has(+ .ttcont #shortcut_switchcheckbox) {
+	.toggleTextsCont
+		.sectionInner
+		.ttcont:has(+ .ttcont #shortcut_switchcheckbox) {
 		border-bottom: none;
 	}
 	#quotesSubGroupLabel,
@@ -9154,17 +9235,19 @@ body[data-bg="wallpaper"] .dropdown-content {
 /* Wallpaper Source Attribution Pill */
 #wallpaperSource {
 	position: fixed;
-	inset-inline-end: 12px;
+	inset-inline-end: calc(var(--gap) + 50px);
 	bottom: 5px;
 	font-size: 0.7rem;
 	line-height: 1.25;
 	z-index: 0;
-	opacity: 0.7;
-	transition: opacity 0.3s ease, background-color 0.3s ease;
+	opacity: 0.85;
+	transition:
+		opacity 0.3s ease,
+		background-color 0.3s ease;
 	background: color-mix(
 		in srgb,
-		var(--accentLightTint-blue) 40%,
-		rgba(255, 255, 255, 0.4)
+		var(--accentLightTint-blue) max(10%, calc(var(--transparency) - 10%)),
+		transparent
 	);
 	color: var(--darkColor-blue);
 	backdrop-filter: blur(10px);
@@ -9210,7 +9293,6 @@ body:not([data-bg-type="random"]) #wallpaperSource {
 	display: none !important;
 }
 
-/* Black theme override */
 .black-theme #wallpaperSource {
 	background: rgba(30, 30, 30, 0.6);
 	color: var(--whitishColor-dark);
@@ -9423,5 +9505,3 @@ body:not([data-bg-type="random"]) #wallpaperSource {
 	}
 }
 /* ----------------- End of Custom select ----------------- */
-
-

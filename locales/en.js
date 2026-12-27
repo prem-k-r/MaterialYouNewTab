@@ -310,6 +310,7 @@ const en = {
     "adjustOpacityDesc": "Adjust interface transparency",
     "randomWallpaperText": "Random Wallpaper",
     "fetchRandomWallpaper": "Fetch Random",
+    "fetchingWallpaper": "Fetching...",
     "downloadWallpaperText": "Download Wallpaper",
     "dailyRefreshTitle": "Daily Refresh",
     "dailyRefreshDesc": "Fetch a new wallpaper daily",

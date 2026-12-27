@@ -272,6 +272,18 @@ async function applyRandomImage(showConfirmation = true) {
     if (!showConfirmation) {
         activeAutoRefreshOpId = opId;
     }
+    const randomBtn = showConfirmation ? document.getElementById("randomImageTrigger") : null;
+    const randomLabel = randomBtn ? document.getElementById("randomWallpaperActionText") : null;
+    if (randomBtn) {
+        randomBtn.classList.add("is-loading");
+        randomBtn.disabled = true;
+        randomBtn.setAttribute("aria-busy", "true");
+        if (randomLabel) {
+            randomLabel.textContent =
+                translations[currentLanguage]?.fetchingWallpaper ||
+                translations["en"].fetchingWallpaper;
+        }
+    }
     try {
         const source = localStorage.getItem("wallpaperSource") || "picsum";
         let result;
@@ -302,6 +314,16 @@ async function applyRandomImage(showConfirmation = true) {
         console.error("Error fetching random image:", error);
     } finally {
         if (activeAutoRefreshOpId === opId) activeAutoRefreshOpId = null;
+        if (randomBtn) {
+            randomBtn.classList.remove("is-loading");
+            randomBtn.disabled = false;
+            randomBtn.removeAttribute("aria-busy");
+            if (randomLabel) {
+                randomLabel.textContent =
+                    translations[currentLanguage]?.fetchRandomWallpaper ||
+                    translations["en"].fetchRandomWallpaper;
+            }
+        }
     }
 }
 

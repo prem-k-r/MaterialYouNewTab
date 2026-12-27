@@ -432,7 +432,7 @@ function applyLanguage(lang) {
     document.querySelectorAll(".shortcutSettingsEntry .iconURL")
         .forEach(el => el.placeholder = translations[lang]?.shortcutInputIcon || translations["en"].shortcutInputIcon);
 
-    // Native title tooltips (also used as aria-label) for wallpaper action buttons
+    // Use native title (not tooltipMap's data-tooltip) so tooltips aren't clipped by overflow: hidden cards
     [
         { id: "downloadWallpaper", key: "downloadWallpaperText" },
         { id: "randomImageTrigger", key: "fetchRandomWallpaper" },

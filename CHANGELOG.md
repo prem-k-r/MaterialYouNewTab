@@ -30,7 +30,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Added a **Reading List** section to the bookmarks sidebar (with Unread/Read folders) ([@prem-k-r](https://github.com/prem-k-r)) ([#291](https://github.com/prem-k-r/MaterialYouNewTab/pull/291))
 - Added an option to show **Most Visited** sites in the shortcuts dock ([@prem-k-r](https://github.com/prem-k-r)) ([#292](https://github.com/prem-k-r/MaterialYouNewTab/pull/292))
 - Added a **Download Wallpaper** button and optional **Photographer Attribution** pill for random wallpapers ([@mian196](https://github.com/mian196)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
-- Added **Bing Wallpaper** as a random wallpaper source with quality selection (`720p`, `1080p`, `Original`) ([@mian196](https://github.com/mian196)), ([@prem-k-r](https://github.com/prem-k-r)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
+- Added **Bing Wallpaper** as a random wallpaper source and quality options (`720p`, `1080p`, `Original`) ([@mian196](https://github.com/mian196)), ([@prem-k-r](https://github.com/prem-k-r)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
 
 ### Improved
 
@@ -76,14 +76,13 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
   - Ukrainian ([@smurf11k](https://github.com/smurf11k))
   - Hungarian ([@smurf11k](https://github.com/smurf11k))
   - Marathi ([@anndiy](https://github.com/anndiy))
-  - French ([@iamwinner422](https://github.com/iamwinner422))
-  - Urdu ([@mian196](https://github.com/mian196))
   - French ([@iamwinner422](https://github.com/iamwinner422)), ([@deeferentleeg](https://github.com/deeferentleeg))
   - Simplified Chinese ([@HdShare](https://github.com/HdShare))
   - Traditional Chinese ([@Eddie40802](https://github.com/Eddie40802))
   - Korean ([@channel101](https://github.com/channel101))
   - Persian ([@AMIRHOSSEIN-AHMADI-IRAN](https://github.com/AMIRHOSSEIN-AHMADI-IRAN))
   - Portuguese (Brazil) ([@arthurhguedes](https://github.com/arthurhguedes))
+  - Urdu ([@mian196](https://github.com/mian196))
 - Corrected abbreviations for months and days of the week in Russian ([@Ayyas-RF](https://github.com/Ayyas-RF)) ([#105](https://github.com/prem-k-r/MaterialYouNewTab/pull/105))
 - Added support for Ukrainian ([@lozik4](https://github.com/lozik4)) ([#106](https://github.com/prem-k-r/MaterialYouNewTab/pull/106))
 - Added support for Swedish ([@empohello-imamempogitub](https://github.com/empohello-imamempogitub)) ([#179](https://github.com/prem-k-r/MaterialYouNewTab/pull/179))
