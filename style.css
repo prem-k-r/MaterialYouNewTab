@@ -282,6 +282,13 @@ html:has(
 	--whitishColor-blue: #f2f2f2;
 }
 
+/* Disable element transitions briefly when switching themes so colors snap together */
+html.theme-switching *:not(.themeIndicator),
+html.theme-switching *::before,
+html.theme-switching *::after {
+	transition: none !important;
+}
+
 /* -------------------------------------- */
 
 /* Search suggestions box */
@@ -4885,7 +4892,10 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	height: 100%;
 	width: 400px;
 	/* change on some languages for fix the buttons */
-	transition: all 0.5s;
+	transition:
+		transform 0.5s,
+		width 0.5s,
+		border-end-start-radius 0.5s;
 	transform: translateX(100%);
 	background-color: var(--accentLightTint-blue);
 	border-end-start-radius: var(--round);
