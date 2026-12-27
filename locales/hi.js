@@ -309,6 +309,8 @@ const hi = {
     "clearWallpaperText": "वॉलपेपर हटाएँ",
     "opacityTitle": "अपारदर्शिता",
     "adjustOpacityDesc": "इंटरफ़ेस की पारदर्शिता समायोजित करें",
+    "wallpaperFadeTitle": "स्मूथ फ़ेड-इन",
+    "wallpaperFadeDesc": "लोड होने पर वॉलपेपर धीरे-धीरे दिखाएँ",
     "randomWallpaperText": "रैंडम वॉलपेपर",
     "fetchRandomWallpaper": "नया वॉलपेपर लाएँ",
     "fetchingWallpaper": "लाया जा रहा है...",

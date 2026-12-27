@@ -14,24 +14,98 @@ const timestampKey = "lastUpdateTime"; // Key to store last update time
 const imageTypeKey = "imageType"; // Key to store the type of image ("random" or "upload")
 
 let currentBgUrl = null;
+let pendingBgUrl = null;
+let bgLoadToken = 0;
 let pendingSavePromise = null;
 let bgOpId = 0;
 let activeAutoRefreshOpId = null;
 let displayedRandomBlob = null;
 let displayedRandomInfo = null;
 
+const wallpaperFadeKey = "wallpaperFadeEnabled"; // Key to store smooth fade-in preference (default on)
+
+function isWallpaperFadeEnabled() {
+    return localStorage.getItem(wallpaperFadeKey) !== "false";
+}
+
+if (localStorage.getItem("hasWallpaper") === "true") {
+    updateBackgroundType("wallpaper");
+}
+
+function isValidWallpaperMime(type) {
+    return !type || type === "application/octet-stream" || type.startsWith("image/");
+}
+
 // To set background image using a Blob
 function setBackground(blob, bgType) {
+    if (!(blob instanceof Blob) || !isValidWallpaperMime(blob.type)) {
+        console.warn("Invalid wallpaper blob type:", blob?.type);
+        return;
+    }
+
+    const img = document.getElementById("bg-img");
     const previousUrl = currentBgUrl;
     const newUrl = URL.createObjectURL(blob);
-    currentBgUrl = newUrl;
-    document.body.style.setProperty("--bg-image", `url(${newUrl})`);
+    const loadToken = ++bgLoadToken;
+    const fadeEnabled = isWallpaperFadeEnabled();
+
+    if (pendingBgUrl) {
+        URL.revokeObjectURL(pendingBgUrl);
+        pendingBgUrl = null;
+    }
+
     if (bgType) {
         updateBackgroundType(bgType);
     }
-    if (previousUrl) {
-        URL.revokeObjectURL(previousUrl);
+    localStorage.setItem("hasWallpaper", "true");
+
+    img.classList.toggle("bg-no-fade", !fadeEnabled);
+    if (fadeEnabled) {
+        img.classList.remove("bg-visible"); // reset opacity for the fade-in
     }
+
+    img.onload = () => {
+        if (loadToken !== bgLoadToken) {
+            URL.revokeObjectURL(newUrl);
+            return;
+        }
+        if (!fadeEnabled) {
+            currentBgUrl = newUrl;
+            pendingBgUrl = null;
+            img.classList.add("bg-visible");
+            if (previousUrl) URL.revokeObjectURL(previousUrl);
+            return;
+        }
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                if (loadToken !== bgLoadToken) {
+                    URL.revokeObjectURL(newUrl);
+                    return;
+                }
+                currentBgUrl = newUrl;
+                pendingBgUrl = null;
+                img.classList.add("bg-visible"); // fade in only the image
+                if (previousUrl) URL.revokeObjectURL(previousUrl);
+            });
+        });
+    };
+
+    img.onerror = () => {
+        if (loadToken !== bgLoadToken) return;
+        URL.revokeObjectURL(newUrl);
+        pendingBgUrl = null;
+        if (currentBgUrl) {
+            URL.revokeObjectURL(currentBgUrl);
+            currentBgUrl = null;
+        }
+        img.classList.remove("bg-visible");
+        img.removeAttribute("src");
+        localStorage.removeItem("hasWallpaper");
+        updateBackgroundType("color");
+    };
+
+    pendingBgUrl = newUrl;
+    img.src = newUrl;
 }
 
 // Open IndexedDB database
@@ -116,6 +190,11 @@ function clearBingCache() {
 document.getElementById("imageUpload").addEventListener("change", function (event) {
     const file = event.target.files[0];
     if (file) {
+        if (!isValidWallpaperMime(file.type)) {
+            console.warn("Invalid wallpaper file type:", file.type);
+            event.target.value = "";
+            return;
+        }
         const opId = ++bgOpId;
         const blob = file.slice(0, file.size, file.type);
         displayedRandomBlob = null;
@@ -367,6 +446,18 @@ function updateBackgroundType(bgType) {
         }
     }
 
+    const fadeToggle = document.getElementById("wallpaperFadeToggle");
+    if (fadeToggle) {
+        fadeToggle.checked = isWallpaperFadeEnabled();
+        if (!hasWallpaper) {
+            fadeToggle.setAttribute("tabindex", "-1");
+            fadeToggle.setAttribute("aria-hidden", "true");
+        } else {
+            fadeToggle.removeAttribute("tabindex");
+            fadeToggle.removeAttribute("aria-hidden");
+        }
+    }
+
     const randomToggle = document.getElementById("randomWallpaperToggle");
     if (randomToggle) {
         randomToggle.checked = localStorage.getItem("autoDailyWallpaper") !== "false";
@@ -452,6 +543,7 @@ function checkAndUpdateImage() {
             const lastUpdate = new Date(savedTimestamp);
 
             if (!blob || !savedTimestamp || isNaN(lastUpdate)) {
+                localStorage.removeItem("hasWallpaper");
                 displayedRandomBlob = null;
                 displayedRandomInfo = null;
                 updateBackgroundType("color");
@@ -481,6 +573,7 @@ function checkAndUpdateImage() {
         .catch((error) => {
             if (startOpId !== bgOpId) return;
             console.warn("Unable to load image details:", error);
+            localStorage.removeItem("hasWallpaper");
             displayedRandomBlob = null;
             displayedRandomInfo = null;
             updateBackgroundType("color");
@@ -515,13 +608,25 @@ document.getElementById("clearImage").addEventListener("click", async function (
             ++bgOpId;
             try {
                 await clearImageFromIndexedDB();
+                localStorage.removeItem("hasWallpaper");
                 displayedRandomBlob = null;
                 displayedRandomInfo = null;
+
+                const img = document.getElementById("bg-img");
+                bgLoadToken++;
+                img.onload = null;
+                img.onerror = null;
+                img.removeAttribute("src");
+                img.classList.remove("bg-visible");
+
+                if (pendingBgUrl) {
+                    URL.revokeObjectURL(pendingBgUrl);
+                    pendingBgUrl = null;
+                }
                 if (currentBgUrl) {
                     URL.revokeObjectURL(currentBgUrl);
                     currentBgUrl = null;
                 }
-                document.body.style.removeProperty("--bg-image");
                 updateBackgroundType("color");
                 updateWallpaperSourceUI(null);
                 const fileInput = document.getElementById("imageUpload");
@@ -546,6 +651,20 @@ document.getElementById("clearImage").addEventListener("click", async function (
 });
 
 document.getElementById("randomImageTrigger").addEventListener("click", applyRandomImage);
+
+// Smooth Wallpaper Fade-In Toggle switch listener
+const wallpaperFadeToggle = document.getElementById("wallpaperFadeToggle");
+if (wallpaperFadeToggle) {
+    wallpaperFadeToggle.checked = isWallpaperFadeEnabled();
+    wallpaperFadeToggle.addEventListener("change", (e) => {
+        const enabled = e.target.checked;
+        localStorage.setItem(wallpaperFadeKey, enabled ? "true" : "false");
+        const img = document.getElementById("bg-img");
+        if (img) {
+            img.classList.toggle("bg-no-fade", !enabled);
+        }
+    });
+}
 
 // Random Wallpaper Daily Auto-Fetch Toggle switch listener
 const randomToggle = document.getElementById("randomWallpaperToggle");

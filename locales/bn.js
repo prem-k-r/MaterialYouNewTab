@@ -309,6 +309,8 @@ const bn = {
     "clearWallpaperText": "ওয়ালপেপার মুছুন",
     "opacityTitle": "অস্বচ্ছতা",
     "adjustOpacityDesc": "ইন্টারফেসের স্বচ্ছতা সামঞ্জস্য করুন",
+    "wallpaperFadeTitle": "স্মুথ ফেড-ইন",
+    "wallpaperFadeDesc": "লোড হওয়ার সময় ওয়ালপেপার ধীরে ধীরে দেখান",
     "randomWallpaperText": "র‍্যান্ডম ওয়ালপেপার",
     "fetchRandomWallpaper": "নতুন ওয়ালপেপার আনুন",
     "fetchingWallpaper": "আনা হচ্ছে...",

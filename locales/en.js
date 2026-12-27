@@ -307,6 +307,8 @@ const en = {
     "clearWallpaperText": "Clear Wallpaper",
     "opacityTitle": "Opacity",
     "adjustOpacityDesc": "Adjust interface transparency",
+    "wallpaperFadeTitle": "Smooth Fade-In",
+    "wallpaperFadeDesc": "Fade in wallpaper on load",
     "randomWallpaperText": "Random Wallpaper",
     "fetchRandomWallpaper": "Fetch Random",
     "fetchingWallpaper": "Fetching...",

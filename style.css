@@ -211,13 +211,29 @@ body {
 	width: 100%;
 	min-height: 100vh;
 	overflow: auto;
-	background-image: var(--bg-image, none);
-	background-size: cover;
-	background-repeat: no-repeat;
-	background-position: center;
-	background-attachment: fixed;
-	height: 100%; /* Ensure the image fits the viewport height */
+	height: 100%;
 	margin: 0;
+}
+
+#bg-img {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	z-index: -1;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#bg-img.bg-no-fade {
+	transition: none;
+}
+
+#bg-img.bg-visible {
+	opacity: 1;
 }
 
 /* Early-paint dark mode: applied by preload.js before deferred scripts run.
@@ -233,17 +249,16 @@ html[data-preferred-theme="system"][data-system-dark="true"]:not(
 }
 
 /* Apply dark mode when: Dark Mode is selected manually, OR System Theme is selected */
-html:has(body[data-bg="color"] .menuBar .themeSegment[data-active="dark"]):not(
+html:has(.menuBar .themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	),
 html:has(
-		body[data-bg="color"][sysTheme="systemDark"]
-			.menuBar
-			.themeSegment[data-active="system"]
+		body[sysTheme="systemDark"] .menuBar .themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked)) {
 	filter: invert(1) hue-rotate(180deg);
 	-webkit-filter: invert(1) hue-rotate(180deg);
 
+	& #bg-img,
 	& #darkTheme,
 	& .favicon,
 	& #wIcon,
@@ -267,36 +282,11 @@ html:has(
 	--whitishColor-blue: #f2f2f2;
 }
 
-body[data-bg="wallpaper"]:has(.menuBar .themeSegment[data-active="dark"]):not(
-		:has(#darkTheme:checked)
-	)
-	> *:not(.menuBar, #bookmarksContainer),
-body[data-bg="wallpaper"]:has(.menuBar .themeSegment[data-active="dark"]):not(
-		:has(#darkTheme:checked)
-	)
-	:is(.menuCont, .bookmark-sidebar),
-body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
-		.menuBar .themeSegment[data-active="system"]
-	):not(:has(#darkTheme:checked))
-	> *:not(.menuBar, #bookmarksContainer),
-body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
-		.menuBar .themeSegment[data-active="system"]
-	):not(:has(#darkTheme:checked))
-	:is(.menuCont, .bookmark-sidebar) {
-	filter: invert(1) hue-rotate(180deg);
-	-webkit-filter: invert(1) hue-rotate(180deg);
-
-	& #darkTheme,
-	& .favicon,
-	& #wIcon,
-	&:not(:has(#adaptiveIconToggle:checked))
-		:is(.shortcutLogoContainer, .customToolIcon)
-		img[data-icon-type="default"] {
-		filter: invert(1) hue-rotate(180deg);
-		-webkit-filter: invert(1) hue-rotate(180deg);
-	}
-
-	--whitishColor-blue: #f2f2f2;
+/* Disable element transitions briefly when switching themes so colors snap together */
+html.theme-switching *:not(.themeIndicator),
+html.theme-switching *::before,
+html.theme-switching *::after {
+	transition: none !important;
 }
 
 /* -------------------------------------- */
@@ -402,7 +392,7 @@ body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 body[data-bg="wallpaper"] .dot-icon {
 	background-color: color-mix(
 		in srgb,
-		var(--accentLightTint-blue) calc(var(--transparency) * 2),
+		var(--accentLightTint-blue) min(100%, calc(var(--transparency) + 10%)),
 		transparent
 	);
 	backdrop-filter: blur(4px);
@@ -658,7 +648,7 @@ body[data-bg="wallpaper"] .tooltip-text {
 body[data-bg="wallpaper"] .bookmark-button {
 	background-color: color-mix(
 		in srgb,
-		var(--accentLightTint-blue) calc(var(--transparency) * 2),
+		var(--accentLightTint-blue) min(100%, calc(var(--transparency) + 10%)),
 		transparent
 	);
 }
@@ -2988,33 +2978,36 @@ html[lang="ta"] .digiclock {
 }
 
 .opacityBarControl {
+	display: grid;
+	grid-template-rows: 0fr;
 	opacity: 0;
 	visibility: hidden;
 	transform: translateY(20px);
 	pointer-events: none;
 	position: relative;
-	height: auto;
-	max-height: 0;
 	padding-bottom: 0;
-	overflow: hidden;
 	border-top: 0 solid transparent;
 	transition:
 		opacity 0.15s var(--md-motion-accelerate),
-		visibility 0.3s ease,
+		visibility 0s linear 0.35s,
 		transform 0.5s ease,
-		max-height 0.3s var(--md-motion-accelerate) 0.05s,
+		grid-template-rows 0.3s var(--md-motion-accelerate) 0.05s,
 		padding-bottom 0.3s var(--md-motion-accelerate) 0.05s,
 		margin-top 0.3s var(--md-motion-accelerate) 0.05s,
 		border-color 0.15s var(--md-motion-accelerate);
 }
 
+.opacityBarControlInner {
+	min-height: 0;
+	overflow: hidden;
+}
+
 body[data-bg="wallpaper"] .opacityBarControl {
+	grid-template-rows: 1fr;
 	opacity: 1;
 	visibility: visible;
 	transform: translateY(0);
 	pointer-events: auto;
-	max-height: 180px;
-	overflow: hidden;
 	margin-top: 14px;
 	padding-top: 0;
 	padding-bottom: 6px;
@@ -3023,9 +3016,9 @@ body[data-bg="wallpaper"] .opacityBarControl {
 	border-bottom: none;
 	transition:
 		opacity 0.3s var(--md-motion-decelerate) 0.05s,
-		visibility 0.3s ease,
+		visibility 0s,
 		transform 0.5s ease,
-		max-height 0.35s var(--md-motion-decelerate),
+		grid-template-rows 0.35s var(--md-motion-decelerate),
 		padding-bottom 0.35s var(--md-motion-decelerate),
 		margin-top 0.35s var(--md-motion-decelerate),
 		border-color 0.3s var(--md-motion-decelerate);
@@ -3034,6 +3027,19 @@ body[data-bg="wallpaper"] .opacityBarControl {
 .black-theme body[data-bg="wallpaper"] .opacityBarControl {
 	border-top: 1px solid #ffffff1a;
 	border-bottom: none;
+}
+
+.appearanceSection .innerSurface.wallpaperPrimarySurface .wallpaperFadeRow {
+	margin-top: 10px;
+	padding: 14px 0 0;
+	border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.black-theme
+	.appearanceSection
+	.innerSurface.wallpaperPrimarySurface
+	.wallpaperFadeRow {
+	border-top: 1px solid #ffffff1a;
 }
 
 /* Wallpaper Options */
@@ -3467,7 +3473,7 @@ body[data-bg="wallpaper"] #searchQ::placeholder {
 body[data-bg="wallpaper"] .micIcon {
 	background-color: color-mix(
 		in srgb,
-		var(--whitishColor-blue) calc(var(--transparency) * 2),
+		var(--whitishColor-blue) min(100%, calc(var(--transparency) + 25%)),
 		transparent
 	);
 }
@@ -3572,13 +3578,17 @@ body[data-bg="wallpaper"] .micIcon {
 body[data-bg="wallpaper"] .aiModeIcon::before {
 	background-color: color-mix(
 		in srgb,
-		var(--whitishColor-blue) calc(var(--transparency) * 2),
+		var(--whitishColor-blue) min(100%, calc(var(--transparency) + 25%)),
 		transparent
 	);
 }
 
 .black-theme body[data-bg="wallpaper"] .aiModeIcon::before {
-	background-color: var(--whitishColor-dark);
+	background-color: color-mix(
+		in srgb,
+		var(--whitishColor-dark) min(100%, calc(var(--transparency) + 25%)),
+		transparent
+	);
 }
 
 .aiModeIcon:not(.hidden):hover::before {
@@ -3873,7 +3883,7 @@ body[data-bg="wallpaper"] .quotesContainer {
 body[data-bg="wallpaper"] .authorWrapper {
 	background-color: color-mix(
 		in srgb,
-		var(--bg-color-blue) calc(var(--transparency) * 1.5),
+		var(--bg-color-blue) var(--transparency),
 		transparent
 	);
 }
@@ -4312,7 +4322,7 @@ body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 body[data-bg="wallpaper"] .aiToolsCont .hangno {
 	background-color: color-mix(
 		in srgb,
-		var(--accentLightTint-blue) calc(var(--transparency) * 1.75),
+		var(--accentLightTint-blue) min(100%, calc(var(--transparency) + 10%)),
 		transparent
 	);
 }
@@ -4366,7 +4376,7 @@ body[data-bg="wallpaper"] .aiToolsCont .hangno {
 body[data-bg="wallpaper"] .aiToolsCont .toolsCont::before {
 	background-color: color-mix(
 		in srgb,
-		var(--accentLightTint-blue) calc(var(--transparency) * 1.5),
+		var(--accentLightTint-blue) min(100%, calc(var(--transparency) + 5%)),
 		transparent
 	);
 }
@@ -4886,7 +4896,10 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	height: 100%;
 	width: 400px;
 	/* change on some languages for fix the buttons */
-	transition: all 0.5s;
+	transition:
+		transform 0.5s,
+		width 0.5s,
+		border-end-start-radius 0.5s;
 	transform: translateX(100%);
 	background-color: var(--accentLightTint-blue);
 	border-end-start-radius: var(--round);
@@ -8763,7 +8776,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 .black-theme body[data-bg="wallpaper"] .micIcon {
 	background-color: color-mix(
 		in srgb,
-		var(--whitishColor-dark) calc(var(--transparency) * 2),
+		var(--whitishColor-dark) min(100%, calc(var(--transparency) + 25%)),
 		transparent
 	);
 }
