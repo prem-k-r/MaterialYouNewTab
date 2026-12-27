@@ -110,12 +110,7 @@ document.getElementById("imageUpload").addEventListener("change", function (even
         setBackground(blob, "upload");
         updateWallpaperSourceUI(null);
 
-        // Turn off daily random wallpaper toggle when custom wallpaper is uploaded
-        const randomToggle = document.getElementById("randomWallpaperToggle");
-        if (randomToggle && randomToggle.checked) {
-            randomToggle.checked = false;
-            localStorage.setItem("autoDailyWallpaper", "false");
-        }
+        localStorage.removeItem("autoDailyWallpaper");
 
         pendingSavePromise = saveImageToIndexedDB(blob, false)
             .catch(error => console.error("Error saving image:", error))
@@ -278,7 +273,7 @@ function updateBackgroundType(bgType) {
 
     const randomToggle = document.getElementById("randomWallpaperToggle");
     if (randomToggle) {
-        randomToggle.checked = localStorage.getItem("autoDailyWallpaper") === "true";
+        randomToggle.checked = localStorage.getItem("autoDailyWallpaper") !== "false";
     }
 
     const optionControls = [
@@ -354,7 +349,7 @@ function checkAndUpdateImage() {
                 return;
             }
 
-            const autoDaily = localStorage.getItem("autoDailyWallpaper") === "true";
+            const autoDaily = localStorage.getItem("autoDailyWallpaper") !== "false";
             if (autoDaily && lastUpdate.toDateString() !== now.toDateString()) {
                 applyRandomImage(false);
             } else {
@@ -406,14 +401,15 @@ document.getElementById("clearImage").addEventListener("click", async function (
                 const fileInput = document.getElementById("imageUpload");
                 if (fileInput) fileInput.value = "";
 
-                // Turn off random wallpaper toggle when wallpaper is deleted
-                const randomToggle = document.getElementById("randomWallpaperToggle");
-                if (randomToggle && randomToggle.checked) {
-                    randomToggle.checked = false;
-                    localStorage.setItem("autoDailyWallpaper", "false");
-                }
+                localStorage.removeItem("autoDailyWallpaper");
+                localStorage.removeItem("wallpaperSource");
+                localStorage.removeItem("wallpaperQuality");
                 localStorage.removeItem("bingWallpaperIndex");
                 localStorage.removeItem("bingWallpaperDate");
+                const sourceSelect = document.getElementById("wallpaperSourceSelect");
+                const qualitySelect = document.getElementById("wallpaperQuality");
+                if (sourceSelect) sourceSelect.value = "picsum";
+                if (qualitySelect) qualitySelect.value = "1080p";
             } catch (error) {
                 console.error(error);
             }
@@ -428,19 +424,9 @@ document.getElementById("randomImageTrigger").addEventListener("click", applyRan
 // Random Wallpaper Daily Auto-Fetch Toggle switch listener
 const randomToggle = document.getElementById("randomWallpaperToggle");
 if (randomToggle) {
-    randomToggle.checked = localStorage.getItem("autoDailyWallpaper") === "true";
-    randomToggle.addEventListener("change", async (e) => {
-        const isEnabled = e.target.checked;
-        localStorage.setItem("autoDailyWallpaper", isEnabled ? "true" : "false");
-
-        if (isEnabled) {
-            const currentBgType = document.body.getAttribute("data-bg-type") || "color";
-            // If no wallpaper is set or an upload is set, fetch a random wallpaper immediately.
-            // If a random wallpaper is already active, keep it until tomorrow's auto daily update.
-            if (currentBgType === "color" || currentBgType === "upload") {
-                await applyRandomImage(false);
-            }
-        }
+    randomToggle.checked = localStorage.getItem("autoDailyWallpaper") !== "false";
+    randomToggle.addEventListener("change", (e) => {
+        localStorage.setItem("autoDailyWallpaper", e.target.checked ? "true" : "false");
     });
 }
 

@@ -3008,13 +3008,14 @@ html[lang="ta"] .digiclock {
 	max-height: 0;
 	padding-bottom: 0;
 	overflow: hidden;
-	border-bottom: 1px solid transparent;
+	border-top: 0 solid transparent;
 	transition:
 		opacity 0.15s var(--md-motion-accelerate),
 		visibility 0.3s ease,
 		transform 0.5s ease,
 		max-height 0.3s var(--md-motion-accelerate) 0.05s,
 		padding-bottom 0.3s var(--md-motion-accelerate) 0.05s,
+		margin-top 0.3s var(--md-motion-accelerate) 0.05s,
 		border-color 0.15s var(--md-motion-accelerate);
 }
 
@@ -3025,26 +3026,30 @@ body[data-bg="wallpaper"] .opacityBarControl {
 	pointer-events: auto;
 	max-height: 180px;
 	overflow: hidden;
-	margin-top: 0;
-	border-top: none;
-	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-	padding-bottom: 10px;
+	margin-top: 14px;
+	padding-top: 0;
+	padding-bottom: 6px;
+	margin-bottom: -6px;
+	border-top: 1px solid rgba(0, 0, 0, 0.06);
+	border-bottom: none;
 	transition:
 		opacity 0.3s var(--md-motion-decelerate) 0.05s,
 		visibility 0.3s ease,
 		transform 0.5s ease,
 		max-height 0.35s var(--md-motion-decelerate),
 		padding-bottom 0.35s var(--md-motion-decelerate),
+		margin-top 0.35s var(--md-motion-decelerate),
 		border-color 0.3s var(--md-motion-decelerate);
 }
 
 .black-theme body[data-bg="wallpaper"] .opacityBarControl {
-	border-top: none;
-	border-bottom: 1px solid #ffffff1a;
+	border-top: 1px solid #ffffff1a;
+	border-bottom: none;
 }
 
-/* Wallpaper Options (Quality, Source, Attribution) */
-.wallpaperOptionRow {
+/* Wallpaper Options (Daily Refresh, Quality, Source, Attribution) */
+.appearanceSection .innerSurface .wallpaperOptionRow,
+.appearanceSection .innerSurface #randomWallpaperRow {
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;
@@ -3052,7 +3057,7 @@ body[data-bg="wallpaper"] .opacityBarControl {
 	padding-top: 0 !important;
 	padding-bottom: 0 !important;
 	overflow: hidden;
-	border-bottom: 1px solid transparent;
+	border-bottom: 0 solid transparent;
 	transition:
 		opacity 0.15s var(--md-motion-accelerate),
 		max-height 0.3s var(--md-motion-accelerate) 0.05s,
@@ -3061,12 +3066,18 @@ body[data-bg="wallpaper"] .opacityBarControl {
 		visibility 0s linear 0.35s;
 }
 
-body[data-bg-type="random"] .wallpaperOptionRow {
+body:not([data-bg-type="random"]) .appearanceSection .innerSurface .wallpaperOptionRow,
+body:not([data-bg-type="random"]) .appearanceSection .innerSurface #randomWallpaperRow {
+	border-bottom: 0 solid transparent;
+}
+
+body[data-bg-type="random"] .appearanceSection .innerSurface .wallpaperOptionRow,
+body[data-bg-type="random"] .appearanceSection .innerSurface #randomWallpaperRow {
 	opacity: 1;
 	visibility: visible;
 	pointer-events: auto;
 	max-height: 80px;
-	padding: 14px 4px !important;
+	padding: 14px 0 !important;
 	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 	transition:
 		opacity 0.3s var(--md-motion-decelerate) 0.05s,
@@ -3076,26 +3087,18 @@ body[data-bg-type="random"] .wallpaperOptionRow {
 		visibility 0s linear 0s;
 }
 
-body[data-bg-type="random"] .wallpaperOptionRow:last-child {
+body[data-bg-type="random"] .appearanceSection .innerSurface .wallpaperOptionRow:last-child {
 	border-bottom: none !important;
 }
 
-.black-theme body[data-bg-type="random"] .wallpaperOptionRow {
+.black-theme body[data-bg-type="random"] .appearanceSection .innerSurface .wallpaperOptionRow,
+.black-theme body[data-bg-type="random"] .appearanceSection .innerSurface #randomWallpaperRow {
 	border-bottom: 1px solid #ffffff1a;
 }
 
 /* When custom wallpaper is uploaded, opacity bar is the bottom-most item in the card */
 body[data-bg-type="upload"] .opacityBarControl {
 	border-bottom-color: transparent !important;
-}
-
-#randomWallpaperRow {
-	transition: border-color 0.3s var(--md-motion-decelerate);
-}
-
-body:not([data-bg="wallpaper"]) #randomWallpaperRow {
-	border-bottom-color: transparent !important;
-	transition: border-color 0.15s var(--md-motion-accelerate);
 }
 
 .humidityBar,
@@ -5197,15 +5200,15 @@ input:checked + .toggle:after {
 }
 
 .ttcont .texts .bigText {
-	font-size: 1.2rem;
+	font-size: 1.05rem;
 	color: var(--textColorDark-blue);
 }
 
 .ttcont .texts .infoText {
-	font-size: 0.9rem;
+	font-size: 0.84rem;
 	color: var(--textColorDark-blue);
 	opacity: 0.86;
-	margin-top: -3px;
+	margin-top: 1px;
 }
 
 .bottom {
@@ -5615,7 +5618,7 @@ html[dir="rtl"] .subPageBackBtn svg {
 }
 
 .subPageHeaderTitle {
-	font-size: 1.25rem;
+	font-size: 1.15rem;
 	font-weight: 600;
 	color: var(--textColorDark-blue);
 }
@@ -6220,7 +6223,7 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 	}
 
 	.settingsPagesStage .settingsSubPage .subPageHeaderTitle {
-		font-size: 1.3rem;
+		font-size: 1.2rem;
 	}
 }
 
@@ -6350,6 +6353,166 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 
 .appearanceSection .innerSurface:has(.wallpaperRow) {
 	padding: 2px 14px;
+}
+
+.appearanceSection .innerSurface.wallpaperPrimarySurface {
+	padding: 16px 14px;
+}
+
+.appearanceSection .innerSurface.wallpaperRandomSurface {
+	padding: 16px 14px;
+}
+
+body[data-bg-type="random"] .appearanceSection .innerSurface.wallpaperRandomSurface {
+	padding: 16px 14px 2px;
+}
+
+.wallpaperActionBar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.wallpaperActionBar svg {
+	width: 22px;
+	height: 22px;
+}
+
+.wallpaperActionBar .downloadButton svg,
+.wallpaperActionBar .uploadButton svg {
+	width: 24px;
+	height: 24px;
+}
+
+.wallpaperActionBar .randomButton svg,
+.wallpaperActionBar .clearButton svg {
+	width: 23px;
+	height: 23px;
+}
+
+.randomActionBar {
+	padding-bottom: 0;
+	border-bottom: 0 solid transparent;
+	transition:
+		padding-bottom 0.3s var(--md-motion-decelerate),
+		border-color 0.25s var(--md-motion-decelerate);
+}
+
+body[data-bg-type="random"] .randomActionBar {
+	padding-bottom: 14px;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.black-theme body[data-bg-type="random"] .randomActionBar {
+	border-bottom-color: #ffffff1a;
+}
+
+.wallpaperActionBar .uploadButton,
+.wallpaperActionBar .randomButton {
+	flex: 1;
+	justify-content: center;
+	height: 44px;
+	border-radius: 999px;
+}
+
+.wallpaperActionBar .tonalPillButton {
+	background-color: var(--whitishColor-blue);
+	color: var(--darkColor-blue);
+}
+
+.wallpaperActionBar .tonalPillButton:hover {
+	background-color: var(--darkColor-blue);
+	color: var(--whitishColor-blue);
+	opacity: 1;
+}
+
+.black-theme .wallpaperActionBar .uploadButton {
+	background-color: #1c1c1c;
+	color: #ececec;
+}
+
+.black-theme .wallpaperActionBar .uploadButton:hover {
+	background-color: #262626;
+	color: #ffffff;
+}
+
+.black-theme .wallpaperActionBar .tonalPillButton,
+.black-theme .wallpaperActionBar .downloadButton,
+.black-theme .wallpaperActionBar .destructiveBtn {
+	background-color: #454545;
+	color: #f0f0f0;
+}
+
+.black-theme .wallpaperActionBar .tonalPillButton:hover,
+.black-theme .wallpaperActionBar .downloadButton:hover,
+.black-theme .wallpaperActionBar .destructiveBtn:hover {
+	background-color: #525252;
+	color: #ffffff;
+}
+
+.wallpaperActionBar .iconButton {
+	width: 44px;
+	height: 44px;
+	flex-shrink: 0;
+}
+
+.wallpaperActionBar .destructiveBtn {
+	background-color: var(--whitishColor-blue);
+	color: var(--darkColor-blue);
+}
+
+.wallpaperActionBar .destructiveBtn:hover {
+	background-color: var(--darkColor-blue);
+	color: var(--whitishColor-blue);
+}
+
+.wallpaperActionBar .destructiveBtn:active {
+	background-color: var(--darkerColor-blue);
+	color: var(--whitishColor-blue);
+}
+
+.black-theme .wallpaperActionBar .destructiveBtn:active {
+	background-color: #383838;
+}
+
+.downloadButton {
+	opacity: 1;
+	transform: scale(1);
+	transform-origin: center center;
+	overflow: hidden;
+	transition:
+		width 0.35s var(--md-motion-decelerate),
+		margin-inline-start 0.35s var(--md-motion-decelerate),
+		padding 0.35s var(--md-motion-decelerate),
+		opacity 0.3s var(--md-motion-decelerate) 0.05s,
+		transform 0.35s var(--md-motion-decelerate),
+		background-color 0.25s ease,
+		color 0.25s ease;
+}
+
+.downloadButton svg {
+	flex-shrink: 0;
+	min-width: 18px;
+}
+
+.downloadButton.hidden,
+body:not([data-bg-type="random"]) .downloadButton {
+	width: 0;
+	margin-inline-start: -8px;
+	padding: 0;
+	opacity: 0;
+	transform: scale(0.5);
+	pointer-events: none;
+	box-shadow: none;
+}
+
+.wallpaperRandomSurface .ttcont {
+	padding-inline: 0 !important;
+}
+
+.wallpaperOptionRow .cs-chevron {
+	width: 17px;
+	height: 17px;
 }
 
 .black-theme .sectionOuter,
@@ -7105,9 +7268,10 @@ option:checked {
 	color: var(--darkColor-blue);
 	cursor: pointer;
 	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+	will-change: transform;
 	transition:
 		background-color 0.25s ease,
-		transform 0.15s ease,
+		transform 0.32s var(--md-spring),
 		color 0.25s ease,
 		opacity 0.25s ease;
 }
@@ -7185,19 +7349,19 @@ body:not([data-bg="wallpaper"]) .clearButton {
 	color: var(--whitishColor-blue);
 	cursor: pointer;
 	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+	will-change: transform;
 	transition:
 		background-color 0.25s ease,
-		transform 0.15s ease,
+		transform 0.32s var(--md-spring),
 		opacity 0.2s ease;
 }
 
 .m3PillButton:hover {
 	opacity: 0.92;
-	transform: translateY(-1px);
 }
 
 .m3PillButton:active {
-	transform: translateY(0);
+	transform: scale(0.98);
 }
 
 /* Material 3 Select Dropdown */
@@ -8166,7 +8330,11 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme .opacityBar .thinLine {
-	background-color: #3a3a3a;
+	background-color: #4a4a4a;
+}
+
+.black-theme .opacityBar .opacitySlider {
+	background-color: #d4d4d4;
 }
 
 .black-theme .opacityBar .thinLine::after,
@@ -9246,44 +9414,4 @@ body[data-bg="color"] #wallpaperSource {
 }
 /* ----------------- End of Custom select ----------------- */
 
-/* --------- .downloadButton show/hide animation ------------- */
 
-.downloadButton {
-	opacity: 1;
-	transform: scale(1);
-	transform-origin: center center;
-	overflow: hidden;
-	transition:
-		width 0.35s var(--md-motion-decelerate),
-		margin-inline-end 0.35s var(--md-motion-decelerate),
-		padding 0.35s var(--md-motion-decelerate),
-		opacity 0.3s var(--md-motion-decelerate) 0.05s,
-		transform 0.35s var(--md-motion-decelerate),
-		background-color 0.25s ease,
-		color 0.25s ease;
-}
-
-.downloadButton svg {
-	flex-shrink: 0;
-	min-width: 18px;
-}
-
-.downloadButton.hidden,
-body:not([data-bg-type="random"]) .downloadButton {
-	width: 0;
-	margin-inline-end: -8px;
-	padding: 0;
-	opacity: 0;
-	transform: scale(0.5);
-	pointer-events: none;
-	box-shadow: none;
-	transition:
-		opacity 0.15s var(--md-motion-accelerate),
-		transform 0.2s var(--md-motion-accelerate),
-		width 0.3s var(--md-motion-accelerate) 0.1s,
-		margin-inline-end 0.3s var(--md-motion-accelerate) 0.1s,
-		padding 0.3s var(--md-motion-accelerate) 0.1s,
-		background-color 0.25s ease;
-}
-
-/* --------- End of .downloadButton ------------- */

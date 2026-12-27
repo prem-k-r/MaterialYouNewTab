@@ -305,9 +305,23 @@ const bn = {
 
     // Wallpaper
     "wallpaperTitle": "ওয়ালপেপার",
-    "uploadWallpaperText": "ওয়ালপেপার দিন",
+    "uploadWallpaperText": "আপলোড করুন",
+    "clearWallpaperText": "ওয়ালপেপার মুছুন",
     "opacityTitle": "অস্বচ্ছতা",
     "adjustOpacityDesc": "ইন্টারফেসের স্বচ্ছতা সামঞ্জস্য করুন",
+    "randomWallpaperText": "র‍্যান্ডম ওয়ালপেপার",
+    "fetchRandomWallpaper": "নতুন ওয়ালপেপার আনুন",
+    "downloadWallpaperText": "ওয়ালপেপার ডাউনলোড করুন",
+    "dailyRefreshTitle": "দৈনিক রিফ্রেশ",
+    "dailyRefreshDesc": "প্রতিদিন নতুন ওয়ালপেপার আনুন",
+    "wallpaperQualityTitle": "মান",
+    "wallpaperQualityDesc": "ছবির রেজোলিউশন",
+    "wallpaperQualityOriginal": "মূল",
+    "wallpaperSourceSelectTitle": "উৎস",
+    "wallpaperSourceSelectDesc": "ছবি পরিষেবা",
+    "wallpaperAttributionTitle": "ফটোগ্রাফারের নাম",
+    "wallpaperAttributionDesc": "ফটোগ্রাফারের নাম দেখান",
+    "photoBy": "ছবি:",
 
     // Wallpaper Alerts
     "confirmWallpaper": "আপনি কি আজকের জন্য একটি নতুন ছবি ওয়ালপেপার হিসেবে সেট করতে চান?",

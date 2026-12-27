@@ -284,6 +284,13 @@ function applyLanguage(lang) {
         "resetAISettingsBtn",
         "opacityTitle",
         "adjustOpacityDesc",
+        "wallpaperQualityTitle",
+        "wallpaperQualityDesc",
+        "wallpaperQualityOriginal",
+        "wallpaperSourceSelectTitle",
+        "wallpaperSourceSelectDesc",
+        "wallpaperAttributionTitle",
+        "wallpaperAttributionDesc",
         "footerToastTitle",
         "footerToastMessage",
         "personalizationSectionTitle",
@@ -349,6 +356,10 @@ function applyLanguage(lang) {
         { id: "weatherLocationSubGroupLabel", key: "weatherLocationTitle" },
         { id: "weatherApiSubGroupLabel", key: "weatherApiTitle" },
         { id: "wallpaperSubGroupLabel", key: "wallpaperTitle" },
+        { id: "randomWallpaperSubGroupLabel", key: "randomWallpaperText" },
+        { id: "randomWallpaperActionText", key: "fetchRandomWallpaper" },
+        { id: "randomWallpaperTitle", key: "dailyRefreshTitle" },
+        { id: "randomWallpaperDesc", key: "dailyRefreshDesc" },
         { id: "languageSubGroupLabel", key: "languageTitle" },
         { id: "backupResetSubGroupLabel", key: "backupResetTitle" }
     ];
@@ -432,8 +443,9 @@ function applyLanguage(lang) {
     // Update title/tooltip for #randomImageTrigger
     const randomBtn = document.getElementById("randomImageTrigger");
     if (randomBtn) {
-        const hoverText = translations[lang]?.randomWallpaperText || translations["en"].randomWallpaperText;
+        const hoverText = translations[lang]?.fetchRandomWallpaper || translations["en"].fetchRandomWallpaper;
         randomBtn.setAttribute("title", hoverText);
+        randomBtn.setAttribute("aria-label", hoverText);
     }
 
     // Update title/tooltip for #clearImage
@@ -441,6 +453,7 @@ function applyLanguage(lang) {
     if (clearBtn) {
         const hoverText = translations[lang]?.clearWallpaperText || translations["en"].clearWallpaperText;
         clearBtn.setAttribute("title", hoverText);
+        clearBtn.setAttribute("aria-label", hoverText);
     }
 
     // Update the width of the menu container based on the language

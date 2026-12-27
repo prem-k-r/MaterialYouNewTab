@@ -305,17 +305,26 @@ const en = {
     // Wallpaper
     "wallpaperTitle": "Wallpaper",
     "uploadWallpaperText": "Upload",    // Keep this short
-    "downloadWallpaperText": "Download Wallpaper",
-    "randomWallpaperText": "Random Wallpaper",
     "clearWallpaperText": "Clear Wallpaper",
-    "photoBy": "Photo by",
     "opacityTitle": "Opacity",
     "adjustOpacityDesc": "Adjust interface transparency",
+    "randomWallpaperText": "Random Wallpaper",
+    "fetchRandomWallpaper": "Fetch Random",
+    "downloadWallpaperText": "Download Wallpaper",
+    "dailyRefreshTitle": "Daily Refresh",
+    "dailyRefreshDesc": "Fetch a new wallpaper daily",
+    "wallpaperQualityTitle": "Quality",
+    "wallpaperQualityDesc": "Image resolution",
+    "wallpaperQualityOriginal": "Original",
+    "wallpaperSourceSelectTitle": "Source",
+    "wallpaperSourceSelectDesc": "Image service",
+    "wallpaperAttributionTitle": "Photographer Attribution",
+    "wallpaperAttributionDesc": "Show photographer name",
+    "photoBy": "Photo by",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Would you like to set a new image as your wallpaper for the day?",
     "Nobackgroundset": "No background image is currently set.",
-    "downloadOnlyRandomWallpaper": "This feature only works with {randomWallpaper}.",
     "clearbackgroundimage": "Are you sure you want to clear the background image?",
 
     // Settings

@@ -305,9 +305,23 @@ const hi = {
 
     // Wallpaper
     "wallpaperTitle": "वॉलपेपर",
-    "uploadWallpaperText": "वॉलपेपर सेट करें",
+    "uploadWallpaperText": "अपलोड करें",
+    "clearWallpaperText": "वॉलपेपर हटाएँ",
     "opacityTitle": "अपारदर्शिता",
     "adjustOpacityDesc": "इंटरफ़ेस की पारदर्शिता समायोजित करें",
+    "randomWallpaperText": "रैंडम वॉलपेपर",
+    "fetchRandomWallpaper": "नया वॉलपेपर लाएँ",
+    "downloadWallpaperText": "वॉलपेपर डाउनलोड करें",
+    "dailyRefreshTitle": "दैनिक रीफ़्रेश",
+    "dailyRefreshDesc": "रोज़ नया वॉलपेपर लाएँ",
+    "wallpaperQualityTitle": "गुणवत्ता",
+    "wallpaperQualityDesc": "छवि का रिज़ॉल्यूशन",
+    "wallpaperQualityOriginal": "मूल",
+    "wallpaperSourceSelectTitle": "स्रोत",
+    "wallpaperSourceSelectDesc": "छवि सेवा",
+    "wallpaperAttributionTitle": "फ़ोटोग्राफ़र का नाम",
+    "wallpaperAttributionDesc": "फ़ोटोग्राफ़र का नाम दिखाएँ",
+    "photoBy": "फ़ोटो:",
 
     // Wallpaper Alerts
     "confirmWallpaper": "क्या आप आज के लिए एक नई छवि को वॉलपेपर के रूप में सेट करना चाहेंगे?",
