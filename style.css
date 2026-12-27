@@ -7760,12 +7760,18 @@ body[data-bg="wallpaper"] .dropdown-content {
 	.toggleTextsCont .ttcont:has(#hideWeatherBox) {
 		display: flex;
 	}
-	.toggleTextsCont .ttcont:has(#hideClock) {
+	.toggleTextsCont .ttcont:has(#hideClock),
+	#clockPage .section:has(#clockHidden) {
 		display: none;
 	}
 	.toggleTextsCont .ttcont:has(#shortcut_switchcheckbox) {
 		display: none;
 	}
+	.toggleTextsCont .sectionInner .ttcont:has(+ .ttcont #shortcut_switchcheckbox) {
+		border-bottom: none;
+	}
+	#quotesSubGroupLabel,
+	#searchPage .section:has(#quotesToggle),
 	.toggleTextsCont .ttcont:has(#motivationalQuotesCheckbox) {
 		display: none;
 	}
