@@ -418,6 +418,7 @@ document.addEventListener("mousedown", (event) => {
 function isSettingRowUnavailable(row) {
     if (row.closest(".not-applicable, [inert]")) return true;
     if (row.closest("#opacityBarControl") && document.body.dataset.bg !== "wallpaper") return true;
+    if (row.closest(".wallpaperOptionRow, #randomWallpaperRow") && document.body.dataset.bgType !== "random") return true;
     return false;
 }
 

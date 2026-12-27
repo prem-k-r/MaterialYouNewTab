@@ -284,6 +284,13 @@ function applyLanguage(lang) {
         "resetAISettingsBtn",
         "opacityTitle",
         "adjustOpacityDesc",
+        "wallpaperQualityTitle",
+        "wallpaperQualityDesc",
+        "wallpaperQualityOriginal",
+        "wallpaperSourceSelectTitle",
+        "wallpaperSourceSelectDesc",
+        "wallpaperAttributionTitle",
+        "wallpaperAttributionDesc",
         "footerToastTitle",
         "footerToastMessage",
         "personalizationSectionTitle",
@@ -349,6 +356,10 @@ function applyLanguage(lang) {
         { id: "weatherLocationSubGroupLabel", key: "weatherLocationTitle" },
         { id: "weatherApiSubGroupLabel", key: "weatherApiTitle" },
         { id: "wallpaperSubGroupLabel", key: "wallpaperTitle" },
+        { id: "randomWallpaperSubGroupLabel", key: "randomWallpaperText" },
+        { id: "randomWallpaperActionText", key: "fetchRandomWallpaper" },
+        { id: "randomWallpaperTitle", key: "dailyRefreshTitle" },
+        { id: "randomWallpaperDesc", key: "dailyRefreshDesc" },
         { id: "languageSubGroupLabel", key: "languageTitle" },
         { id: "backupResetSubGroupLabel", key: "backupResetTitle" }
     ];
@@ -420,6 +431,19 @@ function applyLanguage(lang) {
         .forEach(el => el.placeholder = translations[lang]?.shortcutInputUrl || translations["en"].shortcutInputUrl);
     document.querySelectorAll(".shortcutSettingsEntry .iconURL")
         .forEach(el => el.placeholder = translations[lang]?.shortcutInputIcon || translations["en"].shortcutInputIcon);
+
+    // Use native title (not tooltipMap's data-tooltip) so tooltips aren't clipped by overflow: hidden cards
+    [
+        { id: "downloadWallpaper", key: "downloadWallpaperText" },
+        { id: "randomImageTrigger", key: "fetchRandomWallpaper" },
+        { id: "clearImage", key: "clearWallpaperText" }
+    ].forEach(({ id, key }) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        const text = translations[lang]?.[key] || translations["en"]?.[key] || "";
+        btn.setAttribute("title", text);
+        btn.setAttribute("aria-label", text);
+    });
 
     // Update the width of the menu container based on the language
     // On desktop rail (>720px), preserve each language's exact right-pane width + 214px left rail

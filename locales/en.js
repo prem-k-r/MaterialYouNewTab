@@ -304,14 +304,30 @@ const en = {
 
     // Wallpaper
     "wallpaperTitle": "Wallpaper",
-    "uploadWallpaperText": "Upload Wallpaper",    // Keep this short
+    "uploadWallpaperText": "Upload",    // Keep this short
+    "clearWallpaperText": "Clear Wallpaper",
     "opacityTitle": "Opacity",
     "adjustOpacityDesc": "Adjust interface transparency",
+    "randomWallpaperText": "Random Wallpaper",
+    "fetchRandomWallpaper": "Fetch Random",
+    "fetchingWallpaper": "Fetching...",
+    "downloadWallpaperText": "Download Wallpaper",
+    "dailyRefreshTitle": "Daily Refresh",
+    "dailyRefreshDesc": "Fetch a new wallpaper daily",
+    "wallpaperQualityTitle": "Quality",
+    "wallpaperQualityDesc": "Image resolution",
+    "wallpaperQualityOriginal": "Original",
+    "wallpaperSourceSelectTitle": "Source",
+    "wallpaperSourceSelectDesc": "Image provider",
+    "wallpaperAttributionTitle": "Photographer Attribution",
+    "wallpaperAttributionDesc": "Show photographer name",
+    "photoBy": "Photo by",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Would you like to set a new image as your wallpaper for the day?",
     "Nobackgroundset": "No background image is currently set.",
     "clearbackgroundimage": "Are you sure you want to clear the background image?",
+    "bingWallpaperUnsupported": "Bing Wallpaper is only available in the browser extension, as it requires host permission for bing.com.",
 
     // Settings
     "settingsSectionTitle": "Settings",
