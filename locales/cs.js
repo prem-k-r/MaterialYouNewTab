@@ -213,6 +213,7 @@ const cs = {
 
     // Clock
     "clockSectionTitle": "Hodiny",
+    "greetingCustomTextTitle": "Pozdrav a upravitelný text",
     "hideClockBox": "Skrýt hodiny",
 
     // Digital Clock
@@ -231,6 +232,7 @@ const cs = {
 
     // Search
     "searchSectionTitle": "Vyhledávání",
+    "searchBarTitle": "Vyhledávací pole",
     "micIconTitle": "Skrýt tlačítko s mikrofonem",
     "micIconInfo": "Pokud nefunguje hlasové vyhledávání",
     "aiModeIconTitle": "Skrýt tlačítko pro Režim AI",
@@ -239,12 +241,14 @@ const cs = {
     "hideSearchWithInfo": "Mezi vyhledávači přepnete klepnutím na jejich ikony",
 
     // Quotes
+    "quotesTitle": "Citáty",
     "motivationalQuotesText": "Motivační citáty",
     "motivationalQuotesInfo": "Zobrazí citáty pod vyhledávacím polem",
     "newQuoteOnRefreshText": "Denní citát",
     "newQuoteOnRefreshInfo": "Místo neustálé obměny citátů zobrazí jeden citát na celý den",
 
     // Search Suggestions
+    "suggestionsTitle": "Našeptávání",
     "search_suggestions_button": "Našeptávání při vyhledávání",
     "search_suggestions_text": "Zapne návrhy při zadávání vyhledávacího dotazu",
 
@@ -270,6 +274,7 @@ const cs = {
     "fahrenheitCelsiusText": "Změny se projeví po obnovení stránky",
 
     // Location
+    "weatherLocationTitle": "Poloha",
     "UserLocText": "Zadejte svou polohu",
     "UserLocSubtext": "Pokud není správná poloha počasí",
     "userLoc": "Město nebo souřadnice (šířka, délka)",
@@ -280,7 +285,9 @@ const cs = {
     "useGPSInfo": "Zapne GPS pro průběžnou aktualizaci polohy",
     "GPSDisclaimer": "Data o poloze jsou využívána pouze pro poskytování odpovídajících aktualizací počasí. Jsou dočasně uložena v prohlížeči, přičemž nejsou ani sdílena se třetími stranami, ani přístupná pro nás.\n\nPovolením GPS souhlasíte s tím, že bude poloha lokálně využita tímto rozšířením.",
 
+
     // WeatherAPI
+    "weatherApiTitle": "API",
     "WeatherApiText": "Zadejte svůj klíč k WeatherAPI",
     "WeatherApiSubtext": "Pokud nefunguje funkce počasí",
     "userAPI": "Váš klíč k WeatherAPI",
@@ -296,6 +303,7 @@ const cs = {
     "rangColor": "Vybrat barvu",
 
     // Wallpaper
+    "wallpaperTitle": "Tapeta",
     "uploadWallpaperText": "Nahrát tapetu",
     "opacityTitle": "Průhlednost",
     "adjustOpacityDesc": "Upraví průhlednost uživatelského rozhraní",
@@ -307,6 +315,11 @@ const cs = {
 
     // Settings
     "settingsSectionTitle": "Nastavení",
+    "searchSettingsPlaceholder": "Hledaný výraz…",
+    "clearSearch": "Vymazat vyhledávaný výraz",
+    "noMatchingSettings": "Výrazu neodpovídají žádná nastavení",
+    "languageTitle": "Jazyk",
+    "backupResetTitle": "Zálohování a obnovení",
     "backupText": "Zálohovat",
     "restoreText": "Obnovit",
     "resetsettings": "Obnovit výchozí nastavení",
