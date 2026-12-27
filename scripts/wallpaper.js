@@ -98,6 +98,8 @@ function setBackground(blob, bgType) {
             URL.revokeObjectURL(currentBgUrl);
             currentBgUrl = null;
         }
+        img.classList.remove("bg-visible");
+        img.removeAttribute("src");
         localStorage.removeItem("hasWallpaper");
         updateBackgroundType("color");
     };
