@@ -81,6 +81,27 @@ const pt = {
     "iconFileTooLargeMessage": "O arquivo selecionado é muito grande: {size} KB. Use um arquivo menor que {max} KB.",
     "iconStorageQuotaMessage": "Não foi possível salvar o ícone porque o limite de armazenamento foi atingido. Remova alguns ícones personalizados ou use uma imagem menor.",
 
+    // AI Tools
+    "ai_tools_button": "Ferramentas de IA",
+    "enable_ai_tools": "Mostrar atalhos para ferramentas de IA",
+    "aiToolsSettingsText": "Configurações de IA",
+    "aiToolsSettingsInfo": "Gerenciar atalhos de ferramentas de IA",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "Ferramentas de IA",
+    "aiSettingsIntro": "Selecione quais ferramentas de IA exibir",
+    "resetAISettingsBtn": "Redefinir",
+
     // Personalization
     "personalizationSectionTitle": "Personalização",
 
@@ -107,27 +128,6 @@ const pt = {
     "editBookmarkName": "Nome do Favorito",
     "editBookmarkURL": "URL do Favorito",
     "deleteBookmark": "Você tem certeza de que deseja excluir o favorito \"{title}\"?",
-
-    // AI Tools
-    "ai_tools_button": "Ferramentas de IA",
-    "enable_ai_tools": "Mostrar atalhos para ferramentas de IA",
-    "aiToolsSettingsText": "Configurações de IA",
-    "aiToolsSettingsInfo": "Gerenciar atalhos de ferramentas de IA",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "Ferramentas de IA",
-    "aiSettingsIntro": "Selecione quais ferramentas de IA exibir",
-    "resetAISettingsBtn": "Redefinir",
 
     // To-do List
     "todoListHover": "Lista de Tarefas",

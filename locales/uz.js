@@ -67,6 +67,27 @@ const uz = {
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Barcha saqlangan yorliqlar o'chiriladi va standart holatga qaytariladi. Davom etilsinmi?",
 
+    // AI Tools
+    "ai_tools_button": "AI vositalari",
+    "enable_ai_tools": "AI vositalari uchun yorliqlarni ko'rsatish",
+    "aiToolsSettingsText": "AI sozlamalari",
+    "aiToolsSettingsInfo": "AI vositalari yorliqlarini boshqarish",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "AI Vositalari",
+    "aiSettingsIntro": "Ko'rsatiladigan AI vositalarini tanlang",
+    "resetAISettingsBtn": "Qayta tiklash",
+
     // Personalization
     "personalizationSectionTitle": "Shaxsiylashtirish",
 
@@ -92,27 +113,6 @@ const uz = {
     "editBookmarkName": "Xatcho'p nomi",
     "editBookmarkURL": "Xatcho'p URL",
     "deleteBookmark": "\"{title}\" xatcho'pini o'chirmoqchimisiz?",
-
-    // AI Tools
-    "ai_tools_button": "AI vositalari",
-    "enable_ai_tools": "AI vositalari uchun yorliqlarni ko'rsatish",
-    "aiToolsSettingsText": "AI sozlamalari",
-    "aiToolsSettingsInfo": "AI vositalari yorliqlarini boshqarish",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "AI Vositalari",
-    "aiSettingsIntro": "Ko'rsatiladigan AI vositalarini tanlang",
-    "resetAISettingsBtn": "Qayta tiklash",
 
     // To-do List
     "todoListHover": "Vazifalar",

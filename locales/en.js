@@ -94,6 +94,36 @@ const en = {
     "iconFileTooLargeMessage": "Selected file is too large: {size} KB. Please use a file smaller than {max} KB.",
     "iconStorageQuotaMessage": "Icon couldn’t be saved because the storage limit has been reached. Remove some custom icons or use a smaller image.",
 
+    // AI Tools
+    "ai_tools_button": "AI Tools",
+    "enable_ai_tools": "Show shortcuts for AI tools",
+    "aiToolsSettingsText": "AI Tools Settings",
+    "aiToolsSettingsInfo": "Manage AI tools shortcuts",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "AI Tools", // Tooltip in the new tab
+    "aiSettingsIntro": "Select which AI tools to display",
+    "aiToolAddButton": "Add tool",
+    "aiToolAddTitle": "Add a custom AI tool",
+    "aiToolEditTitle": "Edit custom AI tool",
+    "aiToolAddConfirm": "Add",
+    "aiToolName": "Name",
+    "aiToolUrl": "URL",
+    "aiToolIcon": "Icon URL or SVG (optional)",
+    "aiToolEditLabel": "Edit {name}",    // Do not translate {name}
+    "aiToolDeleteLabel": "Delete {name}",    // Do not translate {name}
+    "resetAISettingsBtn": "Reset",
+
     // Personalization
     "personalizationSectionTitle": "Personalization",
 
@@ -169,36 +199,6 @@ const en = {
     "invalidBookmarkUrl": "Please enter a valid URL",
     "newFolderButton": "New folder",
     "createFolderButton": "Create folder",
-
-    // AI Tools
-    "ai_tools_button": "AI Tools",
-    "enable_ai_tools": "Show shortcuts for AI tools",
-    "aiToolsSettingsText": "AI Tools Settings",
-    "aiToolsSettingsInfo": "Manage AI tools shortcuts",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "AI Tools", // Tooltip in the new tab
-    "aiSettingsIntro": "Select which AI tools to display",
-    "aiToolAddButton": "Add tool",
-    "aiToolAddTitle": "Add a custom AI tool",
-    "aiToolEditTitle": "Edit custom AI tool",
-    "aiToolAddConfirm": "Add",
-    "aiToolName": "Name",
-    "aiToolUrl": "URL",
-    "aiToolIcon": "Icon URL or SVG (optional)",
-    "aiToolEditLabel": "Edit {name}",    // Do not translate {name}
-    "aiToolDeleteLabel": "Delete {name}",    // Do not translate {name}
-    "resetAISettingsBtn": "Reset",
 
     // To-do List
     "todoListHover": "ToDo List",    // Keep this short

@@ -81,6 +81,27 @@ const hy = {
     "iconFileTooLargeMessage": "Ընտրված ֆայլը չափազանց մեծ է՝ {size} ԿԲ։ Խնդրում ենք օգտագործել {max} ԿԲ-ից փոքր ֆայլ։",
     "iconStorageQuotaMessage": "Պատկերակը չհաջողվեց պահել, քանի որ պահեստի սահմանաչափը սպառվել է։ Ջնջեք որոշ հատուկ պատկերակներ կամ օգտագործեք ավելի փոքր պատկեր։",
 
+    // AI Tools
+    "ai_tools_button": "AI գործիքներ",
+    "enable_ai_tools": "Ցույց տալ AI գործիքների հղումները",
+    "aiToolsSettingsText": "AI գործիքների կարգավորումներ",
+    "aiToolsSettingsInfo": "Կառավարել AI գործիքների հղումները",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "AI գործիքներ",
+    "aiSettingsIntro": "Ընտրեք, թե որ AI գործիքները ցուցադրել",
+    "resetAISettingsBtn": "Վերակայել",
+
     // Personalization
     "personalizationSectionTitle": "Անհատականացում",
 
@@ -107,27 +128,6 @@ const hy = {
     "editBookmarkName": "Էջանիշի անունը",
     "editBookmarkURL": "Էջանիշի URL-ը",
     "deleteBookmark": "Համոզվա՞ծ եք, որ ցանկանում եք ջնջել «{title}» էջանիշը։",
-
-    // AI Tools
-    "ai_tools_button": "AI գործիքներ",
-    "enable_ai_tools": "Ցույց տալ AI գործիքների հղումները",
-    "aiToolsSettingsText": "AI գործիքների կարգավորումներ",
-    "aiToolsSettingsInfo": "Կառավարել AI գործիքների հղումները",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "AI գործիքներ",
-    "aiSettingsIntro": "Ընտրեք, թե որ AI գործիքները ցուցադրել",
-    "resetAISettingsBtn": "Վերակայել",
 
     // To-do List
     "todoListHover": "Անելիքներ",

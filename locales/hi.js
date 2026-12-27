@@ -96,6 +96,36 @@ const hi = {
     "iconFileTooLargeMessage": "चयनित फ़ाइल बहुत बड़ी है: {size} KB। कृपया {max} KB से छोटी फ़ाइल का उपयोग करें।",
     "iconStorageQuotaMessage": "आइकन सहेजा नहीं जा सका क्योंकि स्टोरेज सीमा पूरी हो गई है। कृपया छोटा चित्र उपयोग करें।",
 
+    // AI Tools
+    "ai_tools_button": "AI उपकरण",
+    "enable_ai_tools": "AI उपकरणों के शॉर्टकट्स प्रदर्शित करें",
+    "aiToolsSettingsText": "AI उपकरण सेटिंग्स",
+    "aiToolsSettingsInfo": "AI उपकरणों के शॉर्टकट्स प्रबंधित करें",
+
+    // AI Tools - Pills
+    "chatGPT": "चैटGPT",
+    "gemini": "जेमिनी",
+    "copilot": "कोपायलट",
+    "claude": "क्लॉड",
+    "grok": "ग्रोक",
+    "perplexity": "पर्प्लेक्सिटी",
+    "deepseek": "डीपसीक",
+    "metaAI": "मेटा AI",
+
+    // AI Tools - Modal
+    "ai_tools": "AI उपकरण",
+    "aiSettingsIntro": "चुनें की कौन से AI शॉर्टकट्स रखने हैं",
+    "aiToolAddButton": "टूल जोड़ें",
+    "aiToolAddTitle": "कस्टम AI टूल जोड़ें",
+    "aiToolEditTitle": "कस्टम AI टूल संपादित करें",
+    "aiToolAddConfirm": "जोड़ें",
+    "aiToolName": "नाम",
+    "aiToolUrl": "URL",
+    "aiToolIcon": "आइकन URL या SVG (वैकल्पिक)",
+    "aiToolEditLabel": "{name} संपादित करें",
+    "aiToolDeleteLabel": "{name} डिलीट करें",
+    "resetAISettingsBtn": "रीसेट करें",
+
     // Personalization
     "personalizationSectionTitle": "व्यक्तिगतकरण",
 
@@ -171,36 +201,6 @@ const hi = {
     "invalidBookmarkUrl": "कृपया एक मान्य URL दर्ज करें",
     "newFolderButton": "नया फ़ोल्डर",
     "createFolderButton": "फ़ोल्डर बनाएँ",
-
-    // AI Tools
-    "ai_tools_button": "AI उपकरण",
-    "enable_ai_tools": "AI उपकरणों के शॉर्टकट्स प्रदर्शित करें",
-    "aiToolsSettingsText": "AI उपकरण सेटिंग्स",
-    "aiToolsSettingsInfo": "AI उपकरणों के शॉर्टकट्स प्रबंधित करें",
-
-    // AI Tools - Pills
-    "chatGPT": "चैटGPT",
-    "gemini": "जेमिनी",
-    "copilot": "कोपायलट",
-    "claude": "क्लॉड",
-    "grok": "ग्रोक",
-    "perplexity": "पर्प्लेक्सिटी",
-    "deepseek": "डीपसीक",
-    "metaAI": "मेटा AI",
-
-    // AI Tools - Modal
-    "ai_tools": "AI उपकरण",
-    "aiSettingsIntro": "चुनें की कौन से AI शॉर्टकट्स रखने हैं",
-    "aiToolAddButton": "टूल जोड़ें",
-    "aiToolAddTitle": "कस्टम AI टूल जोड़ें",
-    "aiToolEditTitle": "कस्टम AI टूल संपादित करें",
-    "aiToolAddConfirm": "जोड़ें",
-    "aiToolName": "नाम",
-    "aiToolUrl": "URL",
-    "aiToolIcon": "आइकन URL या SVG (वैकल्पिक)",
-    "aiToolEditLabel": "{name} संपादित करें",
-    "aiToolDeleteLabel": "{name} डिलीट करें",
-    "resetAISettingsBtn": "रीसेट करें",
 
     // To-do List
     "todoListHover": "कार्य सूची",
