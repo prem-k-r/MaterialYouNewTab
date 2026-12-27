@@ -35,6 +35,7 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
   <a href="#-star-history">Star History</a> •
   <a href="#-issues-and-support">Issues and Support</a> •
   <a href="#-privacy-policy">Privacy Policy</a> •
+  <a href="#-support-me">Sponsor</a> •
   <a href="#-license">License</a>
 </p>
 
@@ -276,9 +277,9 @@ Contributions are welcome! If you’d like to contribute:
 
 1. Follow the guidelines in the [CONTRIBUTING.md](./CONTRIBUTING.md) file.
 2. Fork the repository.
-3. Create a new branch: `git checkout -b feature/YourFeature`.
-4. Commit your changes: `git commit -m 'Add Your Feature'`.
-5. Push to the branch: `git push origin feature/YourFeature`.
+3. Create a new branch: `git checkout -b feat/your-feature`.
+4. Commit your changes following [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `git commit -m 'feat: add your feature'` (e.g., `feat:`, `fix:`, `docs:`, `build:`, `refactor(bookmarks):`, `l10n(cs):`).
+5. Push to the branch: `git push origin feat/your-feature`.
 6. Open a pull request.
 
 ## ⭐ Star History
@@ -308,6 +309,16 @@ We make the following commitments:
 - **No access to personal information** — all settings, cache, and preferences are stored locally in your browser
 
 For more details, read our [Privacy Policy](https://prem-k-r.github.io/MaterialYouNewTab/privacy-policy.html).
+
+## 💖 Support Me
+
+MYNT is free, ad-free, and telemetry-free. If you enjoy using MYNT, consider supporting its development. Every contribution helps keep it maintained and growing:
+
+<p align="center">
+  <a href="https://github.com/sponsors/prem-k-r"><img src="https://shieldcn.dev/badge/GitHub%20Sponsors.svg?variant=branded&logo=githubsponsors&color=ea4aaa&size=sm" alt="GitHub Sponsors"></a>
+  <a href="https://www.buymeacoffee.com/prem_kr"><img src="https://shieldcn.dev/badge/Buy%20Me%20a%20Coffee.svg?variant=branded&logo=buymeacoffee&size=sm" alt="Buy Me a Coffee"></a>
+  <a href="https://prem-k-r.github.io/donate"><img src="https://shieldcn.dev/badge/Pay%20via%20UPI.svg?variant=branded&logo=ri:FaQrcode&color=16a34a&size=sm" alt="Pay via UPI"></a>
+</p>
 
 ## 📜 License
 
