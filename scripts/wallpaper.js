@@ -106,6 +106,12 @@ async function clearImageFromIndexedDB() {
     });
 }
 
+function clearBingCache() {
+    localStorage.removeItem("bingWallpaperIndex");
+    localStorage.removeItem("bingWallpaperDate");
+    localStorage.removeItem("bingWallpaperArchive");
+}
+
 // Handle file input and save image as upload
 document.getElementById("imageUpload").addEventListener("change", function (event) {
     const file = event.target.files[0];
@@ -116,8 +122,6 @@ document.getElementById("imageUpload").addEventListener("change", function (even
         displayedRandomInfo = null;
         setBackground(blob, "upload");
         updateWallpaperSourceUI(null);
-
-        localStorage.removeItem("autoDailyWallpaper");
 
         pendingSavePromise = saveImageToIndexedDB(blob, false)
             .catch(error => console.error("Error saving image:", error))
@@ -221,6 +225,7 @@ async function fetchBingWallpaper(showAlert = true) {
     const infoData = {
         author: selectedImage.copyright || "Bing Wallpaper",
         url: selectedImage.copyrightlink || (selectedImage.quiz ? `https://www.bing.com${selectedImage.quiz}` : "https://www.bing.com"),
+        downloadUrl: `https://www.bing.com${selectedImage.urlbase}_UHD.jpg`,
         title: selectedImage.title || "",
         isBing: true
     };
@@ -305,6 +310,9 @@ async function applyRandomImage(showConfirmation = true) {
 
         const { blob, infoData } = result;
         await saveImageToIndexedDB(blob, true, infoData);
+        if (source === "picsum") {
+            clearBingCache();
+        }
         if (opId !== bgOpId) return;
         displayedRandomBlob = blob;
         displayedRandomInfo = infoData;
@@ -521,11 +529,13 @@ document.getElementById("clearImage").addEventListener("click", async function (
 
                 localStorage.removeItem("autoDailyWallpaper");
                 localStorage.removeItem("wallpaperSource");
-                localStorage.removeItem("bingWallpaperIndex");
-                localStorage.removeItem("bingWallpaperDate");
-                localStorage.removeItem("bingWallpaperArchive");
+                clearBingCache();
                 const sourceSelect = document.getElementById("wallpaperSourceSelect");
-                if (sourceSelect) sourceSelect.value = "picsum";
+                if (sourceSelect) {
+                    sourceSelect.value = "picsum";
+                    sourceSelect.dispatchEvent(new Event("change"));
+                    localStorage.removeItem("wallpaperSource");
+                }
             } catch (error) {
                 console.error(error);
             }
@@ -611,18 +621,8 @@ async function downloadWallpaper() {
             return;
         }
 
-        // Get extension based on blob type (default to jpg)
-        let extension = "jpg";
-        if (blob.type === "image/png") {
-            extension = "png";
-        } else if (blob.type === "image/webp") {
-            extension = "webp";
-        } else if (blob.type === "image/gif") {
-            extension = "gif";
-        }
-
-        // For random wallpaper with valid Unsplash attribution, trigger direct high-res download
-        if (infoData && isValidUnsplashUrl(infoData.url)) {
+        // For random wallpaper with valid Unsplash attribution, trigger direct high-res download when online
+        if (navigator.onLine && infoData && isValidUnsplashUrl(infoData.url)) {
             const unsplashMatch = infoData.url.match(/photos\/([a-zA-Z0-9_-]+)/);
             if (unsplashMatch) {
                 const photoId = unsplashMatch[1];
@@ -640,6 +640,27 @@ async function downloadWallpaper() {
             }
         }
 
+        // Determine file blob (for Bing, fetch full original UHD resolution when online)
+        let downloadBlob = blob;
+        if (navigator.onLine && infoData && infoData.isBing && infoData.downloadUrl && isSafeHttpUrl(infoData.downloadUrl)) {
+            try {
+                const uhdResponse = await fetch(infoData.downloadUrl);
+                if (uhdResponse.ok) {
+                    downloadBlob = await uhdResponse.blob();
+                }
+            } catch (uhdError) {
+                console.warn("Bing UHD download failed, falling back to displayed wallpaper:", uhdError);
+            }
+        }
+
+        const extMap = {
+            "image/png": "png",
+            "image/webp": "webp",
+            "image/gif": "gif",
+            "image/jpeg": "jpg"
+        };
+        const extension = extMap[downloadBlob.type] || "jpg";
+
         // Fallback: date-based filename for blobs without Unsplash metadata
         const now = new Date();
         const year = now.getFullYear();
@@ -653,7 +674,7 @@ async function downloadWallpaper() {
             : `wallpaper-${year}-${month}-${day}.${extension}`;
 
         // Create temporary link and trigger download for blob fallback
-        const url = URL.createObjectURL(blob);
+        const url = URL.createObjectURL(downloadBlob);
         const a = document.createElement("a");
         a.href = url;
         a.download = fileName;
