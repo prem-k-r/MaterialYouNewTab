@@ -54,6 +54,18 @@ foreach ($target in $targets) {
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     }
 
+    $noticeText = @"
+MYNT: Material You New Tab
+Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+Licensed under the GNU General Public License v3.0 (GPL-3.0)
+Source code: https://github.com/prem-k-r/MaterialYouNewTab
+License text: https://www.gnu.org/licenses/gpl-3.0.html
+
+You must not distribute this software, whether original or modified,
+to any platform without its source code or a reference to its original source code.
+"@
+    Set-Content -Path (Join-Path $outDir "NOTICE.txt") -Value $noticeText -Encoding UTF8
+
     $manifestData = Get-Content -Raw (Join-Path $outDir "manifest.json") | ConvertFrom-Json
     $zipPath = Join-Path $dist "mynt-$($target.Name)-v$($manifestData.version).zip"
     Get-ChildItem -Path $dist -Filter "mynt-$($target.Name)*.zip" -ErrorAction SilentlyContinue | Remove-Item -Force
