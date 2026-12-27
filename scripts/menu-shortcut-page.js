@@ -38,6 +38,7 @@ let activePage = overviewPage;
 let navHistory = [overviewPage];
 let navIndex = 0;
 const pageTransitionTimers = new WeakMap();
+const pageTransitionFrames = new WeakMap();
 
 function isDesktopRail() {
     return desktopRailQuery.matches;
@@ -86,6 +87,11 @@ function cancelPageTimer(page) {
     if (timerId) {
         clearTimeout(timerId);
         pageTransitionTimers.delete(page);
+    }
+    const frameId = pageTransitionFrames.get(page);
+    if (frameId) {
+        cancelAnimationFrame(frameId);
+        pageTransitionFrames.delete(page);
     }
 }
 
@@ -166,10 +172,12 @@ function navigateToPage(fromPage, toPage, direction = "forward", pushHistory = t
         toPage.style.opacity = "0";
         toPage.style.display = "block";
 
-        requestAnimationFrame(() => {
+        cancelAnimationFrame(pageTransitionFrames.get(fromPage));
+        pageTransitionFrames.set(fromPage, requestAnimationFrame(() => {
+            pageTransitionFrames.delete(fromPage);
             fromPage.style.transform = exitTo;
             fromPage.style.opacity = "0";
-        });
+        }));
 
         setTimeout(() => {
             requestAnimationFrame(() => {
@@ -416,6 +424,7 @@ function buildSettingsSearchIndex() {
         const category = headerTitleEl ? headerTitleEl.textContent.trim() : "";
 
         page.querySelectorAll(".ttcont").forEach((row) => {
+            if (row.closest(".not-applicable, [inert]")) return;
             const titleEl = row.querySelector(".bigText");
             const title = titleEl ? titleEl.textContent.trim() : "";
             if (!title) return;
@@ -429,7 +438,7 @@ function buildSettingsSearchIndex() {
 
         // Include controls without .ttcont wrappers (e.g., Language, Backup, Restore, Reset)
         const extraSelectors = [
-            { sel: ".languageSection", label: () => "Language" },
+            { sel: ".languageSection", label: () => getTranslation("languageTitle", "Language") },
             { sel: "#backupBtn", label: (el) => el.textContent.trim() },
             { sel: "#restoreBtn", label: (el) => el.textContent.trim() },
             { sel: "#resetsettings", label: (el) => el.textContent.trim() },
@@ -511,6 +520,7 @@ function renderSettingsSearchResults(query) {
         }
 
         btn.addEventListener("click", () => {
+            if (item.target.closest(".not-applicable, [inert]")) return;
             navigateToPage(activePage, item.page, "forward");
             setTimeout(() => {
                 item.target.scrollIntoView({ behavior: "smooth", block: "center" });

@@ -31,6 +31,7 @@ function setSliderPosition(percentage) {
 function handleDrag(e) {
     const clientX = e.type.startsWith("touch") ? e.touches[0].clientX : e.clientX;
     const rect = opacityBar.getBoundingClientRect();
+    if (rect.width <= 0) return;
     let newPos = isRTL
         ? rect.right - clientX  // distance from right edge
         : clientX - rect.left;  // distance from left edge
@@ -47,11 +48,11 @@ function startDrag() {
     const onEnd = () => {
         opacityBar.classList.remove("dragging");
         ["mousemove", "touchmove"].forEach(evt => document.removeEventListener(evt, onMove));
-        ["mouseup", "touchend"].forEach(evt => document.removeEventListener(evt, onEnd));
+        ["mouseup", "touchend", "touchcancel"].forEach(evt => document.removeEventListener(evt, onEnd));
     };
 
     ["mousemove", "touchmove"].forEach(evt => document.addEventListener(evt, onMove));
-    ["mouseup", "touchend"].forEach(evt => document.addEventListener(evt, onEnd));
+    ["mouseup", "touchend", "touchcancel"].forEach(evt => document.addEventListener(evt, onEnd));
 }
 
 // Click or touch on bar: move slider and enable drag
@@ -66,6 +67,7 @@ function startDrag() {
 
 // Keyboard support for slider
 opacityBar.addEventListener("keydown", e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     const current = Number(opacityBar.getAttribute("aria-valuenow")) || 90;
     const step = e.shiftKey ? 5 : 1;
     let next = current;

@@ -3000,6 +3000,7 @@ html[lang="ta"] .digiclock {
 
 .opacityBarControl {
 	opacity: 0;
+	visibility: hidden;
 	transform: translateY(20px);
 	pointer-events: none;
 	position: relative;
@@ -3008,12 +3009,14 @@ html[lang="ta"] .digiclock {
 	overflow: hidden;
 	transition:
 		opacity 0.3s ease,
+		visibility 0.3s ease,
 		transform 0.5s ease,
 		max-height 0.4s ease;
 }
 
 body[data-bg="wallpaper"] .opacityBarControl {
 	opacity: 1;
+	visibility: visible;
 	transform: translateY(0);
 	pointer-events: auto;
 	max-height: 150px;
@@ -5380,7 +5383,17 @@ html[dir="rtl"] .settingsSearchInput {
 }
 
 .settingsSearchHighlight {
-	border-radius: 14px;
+	position: relative;
+	isolation: isolate;
+}
+
+.settingsSearchHighlight::before {
+	content: "";
+	position: absolute;
+	inset: 0 -12px;
+	border-radius: 20px;
+	z-index: -1;
+	pointer-events: none;
 	animation: settingsHighlightPulse 1.4s ease-out;
 }
 
