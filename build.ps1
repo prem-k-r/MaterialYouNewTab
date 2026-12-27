@@ -61,8 +61,8 @@ Licensed under the GNU General Public License v3.0 (GPL-3.0)
 Source code: https://github.com/prem-k-r/MaterialYouNewTab
 License text: https://www.gnu.org/licenses/gpl-3.0.html
 
-You must not distribute this software, whether original or modified,
-to any platform without its source code or a reference to its original source code.
+Original or modified distributions must comply with the GPL-3.0 terms,
+including retaining copyright and license notices and providing the corresponding source code.
 "@
     Set-Content -Path (Join-Path $outDir "NOTICE.txt") -Value $noticeText -Encoding UTF8
 

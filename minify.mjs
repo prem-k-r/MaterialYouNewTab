@@ -184,7 +184,8 @@ function minifyJs(code) {
         out += " ";
       } else if (
         (last === "+" && upcoming === "+") ||
-        (last === "-" && upcoming === "-")
+        (last === "-" && upcoming === "-") ||
+        (last === "/" && upcoming === "/")
       ) {
         out += " ";
       }
