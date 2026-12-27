@@ -228,6 +228,10 @@ body {
 	transition: opacity 0.3s ease;
 }
 
+#bg-img.bg-no-fade {
+	transition: none;
+}
+
 #bg-img.bg-visible {
 	opacity: 1;
 }
@@ -3000,33 +3004,36 @@ html[lang="ta"] .digiclock {
 }
 
 .opacityBarControl {
+	display: grid;
+	grid-template-rows: 0fr;
 	opacity: 0;
 	visibility: hidden;
 	transform: translateY(20px);
 	pointer-events: none;
 	position: relative;
-	height: auto;
-	max-height: 0;
 	padding-bottom: 0;
-	overflow: hidden;
 	border-top: 0 solid transparent;
 	transition:
 		opacity 0.15s var(--md-motion-accelerate),
-		visibility 0.3s ease,
+		visibility 0s linear 0.35s,
 		transform 0.5s ease,
-		max-height 0.3s var(--md-motion-accelerate) 0.05s,
+		grid-template-rows 0.3s var(--md-motion-accelerate) 0.05s,
 		padding-bottom 0.3s var(--md-motion-accelerate) 0.05s,
 		margin-top 0.3s var(--md-motion-accelerate) 0.05s,
 		border-color 0.15s var(--md-motion-accelerate);
 }
 
+.opacityBarControlInner {
+	min-height: 0;
+	overflow: hidden;
+}
+
 body[data-bg="wallpaper"] .opacityBarControl {
+	grid-template-rows: 1fr;
 	opacity: 1;
 	visibility: visible;
 	transform: translateY(0);
 	pointer-events: auto;
-	max-height: 180px;
-	overflow: hidden;
 	margin-top: 14px;
 	padding-top: 0;
 	padding-bottom: 6px;
@@ -3035,9 +3042,9 @@ body[data-bg="wallpaper"] .opacityBarControl {
 	border-bottom: none;
 	transition:
 		opacity 0.3s var(--md-motion-decelerate) 0.05s,
-		visibility 0.3s ease,
+		visibility 0s,
 		transform 0.5s ease,
-		max-height 0.35s var(--md-motion-decelerate),
+		grid-template-rows 0.35s var(--md-motion-decelerate),
 		padding-bottom 0.35s var(--md-motion-decelerate),
 		margin-top 0.35s var(--md-motion-decelerate),
 		border-color 0.3s var(--md-motion-decelerate);
@@ -3046,6 +3053,19 @@ body[data-bg="wallpaper"] .opacityBarControl {
 .black-theme body[data-bg="wallpaper"] .opacityBarControl {
 	border-top: 1px solid #ffffff1a;
 	border-bottom: none;
+}
+
+.appearanceSection .innerSurface.wallpaperPrimarySurface .wallpaperFadeRow {
+	margin-top: 10px;
+	padding: 14px 0 0;
+	border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.black-theme
+	.appearanceSection
+	.innerSurface.wallpaperPrimarySurface
+	.wallpaperFadeRow {
+	border-top: 1px solid #ffffff1a;
 }
 
 /* Wallpaper Options */

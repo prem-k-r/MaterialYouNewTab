@@ -2638,20 +2638,37 @@
 
                                         <!-- Opacity Bar Control  -->
                                         <div id="opacityBarControl" class="opacityBarControl">
-                                            <div class="ttcont" id="opacityTextContainer">
-                                                <div class="texts">
-                                                    <div class="bigText" id="opacityTitle">Opacity</div>
-                                                    <div class="infoText" id="adjustOpacityDesc">Adjust interface
-                                                        transparency</div>
+                                            <div class="opacityBarControlInner">
+                                                <div class="ttcont" id="opacityTextContainer">
+                                                    <div class="texts">
+                                                        <div class="bigText" id="opacityTitle">Opacity</div>
+                                                        <div class="infoText" id="adjustOpacityDesc">Adjust interface
+                                                            transparency</div>
+                                                    </div>
+                                                    <div id="opacityLevel">90%</div>
                                                 </div>
-                                                <div id="opacityLevel">90%</div>
-                                            </div>
-                                            <div class="opacityBar" role="slider" tabindex="0"
-                                                aria-labelledby="opacityTitle" aria-valuemin="20" aria-valuemax="100"
-                                                aria-valuenow="90" aria-valuetext="90%">
-                                                <div class="opacitySlider" id="opacitySlider"></div>
-                                                <div class="opacityHandle"></div>
-                                                <div class="thinLine"></div>
+                                                <div class="opacityBar" role="slider" tabindex="0"
+                                                    aria-labelledby="opacityTitle" aria-valuemin="20" aria-valuemax="100"
+                                                    aria-valuenow="90" aria-valuetext="90%">
+                                                    <div class="opacitySlider" id="opacitySlider"></div>
+                                                    <div class="opacityHandle"></div>
+                                                    <div class="thinLine"></div>
+                                                </div>
+
+                                                <!-- Smooth Wallpaper Fade Toggle Row -->
+                                                <div class="ttcont wallpaperFadeRow" id="wallpaperFadeRow">
+                                                    <div class="texts">
+                                                        <div class="bigText" id="wallpaperFadeTitle">Smooth Fade-In</div>
+                                                        <div class="infoText" id="wallpaperFadeDesc">Fade in wallpaper on
+                                                            load</div>
+                                                    </div>
+                                                    <label class="switch">
+                                                        <input id="wallpaperFadeToggle" type="checkbox"
+                                                            aria-labelledby="wallpaperFadeTitle" tabindex="-1"
+                                                            aria-hidden="true" checked>
+                                                        <span class="toggle"></span>
+                                                    </label>
+                                                </div>
                                             </div>
                                         </div>
                                         <!-- End of opacity Bar Control -->

@@ -286,6 +286,8 @@ function applyLanguage(lang) {
         "resetAISettingsBtn",
         "opacityTitle",
         "adjustOpacityDesc",
+        "wallpaperFadeTitle",
+        "wallpaperFadeDesc",
         "wallpaperQualityTitle",
         "wallpaperQualityDesc",
         "wallpaperQualityOriginal",
