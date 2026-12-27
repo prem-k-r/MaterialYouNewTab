@@ -392,7 +392,7 @@ html.theme-switching *::after {
 body[data-bg="wallpaper"] .dot-icon {
 	background-color: color-mix(
 		in srgb,
-		var(--accentLightTint-blue) calc(var(--transparency) * 2),
+		var(--accentLightTint-blue) min(100%, calc(var(--transparency) + 10%)),
 		transparent
 	);
 	backdrop-filter: blur(4px);
@@ -648,7 +648,7 @@ body[data-bg="wallpaper"] .tooltip-text {
 body[data-bg="wallpaper"] .bookmark-button {
 	background-color: color-mix(
 		in srgb,
-		var(--accentLightTint-blue) calc(var(--transparency) * 2),
+		var(--accentLightTint-blue) min(100%, calc(var(--transparency) + 10%)),
 		transparent
 	);
 }
@@ -3473,7 +3473,7 @@ body[data-bg="wallpaper"] #searchQ::placeholder {
 body[data-bg="wallpaper"] .micIcon {
 	background-color: color-mix(
 		in srgb,
-		var(--whitishColor-blue) calc(var(--transparency) * 2),
+		var(--whitishColor-blue) min(100%, calc(var(--transparency) + 25%)),
 		transparent
 	);
 }
@@ -3578,13 +3578,17 @@ body[data-bg="wallpaper"] .micIcon {
 body[data-bg="wallpaper"] .aiModeIcon::before {
 	background-color: color-mix(
 		in srgb,
-		var(--whitishColor-blue) calc(var(--transparency) * 2),
+		var(--whitishColor-blue) min(100%, calc(var(--transparency) + 25%)),
 		transparent
 	);
 }
 
 .black-theme body[data-bg="wallpaper"] .aiModeIcon::before {
-	background-color: var(--whitishColor-dark);
+	background-color: color-mix(
+		in srgb,
+		var(--whitishColor-dark) min(100%, calc(var(--transparency) + 25%)),
+		transparent
+	);
 }
 
 .aiModeIcon:not(.hidden):hover::before {
@@ -3879,7 +3883,7 @@ body[data-bg="wallpaper"] .quotesContainer {
 body[data-bg="wallpaper"] .authorWrapper {
 	background-color: color-mix(
 		in srgb,
-		var(--bg-color-blue) calc(var(--transparency) * 1.5),
+		var(--bg-color-blue) var(--transparency),
 		transparent
 	);
 }
@@ -4318,7 +4322,7 @@ body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 body[data-bg="wallpaper"] .aiToolsCont .hangno {
 	background-color: color-mix(
 		in srgb,
-		var(--accentLightTint-blue) calc(var(--transparency) * 1.75),
+		var(--accentLightTint-blue) min(100%, calc(var(--transparency) + 10%)),
 		transparent
 	);
 }
@@ -4372,7 +4376,7 @@ body[data-bg="wallpaper"] .aiToolsCont .hangno {
 body[data-bg="wallpaper"] .aiToolsCont .toolsCont::before {
 	background-color: color-mix(
 		in srgb,
-		var(--accentLightTint-blue) calc(var(--transparency) * 1.5),
+		var(--accentLightTint-blue) min(100%, calc(var(--transparency) + 5%)),
 		transparent
 	);
 }
@@ -8772,7 +8776,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 .black-theme body[data-bg="wallpaper"] .micIcon {
 	background-color: color-mix(
 		in srgb,
-		var(--whitishColor-dark) calc(var(--transparency) * 2),
+		var(--whitishColor-dark) min(100%, calc(var(--transparency) + 25%)),
 		transparent
 	);
 }
