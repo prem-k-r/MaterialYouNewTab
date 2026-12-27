@@ -81,6 +81,27 @@ const fa = {
     "iconFileTooLargeMessage": "فایل انتخاب‌شده بیش از حد بزرگ است: {size} KB. لطفاً فایلی کوچک‌تر از {max} KB استفاده کنید.",
     "iconStorageQuotaMessage": "آیکون ذخیره نشد زیرا محدودیت فضای ذخیره‌سازی به پایان رسیده است. برخی آیکون‌های سفارشی را حذف کنید یا از تصویر کوچک‌تری استفاده کنید.",
 
+    // AI Tools
+    "ai_tools_button": "ابزارهای هوش مصنوعی",
+    "enable_ai_tools": "نمایش میانبرهای ابزارهای هوش مصنوعی",
+    "aiToolsSettingsText": "تنظیمات ابزارهای هوش مصنوعی",
+    "aiToolsSettingsInfo": "مدیریت میانبرهای ابزارهای هوش مصنوعی",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "ابزارهای هوش مصنوعی",
+    "aiSettingsIntro": "انتخاب کنید کدام ابزارهای هوش مصنوعی نمایش داده شوند",
+    "resetAISettingsBtn": "بازنشانی",
+
     // Personalization
     "personalizationSectionTitle": "شخصی‌سازی",
 
@@ -107,27 +128,6 @@ const fa = {
     "editBookmarkName": "نام نشانک",
     "editBookmarkURL": "URL نشانک",
     "deleteBookmark": 'آیا مطمئن هستید که می‌خواهید نشانک "{title}" را حذف کنید؟',
-
-    // AI Tools
-    "ai_tools_button": "ابزارهای هوش مصنوعی",
-    "enable_ai_tools": "نمایش میانبرهای ابزارهای هوش مصنوعی",
-    "aiToolsSettingsText": "تنظیمات ابزارهای هوش مصنوعی",
-    "aiToolsSettingsInfo": "مدیریت میانبرهای ابزارهای هوش مصنوعی",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "ابزارهای هوش مصنوعی",
-    "aiSettingsIntro": "انتخاب کنید کدام ابزارهای هوش مصنوعی نمایش داده شوند",
-    "resetAISettingsBtn": "بازنشانی",
 
     // To-do List
     "todoListHover": "لیست کارها",

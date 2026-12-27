@@ -94,6 +94,36 @@ const cs = {
     "iconFileTooLargeMessage": "Vybraný soubor je příliš velký: {size} KB. Použijte prosím menší soubor do velikosti {max} KB.",
     "iconStorageQuotaMessage": "Ikonu nebylo možné uložit kvůli překročení kapacity úložiště. Odstraňte některé vlastní ikony nebo použijte menší obrázek.",
 
+    // AI Tools
+    "ai_tools_button": "AI nástroje",
+    "enable_ai_tools": "Zobrazí zkratky AI nástrojů",
+    "aiToolsSettingsText": "Nastavení AI nástrojů",
+    "aiToolsSettingsInfo": "Nastavte si zkratky AI nástrojů",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "AI nástroje",
+    "aiSettingsIntro": "Výběr zobrazených AI nástrojů",
+    "aiToolAddButton": "Přidat nástroj",
+    "aiToolAddTitle": "Přidání vlastního AI nástroje",
+    "aiToolEditTitle": "Úprava vlastního AI nástroje",
+    "aiToolAddConfirm": "Přidat",
+    "aiToolName": "Název",
+    "aiToolUrl": "URL",
+    "aiToolIcon": "Ikona: URL nebo SVG (nepovinné)",
+    "aiToolEditLabel": "Upravit nástroj {name}",
+    "aiToolDeleteLabel": "Odstranit nástroj {name}",
+    "resetAISettingsBtn": "Obnovit výchozí",
+
     // Personalization
     "personalizationSectionTitle": "Přizpůsobení",
 
@@ -169,36 +199,6 @@ const cs = {
     "invalidBookmarkUrl": "Zadejte prosím validní URL adresu",
     "newFolderButton": "Nová složka",
     "createFolderButton": "Vytvořit novou složku",
-
-    // AI Tools
-    "ai_tools_button": "AI nástroje",
-    "enable_ai_tools": "Zobrazí zkratky AI nástrojů",
-    "aiToolsSettingsText": "Nastavení AI nástrojů",
-    "aiToolsSettingsInfo": "Nastavte si zkratky AI nástrojů",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "AI nástroje",
-    "aiSettingsIntro": "Výběr zobrazených AI nástrojů",
-    "aiToolAddButton": "Přidat nástroj",
-    "aiToolAddTitle": "Přidání vlastního AI nástroje",
-    "aiToolEditTitle": "Úprava vlastního AI nástroje",
-    "aiToolAddConfirm": "Přidat",
-    "aiToolName": "Název",
-    "aiToolUrl": "URL",
-    "aiToolIcon": "Ikona: URL nebo SVG (nepovinné)",
-    "aiToolEditLabel": "Upravit nástroj {name}",
-    "aiToolDeleteLabel": "Odstranit nástroj {name}",
-    "resetAISettingsBtn": "Obnovit výchozí",
 
     // To-do List
     "todoListHover": "Seznam úkolů",

@@ -96,6 +96,36 @@ const bn = {
     "iconFileTooLargeMessage": "নির্বাচিত ফাইলটি খুব বড়: {size} KB। অনুগ্রহ করে {max} KB এর কম আকারের ফাইল ব্যবহার করুন।",
     "iconStorageQuotaMessage": "স্টোরেজ সীমা পূর্ণ হয়ে যাওয়ায় আইকন সংরক্ষণ করা যায়নি। অনুগ্রহ করে ছোট আকারের ছবি ব্যবহার করুন।",
 
+    // AI Tools
+    "ai_tools_button": "এআই সরঞ্জাম",
+    "enable_ai_tools": "এআই সরঞ্জামের শর্টকাট প্রদর্শন করুন",
+    "aiToolsSettingsText": "এআই সরঞ্জাম সেটিংস",
+    "aiToolsSettingsInfo": "এআই সরঞ্জামের শর্টকাট পরিচালনা করুন",
+
+    // AI Tools - Pills
+    "chatGPT": "চ্যাটজিপিটি",
+    "gemini": "জেমিনি",
+    "copilot": "কোপাইলট",
+    "claude": "ক্লড",
+    "grok": "গ্রোক",
+    "perplexity": "পারপ্লেক্সিটি",
+    "deepseek": "ডিপসিক",
+    "metaAI": "মেটা এআই",
+
+    // AI Tools - Modal
+    "ai_tools": "এআই টুলস",
+    "aiSettingsIntro": "যে এআই টুলগুলো দেখাতে চান তা নির্বাচন করুন",
+    "aiToolAddButton": "টুল যোগ করুন",
+    "aiToolAddTitle": "কাস্টম এআই টুল যোগ করুন",
+    "aiToolEditTitle": "কাস্টম এআই টুল সম্পাদনা করুন",
+    "aiToolAddConfirm": "যোগ করুন",
+    "aiToolName": "নাম",
+    "aiToolUrl": "URL",
+    "aiToolIcon": "আইকন URL অথবা SVG (ঐচ্ছিক)",
+    "aiToolEditLabel": "{name} সম্পাদনা করুন",
+    "aiToolDeleteLabel": "{name} মুছুন",
+    "resetAISettingsBtn": "রিসেট করুন",
+
     // Personalization
     "personalizationSectionTitle": "ব্যক্তিগতকরণ",
 
@@ -171,36 +201,6 @@ const bn = {
     "invalidBookmarkUrl": "একটি বৈধ URL লিখুন",
     "newFolderButton": "নতুন ফোল্ডার",
     "createFolderButton": "ফোল্ডার তৈরি করুন",
-
-    // AI Tools
-    "ai_tools_button": "এআই সরঞ্জাম",
-    "enable_ai_tools": "এআই সরঞ্জামের শর্টকাট প্রদর্শন করুন",
-    "aiToolsSettingsText": "এআই সরঞ্জাম সেটিংস",
-    "aiToolsSettingsInfo": "এআই সরঞ্জামের শর্টকাট পরিচালনা করুন",
-
-    // AI Tools - Pills
-    "chatGPT": "চ্যাটজিপিটি",
-    "gemini": "জেমিনি",
-    "copilot": "কোপাইলট",
-    "claude": "ক্লড",
-    "grok": "গ্রোক",
-    "perplexity": "পারপ্লেক্সিটি",
-    "deepseek": "ডিপসিক",
-    "metaAI": "মেটা এআই",
-
-    // AI Tools - Modal
-    "ai_tools": "এআই টুলস",
-    "aiSettingsIntro": "যে এআই টুলগুলো দেখাতে চান তা নির্বাচন করুন",
-    "aiToolAddButton": "টুল যোগ করুন",
-    "aiToolAddTitle": "কাস্টম এআই টুল যোগ করুন",
-    "aiToolEditTitle": "কাস্টম এআই টুল সম্পাদনা করুন",
-    "aiToolAddConfirm": "যোগ করুন",
-    "aiToolName": "নাম",
-    "aiToolUrl": "URL",
-    "aiToolIcon": "আইকন URL অথবা SVG (ঐচ্ছিক)",
-    "aiToolEditLabel": "{name} সম্পাদনা করুন",
-    "aiToolDeleteLabel": "{name} মুছুন",
-    "resetAISettingsBtn": "রিসেট করুন",
 
     // To-do List
     "todoListHover": "টু ডু লিস্ট",
