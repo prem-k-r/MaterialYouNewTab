@@ -32,9 +32,13 @@ if (localStorage.getItem("hasWallpaper") === "true") {
     updateBackgroundType("wallpaper");
 }
 
+function isValidWallpaperMime(type) {
+    return !type || type === "application/octet-stream" || type.startsWith("image/");
+}
+
 // To set background image using a Blob
 function setBackground(blob, bgType) {
-    if (!(blob instanceof Blob) || (blob.type && !blob.type.startsWith("image/"))) {
+    if (!(blob instanceof Blob) || !isValidWallpaperMime(blob.type)) {
         console.warn("Invalid wallpaper blob type:", blob?.type);
         return;
     }
@@ -90,6 +94,10 @@ function setBackground(blob, bgType) {
         if (loadToken !== bgLoadToken) return;
         URL.revokeObjectURL(newUrl);
         pendingBgUrl = null;
+        if (currentBgUrl) {
+            URL.revokeObjectURL(currentBgUrl);
+            currentBgUrl = null;
+        }
         localStorage.removeItem("hasWallpaper");
         updateBackgroundType("color");
     };
@@ -180,6 +188,11 @@ function clearBingCache() {
 document.getElementById("imageUpload").addEventListener("change", function (event) {
     const file = event.target.files[0];
     if (file) {
+        if (!isValidWallpaperMime(file.type)) {
+            console.warn("Invalid wallpaper file type:", file.type);
+            event.target.value = "";
+            return;
+        }
         const opId = ++bgOpId;
         const blob = file.slice(0, file.size, file.type);
         displayedRandomBlob = null;
