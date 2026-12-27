@@ -3025,10 +3025,10 @@ body[data-bg="wallpaper"] .opacityBarControl {
 	pointer-events: auto;
 	max-height: 180px;
 	overflow: hidden;
-	margin-top: 20px;
-	padding-bottom: 6px;
-	margin-bottom: -6px;
-	border-top: 1px solid rgba(0, 0, 0, 0.06);
+	margin-top: 0;
+	border-top: none;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+	padding-bottom: 10px;
 	transition:
 		opacity 0.3s var(--md-motion-decelerate) 0.05s,
 		visibility 0.3s ease,
@@ -3039,7 +3039,8 @@ body[data-bg="wallpaper"] .opacityBarControl {
 }
 
 .black-theme body[data-bg="wallpaper"] .opacityBarControl {
-	border-top: 1px solid #ffffff1a;
+	border-top: none;
+	border-bottom: 1px solid #ffffff1a;
 }
 
 /* Wallpaper Options (Quality, Source, Attribution) */
@@ -3051,7 +3052,7 @@ body[data-bg="wallpaper"] .opacityBarControl {
 	padding-top: 0 !important;
 	padding-bottom: 0 !important;
 	overflow: hidden;
-	border-bottom: 1px solid transparent !important;
+	border-bottom: 1px solid transparent;
 	transition:
 		opacity 0.15s var(--md-motion-accelerate),
 		max-height 0.3s var(--md-motion-accelerate) 0.05s,
@@ -6345,6 +6346,10 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 .appearanceSection .innerSurface:last-child {
 	padding: 18px 14px 22px;
 	margin-bottom: 0;
+}
+
+.appearanceSection .innerSurface:has(.wallpaperRow) {
+	padding: 2px 14px;
 }
 
 .black-theme .sectionOuter,
