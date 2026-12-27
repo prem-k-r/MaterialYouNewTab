@@ -74,10 +74,14 @@ opacityBar.addEventListener("keydown", e => {
 
     switch (e.key) {
         case "ArrowRight":
+            next = current + (isRTL ? -step : step);
+            break;
         case "ArrowUp":
             next = current + step;
             break;
         case "ArrowLeft":
+            next = current + (isRTL ? step : -step);
+            break;
         case "ArrowDown":
             next = current - step;
             break;

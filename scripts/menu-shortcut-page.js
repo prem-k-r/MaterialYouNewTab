@@ -415,6 +415,12 @@ document.addEventListener("mousedown", (event) => {
 });
 
 /* ------ Overview Settings Search ------ */
+function isSettingRowUnavailable(row) {
+    if (row.closest(".not-applicable, [inert]")) return true;
+    if (row.closest("#opacityBarControl") && document.body.dataset.bg !== "wallpaper") return true;
+    return false;
+}
+
 function buildSettingsSearchIndex() {
     const items = [];
     const seen = new Set();
@@ -424,7 +430,7 @@ function buildSettingsSearchIndex() {
         const category = headerTitleEl ? headerTitleEl.textContent.trim() : "";
 
         page.querySelectorAll(".ttcont").forEach((row) => {
-            if (row.closest(".not-applicable, [inert]")) return;
+            if (isSettingRowUnavailable(row)) return;
             const titleEl = row.querySelector(".bigText");
             const title = titleEl ? titleEl.textContent.trim() : "";
             if (!title) return;
@@ -520,7 +526,7 @@ function renderSettingsSearchResults(query) {
         }
 
         btn.addEventListener("click", () => {
-            if (item.target.closest(".not-applicable, [inert]")) return;
+            if (isSettingRowUnavailable(item.target)) return;
             navigateToPage(activePage, item.page, "forward");
             setTimeout(() => {
                 item.target.scrollIntoView({ behavior: "smooth", block: "center" });
