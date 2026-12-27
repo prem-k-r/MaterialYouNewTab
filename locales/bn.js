@@ -215,6 +215,7 @@ const bn = {
 
     // Clock
     "clockSectionTitle": "ঘড়ি",
+    "greetingCustomTextTitle": "অভিবাদন ও কাস্টম টেক্সট",
     "hideClockBox": "ঘড়ি লুকান",
 
     // Digital Clock
@@ -233,6 +234,7 @@ const bn = {
 
     // Search
     "searchSectionTitle": "অনুসন্ধান",
+    "searchBarTitle": "সার্চ বার",
     "micIconTitle": "মাইক্রোফোন বোতাম লুকান",
     "micIconInfo": "যদি ভয়েস টাইপিং কাজ না করে",
     "aiModeIconTitle": "AI মোড বোতাম লুকান",
@@ -241,12 +243,14 @@ const bn = {
     "hideSearchWithInfo": "সার্চ ইঞ্জিনের আইকনে ক্লিক করে সার্চ ইঞ্জিন পরিবর্তন করুন",
 
     // Quotes
+    "quotesTitle": "উক্তি",
     "motivationalQuotesText": "অনুপ্রেরণামূলক উক্তি",
     "motivationalQuotesInfo": "সার্চবারের নিচে উক্তি দেখান",
     "newQuoteOnRefreshText": "দৈনিক উক্তি",
     "newQuoteOnRefreshInfo": "প্রতিবার রিফ্রেশ হওয়ার পরিবর্তে দিনে একটি উক্তি দেখান",
 
     // Search Suggestions
+    "suggestionsTitle": "সাজেশন",
     "search_suggestions_button": "সার্চ সাজেশন",
     "search_suggestions_text": "সার্চ সাজেশন সক্রিয় করুন",
 
@@ -272,6 +276,7 @@ const bn = {
     "fahrenheitCelsiusText": "পরিবর্তন প্রয়োগ করতে পেজ রিফ্রেশ করুন",
 
     // Location
+    "weatherLocationTitle": "অবস্থান",
     "UserLocText": "আপনার অবস্থান লিখুন",
     "UserLocSubtext": "যদি আবহাওয়া অবস্থান সঠিক না হয়",
     "userLoc": "আপনার শহর বা স্থানাঙ্ক (অক্ষাংশ, দ্রাঘিমাংশ)",
@@ -283,6 +288,7 @@ const bn = {
     "GPSDisclaimer": "আপনার অবস্থানের তথ্য শুধুমাত্র সঠিক আবহাওয়ার আপডেট প্রদানের জন্য ব্যবহার করা হয়। এটি অস্থায়ীভাবে ব্রাউজারের মধ্যে সংরক্ষণ করা হয় এবং কোনও তৃতীয় পক্ষের পরিষেবার সাথে শেয়ার করা হয় না এবং আমাদের কাছে অ্যাক্সেসযোগ্যও নয়।\n\nজিপিএস সক্ষম করার মাধ্যমে, আপনি স্থানীয়ভাবে এক্সটেনশনের সাথে আপনার অবস্থান শেয়ার করে নেওয়ার জন্য সম্মতি দিচ্ছেন।",
 
     // WeatherAPI
+    "weatherApiTitle": "API",
     "WeatherApiText": "আপনার WeatherAPI কী লিখুন",
     "WeatherApiSubtext": "যদি আবহাওয়ার ফাংশন কাজ না করে",
     "userAPI": "আপনার WeatherAPI কী",
@@ -298,17 +304,39 @@ const bn = {
     "rangColor": "রঙ নির্বাচন করুন",
 
     // Wallpaper
-    "uploadWallpaperText": "ওয়ালপেপার দিন",
+    "wallpaperTitle": "ওয়ালপেপার",
+    "uploadWallpaperText": "আপলোড করুন",
+    "clearWallpaperText": "ওয়ালপেপার মুছুন",
     "opacityTitle": "অস্বচ্ছতা",
     "adjustOpacityDesc": "ইন্টারফেসের স্বচ্ছতা সামঞ্জস্য করুন",
+    "randomWallpaperText": "র‍্যান্ডম ওয়ালপেপার",
+    "fetchRandomWallpaper": "নতুন ওয়ালপেপার আনুন",
+    "fetchingWallpaper": "আনা হচ্ছে...",
+    "downloadWallpaperText": "ওয়ালপেপার ডাউনলোড করুন",
+    "dailyRefreshTitle": "দৈনিক রিফ্রেশ",
+    "dailyRefreshDesc": "প্রতিদিন নতুন ওয়ালপেপার আনুন",
+    "wallpaperQualityTitle": "মান",
+    "wallpaperQualityDesc": "ছবির রেজোলিউশন",
+    "wallpaperQualityOriginal": "মূল",
+    "wallpaperSourceSelectTitle": "উৎস",
+    "wallpaperSourceSelectDesc": "ছবি সরবরাহকারী",
+    "wallpaperAttributionTitle": "ফটোগ্রাফারের নাম",
+    "wallpaperAttributionDesc": "ফটোগ্রাফারের নাম দেখান",
+    "photoBy": "ছবি:",
 
     // Wallpaper Alerts
     "confirmWallpaper": "আপনি কি আজকের জন্য একটি নতুন ছবি ওয়ালপেপার হিসেবে সেট করতে চান?",
     "Nobackgroundset": "বর্তমানে কোন ব্যাকগ্রাউন্ড ইমেজ সেট করা হয়নি।",
     "clearbackgroundimage": "আপনি কি ব্যাকগ্রাউন্ড ইমেজ মুছে ফেলতে চান?",
+    "bingWallpaperUnsupported": "Bing ওয়ালপেপার শুধুমাত্র ব্রাউজার এক্সটেনশনে উপলব্ধ, কারণ এর জন্য bing.com-এর অনুমতি প্রয়োজন।",
 
     // Settings
     "settingsSectionTitle": "সেটিংস",
+    "searchSettingsPlaceholder": "সেটিংস খুঁজুন...",
+    "clearSearch": "খোঁজ মুছুন",
+    "noMatchingSettings": "কোনো মিল থাকা সেটিংস পাওয়া যায়নি",
+    "languageTitle": "ভাষা",
+    "backupResetTitle": "ব্যাকআপ ও রিসেট",
     "backupText": "ব্যাকআপ করুন",
     "restoreText": "পুনরুদ্ধার করুন",
     "resetsettings": "সেটিংস পুনরায় সেট করুন",

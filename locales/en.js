@@ -213,6 +213,7 @@ const en = {
 
     // Clock
     "clockSectionTitle": "Clock",
+    "greetingCustomTextTitle": "Greeting & Custom Text",
     "hideClockBox": "Hide Clock",
 
     // Digital Clock
@@ -231,6 +232,7 @@ const en = {
 
     // Search
     "searchSectionTitle": "Search",
+    "searchBarTitle": "Search Bar",
     "micIconTitle": "Hide Microphone Button",
     "micIconInfo": "If voice typing is not working",
     "aiModeIconTitle": "Hide AI Mode Button",
@@ -239,12 +241,14 @@ const en = {
     "hideSearchWithInfo": "Switch between search engines by clicking its icon",
 
     // Quotes
+    "quotesTitle": "Quotes",
     "motivationalQuotesText": "Motivational Quotes",
     "motivationalQuotesInfo": "Show quotes below the searchbar",
     "newQuoteOnRefreshText": "Daily Quote",
     "newQuoteOnRefreshInfo": "Show one quote per day instead of refreshing each time",
 
     // Search Suggestions
+    "suggestionsTitle": "Suggestions",
     "search_suggestions_button": "Search Suggestions",
     "search_suggestions_text": "Enable search suggestions",
 
@@ -270,6 +274,7 @@ const en = {
     "fahrenheitCelsiusText": "Refresh the page to apply changes",
 
     // Location
+    "weatherLocationTitle": "Location",
     "UserLocText": "Enter your Location",
     "UserLocSubtext": "If the weather location isn't correct",
     "userLoc": "Your City or Coordinates (Latitude, Longitude)",
@@ -282,6 +287,7 @@ const en = {
 
 
     // WeatherAPI
+    "weatherApiTitle": "API",
     "WeatherApiText": "Enter your WeatherAPI key",    // For 'WeatherAPI' string, only transliterate
     "WeatherApiSubtext": "If the weather functionality isn't working",
     "userAPI": "Your weatherAPI key",
@@ -297,17 +303,39 @@ const en = {
     "rangColor": "Pick color",    // Keep this short
 
     // Wallpaper
-    "uploadWallpaperText": "Upload Wallpaper",    // Keep this short
+    "wallpaperTitle": "Wallpaper",
+    "uploadWallpaperText": "Upload",    // Keep this short
+    "clearWallpaperText": "Clear Wallpaper",
     "opacityTitle": "Opacity",
     "adjustOpacityDesc": "Adjust interface transparency",
+    "randomWallpaperText": "Random Wallpaper",
+    "fetchRandomWallpaper": "Fetch Random",
+    "fetchingWallpaper": "Fetching...",
+    "downloadWallpaperText": "Download Wallpaper",
+    "dailyRefreshTitle": "Daily Refresh",
+    "dailyRefreshDesc": "Fetch a new wallpaper daily",
+    "wallpaperQualityTitle": "Quality",
+    "wallpaperQualityDesc": "Image resolution",
+    "wallpaperQualityOriginal": "Original",
+    "wallpaperSourceSelectTitle": "Source",
+    "wallpaperSourceSelectDesc": "Image provider",
+    "wallpaperAttributionTitle": "Photographer Attribution",
+    "wallpaperAttributionDesc": "Show photographer name",
+    "photoBy": "Photo by",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Would you like to set a new image as your wallpaper for the day?",
     "Nobackgroundset": "No background image is currently set.",
     "clearbackgroundimage": "Are you sure you want to clear the background image?",
+    "bingWallpaperUnsupported": "Bing Wallpaper is only available in the browser extension, as it requires host permission for bing.com.",
 
     // Settings
     "settingsSectionTitle": "Settings",
+    "searchSettingsPlaceholder": "Search settings...",
+    "clearSearch": "Clear search",
+    "noMatchingSettings": "No matching settings",
+    "languageTitle": "Language",
+    "backupResetTitle": "Backup & Reset",
     "backupText": "Backup",
     "restoreText": "Restore",
     "resetsettings": "Reset Settings",

@@ -66,6 +66,13 @@ const cs = {
     "editShortcutsListInfo": "Nové zkratky můžete přidat klepnutím na ikonu „+“. Upravit existující můžete klepnutím na název nebo URL adresu zkratky.\nVýchozí ikonu obnovíte jednoduše smazáním URL adresy obrázku.",
     "adaptiveIconText": "Adaptivní ikony",
     "adaptiveIconInfoText": "Ikony zkratek se adaptují vzhledem k motivu",
+    "mostVisitedText": "Nejnavštěvovanější",
+    "mostVisitedInfo": "Mezi zkratkami zobrazí nejnavštěvovanější stránky",
+    "mostVisitedCountText": "Počet nejnavštěvovanějších",
+    "mostVisitedCountInfo": "Počet nejnavštěvovanějších stránek, které se zobrazí",
+    "mostVisitedUnsupported": "Ve vašem prohlížeči nejsou nejnavštěvovanější stránky podporované.",
+    "decrease": "Snížit",
+    "increase": "Zvýšit",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "Nová zkratka",
@@ -101,6 +108,9 @@ const cs = {
     "favoriteBookmarks": "Oblíbené",
     "recentlyAddedBookmarks": "Nedávno přidané",
     "foldersSection": "Složky",
+    "readingListSection": "Seznam četby",
+    "readingListUnread": "Nepřečtené",
+    "readingListRead": "Přečtené",
 
     // Bookmarks - Options menu
     "bookmarkDisplay": "Zobrazení",
@@ -117,19 +127,31 @@ const cs = {
     "showRecent": "Zobrazit nedávno přidané",
     "recentCount": "Počet nedávno přidaných",
     "showFavorites": "Zobrazit oblíbené",
+    "showReadingList": "Zobrazit seznam četby",
+    "showFolderCount": "Zobrazit počet záložek ve složkách",
+    "readingListUnsupported": "Ve vašem prohlížeči není seznam četby podporován.",
 
     // Bookmarks - Item and section menus
     "hideFavorites": "Skrýt oblíbené",
     "hideRecent": "Skrýt nedávno přidané",
+    "hideReadingList": "Skrýt seznam četby",
     "addToFavorite": "Přidat mezi oblíbené",
     "removeFromFavorite": "Odebrat z oblíbených",
     "moveFavoriteUp": "Posunout výše",
     "moveFavoriteDown": "Posunout níže",
     "addToShortcuts": "Přidat mezi zkratky",
+    "addToReadingList": "Přidat do seznamu četby",
+    "addToBookmarks": "Přidat mezi záložky",
     "shortcutLimitReached": "Záložku nebylo možné přidat mezi zkratky. Překročili jste limit {max} zkratek.",
     "editBookmarkLabel": "Upravit záložku",
     "deleteBookmarkLabel": "Odstranit záložku",
     "deleteBookmarkFolderLabel": "Odstranit složku a obsažené záložky",
+    "markAsRead": "Označit jako přečtené",
+    "markAsUnread": "Označit jako nepřečtené",
+    "removeFromReadingListLabel": "Odebrat ze seznamu četby",
+    "markAllAsRead": "Označit vše jako přečtené",
+    "clearAllRead": "Odstranit vše přečtené",
+    "clearAllReadConfirm": "Opravdu si přejete odstranit všech {count} přečtených položek ze seznamu četby?",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "Upravit záložku",
