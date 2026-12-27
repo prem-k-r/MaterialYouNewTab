@@ -201,7 +201,12 @@ resetbtn.addEventListener("click", async () => {
 
     if (await confirmPrompt(confirmationMessage)) {
         if (typeof clearImageFromIndexedDB === "function") {
-            await clearImageFromIndexedDB().catch(() => {});
+            try {
+                await clearImageFromIndexedDB();
+            } catch (error) {
+                console.error("Failed to clear wallpaper during reset:", error);
+                return;
+            }
         }
         localStorage.clear();
         location.reload();

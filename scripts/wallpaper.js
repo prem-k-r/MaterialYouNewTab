@@ -554,16 +554,10 @@ if (randomToggle) {
 const attributionCheckbox = document.getElementById("showAttributionCheckbox");
 if (attributionCheckbox) {
     attributionCheckbox.checked = localStorage.getItem("showWallpaperAttribution") === "true";
-    attributionCheckbox.addEventListener("change", async (e) => {
+    attributionCheckbox.addEventListener("change", (e) => {
         localStorage.setItem("showWallpaperAttribution", e.target.checked ? "true" : "false");
-        try {
-            const [blob, savedTimestamp, imageType, infoData] = await loadImageAndDetails();
-            if (imageType === "random") {
-                updateWallpaperSourceUI(infoData);
-            }
-        } catch (error) {
-            console.error("Error updating attribution:", error);
-        }
+        const isRandom = document.body.getAttribute("data-bg-type") === "random";
+        updateWallpaperSourceUI(isRandom && displayedRandomInfo ? displayedRandomInfo : null);
     });
 }
 

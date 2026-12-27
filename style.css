@@ -2051,9 +2051,17 @@ body #bookmarkButton.bookmark-button.rotate {
 	margin-inline-start: 8px;
 }
 
-/* The app-wide .switch input is display: none, so it can't be tabbed to. In the bookmark menu the checkbox stays
-   in the layout, invisible and covering the switch (scoped here on purpose; other switches are unchanged). */
-.bookmark-menu .switch input {
+/* The app-wide .switch input is display: none, so it can't be tabbed to. In the bookmark menu and wallpaper
+   option rows the checkbox stays in the layout, invisible and covering the switch. */
+.bookmark-menu .switch,
+#randomWallpaperRow .switch,
+.wallpaperOptionRow .switch {
+	position: relative;
+}
+
+.bookmark-menu .switch input,
+#randomWallpaperRow .switch input,
+.wallpaperOptionRow .switch input {
 	display: block;
 	position: absolute;
 	inset: 0;
@@ -6612,6 +6620,17 @@ body:not([data-bg-type="random"]) .downloadButton {
 .wallpaperOptionRow .cs-chevron {
 	width: 17px;
 	height: 17px;
+}
+
+#randomWallpaperRow .switch input:focus-visible + .toggle,
+.wallpaperOptionRow .switch input:focus-visible + .toggle {
+	outline: 2px solid var(--darkColor-blue);
+	outline-offset: 2px;
+}
+
+.black-theme #randomWallpaperRow .switch input:focus-visible + .toggle,
+.black-theme .wallpaperOptionRow .switch input:focus-visible + .toggle {
+	outline-color: #f0f0f0;
 }
 
 .black-theme .sectionOuter,
