@@ -32,6 +32,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Added a **Download Wallpaper** button and optional **Photographer Attribution** pill for random wallpapers ([@mian196](https://github.com/mian196)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
 - Added **Bing Wallpaper** as a random wallpaper source and quality options (`720p`, `1080p`, `Original`) ([@mian196](https://github.com/mian196)), ([@prem-k-r](https://github.com/prem-k-r)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
 - Added a **What's New** toggle in Settings to control whether the changelog opens after updates ([@CuteNikki](https://github.com/CuteNikki)) ([#286](https://github.com/prem-k-r/MaterialYouNewTab/pull/286))
+- Added persistent IndexedDB favicon caching (7-day TTL with stale-while-revalidate and offline support) for shortcuts, most visited sites, and custom AI tools ([@adarshshukla4312](https://github.com/adarshshukla4312))
 
 ### Improved
 
@@ -49,10 +50,12 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Added an option to show bookmark counts on folders in the bookmarks sidebar ([@prem-k-r](https://github.com/prem-k-r)) ([#295](https://github.com/prem-k-r/MaterialYouNewTab/pull/295))
 - Redesigned the settings menu with a responsive navigation rail on wide screens, split sub-pages, live search, Back/Forward navigation (`Alt + ← / →` or mouse buttons), tips card, wallpaper opacity slider, and refined toggles ([@prem-k-r](https://github.com/prem-k-r))
 - Extended Adaptive Icons styling to custom AI tool icons ([@Mugunth007](https://github.com/Mugunth007)) ([#299](https://github.com/prem-k-r/MaterialYouNewTab/pull/299))
+- Improved Adaptive Icons to convert fetched and bundled favicons into flat 2-tone solid theme-matched silhouettes, eliminating gradients and matching preset SVG icons across Light, Dark, Custom, and Black themes ([@adarshshukla4312](https://github.com/adarshshukla4312))
 
 ### Changed
 
 - Resetting settings now also clears the stored wallpaper ([@prem-k-r](https://github.com/prem-k-r)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
+- Resetting or restoring settings from a backup now also clears the cached favicons in IndexedDB ([@adarshshukla4312](https://github.com/adarshshukla4312))
 
 ### Fixed
 
@@ -64,6 +67,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Fixed `Alt + 1`–`9` shortcuts opening when shortcuts are disabled or hidden, and added support for `Alt + Shift + 1`–`9`, Right `Alt` (`AltGraph`), and macOS `Option` keys ([@prem-k-r](https://github.com/prem-k-r)) ([#287](https://github.com/prem-k-r/MaterialYouNewTab/pull/287))
 - Fixed hairline gaps and overlap seams on the quote author badge corners ([@devansh-jagtap](https://github.com/devansh-jagtap)) ([#258](https://github.com/prem-k-r/MaterialYouNewTab/pull/258))
 - Fixed the custom text placeholder not clearing when the field is focused with `Tab`, which saved the typed text after "Click here to edit" ([@Masad791](https://github.com/Masad791))
+- Fixed adaptive shortcut icons appearing washed out or inverted in dark mode, and fixed letter fallbacks for emoji or non-HTTP/private URLs ([@adarshshukla4312](https://github.com/adarshshukla4312))
 
 ### Localized
 

@@ -142,6 +142,19 @@ function parseToolUrl(url) {
     }
 }
 
+function isCompletePublicToolUrl(parsedHref) {
+    if (!parsedHref) return false;
+    try {
+        const u = new URL(parsedHref);
+        if (u.protocol !== "http:" && u.protocol !== "https:") return false;
+        return typeof faviconCache !== "undefined"
+            ? faviconCache.isPublicHostname(u.hostname)
+            : u.hostname.includes(".");
+    } catch {
+        return false;
+    }
+}
+
 function getCustomTools() {
     try {
         const stored = JSON.parse(localStorage.getItem("aiCustomTools") || "[]");
@@ -354,10 +367,28 @@ function updateAddToolButtonState() {
 function updateAIToolPreview(immediate = false) {
     clearTimeout(previewTimeoutId);
     previewTimeoutId = setTimeout(() => {
-        const url = parseToolUrl(aiToolUrlInput.value) || aiToolUrlInput.value;
-        aiToolIconPreview.replaceChildren(
-            iconUtils.getLogoHtml(aiToolNameInput.value, url, aiToolIconInput.value)
-        );
+        const customIcon = aiToolIconInput.value;
+        if (customIcon.trim()) {
+            const url = parseToolUrl(aiToolUrlInput.value) || aiToolUrlInput.value;
+            aiToolIconPreview.replaceChildren(
+                iconUtils.getLogoHtml(aiToolNameInput.value, url, customIcon)
+            );
+            return;
+        }
+
+        const parsedUrl = parseToolUrl(aiToolUrlInput.value);
+        if (isCompletePublicToolUrl(parsedUrl)) {
+            aiToolIconPreview.replaceChildren(
+                iconUtils.getLogoHtml(aiToolNameInput.value, parsedUrl, "")
+            );
+        } else {
+            const fallbackName = aiToolNameInput.value.trim()
+                ? aiToolNameInput.value
+                : aiToolUrlInput.value.trim().replace(/^[a-z][a-z0-9+.-]*:\/\/?/i, "");
+            aiToolIconPreview.replaceChildren(
+                iconUtils.getLogoHtml(fallbackName, "", "")
+            );
+        }
     }, immediate ? 0 : 300);
 }
 

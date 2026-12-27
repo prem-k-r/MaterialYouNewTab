@@ -178,6 +178,16 @@ async function restoreData(backup) {
     if (backup.indexedDB) {
         await restoreIndexedDB(backup.indexedDB);
     }
+
+    // Clear cached favicons and stale permission prompt state so the restored profile re-evaluates cleanly
+    localStorage.removeItem("faviconCachePermPrompted");
+    if (typeof clearFaviconCache === "function") {
+        try {
+            await clearFaviconCache();
+        } catch (error) {
+            console.error("Failed to clear favicon cache during restore:", error);
+        }
+    }
 }
 
 // Helper: Convert Base64 string to Blob
@@ -206,6 +216,13 @@ resetbtn.addEventListener("click", async () => {
             } catch (error) {
                 console.error("Failed to clear wallpaper during reset:", error);
                 return;
+            }
+        }
+        if (typeof clearFaviconCache === "function") {
+            try {
+                await clearFaviconCache();
+            } catch (error) {
+                console.error("Failed to clear favicon cache during reset:", error);
             }
         }
         localStorage.clear();

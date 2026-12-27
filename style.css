@@ -269,6 +269,14 @@ html:has(
 		-webkit-filter: invert(1) hue-rotate(180deg);
 	}
 
+	&
+		.adaptive-icons
+		:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
+		img[data-icon-type="default"] {
+		filter: url(#adaptive-icon-filter) invert(1) hue-rotate(180deg);
+		-webkit-filter: url(#adaptive-icon-filter) invert(1) hue-rotate(180deg);
+	}
+
 	& .menuBar,
 	& #bookmarksContainer {
 		background-color: #0000000f;
@@ -4212,33 +4220,31 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 	img[data-icon-type="default"] {
 	height: calc(100% * 0.7071) !important;
 	width: calc(100% * 0.7071) !important;
-	filter: grayscale(1);
-	mix-blend-mode: screen;
+	filter: url(#adaptive-icon-filter);
+	mix-blend-mode: normal;
 }
 
-html:has(.themeSegment[data-active="dark"]):not(:has(#darkTheme:checked))
-	.adaptive-icons
-	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
-	img[data-icon-type="default"],
-html:has(body[sysTheme="systemDark"] .themeSegment[data-active="system"]):not(
-		:has(#darkTheme:checked)
-	)
-	.adaptive-icons
-	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
-	img[data-icon-type="default"],
-body[data-bg="wallpaper"]:has(.themeSegment[data-active="dark"]):not(
-		:has(#darkTheme:checked)
-	)
-	.adaptive-icons
-	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
-	img[data-icon-type="default"],
-body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
-		.themeSegment[data-active="system"]
-	):not(:has(#darkTheme:checked))
-	.adaptive-icons
-	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
+.adaptive-icons
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)[data-adaptive-ready="true"]
 	img[data-icon-type="default"] {
-	filter: grayscale(1) invert(1) !important;
+	display: none;
+}
+
+.adaptive-icons
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)[data-adaptive-ready="true"]::after {
+	content: "";
+	display: block;
+	height: calc(100% * 0.7071);
+	width: calc(100% * 0.7071);
+	background-color: var(--accentLightTint-blue);
+	-webkit-mask-image: var(--adaptive-mask);
+	mask-image: var(--adaptive-mask);
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
 }
 
 :is(.shortcutLogoContainer, .customToolIcon) img[data-icon-type="custom"] {
@@ -8494,6 +8500,19 @@ body[data-bg="wallpaper"] .dropdown-content {
 	&:not(:has(svg)) {
 		background: var(--accentLightTint-blue);
 	}
+}
+
+.black-theme
+	.adaptive-icons
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)[data-adaptive-ready="true"]::after {
+	background-color: #bfbfbf;
+}
+
+.black-theme
+	.adaptive-icons
+	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
+	img[data-icon-type="default"] {
+	filter: url(#adaptive-icon-filter) brightness(0.75);
 }
 
 .black-theme .digiclock {
