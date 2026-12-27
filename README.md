@@ -14,15 +14,13 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
 
 <div align="center">
 
-![License](https://img.shields.io/github/license/prem-k-r/MaterialYouNewTab)
-![Last Commit](https://img.shields.io/github/last-commit/prem-k-r/MaterialYouNewTab)
-![GitHub contributors](https://img.shields.io/github/contributors/prem-k-r/MaterialYouNewTab)
-![GitHub stars](https://img.shields.io/github/stars/prem-k-r/MaterialYouNewTab)
-![GitHub forks](https://img.shields.io/github/forks/prem-k-r/MaterialYouNewTab)
+[![Release](https://shieldcn.dev/github/release/prem-k-r/MaterialYouNewTab.svg?label=Release&variant=secondary&logo=ri:FaTag&logoColor=4382ec&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/MaterialYouNewTab/releases/latest) [![Downloads](https://shieldcn.dev/github/dt/prem-k-r/MaterialYouNewTab.svg?label=Downloads&variant=secondary&logo=ri:FaDownload&logoColor=4382ec&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/MaterialYouNewTab/releases) [![Last Commit](https://shieldcn.dev/github/last-commit/prem-k-r/MaterialYouNewTab.svg?label=Last%20Commit&variant=secondary&logo=ri:FaClock&logoColor=4382ec&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/MaterialYouNewTab/commits) [![Contributors](https://shieldcn.dev/github/contributors/prem-k-r/MaterialYouNewTab.svg?label=Contributors&variant=secondary&logo=ri:FaUsers&logoColor=4382ec&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/MaterialYouNewTab/graphs/contributors) [![Stars](https://shieldcn.dev/github/stars/prem-k-r/MaterialYouNewTab.svg?label=Stars&variant=secondary&logo=ri:FaStar&logoColor=4382ec&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/MaterialYouNewTab/stargazers) [![Forks](https://shieldcn.dev/github/forks/prem-k-r/MaterialYouNewTab.svg?label=Forks&variant=secondary&logo=ri:FaCodeBranch&logoColor=4382ec&size=xs&theme=stone&split=true)](https://github.com/prem-k-r/MaterialYouNewTab/forks) [![License](https://shieldcn.dev/badge/License-GPL_v3.svg?variant=secondary&logo=ri:FaBalanceScale&logoColor=4382ec&size=xs&theme=stone&split=true)](./LICENSE)
 
-[![](https://img.shields.io/chrome-web-store/v/jjpokbgpiljgndebfoljdeihhkpcpfgl.svg)](https://chrome.google.com/webstore/detail/mynt-material-you-new-tab/jjpokbgpiljgndebfoljdeihhkpcpfgl) [![](https://img.shields.io/chrome-web-store/rating/jjpokbgpiljgndebfoljdeihhkpcpfgl.svg)](https://chrome.google.com/webstore/detail/mynt-material-you-new-tab/jjpokbgpiljgndebfoljdeihhkpcpfgl) [![](https://img.shields.io/chrome-web-store/users/jjpokbgpiljgndebfoljdeihhkpcpfgl.svg)](https://chrome.google.com/webstore/detail/mynt-material-you-new-tab/jjpokbgpiljgndebfoljdeihhkpcpfgl) ▪️ [![](https://img.shields.io/amo/v/mynt.svg)](https://addons.mozilla.org/en-US/firefox/addon/mynt/) [![](https://img.shields.io/amo/rating/mynt.svg)](https://addons.mozilla.org/en-US/firefox/addon/mynt/) [![](https://img.shields.io/amo/users/mynt.svg)](https://addons.mozilla.org/en-US/firefox/addon/mynt/) ▪️ [![](https://img.shields.io/badge/dynamic/json?label=edge%20add-on&prefix=v&query=%24.version&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Flcgdmfjofmcblocogcabdpfidfbkblcd)](https://microsoftedge.microsoft.com/addons/detail/mynt-material-you-new-ta/lcgdmfjofmcblocogcabdpfidfbkblcd)
-[![](https://img.shields.io/badge/dynamic/json?label=rating&suffix=/5&query=%24.averageRating&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Flcgdmfjofmcblocogcabdpfidfbkblcd)](https://microsoftedge.microsoft.com/addons/detail/mynt-material-you-new-ta/lcgdmfjofmcblocogcabdpfidfbkblcd)
-[![](https://img.shields.io/badge/dynamic/json?label=users&query=%24.activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Flcgdmfjofmcblocogcabdpfidfbkblcd)](https://microsoftedge.microsoft.com/addons/detail/mynt-material-you-new-ta/lcgdmfjofmcblocogcabdpfidfbkblcd)
+[![Chrome Web Store Version](https://shieldcn.dev/badge/dynamic/json.svg?label=Chrome%20Web%20Store&query=%24.value&url=https%3A%2F%2Fimg.shields.io%2Fchrome-web-store%2Fv%2Fjjpokbgpiljgndebfoljdeihhkpcpfgl.json&variant=secondary&logo=ri:FaChrome&logoColor=25d669&size=xs&theme=stone&split=true)](https://chromewebstore.google.com/detail/mynt-material-you-new-tab/jjpokbgpiljgndebfoljdeihhkpcpfgl) [![Chrome Web Store Rating](https://shieldcn.dev/badge/dynamic/json.svg?label=Rating&query=%24.value&url=https%3A%2F%2Fimg.shields.io%2Fchrome-web-store%2Frating%2Fjjpokbgpiljgndebfoljdeihhkpcpfgl.json&variant=secondary&logo=ri:FaStar&logoColor=25d669&size=xs&theme=stone&split=true)](https://chromewebstore.google.com/detail/mynt-material-you-new-tab/jjpokbgpiljgndebfoljdeihhkpcpfgl) [![Chrome Web Store Users](https://shieldcn.dev/badge/dynamic/json.svg?label=Users&query=%24.value&url=https%3A%2F%2Fimg.shields.io%2Fchrome-web-store%2Fusers%2Fjjpokbgpiljgndebfoljdeihhkpcpfgl.json&variant=secondary&logo=ri:FaUsers&logoColor=25d669&size=xs&theme=stone&split=true)](https://chromewebstore.google.com/detail/mynt-material-you-new-tab/jjpokbgpiljgndebfoljdeihhkpcpfgl)
+
+[![Firefox Version](https://shieldcn.dev/amo/v/mynt.svg?label=Mozilla%20Add-on&variant=secondary&logo=ri:FaFirefoxBrowser&logoColor=f9c431&size=xs&theme=stone&split=true)](https://addons.mozilla.org/en-US/firefox/addon/mynt/) [![Firefox Rating](https://shieldcn.dev/amo/rating/mynt.svg?label=Rating&variant=secondary&logo=ri:FaStar&logoColor=f9c431&size=xs&theme=stone&split=true)](https://addons.mozilla.org/en-US/firefox/addon/mynt/) [![Firefox Users](https://shieldcn.dev/amo/users/mynt.svg?label=Users&variant=secondary&logo=ri:FaUsers&logoColor=f9c431&size=xs&theme=stone&split=true)](https://addons.mozilla.org/en-US/firefox/addon/mynt/)
+
+[![Edge Version](https://shieldcn.dev/badge/dynamic/json.svg?label=Edge%20Add-on&prefix=v&query=%24.version&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Flcgdmfjofmcblocogcabdpfidfbkblcd&variant=secondary&logo=ri:FaEdge&logoColor=0078d7&size=xs&theme=stone&split=true)](https://microsoftedge.microsoft.com/addons/detail/mynt-material-you-new-ta/lcgdmfjofmcblocogcabdpfidfbkblcd) [![Edge Rating](https://shieldcn.dev/badge/dynamic/json.svg?label=Rating&suffix=%2F5&query=%24.averageRating&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Flcgdmfjofmcblocogcabdpfidfbkblcd&variant=secondary&logo=ri:FaStar&logoColor=0078d7&size=xs&theme=stone&split=true)](https://microsoftedge.microsoft.com/addons/detail/mynt-material-you-new-ta/lcgdmfjofmcblocogcabdpfidfbkblcd) [![Edge Users](https://shieldcn.dev/badge/dynamic/json.svg?label=Users&query=%24.activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Flcgdmfjofmcblocogcabdpfidfbkblcd&variant=secondary&logo=ri:FaUsers&logoColor=0078d7&size=xs&theme=stone&split=true)](https://microsoftedge.microsoft.com/addons/detail/mynt-material-you-new-ta/lcgdmfjofmcblocogcabdpfidfbkblcd)
 
 </div>
 
@@ -30,6 +28,7 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
   <a href="#-features">Features</a> •
   <a href="#-installation-guide">Installation Guide</a> •
   <a href="#download">Download</a> •
+  <a href="#-building-from-source">Build</a> •
   <a href="#-currently-supported-languages-33">Currently Supported Languages</a>
 <br>
   <a href="#-contributing">Contributing</a> •
@@ -92,7 +91,7 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
 
 ### Installation
 
-#### ![Chromium](https://img.icons8.com/?size=20&id=104996&format=png&color=000000) Chromium-Based Browsers
+#### <img height="18" src="https://upload.wikimedia.org/wikipedia/commons/2/28/Chromium_Logo.svg" alt="Chromium"/> Chromium-Based Browsers
 
 1. **Install from [Chrome Web Store](https://chromewebstore.google.com/detail/mynt-material-you-new-tab/jjpokbgpiljgndebfoljdeihhkpcpfgl) or [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mynt-material-you-new-ta/lcgdmfjofmcblocogcabdpfidfbkblcd)**:
 
@@ -107,13 +106,13 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
    - **Open Extensions Page**:
      Open your preferred browser and enter the following text in the address bar:
 
-     - ![Chrome](https://img.icons8.com/color/20/000000/chrome--v1.png) Chrome: `chrome://extensions`
+     - <img height="16" src="https://raw.githubusercontent.com/prem-k-r/CRXtract/main/svgs/chrome.svg" alt="Chrome"/> Chrome: `chrome://extensions`
 
-     - ![Edge](https://img.icons8.com/?size=20&id=dGm9KIZPpukc&format=png&color=000000) Edge: `edge://extensions`
+     - <img height="16" src="https://raw.githubusercontent.com/prem-k-r/CRXtract/main/svgs/edge.svg" alt="Edge"/> Edge: `edge://extensions`
 
-     - ![Brave](https://img.icons8.com/color/20/000000/brave-web-browser.png) Brave: `brave://extensions`
+     - <img height="17" src="https://cdn.simpleicons.org/brave" alt="Brave"/> Brave: `brave://extensions`
 
-     - ![Opera](https://img.icons8.com/color/20/000000/opera--v1.png) Opera: `opera://extensions`
+     - <img height="16" src="https://raw.githubusercontent.com/prem-k-r/CRXtract/main/svgs/opera.svg" alt="Opera"/> Opera: `opera://extensions`
 
    - **Enable Developer Mode**:
 
@@ -159,7 +158,7 @@ Below are screenshots of the process to guide you through each step visually.
 
 ---
 
-#### ![Firefox](https://img.icons8.com/color/20/000000/firefox--v1.png) Firefox
+#### <img height="18" src="https://raw.githubusercontent.com/prem-k-r/CRXtract/main/svgs/firefox.svg" alt="Firefox"/> Firefox
 
 1. **Install from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/mynt/)**
 
