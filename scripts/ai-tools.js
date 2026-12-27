@@ -367,6 +367,9 @@ function updateAddToolButtonState() {
 function updateAIToolPreview(immediate = false) {
     clearTimeout(previewTimeoutId);
     previewTimeoutId = setTimeout(() => {
+        aiToolIconPreview.removeAttribute("data-adaptive-ready");
+        aiToolIconPreview.style.removeProperty("--adaptive-mask");
+
         const customIcon = aiToolIconInput.value;
         if (customIcon.trim()) {
             const url = parseToolUrl(aiToolUrlInput.value) || aiToolUrlInput.value;

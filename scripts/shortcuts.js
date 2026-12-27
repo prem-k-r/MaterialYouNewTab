@@ -1043,7 +1043,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function normalizeSiteKey(rawUrl) {
         try {
             const u = new URL(normalizeUrl(rawUrl));
-            const host = u.host.replace(/^www\./i, "").replace(/:(?:80|443)$/, "").toLowerCase();
+            const host = u.host.replace(/^www\./i, "").toLowerCase();
             const path = u.pathname.replace(/\/$/, "");
             return `${host}${path}${u.search}`;
         } catch {

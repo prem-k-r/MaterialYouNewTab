@@ -10,6 +10,9 @@ const faviconCache = (() => {
     const DB_NAME = "FaviconCacheDB";
     const DB_VERSION = 1;
     const STORE_NAME = "favicons";
+    const META_STORE_NAME = "meta";
+    const META_GEN_KEY = "generation";
+    const CHANNEL_NAME = "mynt-favicon-cache";
     const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
     const RETRY_COOLDOWN_MS = 6 * 60 * 60 * 1000; // 6 hours after failed refresh
     const TOUCH_INTERVAL_MS = 24 * 60 * 60 * 1000; // Update lastUsedAt at most daily
@@ -29,6 +32,8 @@ const faviconCache = (() => {
     let permCheckPromise = null;
     let permPromptInflight = null;
     let cacheEpoch = 0;
+    let syncedGeneration = 0;
+    const broadcastChannel = typeof BroadcastChannel === "function" ? new BroadcastChannel(CHANNEL_NAME) : null;
 
     // In-memory mirrors for zero-latency tab renders & deduplication
     const memoryEntries = new Map(); // hostname -> IDB record
@@ -45,7 +50,7 @@ const faviconCache = (() => {
         if (h.includes("%") || h.startsWith(".") || h.endsWith(".") || h.includes("..")) return false;
         if (h.includes("[") || h.includes("]") || h.includes(":")) return false;
         if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(h)) return false;
-        if (/\.(?:local|localhost|internal|invalid|home\.arpa)$/.test(h)) return false;
+        if (/\.(?:local|localhost|internal|invalid|test|lan|home\.arpa)$/.test(h)) return false;
         const labels = h.split(".");
         if (labels.length < 2) return false;
         const tld = labels[labels.length - 1];
@@ -147,6 +152,30 @@ const faviconCache = (() => {
 
     // --------------------- IndexedDB Storage ---------------------
 
+    function clearLocalMirror(newGen = null) {
+        cacheEpoch++;
+        if (typeof newGen === "number" && newGen > syncedGeneration) {
+            syncedGeneration = newGen;
+        }
+        memoryEntries.clear();
+        pendingImgUpdates.clear();
+        for (const key of [...sessionUrls.keys()]) {
+            deferRevokeSessionUrls(key);
+        }
+    }
+
+    if (broadcastChannel) {
+        broadcastChannel.onmessage = event => {
+            const msg = event.data;
+            if (msg?.type === "cleared") {
+                const msgGen = typeof msg.generation === "number" ? msg.generation : null;
+                if (msgGen === null || msgGen > syncedGeneration) {
+                    clearLocalMirror(msgGen);
+                }
+            }
+        };
+    }
+
     function openDB() {
         if (dbPromise) return dbPromise;
         if (typeof indexedDB === "undefined") {
@@ -162,10 +191,17 @@ const faviconCache = (() => {
                     if (!db.objectStoreNames.contains(STORE_NAME)) {
                         db.createObjectStore(STORE_NAME, { keyPath: "hostname" });
                     }
+                    if (!db.objectStoreNames.contains(META_STORE_NAME)) {
+                        db.createObjectStore(META_STORE_NAME, { keyPath: "key" });
+                    }
                 };
                 request.onsuccess = event => resolve(event.target.result);
-                request.onerror = () => resolve(null);
+                request.onerror = () => {
+                    dbPromise = null;
+                    resolve(null);
+                };
             } catch {
+                dbPromise = null;
                 resolve(null);
             }
         });
@@ -180,14 +216,23 @@ const faviconCache = (() => {
 
         return new Promise(resolve => {
             try {
-                const tx = db.transaction(STORE_NAME, "readonly");
-                const req = tx.objectStore(STORE_NAME).getAll();
-                req.onsuccess = () => {
+                const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
+                const stores = hasMeta ? [STORE_NAME, META_STORE_NAME] : [STORE_NAME];
+                const tx = db.transaction(stores, "readonly");
+                const allReq = tx.objectStore(STORE_NAME).getAll();
+                const genReq = hasMeta ? tx.objectStore(META_STORE_NAME).get(META_GEN_KEY) : null;
+                tx.oncomplete = () => {
                     if (epoch !== cacheEpoch) {
                         resolve();
                         return;
                     }
-                    for (const entry of req.result || []) {
+                    const dbGen = typeof genReq?.result?.value === "number" ? genReq.result.value : 0;
+                    if (dbGen < syncedGeneration) {
+                        resolve();
+                        return;
+                    }
+                    syncedGeneration = dbGen;
+                    for (const entry of allReq.result || []) {
                         if (!entry?.hostname || !isValidImageBlob(entry.blob)) continue;
                         if (entry.adaptiveBlob != null && !isValidImageBlob(entry.adaptiveBlob)) {
                             entry.adaptiveBlob = null;
@@ -197,50 +242,82 @@ const faviconCache = (() => {
                     }
                     resolve();
                 };
-                req.onerror = () => resolve();
-            } catch {
-                resolve();
-            }
-        });
-    }
-
-    async function putEntry(entry, expectedEpoch = cacheEpoch) {
-        if (expectedEpoch !== cacheEpoch) return;
-        memoryEntries.set(entry.hostname, entry);
-        const db = await openDB();
-        if (!db || expectedEpoch !== cacheEpoch) return;
-
-        await new Promise(resolve => {
-            try {
-                const tx = db.transaction(STORE_NAME, "readwrite");
-                tx.objectStore(STORE_NAME).put(entry);
-                tx.oncomplete = () => resolve();
                 tx.onerror = () => resolve();
+                tx.onabort = () => resolve();
             } catch {
                 resolve();
             }
         });
-
-        if (expectedEpoch === cacheEpoch && memoryEntries.size > MAX_CACHE_ENTRIES) {
-            pruneOldEntries(db);
-        }
     }
 
-    function pruneOldEntries(db) {
-        const entries = [...memoryEntries.values()]
-            .sort((a, b) => (a.lastUsedAt || a.fetchedAt || 0) - (b.lastUsedAt || b.fetchedAt || 0));
-        const excess = entries.length - MAX_CACHE_ENTRIES;
-        if (excess <= 0) return;
+    async function putEntry(entry, expectedEpoch = cacheEpoch, expectedGen = syncedGeneration) {
+        if (expectedEpoch !== cacheEpoch || expectedGen !== syncedGeneration) return false;
+        const db = await openDB();
+        if (!db || expectedEpoch !== cacheEpoch || expectedGen !== syncedGeneration) return false;
 
-        try {
-            const tx = db.transaction(STORE_NAME, "readwrite");
-            const store = tx.objectStore(STORE_NAME);
-            for (const item of entries.slice(0, excess)) {
-                store.delete(item.hostname);
-                memoryEntries.delete(item.hostname);
-                deferRevokeSessionUrls(item.hostname);
+        return new Promise(resolve => {
+            try {
+                const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
+                const stores = hasMeta ? [STORE_NAME, META_STORE_NAME] : [STORE_NAME];
+                const tx = db.transaction(stores, "readwrite");
+                const favStore = tx.objectStore(STORE_NAME);
+                let written = false;
+                const prunedHosts = [];
+
+                const writeAndPrune = () => {
+                    if (expectedEpoch !== cacheEpoch || expectedGen !== syncedGeneration) return;
+                    favStore.put(entry);
+                    written = true;
+
+                    const countReq = favStore.count();
+                    countReq.onsuccess = () => {
+                        if (countReq.result <= MAX_CACHE_ENTRIES) return;
+                        const allReq = favStore.getAll();
+                        allReq.onsuccess = () => {
+                            const records = allReq.result || [];
+                            const excess = records.length - MAX_CACHE_ENTRIES;
+                            if (excess <= 0) return;
+                            records.sort((a, b) => (a.lastUsedAt || a.fetchedAt || 0) - (b.lastUsedAt || b.fetchedAt || 0));
+                            for (const item of records.slice(0, excess)) {
+                                favStore.delete(item.hostname);
+                                prunedHosts.push(item.hostname);
+                            }
+                        };
+                    };
+                };
+
+                if (hasMeta) {
+                    const genReq = tx.objectStore(META_STORE_NAME).get(META_GEN_KEY);
+                    genReq.onsuccess = () => {
+                        const dbGen = typeof genReq.result?.value === "number" ? genReq.result.value : 0;
+                        if (dbGen !== expectedGen) {
+                            if (dbGen > syncedGeneration) clearLocalMirror(dbGen);
+                            return;
+                        }
+                        writeAndPrune();
+                    };
+                } else {
+                    writeAndPrune();
+                }
+
+                tx.oncomplete = () => {
+                    if (written && expectedEpoch === cacheEpoch && expectedGen === syncedGeneration) {
+                        memoryEntries.set(entry.hostname, entry);
+                        for (const host of prunedHosts) {
+                            memoryEntries.delete(host);
+                            deferRevokeSessionUrls(host);
+                        }
+                        resolve(true);
+                    } else {
+                        resolve(false);
+                    }
+                };
+                tx.onerror = () => resolve(false);
+                tx.onabort = () => resolve(false);
+            } catch {
+                resolve(false);
             }
-        } catch { /* ignore pruning errors */ }
+        });
     }
 
     async function invalidateCacheEntry(hostname) {
@@ -262,25 +339,49 @@ const faviconCache = (() => {
     }
 
     async function clearFaviconCache() {
-        cacheEpoch++;
-        memoryEntries.clear();
-        pendingImgUpdates.clear();
-        for (const key of [...sessionUrls.keys()]) {
-            deferRevokeSessionUrls(key);
-        }
+        clearLocalMirror();
+        if (typeof indexedDB === "undefined") return;
         const db = await openDB();
-        if (!db) return;
+        if (!db) {
+            throw new Error("Failed to open favicon cache database");
+        }
 
-        return new Promise(resolve => {
+        const nextGen = await new Promise((resolve, reject) => {
+            let updatedGen = syncedGeneration + 1;
             try {
-                const tx = db.transaction(STORE_NAME, "readwrite");
-                tx.objectStore(STORE_NAME).clear();
-                tx.oncomplete = () => resolve();
-                tx.onerror = () => resolve();
-            } catch {
-                resolve();
+                const hasMeta = db.objectStoreNames.contains(META_STORE_NAME);
+                const stores = hasMeta ? [STORE_NAME, META_STORE_NAME] : [STORE_NAME];
+                const tx = db.transaction(stores, "readwrite");
+                const favStore = tx.objectStore(STORE_NAME);
+
+                if (hasMeta) {
+                    const metaStore = tx.objectStore(META_STORE_NAME);
+                    const genReq = metaStore.get(META_GEN_KEY);
+                    genReq.onsuccess = () => {
+                        const currentGen = typeof genReq.result?.value === "number" ? genReq.result.value : 0;
+                        updatedGen = Math.max(currentGen, syncedGeneration) + 1;
+                        metaStore.put({ key: META_GEN_KEY, value: updatedGen });
+                        favStore.clear();
+                    };
+                    genReq.onerror = () => reject(genReq.error || new Error("Failed to read favicon cache generation"));
+                } else {
+                    favStore.clear();
+                }
+
+                tx.oncomplete = () => resolve(updatedGen);
+                tx.onerror = () => reject(tx.error || new Error("Failed to clear favicon cache"));
+                tx.onabort = () => reject(tx.error || new Error("Favicon cache clear transaction aborted"));
+            } catch (err) {
+                reject(err);
             }
         });
+
+        syncedGeneration = Math.max(syncedGeneration, nextGen);
+        if (broadcastChannel) {
+            try {
+                broadcastChannel.postMessage({ type: "cleared", generation: nextGen });
+            } catch { /* ignore channel errors */ }
+        }
     }
 
     function deferRevokeSessionUrls(key, delayMs = 1000) {
@@ -1482,6 +1583,7 @@ const faviconCache = (() => {
         }
 
         const epoch = cacheEpoch;
+        const gen = syncedGeneration;
         const task = (async () => {
             try {
                 const response = await fetch(getGoogleFaviconUrl(hostname), { referrerPolicy: "no-referrer" });
@@ -1492,7 +1594,7 @@ const faviconCache = (() => {
 
                 const decoded = await decodeBlobToSource(blob);
                 const adaptiveBlob = await generateAdaptiveMaskFromSource(decoded);
-                if (epoch !== cacheEpoch) return null;
+                if (epoch !== cacheEpoch || gen !== syncedGeneration) return null;
 
                 const now = Date.now();
                 const entry = {
@@ -1506,8 +1608,8 @@ const faviconCache = (() => {
                     lastFailedAt: 0
                 };
 
-                await putEntry(entry, epoch);
-                if (epoch !== cacheEpoch) return null;
+                const stored = await putEntry(entry, epoch, gen);
+                if (!stored || epoch !== cacheEpoch || gen !== syncedGeneration) return null;
 
                 const oldUrls = sessionUrls.get(hostname);
                 const newUrls = getOrCreateSessionUrls(hostname, entry, true);
@@ -1521,8 +1623,8 @@ const faviconCache = (() => {
                 }
                 return entry;
             } catch {
-                if (existingEntry && epoch === cacheEpoch) {
-                    await putEntry({ ...existingEntry, lastFailedAt: Date.now() }, epoch);
+                if (existingEntry && epoch === cacheEpoch && gen === syncedGeneration) {
+                    await putEntry({ ...existingEntry, lastFailedAt: Date.now() }, epoch, gen);
                 }
                 return null;
             } finally {
@@ -1541,18 +1643,19 @@ const faviconCache = (() => {
         }
 
         const epoch = cacheEpoch;
+        const gen = syncedGeneration;
         const task = (async () => {
             try {
                 const adaptiveBlob = await generateAdaptiveMask(entry.blob);
-                if (epoch !== cacheEpoch) return;
+                if (epoch !== cacheEpoch || gen !== syncedGeneration) return;
 
                 const updated = {
                     ...entry,
                     adaptiveBlob: adaptiveBlob || null,
                     adaptiveVersion: ADAPTIVE_MASK_VERSION
                 };
-                await putEntry(updated, epoch);
-                if (epoch !== cacheEpoch) return;
+                const stored = await putEntry(updated, epoch, gen);
+                if (!stored || epoch !== cacheEpoch || gen !== syncedGeneration) return;
 
                 const existingUrls = sessionUrls.get(hostname);
                 const oldAdaptiveUrl = existingUrls?.adaptiveUrl || null;
@@ -1578,13 +1681,15 @@ const faviconCache = (() => {
             fallbackHandlers.set(img, onFallback);
         }
         const fallback = typeof onFallback === "function" ? onFallback : fallbackHandlers.get(img);
+        const epoch = cacheEpoch;
+        const gen = syncedGeneration;
 
         const urls = getOrCreateSessionUrls(hostname, entry);
         if (urls.rawUrl) {
             img.addEventListener("error", () => {
                 if (img.getAttribute("data-icon-type") !== "default") return;
                 if (img.dataset.faviconHost !== hostname) return;
-                if (memoryEntries.get(hostname) === entry) {
+                if (memoryEntries.get(hostname)?.blob === entry.blob) {
                     invalidateCacheEntry(hostname);
                 }
                 clearAdaptiveMaskFromContainer(img);
@@ -1601,7 +1706,7 @@ const faviconCache = (() => {
             ensureUpToDateMask(hostname, entry);
         }
         if (now - (entry.lastUsedAt || 0) >= TOUCH_INTERVAL_MS) {
-            putEntry({ ...entry, lastUsedAt: now });
+            putEntry({ ...entry, lastUsedAt: now }, epoch, gen);
         }
 
         const isExpired = now >= (entry.expiresAt || 0);

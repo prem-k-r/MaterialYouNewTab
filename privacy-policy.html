@@ -657,7 +657,8 @@
               Used to fetch favicons of websites for shortcuts and bookmarks. Favicon host permissions
               (<code>s2.googleusercontent.com</code>, <code>*.gstatic.com</code>) are optional in Chromium-based
               browsers and required at install time in Firefox. When granted, shortcut and custom AI tool favicons are
-              cached locally in IndexedDB for 7 days to reduce repeated network requests and render solid monochrome
+              cached locally in IndexedDB and refreshed after 7 days (entries may remain stored until LRU eviction or
+              cache clearing on settings reset/restore) to reduce repeated network requests and render solid monochrome
               adaptive icons.
             </li>
           </ul>
