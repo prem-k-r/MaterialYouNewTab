@@ -100,9 +100,16 @@ function minifyJs(code) {
       const commentStart = i + 2;
       i += 2;
       while (i < len && !(code[i] === "*" && code[i + 1] === "/")) i++;
-      const commentText = code.slice(commentStart, i).trim().toLowerCase();
+      const commentRaw = code.slice(commentStart, i);
+      const commentText = commentRaw.trim().toLowerCase();
+      const commentHasNewline = commentRaw.includes("\n");
       i += 2;
       if (commentText === "css") nextTemplateIsCss = true;
+      if (commentHasNewline) {
+        if (out.length > 0 && !"{([,;\n".includes(out[out.length - 1])) out += "\n";
+      } else if (isIdentChar(out[out.length - 1] ?? "") && isIdentChar(code[i] ?? "")) {
+        out += " ";
+      }
       continue;
     }
 
@@ -231,7 +238,7 @@ function minifyCss(code) {
       while (i < len && /\s/.test(code[i])) i++;
       const last = out[out.length - 1];
       const next = code[i];
-      if (last && next && !"{}:;,>~".includes(last) && !"{}:;,>~".includes(next)) {
+      if (last && next && !"{}:;,>~".includes(last) && !"{};,>~".includes(next)) {
         out += " ";
       }
       continue;
@@ -266,9 +273,16 @@ function minifyHtml(code) {
     )
     .replace(/<script(\b(?![^>]*\bsrc=)[^>]*)>([\s\S]*?)<\/script>/gi, (_, attrs, body) =>
       `<script${attrs}>${stash(minifyJs(body).trim())}</script>`
-    )
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/>\s+</g, "><")
+    );
+
+  let previous;
+  do {
+    previous = out;
+    out = out.replace(/<!--[\s\S]*?-->/g, "");
+  } while (out !== previous);
+
+  out = out
+    .replace(/>\s+</g, "> <")
     .replace(/\s{2,}/g, " ")
     .trim();
 

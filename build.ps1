@@ -33,14 +33,15 @@ foreach ($target in $targets) {
 
     foreach ($item in $copyItems) {
         $src = Join-Path $root $item
-        if (Test-Path $src) {
-            $dest = Join-Path $outDir $item
-            $destParent = Split-Path -Parent $dest
-            if (-not (Test-Path $destParent)) {
-                New-Item -ItemType Directory -Force -Path $destParent | Out-Null
-            }
-            Copy-Item -Recurse -Force $src $dest
+        if (-not (Test-Path $src)) {
+            throw "Required build input missing: $item ($src)"
         }
+        $dest = Join-Path $outDir $item
+        $destParent = Split-Path -Parent $dest
+        if (-not (Test-Path $destParent)) {
+            New-Item -ItemType Directory -Force -Path $destParent | Out-Null
+        }
+        Copy-Item -Recurse -Force $src $dest
     }
 
     # Drop contributor READMEs from packaged folders
