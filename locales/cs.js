@@ -325,8 +325,8 @@ const cs = {
 
     // Wallpaper Alerts
     "confirmWallpaper": "Přejete si nastavit nový obrázek jako denní tapetu?",
-    "Nobackgroundset": "Aktuálně nemáte nastavený žádný obrázek na pozadí.",
-    "clearbackgroundimage": "Opravdu si přejete odstranit obrázek z pozadí?",
+    "Nobackgroundset": "Aktuálně nemáte nastavenou žádnou tapetu.",
+    "clearbackgroundimage": "Opravdu si přejete odstranit tapetu?",
     "bingWallpaperUnsupported": "Tapety Bing jsou dostupné pouze v rozšíření prohlížeče, jelikož vyžadují oprávnění k bing.com.",
 
     // Settings
