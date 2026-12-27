@@ -285,7 +285,6 @@ const cs = {
     "useGPSInfo": "Zapne GPS pro průběžnou aktualizaci polohy",
     "GPSDisclaimer": "Data o poloze jsou využívána pouze pro poskytování odpovídajících aktualizací počasí. Jsou dočasně uložena v prohlížeči, přičemž nejsou ani sdílena se třetími stranami, ani přístupná pro nás.\n\nPovolením GPS souhlasíte s tím, že bude poloha lokálně využita tímto rozšířením.",
 
-
     // WeatherAPI
     "weatherApiTitle": "API",
     "WeatherApiText": "Zadejte svůj klíč k WeatherAPI",

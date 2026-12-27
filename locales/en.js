@@ -285,7 +285,6 @@ const en = {
     "useGPSInfo": "Enable GPS for live location updates",
     "GPSDisclaimer": "Your location data is used solely to provide accurate weather updates. It is temporarily stored within the browser and neither shared with any third-party services nor accessible to us.\n\nBy enabling GPS, you consent to sharing your location with the extension locally.",
 
-
     // WeatherAPI
     "weatherApiTitle": "API",
     "WeatherApiText": "Enter your WeatherAPI key",    // For 'WeatherAPI' string, only transliterate
@@ -350,7 +349,6 @@ const en = {
     "restorefailed": "Restore failed: ",
     "invalidBackup": "Invalid backup file selected.",
     "confirmRestore": "Are you sure you want to reset your settings? This action cannot be undone.",
-
 
     // Tips
     "switchSearchModes": "Switch Search Modes",

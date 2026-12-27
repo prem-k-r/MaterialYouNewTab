@@ -698,7 +698,8 @@ body[data-bg="wallpaper"] .bookmark-button {
 /* Inverted round corner above the sidebar's top edge (30px = --round). The SVG is a mask so the colour can stay
    a CSS variable. It is drawn 1px wider (viewBox 31 x 30): the last column overlaps the sidebar (the header there
    has the same colour), so no hairline gap can open at any zoom level / sub-pixel position. */
-.bookmark-sidebar::before {
+.bookmark-sidebar::before,
+.menuBar .menuCont::before {
 	content: "";
 	position: absolute;
 	top: 0;
@@ -706,6 +707,7 @@ body[data-bg="wallpaper"] .bookmark-button {
 	width: 31px;
 	height: 30px;
 	pointer-events: none;
+	z-index: 1;
 	background-color: var(--bg-color-blue);
 	-webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2031%2030'%3E%3Cpath%20d='M31%200H0C16.5685%200%2030%2013.4315%2030%2030H31Z'/%3E%3C/svg%3E")
 		0 0 / 100% 100% no-repeat;
@@ -713,7 +715,8 @@ body[data-bg="wallpaper"] .bookmark-button {
 		0 0 / 100% 100% no-repeat;
 }
 
-[dir="rtl"] .bookmark-sidebar::before {
+[dir="rtl"] .bookmark-sidebar::before,
+[dir="rtl"] .menuBar .menuCont::before {
 	transform: scaleX(-1);
 }
 
@@ -4890,10 +4893,7 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 }
 
 .menuBar .menuCont .topRounder {
-	width: var(--round);
-	height: var(--round);
-	position: absolute;
-	inset-inline-start: -30px;
+	display: none;
 }
 
 .menuCont .topDiv {
@@ -7593,6 +7593,25 @@ body:not([data-bg="wallpaper"]) .clearButton {
 	cursor: pointer;
 }
 
+body[data-bg="wallpaper"] #menuButton {
+	--menu-tint: color-mix(
+		in srgb,
+		var(--accentLightTint-blue) min(100%, calc(var(--transparency) + 10%)),
+		transparent
+	);
+	--menu-core: var(--darkColor-blue);
+	--menu-ring: var(--darkColor-blue);
+	border: none;
+	box-shadow: none;
+	background: radial-gradient(
+		circle closest-side,
+		var(--menu-core) 0 9.1px,
+		var(--menu-tint) 9.5px 14.8px,
+		var(--menu-ring) 15.2px 18.8px,
+		var(--menu-tint) 19.2px 100%
+	);
+}
+
 /* ---------------------- */
 #menuCloseButton {
 	position: relative;
@@ -8779,6 +8798,13 @@ body[data-bg="wallpaper"] .dropdown-content {
 		inset 0 0 0 4px #858585,
 		inset 0 0 0 9.7px var(--accentLightTint-blue),
 		inset 0 0 0 40px #bfbfbf;
+}
+
+.black-theme body[data-bg="wallpaper"] #menuButton {
+	--menu-core: #bfbfbf;
+	--menu-ring: #858585;
+	border: none;
+	box-shadow: none;
 }
 
 .black-theme #menuCloseButton,
