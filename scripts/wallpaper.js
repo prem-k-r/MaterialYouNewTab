@@ -32,6 +32,11 @@ if (localStorage.getItem("hasWallpaper") === "true") {
 
 // To set background image using a Blob
 function setBackground(blob, bgType) {
+    if (!(blob instanceof Blob) || (blob.type && !blob.type.startsWith("image/"))) {
+        console.warn("Invalid wallpaper blob type:", blob?.type);
+        return;
+    }
+
     const img = document.getElementById("bg-img");
     const previousUrl = currentBgUrl;
     const newUrl = URL.createObjectURL(blob);
@@ -48,6 +53,10 @@ function setBackground(blob, bgType) {
     }
 
     img.onload = () => {
+        if (img.src !== newUrl) {
+            URL.revokeObjectURL(newUrl);
+            return;
+        }
         if (!fadeEnabled) {
             currentBgUrl = newUrl;
             img.classList.add("bg-visible");
@@ -56,6 +65,10 @@ function setBackground(blob, bgType) {
         }
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
+                if (img.src !== newUrl) {
+                    URL.revokeObjectURL(newUrl);
+                    return;
+                }
                 currentBgUrl = newUrl;
                 img.classList.add("bg-visible"); // fade in only the image
                 if (previousUrl) URL.revokeObjectURL(previousUrl);
