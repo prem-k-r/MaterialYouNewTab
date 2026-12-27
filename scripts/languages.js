@@ -304,7 +304,8 @@ function applyLanguage(lang) {
         { id: "todoInput", key: "todoPlaceholder" },
         { id: "bookmarkSearch", key: "bookmarkSearch" },
         { id: "editBookmarkName", key: "editBookmarkName" },
-        { id: "editBookmarkURL", key: "editBookmarkURL" }
+        { id: "editBookmarkURL", key: "editBookmarkURL" },
+        { id: "settingsSearchInput", key: "searchSettingsPlaceholder" }
     ];
 
     // Mapping of elements and their different translation keys
@@ -338,6 +339,18 @@ function applyLanguage(lang) {
         { id: "cancelBookmarkFolderLabel", key: "cancelText" },
         { id: "bookmarkAddHereLabel", key: "addBookmark" },
         { id: "bookmarkRecentMenuCountLabel", key: "recentCount" },
+        { id: "aiToolsSubGroupLabel", key: "ai_tools_button" },
+        { id: "clockDisplaySubGroupLabel", key: "bookmarkDisplay" },
+        { id: "greetingCustomTextSubGroupLabel", key: "greetingCustomTextTitle" },
+        { id: "searchBarSubGroupLabel", key: "searchBarTitle" },
+        { id: "quotesSubGroupLabel", key: "quotesTitle" },
+        { id: "suggestionsSubGroupLabel", key: "suggestionsTitle" },
+        { id: "weatherDisplaySubGroupLabel", key: "bookmarkDisplay" },
+        { id: "weatherLocationSubGroupLabel", key: "weatherLocationTitle" },
+        { id: "weatherApiSubGroupLabel", key: "weatherApiTitle" },
+        { id: "wallpaperSubGroupLabel", key: "wallpaperTitle" },
+        { id: "languageSubGroupLabel", key: "languageTitle" },
+        { id: "backupResetSubGroupLabel", key: "backupResetTitle" }
     ];
 
     // Tooltips of icon-only buttons (also used as their accessible name)
@@ -350,7 +363,10 @@ function applyLanguage(lang) {
     // Accessible names (aria-label)
     const ariaLabelMap = [
         { id: "mostVisitedMinus", key: "decrease" },
-        { id: "mostVisitedPlus", key: "increase" }
+        { id: "mostVisitedPlus", key: "increase" },
+        { id: "settingsSearchInput", key: "searchSettingsPlaceholder" },
+        { id: "settingsSearchClear", key: "clearSearch" },
+        { id: "menuCloseButton", key: "menuCloseText" }
     ];
 
     // Function to apply translations
@@ -405,31 +421,24 @@ function applyLanguage(lang) {
     document.querySelectorAll(".shortcutSettingsEntry .iconURL")
         .forEach(el => el.placeholder = translations[lang]?.shortcutInputIcon || translations["en"].shortcutInputIcon);
 
-    // Update hover text for #menuCloseButton
-    const menuCloseButton = document.getElementById("menuCloseButton");
-    if (menuCloseButton) {
-        const hoverText = translations[lang]?.menuCloseText || translations["en"].menuCloseText;
-        menuCloseButton.setAttribute("data-lang", hoverText);
-    }
-
     // Update the width of the menu container based on the language
+    // On desktop rail (>720px), preserve each language's exact right-pane width + 214px left rail
     const menuCont = document.querySelector(".menuBar .menuCont");
-    if (menuCont) {
-        menuCont.style.width = menuWidths[lang] || menuWidths["en"];
-        let widthh = window.innerWidth / parseInt(menuWidths[lang] || menuWidths["en"]);
-        if (window.innerWidth < 523) {
-            let menuStyle = document.getElementById("menuStyle") || document.createElement("style");
-            menuStyle.id = "menuStyle";
-            menuStyle.innerHTML = `
-                .menuCont {
-                    scale: ${widthh} !important;
-                    height: ${(100 / widthh).toString()}dvh !important;
-                    transform-origin: top right !important;
-                }
-            `;
-            document.head.append(menuStyle);
+    const updateMenuWidth = () => {
+        if (!menuCont) return;
+        const langWidth = parseInt(menuWidths[lang] || menuWidths["en"], 10);
+        if (window.innerWidth <= 523) {
+            menuCont.style.width = "100vw";
+        } else if (window.innerWidth <= 720) {
+            menuCont.style.width = `${langWidth}px`;
+        } else {
+            menuCont.style.width = `min(${langWidth + 214}px, calc(100vw - 24px))`;
         }
-    }
+    };
+    updateMenuWidth();
+    window.removeEventListener("resize", window._myntUpdateMenuWidth);
+    window._myntUpdateMenuWidth = updateMenuWidth;
+    window.addEventListener("resize", updateMenuWidth);
 
     // Function to dynamically load Google Fonts
     function loadFont(fontUrl) {

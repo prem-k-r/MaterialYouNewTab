@@ -8,17 +8,23 @@
 
 // Select DOM elements
 const opacityBar = document.querySelector(".opacityBar");
-const slider = document.getElementById("opacitySlider");
 const opacityLevel = document.getElementById("opacityLevel");
-const opacityBarControl = document.getElementById("opacityBarControl");
+
+const MIN_OPACITY = 20;
+const MAX_OPACITY = 100;
 
 // Set slider position and update CSS variable for transparency
 function setSliderPosition(percentage) {
-    const posPercent = Math.min(100, Math.max(20, percentage));
-    slider.style.width = `${posPercent}%`;
-    opacityLevel.textContent = `${localizeNumbers(Math.round(posPercent).toString(), currentLanguage)}%`;
-    document.documentElement.style.setProperty("--transparency", `${Math.round(posPercent)}%`);
-    localStorage.setItem("bgOpacity", posPercent);
+    const value = Math.min(MAX_OPACITY, Math.max(MIN_OPACITY, percentage));
+    const rounded = Math.round(value);
+    const visualPercent = ((value - MIN_OPACITY) / (MAX_OPACITY - MIN_OPACITY)) * 100;
+    const displayText = `${localizeNumbers(rounded.toString(), currentLanguage)}%`;
+    opacityBar.style.setProperty("--slider-pos", `${visualPercent}%`);
+    opacityBar.setAttribute("aria-valuenow", rounded);
+    opacityBar.setAttribute("aria-valuetext", displayText);
+    opacityLevel.textContent = displayText;
+    document.documentElement.style.setProperty("--transparency", `${rounded}%`);
+    localStorage.setItem("bgOpacity", value);
 }
 
 // Handle drag or click interaction on opacity bar
@@ -29,14 +35,17 @@ function handleDrag(e) {
         ? rect.right - clientX  // distance from right edge
         : clientX - rect.left;  // distance from left edge
     newPos = Math.max(0, Math.min(rect.width, newPos));
-    const percentage = +((newPos / rect.width) * 100).toFixed(1);
+    const ratio = newPos / rect.width;
+    const percentage = +(MIN_OPACITY + ratio * (MAX_OPACITY - MIN_OPACITY)).toFixed(1);
     setSliderPosition(percentage);
 }
 
 // Start listening for drag events
 function startDrag() {
+    opacityBar.classList.add("dragging");
     const onMove = e => handleDrag(e);
     const onEnd = () => {
+        opacityBar.classList.remove("dragging");
         ["mousemove", "touchmove"].forEach(evt => document.removeEventListener(evt, onMove));
         ["mouseup", "touchend"].forEach(evt => document.removeEventListener(evt, onEnd));
     };
@@ -49,9 +58,45 @@ function startDrag() {
 ["mousedown", "touchstart"].forEach(evt => {
     opacityBar.addEventListener(evt, e => {
         e.preventDefault();
+        opacityBar.focus();
         handleDrag(e);
         startDrag();
     }, { passive: false });
+});
+
+// Keyboard support for slider
+opacityBar.addEventListener("keydown", e => {
+    const current = Number(opacityBar.getAttribute("aria-valuenow")) || 90;
+    const step = e.shiftKey ? 5 : 1;
+    let next = current;
+
+    switch (e.key) {
+        case "ArrowRight":
+        case "ArrowUp":
+            next = current + step;
+            break;
+        case "ArrowLeft":
+        case "ArrowDown":
+            next = current - step;
+            break;
+        case "PageUp":
+            next = current + 10;
+            break;
+        case "PageDown":
+            next = current - 10;
+            break;
+        case "Home":
+            next = MIN_OPACITY;
+            break;
+        case "End":
+            next = MAX_OPACITY;
+            break;
+        default:
+            return;
+    }
+
+    e.preventDefault();
+    setSliderPosition(next);
 });
 
 // Initialize with saved opacity value or default to 90%
