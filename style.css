@@ -2051,30 +2051,8 @@ body #bookmarkButton.bookmark-button.rotate {
 	margin-inline-start: 8px;
 }
 
-/* The app-wide .switch input is display: none, so it can't be tabbed to. In the bookmark menu and wallpaper
-   option rows the checkbox stays in the layout, invisible and covering the switch. */
-.bookmark-menu .switch,
-#randomWallpaperRow .switch,
-.wallpaperOptionRow .switch {
-	position: relative;
-}
-
-.bookmark-menu .switch input,
-#randomWallpaperRow .switch input,
-.wallpaperOptionRow .switch input {
-	display: block;
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	margin: 0;
-	opacity: 0;
-	cursor: pointer;
-}
-
 .bookmark-menu .switch input:focus-visible + .toggle {
-	outline: 2px solid currentColor;
-	outline-offset: 2px;
+	outline-color: currentColor;
 }
 
 .bookmark-menu button:focus-visible {
@@ -5124,9 +5102,24 @@ html[dir="rtl"] #shortcutEditButton svg {
 	margin-inline-start: 8px;
 }
 
-/* Hide the default checkbox input */
+/* Keep the checkbox in layout (invisible) so all switches are keyboard/screen-reader accessible */
 .switch input {
-	display: none;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.switch input:focus-visible + .toggle {
+	outline: 2px solid var(--darkColor-blue);
+	outline-offset: 2px;
+}
+
+.black-theme .switch input:focus-visible + .toggle {
+	outline-color: #f0f0f0;
 }
 
 /* Styling for the slider */
@@ -5674,6 +5667,10 @@ html[dir="rtl"] .subPageBackBtn svg {
 
 #generalSettingsPage .sectionInner {
 	padding: 18px 14px;
+}
+
+#generalSettingsPage .sectionInner:has(.ttcont) {
+	padding: 2px 14px;
 }
 
 #generalSettingsPage .languageSection {
@@ -6353,6 +6350,7 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 .section:not(.expanded) .sectionInner {
 	max-height: 0;
 	opacity: 0;
+	visibility: hidden;
 	margin-top: 0;
 	padding-top: 0;
 	padding-bottom: 0;
@@ -6361,7 +6359,8 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 		max-height 0.3s cubic-bezier(0.2, 0, 0, 1),
 		opacity 0.2s var(--md-motion-ease),
 		margin-top 0.23s var(--md-motion-ease),
-		padding 0.23s var(--md-motion-ease);
+		padding 0.23s var(--md-motion-ease),
+		visibility 0s linear 0.3s;
 }
 
 .appearanceSection .sectionInner {
@@ -6620,17 +6619,6 @@ body:not([data-bg-type="random"]) .downloadButton {
 .wallpaperOptionRow .cs-chevron {
 	width: 17px;
 	height: 17px;
-}
-
-#randomWallpaperRow .switch input:focus-visible + .toggle,
-.wallpaperOptionRow .switch input:focus-visible + .toggle {
-	outline: 2px solid var(--darkColor-blue);
-	outline-offset: 2px;
-}
-
-.black-theme #randomWallpaperRow .switch input:focus-visible + .toggle,
-.black-theme .wallpaperOptionRow .switch input:focus-visible + .toggle {
-	outline-color: #f0f0f0;
 }
 
 .black-theme .sectionOuter,

@@ -232,6 +232,8 @@ function applyLanguage(lang) {
         "uploadWallpaperText",
         "backupText",
         "restoreText",
+        "whatsNewText",
+        "whatsNewInfo",
         "rangColor",
         "bookmarksText",
         "bookmarksInfo",
@@ -361,6 +363,7 @@ function applyLanguage(lang) {
         { id: "randomWallpaperTitle", key: "dailyRefreshTitle" },
         { id: "randomWallpaperDesc", key: "dailyRefreshDesc" },
         { id: "languageSubGroupLabel", key: "languageTitle" },
+        { id: "updatesSubGroupLabel", key: "updatesTitle" },
         { id: "backupResetSubGroupLabel", key: "backupResetTitle" }
     ];
 
