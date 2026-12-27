@@ -215,6 +215,7 @@ const hi = {
 
     // Clock
     "clockSectionTitle": "घड़ी",
+    "greetingCustomTextTitle": "अभिवादन और कस्टम टेक्स्ट",
     "hideClockBox": "घड़ी छिपाएँ",
 
     // Digital Clock
@@ -233,6 +234,7 @@ const hi = {
 
     // Search
     "searchSectionTitle": "खोज",
+    "searchBarTitle": "खोज बार",
     "micIconTitle": "माइक्रोफ़ोन बटन छिपाएँ",
     "micIconInfo": "अगर वॉइस टाइपिंग काम नहीं कर रही है",
     "aiModeIconTitle": "AI मोड बटन छिपाएँ",
@@ -241,12 +243,14 @@ const hi = {
     "hideSearchWithInfo": "आइकन पर क्लिक करके सर्च इंजन बदलें",
 
     // Quotes
+    "quotesTitle": "उद्धरण",
     "motivationalQuotesText": "प्रेरणादायक उद्धरण",
     "motivationalQuotesInfo": "खोज बार के नीचे उद्धरण दिखाएँ",
     "newQuoteOnRefreshText": "दैनिक उद्धरण",
     "newQuoteOnRefreshInfo": "हर बार रिफ्रेश होने के बजाय दिन में एक ही उद्धरण दिखाएँ",
 
     // Search Suggestions
+    "suggestionsTitle": "सुझाव",
     "search_suggestions_button": "खोज सुझाव",
     "search_suggestions_text": "खोज सुझाव सक्षम करें",
 
@@ -272,6 +276,7 @@ const hi = {
     "fahrenheitCelsiusText": "बदलाव के लिए पृष्ठ को रीफ्रेश करें",
 
     // Location
+    "weatherLocationTitle": "स्थान",
     "UserLocText": "अपना स्थान दर्ज करें",
     "UserLocSubtext": "यदि मौसम का स्थान सही नहीं है",
     "userLoc": "आपका शहर या निर्देशांक (अक्षांश, देशांतर)",
@@ -283,6 +288,7 @@ const hi = {
     "GPSDisclaimer": "आपका स्थान का डेटा केवल सटीक मौसम अपडेट प्रदान करने के लिए उपयोग किया जाता है। इसे अस्थायी रूप से ब्राउज़र में संग्रहीत किया जाता है और न तो किसी तृतीय-पक्ष सेवा के साथ साझा किया जाता है और न ही हमारे लिए सुलभ है।\n\nGPS सक्षम करके, आप एक्सटेंशन के साथ स्थानीय रूप से अपना स्थान साझा करने की सहमति देते हैं।",
 
     // WeatherAPI
+    "weatherApiTitle": "API",
     "WeatherApiText": "अपनी WeatherAPI कुंजी दर्ज करें",
     "WeatherApiSubtext": "यदि मौसम की सुविधा काम नहीं कर रही है",
     "userAPI": "आपकी WeatherAPI कुंजी",
@@ -298,6 +304,7 @@ const hi = {
     "rangColor": "रंग चुनें",
 
     // Wallpaper
+    "wallpaperTitle": "वॉलपेपर",
     "uploadWallpaperText": "वॉलपेपर सेट करें",
     "opacityTitle": "अपारदर्शिता",
     "adjustOpacityDesc": "इंटरफ़ेस की पारदर्शिता समायोजित करें",
@@ -309,6 +316,11 @@ const hi = {
 
     // Settings
     "settingsSectionTitle": "सेटिंग्स",
+    "searchSettingsPlaceholder": "सेटिंग्स खोजें...",
+    "clearSearch": "खोज साफ़ करें",
+    "noMatchingSettings": "कोई मेल खाने वाली सेटिंग नहीं मिली",
+    "languageTitle": "भाषा",
+    "backupResetTitle": "बैकअप और रीसेट",
     "backupText": "बैकअप करें",
     "restoreText": "रिस्टोर करें",
     "resetsettings": "सेटिंग्स रीसेट करें",
