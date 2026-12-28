@@ -456,12 +456,13 @@ function applyLanguage(lang) {
     const updateMenuWidth = () => {
         if (!menuCont) return;
         const langWidth = parseInt(menuWidths[lang] || menuWidths["en"], 10);
+        menuCont.style.setProperty("--settings-stage-width", `${langWidth}px`);
         if (window.innerWidth <= 523) {
             menuCont.style.width = "100vw";
         } else if (window.innerWidth <= 720) {
             menuCont.style.width = `${langWidth}px`;
         } else {
-            menuCont.style.width = `min(${langWidth + 214}px, calc(100vw - 24px))`;
+            menuCont.style.width = "";
         }
     };
     updateMenuWidth();

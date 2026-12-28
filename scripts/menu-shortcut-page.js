@@ -574,3 +574,105 @@ if (dontShowTipsBtn) {
         }
     });
 }
+
+// ------------Collapsible Desktop Settings Rail---------------
+const railCollapseBtn = document.getElementById("railCollapseBtn");
+const settingsSearchWrap = overviewPage ? overviewPage.querySelector(".settingsSearchWrap") : null;
+const RAIL_COLLAPSED_KEY = "settingsRailCollapsed";
+
+const railTooltip = document.createElement("div");
+railTooltip.className = "railTooltip";
+railTooltip.setAttribute("role", "tooltip");
+(menuBar || document.body).appendChild(railTooltip);
+
+function hideRailTooltip() {
+    railTooltip.classList.remove("visible");
+}
+
+function getRailTooltipText(el) {
+    if (!el) return "";
+    if (el === railCollapseBtn) {
+        return el.getAttribute("aria-label") || "";
+    }
+    if (el === settingsSearchWrap) {
+        return (settingsSearchInput && (settingsSearchInput.getAttribute("aria-label") || settingsSearchInput.placeholder)) || "Search";
+    }
+    const label = el.querySelector(".settingsNavLabel") || el.querySelector("span");
+    return label ? label.textContent.trim() : "";
+}
+
+function showRailTooltip(el) {
+    if (!isDesktopRail() || !overviewPage) return;
+    if (el !== railCollapseBtn && !overviewPage.classList.contains("rail-collapsed")) return;
+    const text = getRailTooltipText(el);
+    if (!text) return;
+
+    railTooltip.textContent = text;
+    railTooltip.classList.add("visible");
+
+    const rect = el.getBoundingClientRect();
+    const tipWidth = railTooltip.offsetWidth;
+    const top = rect.top + rect.height / 2;
+    const left = isRTL ? rect.left - tipWidth - 10 : rect.right + 10;
+    railTooltip.style.top = `${top}px`;
+    railTooltip.style.left = `${Math.max(8, left)}px`;
+}
+
+function setRailCollapsed(collapsed, save = true) {
+    if (!overviewPage) return;
+    overviewPage.classList.toggle("rail-collapsed", collapsed);
+    if (railCollapseBtn) {
+        const label = getTranslation(collapsed ? "railExpand" : "railCollapse", collapsed ? "Expand" : "Collapse");
+        railCollapseBtn.setAttribute("aria-expanded", String(!collapsed));
+        railCollapseBtn.setAttribute("aria-label", label);
+    }
+    if (collapsed) {
+        clearSettingsSearch();
+    } else {
+        hideRailTooltip();
+    }
+    if (save) {
+        localStorage.setItem(RAIL_COLLAPSED_KEY, String(collapsed));
+    }
+}
+
+if (overviewPage) {
+    setRailCollapsed(localStorage.getItem(RAIL_COLLAPSED_KEY) === "true", false);
+    overviewPage.addEventListener("scroll", hideRailTooltip, { passive: true });
+}
+
+if (railCollapseBtn) {
+    railCollapseBtn.addEventListener("click", () => {
+        const nextCollapsed = !overviewPage.classList.contains("rail-collapsed");
+        setRailCollapsed(nextCollapsed);
+    });
+}
+
+if (settingsSearchWrap) {
+    settingsSearchWrap.addEventListener("click", () => {
+        if (isDesktopRail() && overviewPage && overviewPage.classList.contains("rail-collapsed")) {
+            setRailCollapsed(false, false);
+            if (settingsSearchInput) {
+                setTimeout(() => settingsSearchInput.focus(), 0);
+            }
+        }
+    });
+}
+
+const railTooltipTargets = overviewPage
+    ? [...overviewPage.querySelectorAll(".settingsNavItem, .railFooterLinks .tiles, .settingsSearchWrap, #railCollapseBtn")]
+    : [];
+
+railTooltipTargets.forEach((el) => {
+    el.addEventListener("mouseenter", () => showRailTooltip(el));
+    el.addEventListener("mouseleave", hideRailTooltip);
+    el.addEventListener("focusin", () => showRailTooltip(el));
+    el.addEventListener("focusout", hideRailTooltip);
+});
+
+const railMenuCloseBtn = document.getElementById("menuCloseButton");
+if (railMenuCloseBtn) {
+    railMenuCloseBtn.addEventListener("click", hideRailTooltip);
+}
+
+window.addEventListener("resize", hideRailTooltip);

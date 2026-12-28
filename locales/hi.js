@@ -346,6 +346,8 @@ const hi = {
     "restoreText": "रिस्टोर करें",
     "resetsettings": "सेटिंग्स रीसेट करें",
     "menuCloseText": "बंद करें",
+    "railCollapse": "संक्षिप्त करें",
+    "railExpand": "विस्तार करें",
 
     // Backup and Restore Alerts
     "failedbackup": "बैकअप विफल: ",
