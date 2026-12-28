@@ -81,6 +81,27 @@ const idn = {
     "iconFileTooLargeMessage": "File yang terpilih terlalu besar: {size} KB. Tolong gunakan file yang kurang dari {max} KB.",
     "iconStorageQuotaMessage": "Ikon tidak bisa tersimpan karena menyentuh batas maksimal penyimpanan. Hapus beberapa ikon kustom atau gunakan gambar yang lebih kecil.",
 
+    // AI Tools
+    "ai_tools_button": "Utilitas AI",
+    "enable_ai_tools": "Tampilkan pintasan untuk utilitas AI",
+    "aiToolsSettingsText": "Setelan Utilitas AI",
+    "aiToolsSettingsInfo": "Kelola pintasan utilitas AI",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "Utilitas AI",
+    "aiSettingsIntro": "Pilih utilitas AI mana yang ditampilkan",
+    "resetAISettingsBtn": "Atur Ulang",
+
     // Personalization
     "personalizationSectionTitle": "Personalisasi",
 
@@ -107,27 +128,6 @@ const idn = {
     "editBookmarkName": "Nama Markah Buku",
     "editBookmarkURL": "URL Markah Buku",
     "deleteBookmark": "Apakah Anda yakin untuk menghapus markah buku \"{title}\"?",
-
-    // AI Tools
-    "ai_tools_button": "Utilitas AI",
-    "enable_ai_tools": "Tampilkan pintasan untuk utilitas AI",
-    "aiToolsSettingsText": "Setelan Utilitas AI",
-    "aiToolsSettingsInfo": "Kelola pintasan utilitas AI",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "Utilitas AI",
-    "aiSettingsIntro": "Pilih utilitas AI mana yang ditampilkan",
-    "resetAISettingsBtn": "Atur Ulang",
 
     // To-do List
     "todoListHover": "To-Do List",

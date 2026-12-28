@@ -81,6 +81,27 @@ const zh_TW = {
     "iconFileTooLargeMessage": "選取的檔案太大：{size} KB。請使用小於 {max} KB 的檔案。",
     "iconStorageQuotaMessage": "已達儲存空間上限，無法儲存圖示。請移除部分自訂圖示或使用較小的圖片。",
 
+    // AI Tools
+    "ai_tools_button": "AI 工具",
+    "enable_ai_tools": "顯示 AI 工具捷徑",
+    "aiToolsSettingsText": "AI 工具設定",
+    "aiToolsSettingsInfo": "管理 AI 工具捷徑",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "AI 工具",
+    "aiSettingsIntro": "選擇要顯示的 AI 工具",
+    "resetAISettingsBtn": "重設",
+
     // Personalization
     "personalizationSectionTitle": "個人化",
 
@@ -107,27 +128,6 @@ const zh_TW = {
     "editBookmarkName": "書籤名稱",
     "editBookmarkURL": "書籤網址",
     "deleteBookmark": "您確定要刪除書籤 \"{title}\" 嗎？",
-
-    // AI Tools
-    "ai_tools_button": "AI 工具",
-    "enable_ai_tools": "顯示 AI 工具捷徑",
-    "aiToolsSettingsText": "AI 工具設定",
-    "aiToolsSettingsInfo": "管理 AI 工具捷徑",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "AI 工具",
-    "aiSettingsIntro": "選擇要顯示的 AI 工具",
-    "resetAISettingsBtn": "重設",
 
     // To-do List
     "todoListHover": "待辦清單",

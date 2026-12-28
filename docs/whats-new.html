@@ -19,6 +19,7 @@
             --secondary: #3569b2;
             --text: #26364d;
             --muted: #68788f;
+            --note: #3c5170;
 
             --timeline: rgba(67, 130, 236, 0.35);
             --code-background: rgba(67, 130, 236, 0.13);
@@ -37,6 +38,7 @@
                 --secondary: #8db6ff;
                 --text: #e5edf9;
                 --muted: #9aaac0;
+                --note: #9aaac0;
 
                 --timeline: rgba(109, 160, 255, 0.38);
                 --code-background: rgba(109, 160, 255, 0.14);
@@ -307,6 +309,13 @@
             text-align: center;
         }
 
+        .page-note {
+            margin: -8px 0 16px 54px;
+            color: var(--note);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
         .full-changelog a {
             color: var(--primary);
             font-weight: 650;
@@ -408,16 +417,39 @@
             </div>
         </header>
 
+        <p class="page-note">
+            Don't want this page to open after updates? Turn off <strong>What's New</strong> in extension
+            <strong>Settings</strong>.
+        </p>
+
         <div class="changelog-card">
             <div class="timeline">
                 <section class="timeline-item">
                     <span class="timeline-dot"></span>
                     <h2 class="version">
-                        v3.3.1201
+                        v3.3.1227
                         <span class="current">CURRENT</span>
                     </h2>
 
                     <ul class="changes">
+                        <li>
+                            Added a <strong>Smooth Fade-In</strong> option for wallpapers.
+                        </li>
+                        <li>
+                            Extended <strong>Adaptive Icons</strong> styling to custom <strong>AI Tools</strong> icons.
+                        </li>
+                        <li>
+                            Added <strong>Bing Wallpaper</strong> as a random wallpaper source, quality options
+                            (<strong>720p</strong>, <strong>1080p</strong>, <strong>Original</strong>), a
+                            <strong>Download Wallpaper</strong> button, and optional <strong>Photographer
+                                Attribution</strong> for random wallpapers.
+                        </li>
+                        <li>
+                            Redesigned the <strong>Settings menu</strong> with a desktop navigation rail, cleaner
+                            sub-pages, <strong>live settings search</strong>, Back/Forward navigation
+                            (<code>Alt + ← / →</code> or mouse buttons), an updated <strong>wallpaper opacity
+                                slider</strong>.
+                        </li>
                         <li>
                             Added an option to show <strong>Most Visited</strong> sites in the shortcuts dock , usable
                             with or without saved shortcuts.

@@ -94,6 +94,36 @@ const en = {
     "iconFileTooLargeMessage": "Selected file is too large: {size} KB. Please use a file smaller than {max} KB.",
     "iconStorageQuotaMessage": "Icon couldn’t be saved because the storage limit has been reached. Remove some custom icons or use a smaller image.",
 
+    // AI Tools
+    "ai_tools_button": "AI Tools",
+    "enable_ai_tools": "Show shortcuts for AI tools",
+    "aiToolsSettingsText": "AI Tools Settings",
+    "aiToolsSettingsInfo": "Manage AI tools shortcuts",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "AI Tools", // Tooltip in the new tab
+    "aiSettingsIntro": "Select which AI tools to display",
+    "aiToolAddButton": "Add tool",
+    "aiToolAddTitle": "Add a custom AI tool",
+    "aiToolEditTitle": "Edit custom AI tool",
+    "aiToolAddConfirm": "Add",
+    "aiToolName": "Name",
+    "aiToolUrl": "URL",
+    "aiToolIcon": "Icon URL or SVG (optional)",
+    "aiToolEditLabel": "Edit {name}",    // Do not translate {name}
+    "aiToolDeleteLabel": "Delete {name}",    // Do not translate {name}
+    "resetAISettingsBtn": "Reset",
+
     // Personalization
     "personalizationSectionTitle": "Personalization",
 
@@ -170,36 +200,6 @@ const en = {
     "newFolderButton": "New folder",
     "createFolderButton": "Create folder",
 
-    // AI Tools
-    "ai_tools_button": "AI Tools",
-    "enable_ai_tools": "Show shortcuts for AI tools",
-    "aiToolsSettingsText": "AI Tools Settings",
-    "aiToolsSettingsInfo": "Manage AI tools shortcuts",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "AI Tools", // Tooltip in the new tab
-    "aiSettingsIntro": "Select which AI tools to display",
-    "aiToolAddButton": "Add tool",
-    "aiToolAddTitle": "Add a custom AI tool",
-    "aiToolEditTitle": "Edit custom AI tool",
-    "aiToolAddConfirm": "Add",
-    "aiToolName": "Name",
-    "aiToolUrl": "URL",
-    "aiToolIcon": "Icon URL or SVG (optional)",
-    "aiToolEditLabel": "Edit {name}",    // Do not translate {name}
-    "aiToolDeleteLabel": "Delete {name}",    // Do not translate {name}
-    "resetAISettingsBtn": "Reset",
-
     // To-do List
     "todoListHover": "ToDo List",    // Keep this short
     "todoPlaceholder": "Add task...",
@@ -213,6 +213,7 @@ const en = {
 
     // Clock
     "clockSectionTitle": "Clock",
+    "greetingCustomTextTitle": "Greeting & Custom Text",
     "hideClockBox": "Hide Clock",
 
     // Digital Clock
@@ -231,6 +232,7 @@ const en = {
 
     // Search
     "searchSectionTitle": "Search",
+    "searchBarTitle": "Search Bar",
     "micIconTitle": "Hide Microphone Button",
     "micIconInfo": "If voice typing is not working",
     "aiModeIconTitle": "Hide AI Mode Button",
@@ -239,12 +241,14 @@ const en = {
     "hideSearchWithInfo": "Switch between search engines by clicking its icon",
 
     // Quotes
+    "quotesTitle": "Quotes",
     "motivationalQuotesText": "Motivational Quotes",
     "motivationalQuotesInfo": "Show quotes below the searchbar",
     "newQuoteOnRefreshText": "Daily Quote",
     "newQuoteOnRefreshInfo": "Show one quote per day instead of refreshing each time",
 
     // Search Suggestions
+    "suggestionsTitle": "Suggestions",
     "search_suggestions_button": "Search Suggestions",
     "search_suggestions_text": "Enable search suggestions",
 
@@ -270,6 +274,7 @@ const en = {
     "fahrenheitCelsiusText": "Refresh the page to apply changes",
 
     // Location
+    "weatherLocationTitle": "Location",
     "UserLocText": "Enter your Location",
     "UserLocSubtext": "If the weather location isn't correct",
     "userLoc": "Your City or Coordinates (Latitude, Longitude)",
@@ -280,8 +285,8 @@ const en = {
     "useGPSInfo": "Enable GPS for live location updates",
     "GPSDisclaimer": "Your location data is used solely to provide accurate weather updates. It is temporarily stored within the browser and neither shared with any third-party services nor accessible to us.\n\nBy enabling GPS, you consent to sharing your location with the extension locally.",
 
-
     // WeatherAPI
+    "weatherApiTitle": "API",
     "WeatherApiText": "Enter your WeatherAPI key",    // For 'WeatherAPI' string, only transliterate
     "WeatherApiSubtext": "If the weather functionality isn't working",
     "userAPI": "Your weatherAPI key",
@@ -297,17 +302,44 @@ const en = {
     "rangColor": "Pick color",    // Keep this short
 
     // Wallpaper
-    "uploadWallpaperText": "Upload Wallpaper",    // Keep this short
+    "wallpaperTitle": "Wallpaper",
+    "uploadWallpaperText": "Upload",    // Keep this short
+    "clearWallpaperText": "Clear Wallpaper",
     "opacityTitle": "Opacity",
     "adjustOpacityDesc": "Adjust interface transparency",
+    "wallpaperFadeTitle": "Smooth Fade-In",
+    "wallpaperFadeDesc": "Fade in wallpaper on load",
+    "randomWallpaperText": "Random Wallpaper",
+    "fetchRandomWallpaper": "Fetch Random",
+    "fetchingWallpaper": "Fetching...",
+    "downloadWallpaperText": "Download Wallpaper",
+    "dailyRefreshTitle": "Daily Refresh",
+    "dailyRefreshDesc": "Fetch a new wallpaper daily",
+    "wallpaperQualityTitle": "Quality",
+    "wallpaperQualityDesc": "Image resolution",
+    "wallpaperQualityOriginal": "Original",
+    "wallpaperSourceSelectTitle": "Source",
+    "wallpaperSourceSelectDesc": "Image provider",
+    "wallpaperAttributionTitle": "Photographer Attribution",
+    "wallpaperAttributionDesc": "Show photographer name",
+    "photoBy": "Photo by",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Would you like to set a new image as your wallpaper for the day?",
     "Nobackgroundset": "No background image is currently set.",
     "clearbackgroundimage": "Are you sure you want to clear the background image?",
+    "bingWallpaperUnsupported": "Bing Wallpaper is only available in the browser extension, as it requires host permission for bing.com.",
 
     // Settings
     "settingsSectionTitle": "Settings",
+    "searchSettingsPlaceholder": "Search settings...",
+    "clearSearch": "Clear search",
+    "noMatchingSettings": "No matching settings",
+    "languageTitle": "Language",
+    "updatesTitle": "Updates",
+    "whatsNewText": "What's New",
+    "whatsNewInfo": "Open the changelog after an update",
+    "backupResetTitle": "Backup & Reset",
     "backupText": "Backup",
     "restoreText": "Restore",
     "resetsettings": "Reset Settings",
@@ -320,7 +352,6 @@ const en = {
     "invalidBackup": "Invalid backup file selected.",
     "confirmRestore": "Are you sure you want to reset your settings? This action cannot be undone.",
 
-
     // Tips
     "switchSearchModes": "Switch Search Modes",
     "switchSearchModesInfo": "Click on ‘Search With’ to change the mode.",
@@ -331,11 +362,11 @@ const en = {
     "changeBrowserTheme": "Change Browser Theme",
     "chromeThemeInfo": "Click the three dots (⋮) > More tools > Customize Chrome, then choose a color that matches the extension theme.",
     "edgeThemeInfo": "Go to Settings > Appearance, then choose a color that matches the extension theme.",
-    "braveThemeInfo": "Visit <a href=\"https://chromewebstore.google.com/category/themes/\" target=\"_blank\">Chrome Theme Store</a>, download and apply the theme that matches the extension.",
-    "firefoxThemeInfo": "Visit <a href=\"https://addons.mozilla.org/firefox/themes/\" target=\"_blank\">Firefox Themes</a>, download and apply the theme that matches the extension.",
+    "braveThemeInfo": "Visit <a href=\"https://chromewebstore.google.com/category/themes/\" target=\"_blank\" rel=\"noopener noreferrer\">Chrome Theme Store</a>, download and apply the theme that matches the extension.",
+    "firefoxThemeInfo": "Visit <a href=\"https://addons.mozilla.org/firefox/themes/\" target=\"_blank\" rel=\"noopener noreferrer\">Firefox Themes</a>, download and apply the theme that matches the extension.",
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Update Homepage",
-    "updateFirefoxHomepageInfo": "To change your homepage like the new tab as well, visit <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">this link</a> and follow the instructions.",
+    "updateFirefoxHomepageInfo": "To change your homepage like the new tab as well, visit <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\" rel=\"noopener noreferrer\">this link</a> and follow the instructions.",
     "dontShowTips": "Don't show it again"
 };

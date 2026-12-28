@@ -81,6 +81,27 @@ const es = {
     "iconFileTooLargeMessage": "El archivo seleccionado es demasiado grande: {size} KB. Por favor, usa un archivo inferior a {max} KB.",
     "iconStorageQuotaMessage": "No se pudo guardar el icono porque se ha alcanzado el límite de almacenamiento. Elimina algunos iconos personalizados o usa una imagen más pequeña.",
 
+    // AI Tools
+    "ai_tools_button": "Herramientas de IA",
+    "enable_ai_tools": "Mostrar accesos directos de herramientas de IA",
+    "aiToolsSettingsText": "Ajustes de Herramientas de IA",
+    "aiToolsSettingsInfo": "Gestionar atajos de Herramientas de IA",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "Herramientas de IA",
+    "aiSettingsIntro": "Selecciona qué herramientas de IA utilizar",
+    "resetAISettingsBtn": "Restablecer",
+
     // Personalization
     "personalizationSectionTitle": "Personalización",
 
@@ -107,27 +128,6 @@ const es = {
     "editBookmarkName": "Nombre del marcador",
     "editBookmarkURL": "URL del marcador",
     "deleteBookmark": "¿Estás seguro de que deseas eliminar el marcador \"{title}\"?",
-
-    // AI Tools
-    "ai_tools_button": "Herramientas de IA",
-    "enable_ai_tools": "Mostrar accesos directos de herramientas de IA",
-    "aiToolsSettingsText": "Ajustes de Herramientas de IA",
-    "aiToolsSettingsInfo": "Gestionar atajos de Herramientas de IA",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "Herramientas de IA",
-    "aiSettingsIntro": "Selecciona qué herramientas de IA utilizar",
-    "resetAISettingsBtn": "Restablecer",
 
     // To-do List
     "todoListHover": "Lista de tareas",
