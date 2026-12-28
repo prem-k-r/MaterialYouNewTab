@@ -3055,12 +3055,21 @@ body[data-bg="wallpaper"] .opacityBarControl {
 	border-bottom: none;
 }
 
+.appearanceSection .innerSurface.wallpaperPrimarySurface #dimTextContainer,
 .appearanceSection .innerSurface.wallpaperPrimarySurface .wallpaperFadeRow {
 	margin-top: 10px;
 	padding: 14px 0 0;
 	border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
+.appearanceSection .innerSurface.wallpaperPrimarySurface #dimTextContainer {
+	padding-bottom: 4px;
+}
+
+.black-theme
+	.appearanceSection
+	.innerSurface.wallpaperPrimarySurface
+	#dimTextContainer,
 .black-theme
 	.appearanceSection
 	.innerSurface.wallpaperPrimarySurface
@@ -3330,6 +3339,12 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 
 #dimTextContainer .texts {
 	flex: 1;
+}
+
+/* Fits the widest value, so the color swatch stays in place while dragging */
+#dimLevel {
+	min-width: 2.6em;
+	text-align: end;
 }
 
 /* Visually hidden but still focusable and exposed to assistive technology */
