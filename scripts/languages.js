@@ -45,16 +45,16 @@ const translations = {
 
 // Define the width of the menu container for each language
 const menuWidths = {
-    en: "444px",
+    en: "430px",
     ta: "523px",
     pt: "513px",
     sv: "473px",
-    bn: "459px",
+    bn: "450px",
     uz: "498px",
     vi: "488px",
     cs: "495px",
     es: "489px",
-    hi: "451px",
+    hi: "440px",
     mr: "461px",
     hu: "488px",
     ja: "487px",

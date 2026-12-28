@@ -340,7 +340,7 @@ const hi = {
     "languageTitle": "भाषा",
     "updatesTitle": "अपडेट",
     "whatsNewText": "नया क्या है",
-    "whatsNewInfo": "अपडेट के बाद बदलाव सूची (Changelog) खोलें",
+    "whatsNewInfo": "अपडेट के बाद बदलाव सूची खोलें",
     "backupResetTitle": "बैकअप और रीसेट",
     "backupText": "बैकअप करें",
     "restoreText": "रिस्टोर करें",

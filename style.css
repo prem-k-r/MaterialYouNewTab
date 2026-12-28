@@ -2852,7 +2852,7 @@ html[lang="ta"] .digiclock {
 .shortcutsOptions,
 .mostVisitedOptions {
 	overflow: hidden;
-	max-height: 800px;
+	max-height: 2000px;
 	opacity: 1;
 	transition:
 		max-height 0.4s var(--md-motion-ease),
@@ -4208,7 +4208,11 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 
 /* Adaptive Icons styling */
 .adaptive-icons
-	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
+	:is(
+		.shortcuts .shortcutLogoContainer,
+		.toolsCont .customToolIcon,
+		.ai-tool-preview.customToolIcon
+	)
 	img[data-icon-type="default"] {
 	height: calc(100% * 0.7071) !important;
 	width: calc(100% * 0.7071) !important;
@@ -4218,25 +4222,41 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 
 html:has(.themeSegment[data-active="dark"]):not(:has(#darkTheme:checked))
 	.adaptive-icons
-	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
+	:is(
+		.shortcuts .shortcutLogoContainer,
+		.toolsCont .customToolIcon,
+		.ai-tool-preview.customToolIcon
+	)
 	img[data-icon-type="default"],
 html:has(body[sysTheme="systemDark"] .themeSegment[data-active="system"]):not(
 		:has(#darkTheme:checked)
 	)
 	.adaptive-icons
-	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
+	:is(
+		.shortcuts .shortcutLogoContainer,
+		.toolsCont .customToolIcon,
+		.ai-tool-preview.customToolIcon
+	)
 	img[data-icon-type="default"],
 body[data-bg="wallpaper"]:has(.themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	)
 	.adaptive-icons
-	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
+	:is(
+		.shortcuts .shortcutLogoContainer,
+		.toolsCont .customToolIcon,
+		.ai-tool-preview.customToolIcon
+	)
 	img[data-icon-type="default"],
 body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked))
 	.adaptive-icons
-	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
+	:is(
+		.shortcuts .shortcutLogoContainer,
+		.toolsCont .customToolIcon,
+		.ai-tool-preview.customToolIcon
+	)
 	img[data-icon-type="default"] {
 	filter: grayscale(1) invert(1) !important;
 }
@@ -4248,33 +4268,61 @@ body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 }
 
 html:has(.themeSegment[data-active="dark"]):not(:has(#darkTheme:checked))
-	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
+	:is(
+		.shortcuts .shortcutLogoContainer,
+		.toolsCont .customToolIcon,
+		.ai-tool-preview.customToolIcon
+	)
 	img[data-icon-type="custom"],
 html:has(body[sysTheme="systemDark"] .themeSegment[data-active="system"]):not(
 		:has(#darkTheme:checked)
 	)
-	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
+	:is(
+		.shortcuts .shortcutLogoContainer,
+		.toolsCont .customToolIcon,
+		.ai-tool-preview.customToolIcon
+	)
 	img[data-icon-type="custom"],
 body[data-bg="wallpaper"]:has(.themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	)
-	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
+	:is(
+		.shortcuts .shortcutLogoContainer,
+		.toolsCont .customToolIcon,
+		.ai-tool-preview.customToolIcon
+	)
 	img[data-icon-type="custom"],
 body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked))
-	:is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon)
+	:is(
+		.shortcuts .shortcutLogoContainer,
+		.toolsCont .customToolIcon,
+		.ai-tool-preview.customToolIcon
+	)
 	img[data-icon-type="custom"] {
 	filter: invert(1) hue-rotate(180deg) !important;
 	mix-blend-mode: normal !important;
 }
 
-.adaptive-icons :is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon) img[data-icon-type="custom"] {
+.adaptive-icons
+	:is(
+		.shortcuts .shortcutLogoContainer,
+		.toolsCont .customToolIcon,
+		.ai-tool-preview.customToolIcon
+	)
+	img[data-icon-type="custom"] {
 	height: calc(100% * 0.7071) !important;
 	width: calc(100% * 0.7071) !important;
 }
 
-.adaptive-icons :is(.shortcuts .shortcutLogoContainer, .toolsCont .customToolIcon, .ai-tool-preview.customToolIcon) img[data-icon-type="letter"] {
+.adaptive-icons
+	:is(
+		.shortcuts .shortcutLogoContainer,
+		.toolsCont .customToolIcon,
+		.ai-tool-preview.customToolIcon
+	)
+	img[data-icon-type="letter"] {
 	height: 100% !important;
 	width: 100% !important;
 	filter: none !important;
@@ -5396,7 +5444,7 @@ html[dir="rtl"] .settingsSearchInput {
 
 .settingsSearchClear {
 	position: absolute;
-	inset-inline-end: 8px;
+	inset-inline-end: 6px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -5430,7 +5478,7 @@ html[dir="rtl"] .settingsSearchInput {
 	flex-direction: column;
 	gap: 2px;
 	width: 100%;
-	padding: 12px 16px;
+	padding: 10px 14px;
 	border: none;
 	border-radius: 18px;
 	background-color: color-mix(
@@ -5460,13 +5508,13 @@ html[dir="rtl"] .settingsSearchInput {
 }
 
 .settingsSearchResultTitle {
-	font-size: 0.92rem;
+	font-size: 0.85rem;
 	font-weight: 600;
 	line-height: 1.3;
 }
 
 .settingsSearchResultCategory {
-	font-size: 0.78rem;
+	font-size: 0.73rem;
 	opacity: 0.65;
 }
 
@@ -5771,18 +5819,23 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 
 .menuCont .topDiv #menuCloseButton {
 	position: relative;
-	width: 36px;
-	height: 36px;
-	min-width: 36px;
+	width: 32px;
+	height: 32px;
+	min-width: 32px;
 	margin: 0;
 	padding: 0;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	border-radius: 50%;
-	background-color: transparent;
+	background-color: color-mix(
+		in srgb,
+		var(--accentLightTint-blue) 60%,
+		transparent
+	);
 	color: var(--textColorDark-blue);
 	opacity: 0.72;
+	will-change: transform;
 	transition:
 		background-color 0.2s var(--md-motion-ease),
 		opacity 0.2s ease,
@@ -5790,7 +5843,7 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 }
 
 .menuCont .topDiv #menuCloseButton:hover {
-	width: 36px;
+	width: 32px;
 	background-color: color-mix(in srgb, var(--darkColor-blue) 16%, transparent);
 	opacity: 1;
 	transform: rotate(90deg);
@@ -5798,8 +5851,8 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 
 .menuCont .topDiv #menuCloseButton .icon {
 	position: static;
-	width: 20px;
-	height: 20px;
+	width: 18px;
+	height: 18px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -5811,7 +5864,7 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 }
 
 .black-theme .menuCont .topDiv #menuCloseButton {
-	background-color: transparent;
+	background-color: #ffffff14;
 	color: #e8e8e8;
 }
 
@@ -5834,23 +5887,24 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 }
 
 @media (max-width: 720px) {
+	.menuBar .menuCont {
+		height: 100dvh;
+	}
+
+	.menuCont .optCont .page {
+		padding-bottom: calc(var(--gap) + env(safe-area-inset-bottom, 0px));
+	}
+
+	.menuCont .topDiv .topDivInner {
+		padding: 0 56px;
+	}
+
 	.menuCont .topDiv #menuCloseButton {
 		position: absolute;
-		top: 12px;
-		inset-inline-end: 14px;
-		width: 34px;
-		height: 34px;
-		min-width: 34px;
-	}
-
-	.menuCont .topDiv #menuCloseButton:hover {
-		width: 34px;
-	}
-
-	.menuCont .topDiv #menuCloseButton .icon {
-		width: 20px;
-		height: 20px;
-		background: none;
+		top: 0;
+		bottom: var(--gap);
+		margin-block: auto;
+		inset-inline-end: 20px;
 	}
 
 	#overviewPage {
@@ -5860,6 +5914,34 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 	#overviewPage .tilesCont.railFooterLinks {
 		margin-top: 0;
 		margin-bottom: 16px;
+		gap: 12px;
+	}
+
+	#overviewPage .tilesCont.railFooterLinks .tiles {
+		background-color: color-mix(in srgb, var(--bg-color-blue) 70%, transparent);
+		color: var(--textColorDark-blue);
+	}
+
+	#overviewPage .tilesCont.railFooterLinks .tiles:hover {
+		background-color: var(--bg-color-blue);
+	}
+
+	#overviewPage .tilesCont.railFooterLinks .tiles .icon svg {
+		color: var(--darkerColor-blue);
+		fill: none;
+	}
+
+	.black-theme #overviewPage .tilesCont.railFooterLinks .tiles {
+		background-color: #222222;
+		color: #e8e8e8;
+	}
+
+	.black-theme #overviewPage .tilesCont.railFooterLinks .tiles:hover {
+		background-color: #2c2c2c;
+	}
+
+	.black-theme #overviewPage .tilesCont.railFooterLinks .tiles .icon svg {
+		color: #d8d8d8;
 	}
 
 	#overviewPage .settingsSearchWrap {
@@ -5938,39 +6020,27 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 
 	.menuCont .optCont #overviewPage {
 		position: relative;
-		width: 214px;
+		width: max-content;
+		min-width: 180px;
+		max-width: 300px;
 		flex-shrink: 0;
 		height: 100%;
-		padding: 0 12px 16px 14px;
+		padding: 0 12px 16px;
 		overflow-y: auto;
 		overflow-x: hidden;
+		border-inline-end: 1px solid rgba(0, 0, 0, 0.08);
+		scrollbar-width: none;
 		display: block !important;
 		opacity: 1 !important;
 		transform: none !important;
 	}
 
-	.menuCont .optCont #overviewPage::after {
-		content: "";
-		position: absolute;
-		top: 10px;
-		bottom: 0;
-		inset-inline-end: 0;
-		width: 1px;
-		background-color: rgba(0, 0, 0, 0.08);
-		pointer-events: none;
-	}
-
-	.black-theme .menuCont .optCont #overviewPage::after {
-		background-color: #ffffff1a;
+	.black-theme .menuCont .optCont #overviewPage {
+		border-inline-end-color: #ffffff1a;
 	}
 
 	.menuCont .optCont #overviewPage::-webkit-scrollbar {
-		width: 4px;
-	}
-
-	.menuCont .optCont #overviewPage::-webkit-scrollbar-thumb {
-		background: color-mix(in srgb, var(--darkColor-blue) 45%, transparent);
-		border-radius: 10px;
+		display: none;
 	}
 
 	.menuCont .optCont #overviewPage .tilesCont.railFooterLinks {
@@ -6063,18 +6133,37 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 	}
 
 	.menuCont .optCont #overviewPage .settingsSearchInput {
-		padding: 0 30px 0 38px;
+		width: 0;
+		min-width: 100%;
+		padding-inline: 32px 12px;
 		font-size: 0.84rem;
 	}
 
-	html[dir="rtl"] .menuCont .optCont #overviewPage .settingsSearchInput {
-		padding: 0 38px 0 30px;
+	.menuCont
+		.optCont
+		#overviewPage
+		.settingsSearchInput:not(:placeholder-shown) {
+		padding-inline-end: 36px;
 	}
 
 	.menuCont .optCont #overviewPage .settingsSearchIcon {
-		inset-inline-start: 14px;
+		inset-inline-start: 12px;
 		width: 15px;
 		height: 15px;
+	}
+
+	.menuCont .optCont #overviewPage .settingsSearchResults {
+		width: 0;
+		min-width: 100%;
+	}
+
+	.menuCont .optCont #overviewPage .settingsNavList[style*="display: none"] {
+		display: flex !important;
+		height: 0;
+		margin: 0;
+		overflow: hidden;
+		visibility: hidden;
+		pointer-events: none;
 	}
 
 	.menuCont .optCont #overviewPage .settingsNavList {
@@ -6089,7 +6178,7 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 	.menuCont .optCont #overviewPage .settingsNavItem:first-child,
 	.menuCont .optCont #overviewPage .settingsNavItem:last-child {
 		height: 46px;
-		padding: 0 10px;
+		padding-inline: 10px 16px;
 		gap: 10px;
 		border-radius: 999px;
 		background: transparent;

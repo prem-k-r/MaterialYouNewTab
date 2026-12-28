@@ -340,7 +340,7 @@ const bn = {
     "languageTitle": "ভাষা",
     "updatesTitle": "আপডেট",
     "whatsNewText": "নতুন কী আছে",
-    "whatsNewInfo": "আপডেটের পরে পরিবর্তন তালিকা (Changelog) খুলুন",
+    "whatsNewInfo": "আপডেটের পরে পরিবর্তন তালিকা খুলুন",
     "backupResetTitle": "ব্যাকআপ ও রিসেট",
     "backupText": "ব্যাকআপ করুন",
     "restoreText": "পুনরুদ্ধার করুন",
