@@ -10,7 +10,7 @@
 // Tints the wallpaper behind the widgets. The layer is drawn in CSS (body::after in
 // style.css); the slider behavior comes from setupSlider() in widgets-transparency.js.
 
-const DIM_DEFAULT_COLOR = "#000000";
+const DIM_DEFAULT_LEVEL = 10;
 const dimColorPicker = document.getElementById("dimColorPicker");
 
 // Save a dim setting; if storage is full, it still applies to this page
@@ -32,19 +32,22 @@ const setDimLevel = setupSlider(
     }
 );
 
-function setDimColor(color) {
-    const value = /^#[0-9a-f]{6}$/i.test(color) ? color : DIM_DEFAULT_COLOR;
-    dimColorPicker.value = value;
-    document.documentElement.style.setProperty("--wallpaper-dim-color", value);
-    saveDimSetting("wallpaperDimColor", value);
-}
+// Show the active color in the picker; without a saved color it follows the theme (see style.css)
+dimColorPicker.addEventListener("click", () => {
+    dimColorPicker.value = getComputedStyle(document.documentElement)
+        .getPropertyValue("--wallpaper-dim-color").trim();
+});
 
-dimColorPicker.addEventListener("input", e => setDimColor(e.target.value));
+// Only a color the user picks is saved, so the default keeps following the theme
+dimColorPicker.addEventListener("input", e => {
+    document.documentElement.style.setProperty("--wallpaper-dim-color", e.target.value);
+    saveDimSetting("wallpaperDimColor", e.target.value);
+});
 
 // Hover text for the color swatch (reuses the existing "Pick color" string)
 document.getElementById("dimColorSwatch").title =
     translations[currentLanguage]?.rangColor || translations["en"].rangColor;
 
-// Initialize from saved values (default: off, black)
-setDimLevel(Number(localStorage.getItem("wallpaperDimOpacity")) || 0);
-setDimColor(localStorage.getItem("wallpaperDimColor"));
+// Initialize with saved dim level or default to 10% (a saved 0 means the dim is off)
+const savedDimLevel = localStorage.getItem("wallpaperDimOpacity");
+setDimLevel(savedDimLevel === null ? DIM_DEFAULT_LEVEL : Number(savedDimLevel) || 0);

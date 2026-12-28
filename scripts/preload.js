@@ -32,7 +32,7 @@
         root.style.setProperty('--wallpaper-dim-opacity', `${Math.round(Number(savedDim))}%`);
     }
     const savedDimColor = localStorage.getItem('wallpaperDimColor');
-    if (savedDimColor) {
+    if (/^#[0-9a-f]{6}$/i.test(savedDimColor)) {
         root.style.setProperty('--wallpaper-dim-color', savedDimColor);
     }
 

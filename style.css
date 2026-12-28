@@ -236,6 +236,17 @@ body {
 	opacity: 1;
 }
 
+/* Wallpaper dim defaults: follow the theme color; black for the Black theme.
+   Saved user values are set inline on <html> by preload.js and win over these. */
+:root {
+	--wallpaper-dim-color: var(--darkColor-blue);
+	--wallpaper-dim-opacity: 10%;
+}
+
+:root.black-theme {
+	--wallpaper-dim-color: #000000;
+}
+
 /* Wallpaper dim: a tinted layer above #bg-img and below all widgets, fading in with the image */
 body::after {
 	content: "";
@@ -246,7 +257,7 @@ body::after {
 	pointer-events: none;
 	background-color: color-mix(
 		in srgb,
-		var(--wallpaper-dim-color, #000000) var(--wallpaper-dim-opacity, 0%),
+		var(--wallpaper-dim-color) var(--wallpaper-dim-opacity),
 		transparent
 	);
 	transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -3365,7 +3376,7 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 	width: 28px;
 	height: 28px;
 	border-radius: 50%;
-	background-color: var(--wallpaper-dim-color, #000000);
+	background-color: var(--wallpaper-dim-color);
 	border: 3px solid var(--whitishColor-blue);
 	box-shadow: 0 0 0 1px var(--darkColor-blue);
 	cursor: pointer;
