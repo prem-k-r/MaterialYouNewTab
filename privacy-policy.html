@@ -651,9 +651,15 @@
             <li><strong>Favicon Fetching (Google's Favicon API):</strong>
               <ul>
                 <li><code>https://s2.googleusercontent.com/s2/favicons*</code></li>
+                <li><code>https://*.gstatic.com/faviconV2*</code></li>
                 <li><code>https://www.google.com/s2/favicons*</code></li>
               </ul>
-              Used to fetch favicons of websites for shortcuts and bookmarks.
+              Used to fetch favicons of websites for shortcuts and bookmarks. Favicon host permissions
+              (<code>s2.googleusercontent.com</code>, <code>*.gstatic.com</code>) are optional in Chromium-based
+              browsers and required at install time in Firefox. When granted, shortcut and custom AI tool favicons are
+              cached locally in IndexedDB and refreshed after 7 days (entries may remain stored until LRU eviction or
+              cache clearing on settings reset/restore) to reduce repeated network requests and render solid monochrome
+              adaptive icons.
             </li>
           </ul>
         </section>

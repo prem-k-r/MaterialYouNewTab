@@ -10,7 +10,9 @@
 		"https://duckduckgo.com/ac/*",
 		"https://search.brave.com/api/suggest*",
 		"https://*.wikipedia.org/w/api.php*",
-		"https://www.bing.com/*"
+		"https://www.bing.com/*",
+		"https://s2.googleusercontent.com/*",
+		"https://*.gstatic.com/*"
 	],
 	"icons": {
 		"16": "favicon/icon16.png",

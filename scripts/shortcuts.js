@@ -144,22 +144,43 @@ const iconUtils = (() => {
         return element;
     }
 
+    const graphemeSegmenter = typeof Intl !== "undefined" && typeof Intl.Segmenter === "function"
+        ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
+        : null;
+
+    function firstGrapheme(str) {
+        if (!str) return "";
+        if (graphemeSegmenter) {
+            const next = graphemeSegmenter.segment(str)[Symbol.iterator]().next();
+            if (!next.done && next.value) return next.value.segment;
+        }
+        return Array.from(str)[0] || "";
+    }
+
+    function isPublicHostname(hostname) {
+        return typeof faviconCache !== "undefined"
+            ? faviconCache.isPublicHostname(hostname)
+            : (typeof hostname === "string" && hostname.includes("."));
+    }
+
     // Gets the appropriate logo element for a given URL.
     // getPresetLogo(hostname) can return a custom element for known sites, or null.
     function getLogoHtml(name, url, customIcon = "", getPresetLogo = null) {
         let hostname;
+        const safeName = typeof name === "string" ? name.trim() : "";
+        const safeUrl = typeof url === "string" ? url.trim() : "";
 
         function createLetterFallback() {
             let letter = "?";
 
-            if (name.trim()) {
-                letter = name.trim().charAt(0).toUpperCase();
+            if (safeName) {
+                letter = firstGrapheme(safeName).toUpperCase() || "?";
             } else {
                 try {
-                    hostname = new URL(normalizeUrl(url)).hostname.replace(/^www\./, "");
-                    letter = hostname.charAt(0).toUpperCase() || "?";
+                    hostname = new URL(normalizeUrl(safeUrl)).hostname.replace(/^www\./, "");
+                    letter = firstGrapheme(hostname).toUpperCase() || "?";
                 } catch {
-                    letter = (url.trim()?.charAt(0) || "?").toUpperCase();
+                    letter = firstGrapheme(safeUrl).toUpperCase() || "?";
                 }
             }
 
@@ -181,7 +202,7 @@ const iconUtils = (() => {
             const img = document.createElement("img");
             img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
             img.alt = "";
-            return img;
+            return setIconType(img, "letter");
         }
 
         if (customIcon && isValidCustomIconUrl(customIcon)) {
@@ -198,26 +219,52 @@ const iconUtils = (() => {
             return customIconImg;
         }
 
+        if (!safeUrl) {
+            return createLetterFallback();
+        }
+
+        if ((/^[a-z][a-z0-9+.-]*:\/\//i.test(safeUrl) && !/^https?:\/\//i.test(safeUrl)) ||
+            /^(?:javascript|data|about|mailto|blob|tel|file):/i.test(safeUrl)) {
+            return createLetterFallback();
+        }
+
+        let parsedUrl;
         try {
-            hostname = new URL(normalizeUrl(url)).hostname.replace(/^www\./, "");
+            parsedUrl = new URL(normalizeUrl(safeUrl));
         } catch (error) {
             return createLetterFallback();
         }
 
+        if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
+            return createLetterFallback();
+        }
+
+        hostname = parsedUrl.hostname.replace(/^www\./, "").toLowerCase();
+
         const presetLogo = getPresetLogo?.(hostname);
         if (presetLogo) return presetLogo;
 
-        // Fetch favicon from Google
-        const img = document.createElement("img");
+        if (!isPublicHostname(hostname)) {
+            return createLetterFallback();
+        }
 
-        img.src = `https://s2.googleusercontent.com/s2/favicons?domain_url=https://${hostname}&sz=256`;
+        // Fetch favicon via persistent cache (7-day TTL + adaptive mask)
+        const img = document.createElement("img");
         img.alt = "";
         img.referrerPolicy = "no-referrer";
         setIconType(img, "default");
-        img.addEventListener("error", () => {
+
+        const applyLetterFallback = () => {
             img.src = createLetterFallback().src;
             setIconType(img, "letter");
-        }, { once: true });
+        };
+
+        if (typeof faviconCache !== "undefined") {
+            faviconCache.attachFavicon(img, hostname, applyLetterFallback);
+        } else {
+            img.src = `https://s2.googleusercontent.com/s2/favicons?domain_url=https://${hostname}&sz=256`;
+            img.addEventListener("error", applyLetterFallback, { once: true });
+        }
 
         return img;
     }
@@ -369,6 +416,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const currentAmount = parseInt(localStorage.getItem("shortcutAmount")) || shortcutsCache.length;
         if (currentAmount >= MAX_SHORTCUTS) return;
+
+        if (typeof faviconCache !== "undefined" && faviconCache.shouldPromptOnce()) {
+            faviconCache.requestHostPermission(true).then(granted => {
+                if (granted) faviconCache.upgradeRenderedIcons();
+            });
+        }
 
         addNewShortcut();
 
@@ -570,6 +623,9 @@ document.addEventListener("DOMContentLoaded", function () {
             img.src = "./svgs/github-shortcut.svg";
             img.alt = "";
             setIconType(img, "default");
+            if (typeof faviconCache !== "undefined") {
+                faviconCache.attachLocalAdaptiveIcon(img, "./svgs/github-shortcut.svg");
+            }
             return img;
         }
 
@@ -1078,6 +1134,11 @@ document.addEventListener("DOMContentLoaded", function () {
     function handleAdaptiveIconToggle() {
         saveCheckboxState("adaptiveIconToggle", this);
         syncAdaptiveIconsClass(this.checked);
+        if (this.checked && typeof faviconCache !== "undefined" && !faviconCache.hasCachedHostPermission()) {
+            faviconCache.requestHostPermission(true).then(granted => {
+                if (granted) faviconCache.upgradeRenderedIcons();
+            });
+        }
     }
 
     // Adds a new shortcut

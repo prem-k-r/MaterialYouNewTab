@@ -159,8 +159,22 @@ async function restoreIndexedDB(data) {
     });
 }
 
+// Clear favicon cache with one retry so transient IndexedDB failures are handled explicitly
+async function clearFaviconCacheWithRetry(context) {
+    if (typeof clearFaviconCache !== "function") return;
+    try {
+        await clearFaviconCache();
+    } catch (firstError) {
+        console.error(`Failed to clear favicon cache during ${context}, retrying:`, firstError);
+        await clearFaviconCache();
+    }
+}
+
 // Restore data for both localStorage and IndexedDB
 async function restoreData(backup) {
+    // Clear cached favicons before replacing stored profile data so a cleanup failure leaves the current profile intact
+    await clearFaviconCacheWithRetry("restore");
+
     // Clear localStorage before restoring
     localStorage.clear();
 
@@ -173,6 +187,9 @@ async function restoreData(backup) {
             localStorage.setItem(key, value);
         });
     }
+
+    // Clear stale permission prompt state from restored backup so host permissions re-evaluate cleanly
+    localStorage.removeItem("faviconCachePermPrompted");
 
     // Restore IndexedDB from backup
     if (backup.indexedDB) {
@@ -200,6 +217,15 @@ resetbtn.addEventListener("click", async () => {
     const confirmationMessage = translations[currentLanguage]?.confirmRestore || translations["en"].confirmRestore;
 
     if (await confirmPrompt(confirmationMessage)) {
+        try {
+            await clearFaviconCacheWithRetry("reset");
+        } catch (error) {
+            console.error("Failed to clear favicon cache during reset:", error);
+            if (typeof alertPrompt === "function") {
+                await alertPrompt("Failed to clear cached favicons. Please try again.");
+            }
+            return;
+        }
         if (typeof clearImageFromIndexedDB === "function") {
             try {
                 await clearImageFromIndexedDB();
