@@ -172,6 +172,9 @@ async function clearFaviconCacheWithRetry(context) {
 
 // Restore data for both localStorage and IndexedDB
 async function restoreData(backup) {
+    // Clear cached favicons before replacing stored profile data so a cleanup failure leaves the current profile intact
+    await clearFaviconCacheWithRetry("restore");
+
     // Clear localStorage before restoring
     localStorage.clear();
 
@@ -185,14 +188,13 @@ async function restoreData(backup) {
         });
     }
 
+    // Clear stale permission prompt state from restored backup so host permissions re-evaluate cleanly
+    localStorage.removeItem("faviconCachePermPrompted");
+
     // Restore IndexedDB from backup
     if (backup.indexedDB) {
         await restoreIndexedDB(backup.indexedDB);
     }
-
-    // Clear cached favicons and stale permission prompt state so the restored profile re-evaluates cleanly
-    localStorage.removeItem("faviconCachePermPrompted");
-    await clearFaviconCacheWithRetry("restore");
 }
 
 // Helper: Convert Base64 string to Blob
@@ -215,6 +217,15 @@ resetbtn.addEventListener("click", async () => {
     const confirmationMessage = translations[currentLanguage]?.confirmRestore || translations["en"].confirmRestore;
 
     if (await confirmPrompt(confirmationMessage)) {
+        try {
+            await clearFaviconCacheWithRetry("reset");
+        } catch (error) {
+            console.error("Failed to clear favicon cache during reset:", error);
+            if (typeof alertPrompt === "function") {
+                await alertPrompt("Failed to clear cached favicons. Please try again.");
+            }
+            return;
+        }
         if (typeof clearImageFromIndexedDB === "function") {
             try {
                 await clearImageFromIndexedDB();
@@ -222,12 +233,6 @@ resetbtn.addEventListener("click", async () => {
                 console.error("Failed to clear wallpaper during reset:", error);
                 return;
             }
-        }
-        try {
-            await clearFaviconCacheWithRetry("reset");
-        } catch (error) {
-            console.error("Failed to clear favicon cache during reset:", error);
-            return;
         }
         localStorage.clear();
         location.reload();

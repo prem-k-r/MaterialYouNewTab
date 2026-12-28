@@ -8,7 +8,7 @@
 // and 2-tone solid monochrome adaptive icon mask generator.
 const faviconCache = (() => {
     const DB_NAME = "FaviconCacheDB";
-    const DB_VERSION = 1;
+    const DB_VERSION = 2;
     const STORE_NAME = "favicons";
     const META_STORE_NAME = "meta";
     const META_GEN_KEY = "generation";
@@ -195,7 +195,14 @@ const faviconCache = (() => {
                         db.createObjectStore(META_STORE_NAME, { keyPath: "key" });
                     }
                 };
-                request.onsuccess = event => resolve(event.target.result);
+                request.onsuccess = event => {
+                    const db = event.target.result;
+                    db.onversionchange = () => {
+                        db.close();
+                        dbPromise = null;
+                    };
+                    resolve(db);
+                };
                 request.onerror = () => {
                     dbPromise = null;
                     resolve(null);
@@ -251,9 +258,10 @@ const faviconCache = (() => {
     }
 
     async function putEntry(entry, expectedEpoch = cacheEpoch, expectedGen = syncedGeneration) {
-        if (expectedEpoch !== cacheEpoch || expectedGen !== syncedGeneration) return false;
+        if (expectedEpoch !== cacheEpoch || expectedGen !== syncedGeneration) return "stale";
         const db = await openDB();
-        if (!db || expectedEpoch !== cacheEpoch || expectedGen !== syncedGeneration) return false;
+        if (expectedEpoch !== cacheEpoch || expectedGen !== syncedGeneration) return "stale";
+        if (!db) return "error";
 
         return new Promise(resolve => {
             try {
@@ -262,10 +270,14 @@ const faviconCache = (() => {
                 const tx = db.transaction(stores, "readwrite");
                 const favStore = tx.objectStore(STORE_NAME);
                 let written = false;
+                let stale = false;
                 const prunedHosts = [];
 
                 const writeAndPrune = () => {
-                    if (expectedEpoch !== cacheEpoch || expectedGen !== syncedGeneration) return;
+                    if (expectedEpoch !== cacheEpoch || expectedGen !== syncedGeneration) {
+                        stale = true;
+                        return;
+                    }
                     favStore.put(entry);
                     written = true;
 
@@ -291,6 +303,7 @@ const faviconCache = (() => {
                     genReq.onsuccess = () => {
                         const dbGen = typeof genReq.result?.value === "number" ? genReq.result.value : 0;
                         if (dbGen !== expectedGen) {
+                            stale = true;
                             if (dbGen > syncedGeneration) clearLocalMirror(dbGen);
                             return;
                         }
@@ -307,15 +320,17 @@ const faviconCache = (() => {
                             memoryEntries.delete(host);
                             deferRevokeSessionUrls(host);
                         }
-                        resolve(true);
+                        resolve("stored");
+                    } else if (stale || expectedEpoch !== cacheEpoch || expectedGen !== syncedGeneration) {
+                        resolve("stale");
                     } else {
-                        resolve(false);
+                        resolve("error");
                     }
                 };
-                tx.onerror = () => resolve(false);
-                tx.onabort = () => resolve(false);
+                tx.onerror = () => resolve("error");
+                tx.onabort = () => resolve("error");
             } catch {
-                resolve(false);
+                resolve("error");
             }
         });
     }
@@ -1608,8 +1623,11 @@ const faviconCache = (() => {
                     lastFailedAt: 0
                 };
 
-                const stored = await putEntry(entry, epoch, gen);
-                if (!stored || epoch !== cacheEpoch || gen !== syncedGeneration) return null;
+                const writeStatus = await putEntry(entry, epoch, gen);
+                if (writeStatus === "stale" || epoch !== cacheEpoch || gen !== syncedGeneration) return null;
+                if (writeStatus === "error") {
+                    memoryEntries.set(hostname, entry);
+                }
 
                 const oldUrls = sessionUrls.get(hostname);
                 const newUrls = getOrCreateSessionUrls(hostname, entry, true);
@@ -1654,8 +1672,11 @@ const faviconCache = (() => {
                     adaptiveBlob: adaptiveBlob || null,
                     adaptiveVersion: ADAPTIVE_MASK_VERSION
                 };
-                const stored = await putEntry(updated, epoch, gen);
-                if (!stored || epoch !== cacheEpoch || gen !== syncedGeneration) return;
+                const writeStatus = await putEntry(updated, epoch, gen);
+                if (writeStatus === "stale" || epoch !== cacheEpoch || gen !== syncedGeneration) return;
+                if (writeStatus === "error") {
+                    memoryEntries.set(hostname, updated);
+                }
 
                 const existingUrls = sessionUrls.get(hostname);
                 const oldAdaptiveUrl = existingUrls?.adaptiveUrl || null;
