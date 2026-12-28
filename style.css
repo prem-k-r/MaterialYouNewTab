@@ -236,6 +236,30 @@ body {
 	opacity: 1;
 }
 
+/* Wallpaper dim: a tinted layer above #bg-img and below all widgets, fading in with the image */
+body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	opacity: 0;
+	pointer-events: none;
+	background-color: color-mix(
+		in srgb,
+		var(--wallpaper-dim-color, #000000) var(--wallpaper-dim-opacity, 0%),
+		transparent
+	);
+	transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:has(#bg-img.bg-no-fade)::after {
+	transition: none;
+}
+
+body:has(#bg-img.bg-visible)::after {
+	opacity: 1;
+}
+
 /* Early-paint dark mode: applied by preload.js before deferred scripts run.
    Uses data attributes on <html> set synchronously in <head>. */
 html[data-preferred-theme="dark"]:not(:has(#darkTheme:checked)),
@@ -259,6 +283,8 @@ html:has(
 	-webkit-filter: invert(1) hue-rotate(180deg);
 
 	& #bg-img,
+	& body::after,
+	& .dimColorSwatch,
 	& #darkTheme,
 	& .favicon,
 	& #wIcon,
@@ -3279,7 +3305,8 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 	font-size: 1rem;
 }
 
-#opacityLevel {
+#opacityLevel,
+#dimLevel {
 	color: var(--darkColor-blue);
 	font-size: 0.92rem;
 	font-weight: 500;
@@ -3287,13 +3314,56 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 	flex-shrink: 0;
 }
 
-#opacityTextContainer {
+#opacityTextContainer,
+#dimTextContainer {
 	border-bottom: 0;
 	padding: 8px 0 4px;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
+}
+
+#dimTextContainer {
+	position: relative;
+}
+
+#dimTextContainer .texts {
+	flex: 1;
+}
+
+/* Visually hidden but still focusable and exposed to assistive technology */
+#dimColorPicker {
+	position: absolute;
+	inset-inline-end: 0;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
+}
+
+.dimColorSwatch {
+	flex-shrink: 0;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background-color: var(--wallpaper-dim-color, #000000);
+	border: 3px solid var(--whitishColor-blue);
+	box-shadow: 0 0 0 1px var(--darkColor-blue);
+	cursor: pointer;
+	transition: transform 0.2s ease;
+}
+
+.dimColorSwatch:hover {
+	transform: scale(1.1);
+}
+
+#dimColorPicker:focus-visible + .dimColorSwatch {
+	outline: 2px solid var(--darkColor-blue);
+	outline-offset: 2px;
 }
 /* End of _____________________- */
 
@@ -8468,7 +8538,8 @@ body[data-bg="wallpaper"] .dropdown-content {
 	box-shadow: 0 0 0 4px rgba(240, 240, 240, 0.22);
 }
 
-.black-theme #opacityLevel {
+.black-theme #opacityLevel,
+.black-theme #dimLevel {
 	color: #f0f0f0;
 }
 

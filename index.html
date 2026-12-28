@@ -28,6 +28,7 @@
     <script defer src="scripts/alert-modal.js"></script>
     <script defer src="scripts/wallpaper.js"></script>
     <script defer src="scripts/widgets-transparency.js"></script>
+    <script defer src="scripts/wallpaper-dim.js"></script>
     <script defer src="scripts/clock.js"></script>
     <script defer src="scripts/weather.js"></script>
     <script defer src="scripts/custom-text.js"></script>
@@ -2637,7 +2638,7 @@
                                         </div>
 
                                         <!-- Opacity Bar Control  -->
-                                        <div id="opacityBarControl" class="opacityBarControl">
+                                        <div id="opacityBarControl" class="opacityBarControl" inert>
                                             <div class="opacityBarControlInner">
                                                 <div class="ttcont" id="opacityTextContainer">
                                                     <div class="texts">
@@ -2647,10 +2648,31 @@
                                                     </div>
                                                     <div id="opacityLevel">90%</div>
                                                 </div>
-                                                <div class="opacityBar" role="slider" tabindex="0"
+                                                <div class="opacityBar" id="opacityBar" role="slider" tabindex="0"
                                                     aria-labelledby="opacityTitle" aria-valuemin="20" aria-valuemax="100"
                                                     aria-valuenow="90" aria-valuetext="90%">
                                                     <div class="opacitySlider" id="opacitySlider"></div>
+                                                    <div class="opacityHandle"></div>
+                                                    <div class="thinLine"></div>
+                                                </div>
+
+                                                <!-- Wallpaper Dim Slider -->
+                                                <div class="ttcont" id="dimTextContainer">
+                                                    <div class="texts">
+                                                        <div class="bigText" id="dimWallpaperTitle">Dim Wallpaper</div>
+                                                        <div class="infoText" id="dimWallpaperInfo">Darken or tint the
+                                                            wallpaper behind widgets</div>
+                                                    </div>
+                                                    <input type="color" id="dimColorPicker" autocomplete="off"
+                                                        value="#000000" aria-labelledby="dimWallpaperTitle" />
+                                                    <label class="dimColorSwatch" id="dimColorSwatch"
+                                                        for="dimColorPicker"></label>
+                                                    <div id="dimLevel">0%</div>
+                                                </div>
+                                                <div class="opacityBar" id="dimBar" role="slider" tabindex="0"
+                                                    aria-labelledby="dimWallpaperTitle" aria-valuemin="0"
+                                                    aria-valuemax="80" aria-valuenow="0" aria-valuetext="0%">
+                                                    <div class="opacitySlider"></div>
                                                     <div class="opacityHandle"></div>
                                                     <div class="thinLine"></div>
                                                 </div>

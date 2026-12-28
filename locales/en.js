@@ -307,6 +307,8 @@ const en = {
     "clearWallpaperText": "Clear Wallpaper",
     "opacityTitle": "Opacity",
     "adjustOpacityDesc": "Adjust interface transparency",
+    "dimWallpaperTitle": "Dim Wallpaper",
+    "dimWallpaperInfo": "Darken or tint the wallpaper behind widgets",
     "wallpaperFadeTitle": "Smooth Fade-In",
     "wallpaperFadeDesc": "Fade in wallpaper on load",
     "randomWallpaperText": "Random Wallpaper",
