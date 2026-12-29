@@ -674,7 +674,7 @@ function expandForSearch() {
 if (settingsSearchWrap) {
     settingsSearchWrap.addEventListener("click", expandForSearch);
     settingsSearchWrap.addEventListener("keydown", (event) => {
-        if ((event.key === "Enter" || event.key === " ") && overviewPage && overviewPage.classList.contains("rail-collapsed")) {
+        if ((event.key === "Enter" || event.key === " ") && isDesktopRail() && overviewPage && overviewPage.classList.contains("rail-collapsed")) {
             event.preventDefault();
             expandForSearch();
         }
