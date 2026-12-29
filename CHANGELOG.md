@@ -64,6 +64,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Fixed `Alt + 1`–`9` shortcuts opening when shortcuts are disabled or hidden, and added support for `Alt + Shift + 1`–`9`, Right `Alt` (`AltGraph`), and macOS `Option` keys ([@prem-k-r](https://github.com/prem-k-r)) ([#287](https://github.com/prem-k-r/MaterialYouNewTab/pull/287))
 - Fixed hairline gaps and overlap seams on the quote author badge corners ([@devansh-jagtap](https://github.com/devansh-jagtap)) ([#258](https://github.com/prem-k-r/MaterialYouNewTab/pull/258))
 - Fixed the custom text placeholder not clearing when the field is focused with `Tab`, which saved the typed text after "Click here to edit" ([@Masad791](https://github.com/Masad791))
+- Centered the search bar and quote card on wide screens when the clock is hidden ([@102508jin](https://github.com/102508jin)) ([#311](https://github.com/prem-k-r/MaterialYouNewTab/issues/311))
 
 ### Localized
 

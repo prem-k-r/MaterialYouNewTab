@@ -8355,7 +8355,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 
 @media screen and (min-width: 1201px) {
 	.clock-shifted-right {
-		transform: translateX(30px);
+		transform: translateX(0px);
 	}
 	.clock-shifted-right-wide {
 		transform: translateX(100px);
