@@ -206,6 +206,9 @@ function navigateToPage(fromPage, toPage, direction = "forward", pushHistory = t
 }
 
 desktopRailQuery.addEventListener("change", () => {
+    if (overviewPage) {
+        updateCollapsedSearchA11y(overviewPage.classList.contains("rail-collapsed"));
+    }
     if (isMenuOpen()) {
         pageReset();
     }
@@ -630,7 +633,7 @@ function showRailTooltip(el) {
 function updateCollapsedSearchA11y(collapsed) {
     if (!settingsSearchWrap) return;
     if (collapsed && isDesktopRail()) {
-        const searchLabel = (settingsSearchInput && (settingsSearchInput.getAttribute("aria-label") || settingsSearchInput.placeholder)) || "Search settings";
+        const searchLabel = getTranslation("searchSettingsPlaceholder", "Search settings");
         settingsSearchWrap.setAttribute("role", "button");
         settingsSearchWrap.setAttribute("tabindex", "0");
         settingsSearchWrap.setAttribute("aria-label", searchLabel);
@@ -699,6 +702,9 @@ railTooltipTargets.forEach((el) => {
     el.addEventListener("mouseleave", hideRailTooltip);
     el.addEventListener("focusin", () => showRailTooltip(el));
     el.addEventListener("focusout", hideRailTooltip);
+    el.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") hideRailTooltip();
+    });
 });
 
 const railMenuCloseBtn = document.getElementById("menuCloseButton");
