@@ -327,7 +327,7 @@ const hi = {
     "photoBy": "फ़ोटो:",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "क्या आप आज के लिए एक नई छवि को वॉलपेपर के रूप में सेट करना चाहेंगे?",
+    "confirmWallpaper": "क्या आप एक नई छवि को वॉलपेपर के रूप में सेट करना चाहेंगे?",
     "Nobackgroundset": "कोई बैकग्राउंड छवि वर्तमान में सेट नहीं है।",
     "clearbackgroundimage": "क्या आप बैकग्राउंड छवि को हटाना चाहते हैं?",
     "bingWallpaperUnsupported": "Bing वॉलपेपर केवल ब्राउज़र एक्सटेंशन में उपलब्ध है, क्योंकि इसके लिए bing.com की अनुमति आवश्यक है।",

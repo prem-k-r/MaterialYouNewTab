@@ -228,7 +228,7 @@ const zh_TW = {
     "adjustOpacityDesc": "調整介面透明度",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "您想要將新的影像設定為今日的桌布嗎？",
+    "confirmWallpaper": "您想要將新的影像設定為桌布嗎？",
     "Nobackgroundset": "目前尚未設定背景圖片。",
     "clearbackgroundimage": "確定要清除背景圖片嗎？",
 

@@ -228,7 +228,7 @@ const zh = {
     "adjustOpacityDesc": "调整界面透明度",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "要将此图片设为今日壁纸吗？",
+    "confirmWallpaper": "要将新图片设为壁纸吗？",
     "Nobackgroundset": "当前未设置背景图片",
     "clearbackgroundimage": "确定要清除背景图片吗？",
 

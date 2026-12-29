@@ -298,7 +298,7 @@ const ar_SA = {
     "adjustOpacityDesc": "ضبط عتامة الواجهة",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "هل ترغب في تعيين صورة جديدة كخلفية اليوم؟",
+    "confirmWallpaper": "هل ترغب في تعيين صورة جديدة كخلفية؟",
     "Nobackgroundset": "لا توجد خلفية معينة حاليًا.",
     "clearbackgroundimage": "هل أنت متأكد أنك تريد مسح صورة الخلفية؟",
     // Settings
