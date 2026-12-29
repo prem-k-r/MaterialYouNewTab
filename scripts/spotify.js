@@ -354,6 +354,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const display = spotifyCheckbox.checked ? "flex" : "none";
         spotifyCont.style.display = display;
         linkField.style.display = spotifyCheckbox.checked ? "block" : "none";
+        linkField.classList.toggle("not-applicable", !spotifyCheckbox.checked); // Keeps it out of the settings search
         if (!spotifyCheckbox.checked) {
             toggleSpotifyPanel(false);
             stopSpotifyPlayer(); // Turning the player off stops the music

@@ -726,6 +726,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Handle checkbox state for AI Tools visibility
     const aiToolsCheckbox = document.getElementById("aiToolsCheckbox");
+    const adaptiveIconField = document.getElementById("adaptiveIconField");
+    const adaptiveIconToggle = document.getElementById("adaptiveIconToggle");
+
+    function syncAdaptiveIconAvailability() {
+        const shortcutsVisible = Boolean(document.getElementById("shortcutsCheckbox")?.checked);
+        const mostVisitedVisible = Boolean(document.getElementById("mostVisitedCheckbox")?.checked);
+        const active = shortcutsVisible || mostVisitedVisible || aiToolsCheckbox.checked;
+        if (adaptiveIconField) {
+            adaptiveIconField.classList.toggle("inactive", !active);
+            saveActiveStatus("adaptiveIconField", active ? "active" : "inactive");
+        }
+        const enabled = Boolean(adaptiveIconToggle?.checked);
+        aiToolsCont.classList.toggle("adaptive-icons", enabled);
+        aiToolsSettingsModal.classList.toggle("adaptive-icons", enabled);
+    }
 
     aiToolsCheckbox.addEventListener("change", function () {
         saveCheckboxState("aiToolsCheckboxState", aiToolsCheckbox);
@@ -738,6 +753,7 @@ document.addEventListener("DOMContentLoaded", function () {
             saveDisplayStatus("aiToolsDisplayStatus", "none");
             aiToolsEditField.classList.add("inactive");
         }
+        syncAdaptiveIconAvailability();
     });
 
     // Load saved state
@@ -748,6 +764,7 @@ document.addEventListener("DOMContentLoaded", function () {
     } else {
         aiToolsEditField.classList.add("inactive");
     }
+    syncAdaptiveIconAvailability();
 
     // Collapse when clicking outside toolsCont (but not if settings modal is open)
     document.addEventListener("click", (event) => {

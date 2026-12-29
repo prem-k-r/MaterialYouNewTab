@@ -64,6 +64,27 @@ const sv = {
     "adaptiveIconText": "Adaptiva ikoner",
     "adaptiveIconInfoText": "Genvägarnas ikoner anpassas efter temat.",
 
+    // AI Tools
+    "ai_tools_button": "AI-verktyg",
+    "enable_ai_tools": "Visa genvägar för AI-verktyg",
+    "aiToolsSettingsText": "AI-verktygsinställningar",
+    "aiToolsSettingsInfo": "Inställningar för AI-verktygsgenvägar",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "AI-verktyg",
+    "aiSettingsIntro": "Välj vilka AI-verktyg som ska visas",
+    "resetAISettingsBtn": "Återställ",
+
     // Personalization
     "personalizationSectionTitle": "Anpassning",
 
@@ -87,27 +108,6 @@ const sv = {
     "editBookmarkHeading": "Redigera bokmärke",
     "editBookmarkName": "Bokmärkesnamn",
     "editBookmarkURL": "Bokmärkes-URL",
-
-    // AI Tools
-    "ai_tools_button": "AI-verktyg",
-    "enable_ai_tools": "Visa genvägar för AI-verktyg",
-    "aiToolsSettingsText": "AI-verktygsinställningar",
-    "aiToolsSettingsInfo": "Inställningar för AI-verktygsgenvägar",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "AI-verktyg",
-    "aiSettingsIntro": "Välj vilka AI-verktyg som ska visas",
-    "resetAISettingsBtn": "Återställ",
 
     // To-do List
     "todoListHover": "Att göra",

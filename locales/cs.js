@@ -94,6 +94,36 @@ const cs = {
     "iconFileTooLargeMessage": "Vybraný soubor je příliš velký: {size} KB. Použijte prosím menší soubor do velikosti {max} KB.",
     "iconStorageQuotaMessage": "Ikonu nebylo možné uložit kvůli překročení kapacity úložiště. Odstraňte některé vlastní ikony nebo použijte menší obrázek.",
 
+    // AI Tools
+    "ai_tools_button": "AI nástroje",
+    "enable_ai_tools": "Zobrazí zkratky AI nástrojů",
+    "aiToolsSettingsText": "Nastavení AI nástrojů",
+    "aiToolsSettingsInfo": "Nastavte si zkratky AI nástrojů",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "AI nástroje",
+    "aiSettingsIntro": "Výběr zobrazených AI nástrojů",
+    "aiToolAddButton": "Přidat nástroj",
+    "aiToolAddTitle": "Přidání vlastního AI nástroje",
+    "aiToolEditTitle": "Úprava vlastního AI nástroje",
+    "aiToolAddConfirm": "Přidat",
+    "aiToolName": "Název",
+    "aiToolUrl": "URL",
+    "aiToolIcon": "Ikona: URL nebo SVG (nepovinné)",
+    "aiToolEditLabel": "Upravit nástroj {name}",
+    "aiToolDeleteLabel": "Odstranit nástroj {name}",
+    "resetAISettingsBtn": "Obnovit výchozí",
+
     // Personalization
     "personalizationSectionTitle": "Přizpůsobení",
 
@@ -170,36 +200,6 @@ const cs = {
     "newFolderButton": "Nová složka",
     "createFolderButton": "Vytvořit novou složku",
 
-    // AI Tools
-    "ai_tools_button": "AI nástroje",
-    "enable_ai_tools": "Zobrazí zkratky AI nástrojů",
-    "aiToolsSettingsText": "Nastavení AI nástrojů",
-    "aiToolsSettingsInfo": "Nastavte si zkratky AI nástrojů",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "AI nástroje",
-    "aiSettingsIntro": "Výběr zobrazených AI nástrojů",
-    "aiToolAddButton": "Přidat nástroj",
-    "aiToolAddTitle": "Přidání vlastního AI nástroje",
-    "aiToolEditTitle": "Úprava vlastního AI nástroje",
-    "aiToolAddConfirm": "Přidat",
-    "aiToolName": "Název",
-    "aiToolUrl": "URL",
-    "aiToolIcon": "Ikona: URL nebo SVG (nepovinné)",
-    "aiToolEditLabel": "Upravit nástroj {name}",
-    "aiToolDeleteLabel": "Odstranit nástroj {name}",
-    "resetAISettingsBtn": "Obnovit výchozí",
-
     // To-do List
     "todoListHover": "Seznam úkolů",
     "todoPlaceholder": "Přidat úkol…",
@@ -213,6 +213,7 @@ const cs = {
 
     // Clock
     "clockSectionTitle": "Hodiny",
+    "greetingCustomTextTitle": "Pozdrav a upravitelný text",
     "hideClockBox": "Skrýt hodiny",
 
     // Digital Clock
@@ -231,6 +232,7 @@ const cs = {
 
     // Search
     "searchSectionTitle": "Vyhledávání",
+    "searchBarTitle": "Vyhledávací pole",
     "micIconTitle": "Skrýt tlačítko s mikrofonem",
     "micIconInfo": "Pokud nefunguje hlasové vyhledávání",
     "aiModeIconTitle": "Skrýt tlačítko pro Režim AI",
@@ -239,12 +241,14 @@ const cs = {
     "hideSearchWithInfo": "Mezi vyhledávači přepnete klepnutím na jejich ikony",
 
     // Quotes
+    "quotesTitle": "Citáty",
     "motivationalQuotesText": "Motivační citáty",
     "motivationalQuotesInfo": "Zobrazí citáty pod vyhledávacím polem",
     "newQuoteOnRefreshText": "Denní citát",
     "newQuoteOnRefreshInfo": "Místo neustálé obměny citátů zobrazí jeden citát na celý den",
 
     // Search Suggestions
+    "suggestionsTitle": "Našeptávání",
     "search_suggestions_button": "Našeptávání při vyhledávání",
     "search_suggestions_text": "Zapne návrhy při zadávání vyhledávacího dotazu",
 
@@ -270,6 +274,7 @@ const cs = {
     "fahrenheitCelsiusText": "Změny se projeví po obnovení stránky",
 
     // Location
+    "weatherLocationTitle": "Poloha",
     "UserLocText": "Zadejte svou polohu",
     "UserLocSubtext": "Pokud není správná poloha počasí",
     "userLoc": "Město nebo souřadnice (šířka, délka)",
@@ -281,6 +286,7 @@ const cs = {
     "GPSDisclaimer": "Data o poloze jsou využívána pouze pro poskytování odpovídajících aktualizací počasí. Jsou dočasně uložena v prohlížeči, přičemž nejsou ani sdílena se třetími stranami, ani přístupná pro nás.\n\nPovolením GPS souhlasíte s tím, že bude poloha lokálně využita tímto rozšířením.",
 
     // WeatherAPI
+    "weatherApiTitle": "API",
     "WeatherApiText": "Zadejte svůj klíč k WeatherAPI",
     "WeatherApiSubtext": "Pokud nefunguje funkce počasí",
     "userAPI": "Váš klíč k WeatherAPI",
@@ -296,17 +302,39 @@ const cs = {
     "rangColor": "Vybrat barvu",
 
     // Wallpaper
-    "uploadWallpaperText": "Nahrát tapetu",
+    "wallpaperTitle": "Tapeta",
+    "uploadWallpaperText": "Nahrát",
+    "clearWallpaperText": "Odstranit tapetu",
     "opacityTitle": "Průhlednost",
     "adjustOpacityDesc": "Upraví průhlednost uživatelského rozhraní",
+    "randomWallpaperText": "Náhodná tapeta",
+    "fetchRandomWallpaper": "Načíst náhodnou",
+    "fetchingWallpaper": "Načítání…",
+    "downloadWallpaperText": "Stáhnout tapetu",
+    "dailyRefreshTitle": "Denní obnovení",
+    "dailyRefreshDesc": "Každý den načte novou tapetu",
+    "wallpaperQualityTitle": "Kvalita",
+    "wallpaperQualityDesc": "Rozlišení obrázku",
+    "wallpaperQualityOriginal": "Původní",
+    "wallpaperSourceSelectTitle": "Zdroj",
+    "wallpaperSourceSelectDesc": "Poskytovatel obrázků",
+    "wallpaperAttributionTitle": "Uvedení fotografa",
+    "wallpaperAttributionDesc": "Zobrazí jméno fotografa",
+    "photoBy": "Autor(ka) fotografie:",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Přejete si nastavit nový obrázek jako denní tapetu?",
-    "Nobackgroundset": "Aktuálně nemáte nastavený žádný obrázek na pozadí.",
-    "clearbackgroundimage": "Opravdu si přejete odstranit obrázek z pozadí?",
+    "Nobackgroundset": "Aktuálně nemáte nastavenou žádnou tapetu.",
+    "clearbackgroundimage": "Opravdu si přejete odstranit tapetu?",
+    "bingWallpaperUnsupported": "Tapety Bing jsou dostupné pouze v rozšíření prohlížeče, jelikož vyžadují oprávnění k bing.com.",
 
     // Settings
     "settingsSectionTitle": "Nastavení",
+    "searchSettingsPlaceholder": "Hledaný výraz…",
+    "clearSearch": "Vymazat vyhledávaný výraz",
+    "noMatchingSettings": "Výrazu neodpovídají žádná nastavení",
+    "languageTitle": "Jazyk",
+    "backupResetTitle": "Zálohování a obnovení",
     "backupText": "Zálohovat",
     "restoreText": "Obnovit",
     "resetsettings": "Obnovit výchozí nastavení",

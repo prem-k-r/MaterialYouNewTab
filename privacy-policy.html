@@ -2,308 +2,771 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy for MYNT</title>
-    <link href="favicon/icon128.png" rel="icon">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f3f4f6;
-            color: #333;
-            margin: 0;
-            padding: 20px;
-            line-height: 1.6;
-            transition: background 0.3s, color 0.3s;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy - MYNT: Material You New Tab</title>
+  <link rel="icon" type="image/png" href="favicon/icon128.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #bbd6fd;
+      --surface: #e2eeff;
+      --surface-subtle: #d6e6fd;
+      --border: rgba(67, 130, 236, 0.22);
+      --text: #26364d;
+      --text-secondary: #344866;
+      --muted: #556882;
+      --accent: #4382ec;
+      --accent-soft: rgba(67, 130, 236, 0.12);
+      --badge-req-bg: rgba(38, 54, 77, 0.08);
+      --badge-opt-bg: rgba(67, 130, 236, 0.15);
+      --code-bg: rgba(67, 130, 236, 0.13);
+      --icon-shadow: rgba(38, 75, 130, 0.28);
+      --shadow: 0 2px 10px rgba(38, 75, 130, 0.08), 0 12px 32px rgba(38, 75, 130, 0.06);
+    }
 
-        .container {
-            max-width: 800px;
-            margin: auto;
-            background: white;
-            padding: 20px 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            transition: background 0.3s, color 0.3s;
-        }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #101827;
+        --surface: #1c2a3d;
+        --surface-subtle: #162233;
+        --border: rgba(109, 160, 255, 0.2);
+        --text: #e5edf9;
+        --text-secondary: #cbd8ec;
+        --muted: #9aaac0;
+        --accent: #6da0ff;
+        --accent-soft: rgba(109, 160, 255, 0.14);
+        --badge-req-bg: rgba(229, 237, 249, 0.09);
+        --badge-opt-bg: rgba(109, 160, 255, 0.16);
+        --code-bg: rgba(109, 160, 255, 0.14);
+        --icon-shadow: rgba(0, 0, 0, 0.45);
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.3), 0 14px 34px rgba(0, 0, 0, 0.38);
+      }
+    }
 
-        h1 {
-            font-size: 2rem;
-            margin-bottom: 10px;
-        }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #101827;
+      --surface: #1c2a3d;
+      --surface-subtle: #162233;
+      --border: rgba(109, 160, 255, 0.2);
+      --text: #e5edf9;
+      --text-secondary: #cbd8ec;
+      --muted: #9aaac0;
+      --accent: #6da0ff;
+      --accent-soft: rgba(109, 160, 255, 0.14);
+      --badge-req-bg: rgba(229, 237, 249, 0.09);
+      --badge-opt-bg: rgba(109, 160, 255, 0.16);
+      --code-bg: rgba(109, 160, 255, 0.14);
+      --icon-shadow: rgba(0, 0, 0, 0.45);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.3), 0 14px 34px rgba(0, 0, 0, 0.38);
+    }
 
-        h2 {
-            font-size: 1.5rem;
-            margin-top: 25px;
-            margin-bottom: 10px;
-        }
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
 
-        h3 {
-            font-size: 1.2rem;
-            margin-top: 15px;
-            margin-bottom: 5px;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        p {
-            margin: 10px 0;
-            text-align: justify;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        li {
-            margin-bottom: 12px;
-        }
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.66;
+      color: var(--text);
+      background: var(--bg);
+      padding: 32px 16px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
 
-        a {
-            color: #6200ea;
-            text-decoration: none;
-        }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
 
-        a:hover {
-            text-decoration: underline;
-        }
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
 
-        code {
-            word-break: break-word;
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-            background-color: #f1f1f1;
-            padding: 2px 4px;
-            border-radius: 4px;
-            max-width: 100%;
-            vertical-align: middle;
-        }
+    .policy-header {
+      padding: 32px 36px 26px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--accent-soft), transparent);
+    }
 
-        /* Dark mode styles */
-        body.dark-mode {
-            background-color: #181a20;
-            color: #e0e0e0;
-        }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
 
-        .container.dark-mode {
-            background: #23262f;
-            color: #e0e0e0;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-        }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-        body.dark-mode a {
-            color: #bb86fc;
-        }
+    .brand-row img {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      filter: drop-shadow(2px 2px 0 var(--icon-shadow));
+    }
 
-        body.dark-mode code {
-            background-color: #23262f;
-            color: #bb86fc;
-        }
+    .brand-name {
+      font-size: 0.95rem;
+      font-weight: 650;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
 
-        .dark-mode-toggle {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: #fff;
-            color: #333;
-            border: none;
-            border-radius: 16px;
-            padding: 8px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            cursor: pointer;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
-            transition: background 0.3s, color 0.3s;
-            z-index: 10;
-        }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .dark-mode-toggle:hover svg {
-            transform: scale(1.02);
-        }
+    .header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
 
-        body.dark-mode .dark-mode-toggle {
-            background: #23262f;
-            color: #e0e0e0;
-            border: 1px solid #444;
-        }
-    </style>
+    .header-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .header-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .header-icon-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--badge-req-bg);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    .meta-note {
+      margin-top: -12px;
+      margin-bottom: 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .meta-note a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .policy-body {
+      padding: 28px 36px 36px;
+    }
+
+    .lead {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .highlight-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .highlight-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .highlight-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .toc a {
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 10px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    section {
+      padding-top: 24px;
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    section:first-of-type {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: none;
+    }
+
+    h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 0.98rem;
+      font-weight: 650;
+      margin-top: 16px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    p+p {
+      margin-top: 10px;
+    }
+
+    ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    ul ul {
+      margin-top: 6px;
+      gap: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .perm-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 650;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .perm-badge.required {
+      background: var(--badge-req-bg);
+      color: var(--text-secondary);
+    }
+
+    .perm-badge.optional {
+      background: var(--badge-opt-bg);
+      color: var(--accent);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--code-bg);
+      color: var(--accent);
+      font-weight: 600;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .policy-footer {
+      padding: 18px 36px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 18px 12px 32px;
+      }
+
+      .policy-card {
+        border-radius: 22px;
+      }
+
+      .policy-header,
+      .policy-body,
+      .policy-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .highlights {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="container">
+    <main class="policy-card">
+      <header class="policy-header">
+        <div class="brand-row">
+          <div class="brand-left">
+            <img src="favicon/icon128.png" alt="MYNT icon" />
+            <span class="brand-name">MYNT: Material You New Tab</span>
+          </div>
+          <div class="header-actions">
+            <a class="header-btn" href="https://github.com/prem-k-r/MaterialYouNewTab" target="_blank"
+              rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+              </svg>
+              GitHub
+            </a>
+            <button id="themeToggleBtn" class="header-btn header-icon-btn" type="button" title="Theme: System"
+              aria-label="Theme: System">
+              <svg id="themeToggleIcon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+            </button>
+          </div>
+        </div>
+        <h1>Privacy Policy</h1>
+        <div class="meta-row">
+          <span><strong>Last updated:</strong> December 2026</span>
+          <span class="meta-pill">100% Local*</span>
+          <span class="meta-pill">No Tracking</span>
+          <span class="meta-pill">No Ads</span>
+          <span class="meta-pill">Always Free</span>
+          <span class="meta-pill">Open Source</span>
+        </div>
+      </header>
 
-    <button class="dark-mode-toggle" id="darkModeToggle">
-        <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path id="iconPath" d="" fill="currentColor" />
-        </svg>
-    </button>
-
-    <div class="container" id="mainContainer">
-        <h1>Privacy Policy for MYNT: Material You New Tab</h1>
-
-        <h2>Introduction</h2>
-        <p>"MYNT: Material You New Tab" is an open-source extension designed to enhance the appearance of your browser’s
-            default home page and new tab. It was originally developed as a personal project using HTML, CSS, and
-            JavaScript. Due to positive feedback, it was later made available on both the Firefox and Chrome Web Stores.
+      <div class="policy-body">
+        <p class="lead">
+          <strong>MYNT: Material You New Tab</strong> prioritizes your privacy and is focused solely on providing a
+          better browsing experience. All core processing runs locally inside your browser. MYNT <strong>does not
+            collect, store on external servers, sell, or share any personal data</strong>, and includes no analytics,
+          tracking scripts, or remote logging systems.
         </p>
 
-        <h2>Community Contributions</h2>
-        <p>Since its release, talented developers from the community have contributed to improving the extension through
-            GitHub. These contributors have added new features and fixed bugs, making the extension even better. Each
-            pull request is carefully reviewed, tested, and verified to ensure it meets our standards before being
-            merged.
-        </p>
+        <div class="highlights">
+          <div class="highlight-box">
+            <div class="highlight-title">No Data Collection</div>
+            <div class="highlight-desc">No backend servers, no analytics, no telemetry, and no tracking scripts.</div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-title">Local-First Storage</div>
+            <div class="highlight-desc">Preferences and wallpapers stay on your device via browser storage &amp;
+              IndexedDB.</div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-title">Minimal Permissions</div>
+            <div class="highlight-desc">Extra capabilities (Bookmarks, Reading List, Top Sites, Bing) are opt-in on
+              Chromium.</div>
+          </div>
+        </div>
+        <p class="meta-note">*Features such as weather, quotes, search suggestions, favicons, and random wallpapers
+          communicate directly with their respective <a href="#external-apis">external services</a> when enabled.</p>
 
-        <h2>Data Collection and Permissions</h2>
-        <p>MYNT: Material You New Tab prioritizes your privacy and is focused solely on providing a better browsing
-            experience. This extension does <strong>not collect</strong>, <strong>store</strong>, or
-            <strong>share</strong> any personal data. All processing is done locally within your browser. No analytics,
-            tracking scripts, or remote logging systems are included.
-        </p>
+        <nav class="toc" aria-label="Table of contents">
+          <a href="#permissions">1. Permissions</a>
+          <a href="#browser-apis">2. Browser APIs</a>
+          <a href="#external-apis">3. External APIs</a>
+          <a href="#proxy">4. Optional Proxy</a>
+          <a href="#control">5. Security &amp; Control</a>
+          <a href="#changes">6. Policy Changes</a>
+        </nav>
 
-        <h3>Permissions</h3>
-        <p> We only request the minimal permissions needed to deliver a rich, dynamic browsing experience. Below is a
-            breakdown of the permissions used and what they are for:</p>
+        <section id="permissions">
+          <h2>1. Permissions &amp; How Data Is Used</h2>
+          <p>MYNT requests only the minimal permissions needed for its features:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Permission</th>
+                  <th>Type</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>search</code></td>
+                  <td><span class="perm-badge required">Required</span></td>
+                  <td>Enables integration with your browser's default search engine.</td>
+                </tr>
+                <tr>
+                  <td><code>storage</code></td>
+                  <td><span class="perm-badge required">Required</span></td>
+                  <td>Stores lightweight extension settings locally (such as the <strong>What's New</strong> toggle
+                    state) so the background script can read them. Preferences and wallpapers remain in
+                    <code>localStorage</code> and <code>IndexedDB</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>bookmarks</code></td>
+                  <td><span class="perm-badge optional">Optional</span></td>
+                  <td>Displays, organizes, creates, and edits your bookmarks locally on the new tab page. (Required on
+                    Firefox MV2.)</td>
+                </tr>
+                <tr>
+                  <td><code>favicon</code> (Chromium)</td>
+                  <td><span class="perm-badge optional">Optional</span></td>
+                  <td>Retrieves bookmark favicons from your browser's local cache. Does not expose browsing history or
+                    page content.</td>
+                </tr>
+                <tr>
+                  <td><code>readingList</code> (Chromium)</td>
+                  <td><span class="perm-badge optional">Optional</span></td>
+                  <td>Displays and manages your browser Reading List locally inside the bookmarks sidebar when enabled.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>topSites</code></td>
+                  <td><span class="perm-badge optional">Optional</span></td>
+                  <td>Displays your most visited sites locally in the shortcuts dock when enabled.</td>
+                </tr>
+                <tr>
+                  <td>Host permissions (Search &amp; Bing)</td>
+                  <td><span class="perm-badge optional">Optional</span></td>
+                  <td>Requested for search suggestions (Google, DuckDuckGo, Brave, Wikipedia) and <strong>Bing
+                      Wallpaper</strong>. Optional on Chromium; declared in the manifest on Firefox MV2.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-        <ul>
-            <li><strong>Search:</strong> Enables integration with the browser’s default search engine.</li>
-            <li><strong>Bookmarks</strong> (optional): If granted, allows optional display of your bookmarks directly on
-                the new tab page.</li>
-            <li><strong>Favicon</strong> (optional): Used to retrieve bookmark favicons from the browser cache. It only
-                returns icons the browser already has cached and does not expose browsing history or page content.</li>
-        </ul>
-
-        <h3>Browser APIs</h3>
-        <ul>
+        <section id="browser-apis">
+          <h2>2. Browser APIs</h2>
+          <ul>
             <li><strong>Speech Recognition (Web Speech API):</strong> Enables voice search. Microphone access is
-                triggered only when the mic icon is clicked and is handled entirely by your browser. No voice data is
-                collected or stored.</li>
-            <li><strong>Geolocation:</strong> Used to improve weather accuracy. Access is browser-managed and is not
-                tracked or shared.</li>
-        </ul>
+              triggered only when the mic icon is clicked and is handled entirely by your browser. No voice data is
+              collected or stored.</li>
+            <li><strong>Geolocation:</strong> Used to improve weather accuracy when enabled. Access is browser-managed
+              and is not tracked or shared with any developer server.</li>
+          </ul>
+        </section>
 
-        <h3>External APIs</h3>
-        <p>We use the following external services to improve the user experience:</p>
-        <ul>
+        <section id="external-apis">
+          <h2>3. External APIs</h2>
+          <p>MYNT communicates directly with these third-party services only when the corresponding feature is used:</p>
+          <ul>
             <li><strong>Search Suggestions:</strong>
-                <ul>
-                    <li>Google: <code>https://www.google.com/complete/search?client=*</code></li>
-                    <li>DuckDuckGo: <code>https://duckduckgo.com/ac/?q=*</code></li>
-                    <li>Brave: <code>https://search.brave.com/api/suggest?q=*</code></li>
-                    <li>Wikipedia: <code>https://*.wikipedia.org/w/api.php?action=opensearch&search=*</code></li>
-                </ul>
-                <p>These are used to provide auto-complete suggestions while typing in the search bar. You can control
-                    which sites the extension can access from your browser settings.</p>
+              <ul>
+                <li>Google: <code>https://www.google.com/complete/search*</code></li>
+                <li>DuckDuckGo: <code>https://duckduckgo.com/ac/*</code></li>
+                <li>Brave: <code>https://search.brave.com/api/suggest*</code></li>
+                <li>Wikipedia: <code>https://*.wikipedia.org/w/api.php*</code></li>
+              </ul>
             </li>
-
-            <li><strong>Location Detection (<a href="https://ipinfo.io/" target="_blank">IPinfo</a>):</strong>
-                <ul>
-                    <li><code>https://ipinfo.io/json</code> – fetches approximate city-level location based on your IP
-                        for local weather display.</li>
-                </ul>
+            <li><strong>Location Detection (<a href="https://ipinfo.io/" target="_blank"
+                  rel="noopener noreferrer">IPinfo</a>):</strong>
+              <ul>
+                <li><code>https://ipinfo.io/json</code>: fetches approximate city-level location based on your IP for
+                  local weather display.</li>
+              </ul>
             </li>
-
-            <li><strong>Weather Updates (<a href="https://www.weatherapi.com/" target="_blank">WeatherAPI</a>):</strong>
-                <ul>
-                    <li><code>https://api.weatherapi.com/v1/forecast.json?key=*</code> – retrieves daily forecasts based
-                        on your location and language preferences.</li>
-
-                    <li><code>https://api.weatherapi.com/v1/search.json?key=*</code> – used to fetch location
-                        suggestions when searching for a city.</li>
-                </ul>
+            <li><strong>Weather Updates (<a href="https://www.weatherapi.com/" target="_blank"
+                  rel="noopener noreferrer">WeatherAPI</a>):</strong>
+              <ul>
+                <li><code>https://api.weatherapi.com/v1/forecast.json?key=*</code>: retrieves daily forecasts based on
+                  your location and language preferences.</li>
+                <li><code>https://api.weatherapi.com/v1/search.json?key=*</code>: fetches location suggestions when
+                  searching for a city.</li>
+              </ul>
             </li>
-
-            <li><strong>Spotify Player (<a href="https://developer.spotify.com/documentation/embeds" target="_blank">Spotify Embeds</a>, optional):</strong>
-                <ul>
-                    <li><code>https://open.spotify.com/embed/*</code> – reads the song list of the link you add (only after
-                        you allow access to open.spotify.com) and plays songs through Spotify's player. In Chromium browsers
-                        the player runs in a hidden extension page so music keeps playing while you browse.</li>
-                    <li><code>https://open.spotify.com/oembed</code> – fetches the cover image of the song that is playing.
+            <li><strong>Spotify Player (<a href="https://developer.spotify.com/documentation/embeds" target="_blank"
+                  rel="noopener noreferrer">Spotify Embeds</a>, optional):</strong>
+              <ul>
+                <li><code>https://open.spotify.com/embed/*</code>: reads the song list of the link you add (only after
+                  you allow access to open.spotify.com) and plays songs through Spotify's player. In Chromium browsers,
+                  the player runs in a hidden extension page so music keeps playing while you browse.</li>
+                <li><code>https://open.spotify.com/oembed</code>: fetches the cover image of the song that is playing.
+                </li>
+                <li>The link and song list are stored only in your browser. Spotify's own privacy policy applies to its
+                  player.</li>
+              </ul>
+            </li>
+            <li><strong>Random Wallpapers:</strong>
+              <ul>
+                <li><a href="https://picsum.photos/" target="_blank" rel="noopener noreferrer">Lorem Picsum</a>:
+                  <ul>
+                    <li><code>https://picsum.photos/{width}/{height}</code>: fetches random images in your selected
+                      quality (<code>720p</code>, <code>1080p</code>, or <code>Original</code>).</li>
+                    <li><code>https://picsum.photos/id/*/info</code>: fetches photo metadata (author name and profile
+                      link) for optional photographer attribution.</li>
+                  </ul>
+                </li>
+                <li><a href="https://www.bing.com" target="_blank" rel="noopener noreferrer">Bing Wallpaper</a>:
+                  <ul>
+                    <li><code>https://www.bing.com/HPImageArchive.aspx?format=js&amp;idx=0&amp;n=8&amp;mkt=en-US</code>:
+                      fetches Bing's daily wallpaper archive in selected resolutions (and full UHD on download).</li>
+                    <li>Attribution is credited using Bing's official photo and copyright details with direct links to
+                      Bing search.</li>
+                  </ul>
+                </li>
+                <li><a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>:
+                  <ul>
+                    <li><code>https://unsplash.com/photos/{photoId}/download?force=true</code>: opened when
+                      downloading a random wallpaper whose metadata includes a valid Unsplash photo URL while online.
                     </li>
-                    <li>The link and song list are stored only in your browser. Spotify's own privacy policy applies to its
-                        player.</li>
-                </ul>
+                  </ul>
+                </li>
+              </ul>
             </li>
-
-            <li><strong>Random Wallpapers (<a href="https://picsum.photos/" target="_blank">Lorem Picsum</a>):</strong>
-                <ul>
-                    <li><code>https://picsum.photos/1920/1080</code> – used to fetch high-quality random images.</li>
-                </ul>
+            <li><strong>Quotes (<a href="https://github.com/prem-k-r/multilingual-quotes-api" target="_blank"
+                  rel="noopener noreferrer">Multilingual Quotes API</a>):</strong>
+              <ul>
+                <li><code>https://github.com/prem-k-r/multilingual-quotes-api</code>: used to fetch quotes.</li>
+              </ul>
             </li>
-
-            <li><strong>Quotes (<a href="https://github.com/prem-k-r/multilingual-quotes-api"
-                        target="_blank">Multilingual Quotes API</a>):</strong>
-                <ul>
-                    <li><code>https://github.com/prem-k-r/multilingual-quotes-api</code> – used to fetch quotes.
-                    </li>
-                </ul>
-            </li>
-
             <li><strong>Favicon Fetching (Google's Favicon API):</strong>
-                <ul>
-                    <li><code>https://s2.googleusercontent.com/s2/favicons*</code></li>
-                    <li><code>https://www.google.com/s2/favicons*</code></li>
-                </ul>
-                These are used to fetch favicons of websites for shortcuts and bookmarks.
+              <ul>
+                <li><code>https://s2.googleusercontent.com/s2/favicons*</code></li>
+                <li><code>https://www.google.com/s2/favicons*</code></li>
+              </ul>
+              Used to fetch favicons of websites for shortcuts and bookmarks.
             </li>
-        </ul>
+          </ul>
+        </section>
 
-        <h3>Proxy Server (Optional)</h3>
-        <p>
-            MYNT: Material You New Tab includes an optional proxy feature that is <strong>disabled by default</strong>.
-            This feature can be used to bypass CORS restrictions when fetching search suggestions.
-        </p>
-        <p>
-            For users who wish to enable this feature, we <strong>highly recommend <a
-                    href="https://github.com/Minuga-RC/MYNT-CORS-Bypass-Proxy" target="_blank">hosting your own
-                    proxy server</a></strong> to maintain full control and ensure maximum privacy.
-        </p>
-        <p>
-            If enabled and left at the default setting, search suggestion requests will be routed through the public
-            proxy at: <code>https://mynt-proxy.rhythmcorehq.com</code>.
-        </p>
+        <section id="proxy">
+          <h2>4. Proxy Server (Optional)</h2>
+          <p>
+            MYNT includes an optional proxy feature that is <strong>disabled by default</strong>. It can be enabled to
+            bypass CORS restrictions when fetching search suggestions.
+          </p>
+          <p>
+            If you choose to enable it, we recommend <a href="https://github.com/Minuga-RC/MYNT-CORS-Bypass-Proxy"
+              target="_blank" rel="noopener noreferrer">hosting your own proxy server</a> for full control and privacy.
+            When left at the default setting, search suggestion requests are routed through
+            <code>https://mynt-proxy.rhythmcorehq.com</code>.
+          </p>
+        </section>
 
-        <h2>Transparency and Security</h2>
-        <p>While we strive to keep our code secure, we acknowledge that no project is entirely immune to potential
-            issues. In rare cases, unintended code or errors could be introduced through contributions. We encourage
-            users to review the source code directly on GitHub for peace of mind. Please use this extension only when
-            you are fully comfortable with its contents.</p>
+        <section id="control">
+          <h2>5. Transparency, Security &amp; Your Control</h2>
+          <ul>
+            <li><strong>Community Contributions &amp; Security:</strong> Every pull request on GitHub is reviewed,
+              tested, and verified before being merged. While we strive to keep our code secure, no project is entirely
+              immune to potential issues. In rare cases, unintended code or errors could be introduced through
+              contributions. We encourage you to review the source code directly on GitHub for peace of mind and use
+              the extension only when you are comfortable with its contents.</li>
+            <li><strong>Local Data Control:</strong> Export or restore your settings (JSON) anytime via
+              <strong>Settings → Backup &amp; Reset</strong>. Use <strong>Reset Settings</strong> to clear all stored
+              preferences and saved wallpapers.
+            </li>
+            <li><strong>Permissions Control:</strong> Optional permissions can be granted or revoked at any time in
+              your browser's extension settings.</li>
+          </ul>
+        </section>
 
-        <h2>Thank You</h2>
-        <p>Thank you for your trust in the MYNT: Material You New Tab extension. We hope it enhances your browsing
-            experience with every new tab you open!</p>
+        <section id="changes">
+          <h2>6. Changes to This Policy</h2>
+          <p>
+            If MYNT's data handling practices change in a future release, this Privacy Policy will be updated in the
+            repository and reflected in the extension's store listing.
+          </p>
+        </section>
 
-    </div>
+        <section>
+          <p>
+            Thank you for your trust in the MYNT: Material You New Tab extension. We hope it enhances your browsing
+            experience with every new tab you open!
+          </p>
+        </section>
+      </div>
 
+      <footer class="policy-footer">
+        <span>MYNT: Material You New Tab • Open-source under GPL-3.0</span>
+        <span><a href="https://prem-k-r.github.io/MaterialYouNewTab/docs/feedback.html" target="_blank"
+            rel="noopener noreferrer">Feedback</a></span>
+      </footer>
+    </main>
+  </div>
+  <script>
+    (function () {
+      const STORAGE_KEY = "mynt_privacy_theme";
+      const MODES = ["system", "light", "dark"];
+      const LABELS = { system: "System", light: "Light", dark: "Dark" };
+      const ICONS = {
+        system: '<path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm2 0v9h12V5H6Zm3 14a1 1 0 0 1 1-1h4a1 1 0 1 1 0 2h-4a1 1 0 0 1-1-1Z"/>',
+        light: '<path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-15a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1ZM4.93 4.93a1 1 0 0 1 1.41 0l1.42 1.41a1 1 0 1 1-1.42 1.42L4.93 6.34a1 1 0 0 1 0-1.41Zm11.31 11.31a1 1 0 0 1 1.42 0l1.41 1.42a1 1 0 1 1-1.41 1.41l-1.42-1.41a1 1 0 0 1 0-1.42ZM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm16 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1ZM4.93 19.07a1 1 0 0 1 0-1.41l1.41-1.42a1 1 0 1 1 1.42 1.42l-1.42 1.41a1 1 0 0 1-1.41 0ZM16.24 7.76a1 1 0 0 1 0-1.42l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.41 1.42a1 1 0 0 1-1.42 0Z"/>',
+        dark: '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>'
+      };
 
-    <script>
-        // Dark mode toggle logic
-        const toggleBtn = document.getElementById('darkModeToggle');
-        const container = document.getElementById('mainContainer');
-        const iconPath = document.getElementById('iconPath');
-        let isDark = localStorage.getItem('mynt-dark-mode');
+      const btn = document.getElementById("themeToggleBtn");
+      const icon = document.getElementById("themeToggleIcon");
 
-        // SVG paths
-        const moonPath = "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z";
-        const sunPath = "M11 4V1h2v3zm0 19v-3h2v3zm9-10v-2h3v2zM1 13v-2h3v2zm17.7-6.3l-1.4-1.4l1.75-1.8l1.45 1.45zM4.95 20.5L3.5 19.05l1.8-1.75l1.4 1.4zm14.1 0l-1.75-1.8l1.4-1.4l1.8 1.75zM5.3 6.7L3.5 4.95L4.95 3.5L6.7 5.3zM12 18q-2.5 0-4.25-1.75T6 12t1.75-4.25T12 6t4.25 1.75T18 12t-1.75 4.25T12 18";
-
-        function setDarkMode(isDark) {
-            document.body.classList.toggle('dark-mode', isDark);
-            container.classList.toggle('dark-mode', isDark);
-            iconPath.setAttribute('d', isDark ? sunPath : moonPath);
-            localStorage.setItem('mynt-dark-mode', isDark);
+      function applyTheme(mode) {
+        const next = MODES.includes(mode) ? mode : "system";
+        if (next === "system") document.documentElement.removeAttribute("data-theme");
+        else document.documentElement.setAttribute("data-theme", next);
+        if (icon) icon.innerHTML = ICONS[next];
+        if (btn) {
+          const text = `Theme: ${LABELS[next]}`;
+          btn.setAttribute("aria-label", text);
+          btn.setAttribute("title", text);
         }
+        return next;
+      }
 
-        // Determine initial state
-        if (isDark === null) {
-            isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        } else {
-            isDark = isDark === 'true';
-        }
+      let current = "system";
+      try {
+        current = applyTheme(localStorage.getItem(STORAGE_KEY) || "system");
+      } catch {
+        current = applyTheme("system");
+      }
 
-        setDarkMode(isDark);
-
-        toggleBtn.addEventListener('click', () => {
-            const newDarkState = !document.body.classList.contains('dark-mode');
-            setDarkMode(newDarkState);
-        });
-    </script>
+      btn?.addEventListener("click", () => {
+        current = MODES[(MODES.indexOf(current) + 1) % MODES.length];
+        applyTheme(current);
+        try {
+          localStorage.setItem(STORAGE_KEY, current);
+        } catch { }
+      });
+    })();
+  </script>
 </body>
 
 </html>

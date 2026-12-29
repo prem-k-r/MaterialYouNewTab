@@ -96,6 +96,36 @@ const hi = {
     "iconFileTooLargeMessage": "चयनित फ़ाइल बहुत बड़ी है: {size} KB। कृपया {max} KB से छोटी फ़ाइल का उपयोग करें।",
     "iconStorageQuotaMessage": "आइकन सहेजा नहीं जा सका क्योंकि स्टोरेज सीमा पूरी हो गई है। कृपया छोटा चित्र उपयोग करें।",
 
+    // AI Tools
+    "ai_tools_button": "AI उपकरण",
+    "enable_ai_tools": "AI उपकरणों के शॉर्टकट्स प्रदर्शित करें",
+    "aiToolsSettingsText": "AI उपकरण सेटिंग्स",
+    "aiToolsSettingsInfo": "AI उपकरणों के शॉर्टकट्स प्रबंधित करें",
+
+    // AI Tools - Pills
+    "chatGPT": "चैटGPT",
+    "gemini": "जेमिनी",
+    "copilot": "कोपायलट",
+    "claude": "क्लॉड",
+    "grok": "ग्रोक",
+    "perplexity": "पर्प्लेक्सिटी",
+    "deepseek": "डीपसीक",
+    "metaAI": "मेटा AI",
+
+    // AI Tools - Modal
+    "ai_tools": "AI उपकरण",
+    "aiSettingsIntro": "चुनें की कौन से AI शॉर्टकट्स रखने हैं",
+    "aiToolAddButton": "टूल जोड़ें",
+    "aiToolAddTitle": "कस्टम AI टूल जोड़ें",
+    "aiToolEditTitle": "कस्टम AI टूल संपादित करें",
+    "aiToolAddConfirm": "जोड़ें",
+    "aiToolName": "नाम",
+    "aiToolUrl": "URL",
+    "aiToolIcon": "आइकन URL या SVG (वैकल्पिक)",
+    "aiToolEditLabel": "{name} संपादित करें",
+    "aiToolDeleteLabel": "{name} डिलीट करें",
+    "resetAISettingsBtn": "रीसेट करें",
+
     // Personalization
     "personalizationSectionTitle": "व्यक्तिगतकरण",
 
@@ -172,36 +202,6 @@ const hi = {
     "newFolderButton": "नया फ़ोल्डर",
     "createFolderButton": "फ़ोल्डर बनाएँ",
 
-    // AI Tools
-    "ai_tools_button": "AI उपकरण",
-    "enable_ai_tools": "AI उपकरणों के शॉर्टकट्स प्रदर्शित करें",
-    "aiToolsSettingsText": "AI उपकरण सेटिंग्स",
-    "aiToolsSettingsInfo": "AI उपकरणों के शॉर्टकट्स प्रबंधित करें",
-
-    // AI Tools - Pills
-    "chatGPT": "चैटGPT",
-    "gemini": "जेमिनी",
-    "copilot": "कोपायलट",
-    "claude": "क्लॉड",
-    "grok": "ग्रोक",
-    "perplexity": "पर्प्लेक्सिटी",
-    "deepseek": "डीपसीक",
-    "metaAI": "मेटा AI",
-
-    // AI Tools - Modal
-    "ai_tools": "AI उपकरण",
-    "aiSettingsIntro": "चुनें की कौन से AI शॉर्टकट्स रखने हैं",
-    "aiToolAddButton": "टूल जोड़ें",
-    "aiToolAddTitle": "कस्टम AI टूल जोड़ें",
-    "aiToolEditTitle": "कस्टम AI टूल संपादित करें",
-    "aiToolAddConfirm": "जोड़ें",
-    "aiToolName": "नाम",
-    "aiToolUrl": "URL",
-    "aiToolIcon": "आइकन URL या SVG (वैकल्पिक)",
-    "aiToolEditLabel": "{name} संपादित करें",
-    "aiToolDeleteLabel": "{name} डिलीट करें",
-    "resetAISettingsBtn": "रीसेट करें",
-
     // To-do List
     "todoListHover": "कार्य सूची",
     "todoPlaceholder": "कार्य जोड़ें...",
@@ -215,6 +215,7 @@ const hi = {
 
     // Clock
     "clockSectionTitle": "घड़ी",
+    "greetingCustomTextTitle": "अभिवादन और कस्टम टेक्स्ट",
     "hideClockBox": "घड़ी छिपाएँ",
 
     // Digital Clock
@@ -233,6 +234,7 @@ const hi = {
 
     // Search
     "searchSectionTitle": "खोज",
+    "searchBarTitle": "खोज बार",
     "micIconTitle": "माइक्रोफ़ोन बटन छिपाएँ",
     "micIconInfo": "अगर वॉइस टाइपिंग काम नहीं कर रही है",
     "aiModeIconTitle": "AI मोड बटन छिपाएँ",
@@ -241,12 +243,14 @@ const hi = {
     "hideSearchWithInfo": "आइकन पर क्लिक करके सर्च इंजन बदलें",
 
     // Quotes
+    "quotesTitle": "उद्धरण",
     "motivationalQuotesText": "प्रेरणादायक उद्धरण",
     "motivationalQuotesInfo": "खोज बार के नीचे उद्धरण दिखाएँ",
     "newQuoteOnRefreshText": "दैनिक उद्धरण",
     "newQuoteOnRefreshInfo": "हर बार रिफ्रेश होने के बजाय दिन में एक ही उद्धरण दिखाएँ",
 
     // Search Suggestions
+    "suggestionsTitle": "सुझाव",
     "search_suggestions_button": "खोज सुझाव",
     "search_suggestions_text": "खोज सुझाव सक्षम करें",
 
@@ -272,6 +276,7 @@ const hi = {
     "fahrenheitCelsiusText": "बदलाव के लिए पृष्ठ को रीफ्रेश करें",
 
     // Location
+    "weatherLocationTitle": "स्थान",
     "UserLocText": "अपना स्थान दर्ज करें",
     "UserLocSubtext": "यदि मौसम का स्थान सही नहीं है",
     "userLoc": "आपका शहर या निर्देशांक (अक्षांश, देशांतर)",
@@ -283,6 +288,7 @@ const hi = {
     "GPSDisclaimer": "आपका स्थान का डेटा केवल सटीक मौसम अपडेट प्रदान करने के लिए उपयोग किया जाता है। इसे अस्थायी रूप से ब्राउज़र में संग्रहीत किया जाता है और न तो किसी तृतीय-पक्ष सेवा के साथ साझा किया जाता है और न ही हमारे लिए सुलभ है।\n\nGPS सक्षम करके, आप एक्सटेंशन के साथ स्थानीय रूप से अपना स्थान साझा करने की सहमति देते हैं।",
 
     // WeatherAPI
+    "weatherApiTitle": "API",
     "WeatherApiText": "अपनी WeatherAPI कुंजी दर्ज करें",
     "WeatherApiSubtext": "यदि मौसम की सुविधा काम नहीं कर रही है",
     "userAPI": "आपकी WeatherAPI कुंजी",
@@ -298,17 +304,44 @@ const hi = {
     "rangColor": "रंग चुनें",
 
     // Wallpaper
-    "uploadWallpaperText": "वॉलपेपर सेट करें",
+    "wallpaperTitle": "वॉलपेपर",
+    "uploadWallpaperText": "अपलोड करें",
+    "clearWallpaperText": "वॉलपेपर हटाएँ",
     "opacityTitle": "अपारदर्शिता",
     "adjustOpacityDesc": "इंटरफ़ेस की पारदर्शिता समायोजित करें",
+    "wallpaperFadeTitle": "स्मूथ फ़ेड-इन",
+    "wallpaperFadeDesc": "लोड होने पर वॉलपेपर धीरे-धीरे दिखाएँ",
+    "randomWallpaperText": "रैंडम वॉलपेपर",
+    "fetchRandomWallpaper": "नया वॉलपेपर लाएँ",
+    "fetchingWallpaper": "लाया जा रहा है...",
+    "downloadWallpaperText": "वॉलपेपर डाउनलोड करें",
+    "dailyRefreshTitle": "दैनिक रीफ़्रेश",
+    "dailyRefreshDesc": "रोज़ नया वॉलपेपर लाएँ",
+    "wallpaperQualityTitle": "गुणवत्ता",
+    "wallpaperQualityDesc": "छवि का रिज़ॉल्यूशन",
+    "wallpaperQualityOriginal": "मूल",
+    "wallpaperSourceSelectTitle": "स्रोत",
+    "wallpaperSourceSelectDesc": "छवि प्रदाता",
+    "wallpaperAttributionTitle": "फ़ोटोग्राफ़र का नाम",
+    "wallpaperAttributionDesc": "फ़ोटोग्राफ़र का नाम दिखाएँ",
+    "photoBy": "फ़ोटो:",
 
     // Wallpaper Alerts
     "confirmWallpaper": "क्या आप आज के लिए एक नई छवि को वॉलपेपर के रूप में सेट करना चाहेंगे?",
     "Nobackgroundset": "कोई बैकग्राउंड छवि वर्तमान में सेट नहीं है।",
     "clearbackgroundimage": "क्या आप बैकग्राउंड छवि को हटाना चाहते हैं?",
+    "bingWallpaperUnsupported": "Bing वॉलपेपर केवल ब्राउज़र एक्सटेंशन में उपलब्ध है, क्योंकि इसके लिए bing.com की अनुमति आवश्यक है।",
 
     // Settings
     "settingsSectionTitle": "सेटिंग्स",
+    "searchSettingsPlaceholder": "सेटिंग्स खोजें...",
+    "clearSearch": "खोज साफ़ करें",
+    "noMatchingSettings": "कोई मेल खाने वाली सेटिंग नहीं मिली",
+    "languageTitle": "भाषा",
+    "updatesTitle": "अपडेट",
+    "whatsNewText": "नया क्या है",
+    "whatsNewInfo": "अपडेट के बाद बदलाव सूची खोलें",
+    "backupResetTitle": "बैकअप और रीसेट",
     "backupText": "बैकअप करें",
     "restoreText": "रिस्टोर करें",
     "resetsettings": "सेटिंग्स रीसेट करें",
@@ -336,6 +369,6 @@ const hi = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "होमपेज अपडेट करें",
-    "updateFirefoxHomepageInfo": 'अपने होमपेज को भी नए टैब की तरह बदलने के लिए, <a href="https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target="_blank">इस लिंक</a> पर जाएं और दिए गए निर्देशों का पालन करें।',
+    "updateFirefoxHomepageInfo": 'अपने होमपेज को भी नए टैब की तरह बदलने के लिए, <a href="https://github.com/prem-k-r/MaterialYouNewTab#-firefox" target="_blank">इस लिंक</a> पर जाएं और दिए गए निर्देशों का पालन करें।',
     "dontShowTips": "इसे फिर से न दिखाएँ"
 };

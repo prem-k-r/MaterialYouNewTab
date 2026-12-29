@@ -81,6 +81,27 @@ const ko = {
     "iconFileTooLargeMessage": "선택 된 파일이 너무 큽니다: {size} KB. {max} KB 보다 작은 파일을 선택해 주십시오.",
     "iconStorageQuotaMessage": "저장공간 제한에 도달 하였기 때문에 아이콘이 저장될 수 없습니다. 몇개의 맞춤 아이콘을 제거하거나, 용량이 적은 이미지를 사용하십시오.",
 
+    // AI Tools
+    "ai_tools_button": "AI 도구",
+    "enable_ai_tools": "AI 도구 바로가기 표시",
+    "aiToolsSettingsText": "AI 도구 설정",
+    "aiToolsSettingsInfo": "AI 도구 바로가기 관리",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "AI 도구",
+    "aiSettingsIntro": "표시할 AI 도구를 선택하세요",
+    "resetAISettingsBtn": "초기화",
+
     // Personalization
     "personalizationSectionTitle": "개인화",
 
@@ -107,27 +128,6 @@ const ko = {
     "editBookmarkName": "이름",
     "editBookmarkURL": "URL",
     "deleteBookmark": "\"{title}\" 즐겨찾기를 삭제할까요?",
-
-    // AI Tools
-    "ai_tools_button": "AI 도구",
-    "enable_ai_tools": "AI 도구 바로가기 표시",
-    "aiToolsSettingsText": "AI 도구 설정",
-    "aiToolsSettingsInfo": "AI 도구 바로가기 관리",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "AI 도구",
-    "aiSettingsIntro": "표시할 AI 도구를 선택하세요",
-    "resetAISettingsBtn": "초기화",
 
     // To-do List
     "todoListHover": "할 일",

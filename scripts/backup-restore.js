@@ -203,6 +203,14 @@ resetbtn.addEventListener("click", async () => {
     const confirmationMessage = translations[currentLanguage]?.confirmRestore || translations["en"].confirmRestore;
 
     if (await confirmPrompt(confirmationMessage)) {
+        if (typeof clearImageFromIndexedDB === "function") {
+            try {
+                await clearImageFromIndexedDB();
+            } catch (error) {
+                console.error("Failed to clear wallpaper during reset:", error);
+                return;
+            }
+        }
         localStorage.clear();
         location.reload();
     }

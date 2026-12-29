@@ -320,7 +320,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         function step(from, dir) {
-            for (let i = from + dir; i >= 0 && i < select.options.length; i += dir) {
+            const len = select.options.length;
+            if (!len) return from;
+            for (let n = 1; n <= len; n++) {
+                const i = (from + dir * n + len) % len;
                 if (!select.options[i].disabled) return i;
             }
             return from;
@@ -598,4 +601,31 @@ document.addEventListener("DOMContentLoaded", function () {
             target.el?.click();
         });
     });
+});
+
+// ------------------------------- What's New -------------------------------
+document.addEventListener("DOMContentLoaded", function () {
+    const whatsNewCheckbox = document.getElementById("whatsNewCheckbox");
+
+    // The background script can't read localStorage, so mirror the setting to extension storage
+    function syncWhatsNewSetting() {
+        if (typeof chrome === "undefined" || !chrome.storage?.local) return; // Website and live preview
+        chrome.storage.local.set({ showWhatsNew: whatsNewCheckbox.checked });
+    }
+
+    whatsNewCheckbox.addEventListener("change", function () {
+        saveCheckboxState("whatsNewCheckboxState", whatsNewCheckbox);
+        syncWhatsNewSetting();
+    });
+
+    loadCheckboxState("whatsNewCheckboxState", whatsNewCheckbox, true);
+    if (typeof chrome !== "undefined" && chrome.storage?.local) {
+        if (chrome.extension?.inIncognitoContext) {
+            chrome.storage.local.get({ showWhatsNew: true }, ({ showWhatsNew }) => {
+                whatsNewCheckbox.checked = showWhatsNew !== false;
+            });
+        } else {
+            syncWhatsNewSetting(); // Also picks up reset and restored settings
+        }
+    }
 });

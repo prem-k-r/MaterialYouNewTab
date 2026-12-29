@@ -81,6 +81,27 @@ const uk = {
     "iconFileTooLargeMessage": "Вибраний файл занадто великий: {size} КБ. Будь ласка, використайте файл менше {max} КБ.",
     "iconStorageQuotaMessage": "Іконку не вдалося зберегти, оскільки було досягнуто ліміт сховища. Видаліть деякі власні іконки або використовуйте менше зображення.",
 
+    // AI Tools
+    "ai_tools_button": "AI Інструменти",
+    "enable_ai_tools": "Показати ярлики для AI інструментів",
+    "aiToolsSettingsText": "Налаштування AI інструментів",
+    "aiToolsSettingsInfo": "Керування ярликами AI інструментів",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "ШІ Інструменти",
+    "aiSettingsIntro": "Виберіть, які інструменти штучного інтелекту відображати",
+    "resetAISettingsBtn": "Скинути",
+
     // Personalization
     "personalizationSectionTitle": "Персоналізація",
 
@@ -107,27 +128,6 @@ const uk = {
     "editBookmarkName": "Назва закладки",
     "editBookmarkURL": "Посилання закладки",
     "deleteBookmark": "Ви впевнені, що хочете видалити закладку \"{title}\"?",
-
-    // AI Tools
-    "ai_tools_button": "AI Інструменти",
-    "enable_ai_tools": "Показати ярлики для AI інструментів",
-    "aiToolsSettingsText": "Налаштування AI інструментів",
-    "aiToolsSettingsInfo": "Керування ярликами AI інструментів",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "ШІ Інструменти",
-    "aiSettingsIntro": "Виберіть, які інструменти штучного інтелекту відображати",
-    "resetAISettingsBtn": "Скинути",
 
     // To-do List
     "todoListHover": "Список справ",
