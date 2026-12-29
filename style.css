@@ -137,7 +137,8 @@
 	--darkerColor-dark: #eeeeee;
 	--darkColor-dark: #212121;
 	--textColorDark-dark: #d6d6d6;
-	--whitishColor-dark: #cccccc;
+	--whitishColor-dark: #bfbfbf;
+	--surfaceHover-dark: #2c2c2c;
 
 	/* ----------------- */
 
@@ -4176,7 +4177,7 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 .black-theme .googleAppsCont[data-shortcut]::after,
 .black-theme #menuButton[data-shortcut]::after,
 .black-theme .micIcon[data-shortcut]::before {
-	background-color: #bfbfbf;
+	background-color: var(--whitishColor-dark);
 }
 
 .black-theme .aiToolsCont .toolsCont a[data-shortcut]::after,
@@ -4186,7 +4187,7 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 .black-theme .googleAppsCont[data-shortcut]::after,
 .black-theme #menuButton[data-shortcut]::after,
 .black-theme .micIcon[data-shortcut]::before {
-	color: #1f1f1f;
+	color: var(--darkColor-dark);
 }
 
 .shortcutsContainer.show-shortcut-numbers .shortcuts a[data-shortcut]::after,
@@ -5149,8 +5150,8 @@ html[dir="rtl"] #shortcutEditButton svg {
 
 .black-theme #shortcutEditButton,
 .black-theme #aiToolsEditButton {
-	color: #e8e8e8;
-	fill: #e8e8e8;
+	color: var(--darkerColor-dark);
+	fill: var(--darkerColor-dark);
 	background: #2b2b2b;
 }
 
@@ -5190,7 +5191,7 @@ html[dir="rtl"] #shortcutEditButton svg {
 }
 
 .black-theme .switch input:focus-visible + .toggle {
-	outline-color: #f0f0f0;
+	outline-color: var(--darkerColor-dark);
 }
 
 /* Styling for the slider */
@@ -5780,7 +5781,7 @@ html[dir="rtl"] .subPageBackBtn svg {
 }
 
 .black-theme .subGroupLabel {
-	color: #d8d8d8;
+	color: var(--textColorDark-dark);
 }
 
 html[dir="rtl"] .subGroupLabel {
@@ -5882,7 +5883,7 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 
 .black-theme .menuCont .topDiv #menuCloseButton {
 	background-color: #ffffff14;
-	color: #e8e8e8;
+	color: var(--darkerColor-dark);
 }
 
 .black-theme .menuCont .topDiv #menuCloseButton:hover {
@@ -5949,16 +5950,16 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 	}
 
 	.black-theme #overviewPage .tilesCont.railFooterLinks .tiles {
-		background-color: #222222;
-		color: #e8e8e8;
+		background-color: var(--darkColor-dark);
+		color: var(--darkerColor-dark);
 	}
 
 	.black-theme #overviewPage .tilesCont.railFooterLinks .tiles:hover {
-		background-color: #2c2c2c;
+		background-color: var(--surfaceHover-dark);
 	}
 
 	.black-theme #overviewPage .tilesCont.railFooterLinks .tiles .icon svg {
-		color: #d8d8d8;
+		color: var(--textColorDark-dark);
 	}
 
 	#overviewPage .settingsSearchWrap {
@@ -6013,7 +6014,7 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 
 .black-theme .railTooltip {
 	background-color: #2b2b2b;
-	color: #f0f0f0;
+	color: var(--darkerColor-dark);
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
@@ -6124,7 +6125,7 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 	}
 
 	.black-theme .menuCont .optCont #overviewPage .settingsSearchWrap {
-		background-color: #222222;
+		background-color: var(--darkColor-dark);
 	}
 
 	.menuCont .optCont #overviewPage .settingsSearchInput {
@@ -6144,7 +6145,7 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 		.optCont
 		#overviewPage
 		.settingsSearchInput:focus {
-		background-color: #1e1e1e;
+		background-color: var(--darkColor-dark);
 	}
 
 	.menuCont .optCont #overviewPage .settingsSearchIcon {
@@ -6187,11 +6188,11 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 	}
 
 	.black-theme .menuCont .optCont #overviewPage .railCollapseBtn {
-		color: #d8d8d8;
+		color: var(--textColorDark-dark);
 	}
 
 	.black-theme .menuCont .optCont #overviewPage .railCollapseBtn:hover {
-		background-color: #2c2c2c;
+		background-color: var(--surfaceHover-dark);
 	}
 
 	.menuCont .optCont #overviewPage[dir="rtl"] .railCollapseBtn svg {
@@ -6228,7 +6229,7 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 		.optCont
 		#overviewPage.rail-collapsed
 		.settingsSearchWrap:hover {
-		background-color: #2c2c2c;
+		background-color: var(--surfaceHover-dark);
 	}
 
 	.menuCont .optCont #overviewPage.rail-collapsed .settingsSearchInput {
@@ -6516,7 +6517,7 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 		#overviewPage
 		.tilesCont.railFooterLinks
 		.tiles:hover {
-		background-color: #2c2c2c;
+		background-color: var(--surfaceHover-dark);
 		opacity: 1;
 	}
 
@@ -6526,12 +6527,12 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 		#overviewPage
 		.tilesCont.railFooterLinks
 		.tiles {
-		color: #d8d8d8;
+		color: var(--textColorDark-dark);
 	}
 
 	.black-theme .menuCont .optCont #overviewPage .settingsNavItem.active {
-		background-color: #222222;
-		color: #f0f0f0;
+		background-color: var(--darkColor-dark);
+		color: var(--darkerColor-dark);
 	}
 
 	.black-theme .menuCont .optCont #overviewPage .settingsNavItem.active:hover {
@@ -6563,8 +6564,8 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 		#overviewPage
 		.settingsNavItem.active
 		.settingsNavIcon {
-		background-color: #bfbfbf;
-		color: #1f1f1f;
+		background-color: var(--whitishColor-dark);
+		color: var(--darkColor-dark);
 	}
 
 	.menuCont .optCont #overviewPage .settingsNavChevron {
@@ -6835,7 +6836,7 @@ body[data-bg-type="random"] .randomActionBar {
 
 .black-theme .wallpaperActionBar .randomButton.is-loading {
 	background-color: #454545;
-	color: #f0f0f0;
+	color: var(--darkerColor-dark);
 }
 
 .wallpaperActionBar .randomButton .m3Spinner {
@@ -6915,7 +6916,7 @@ body[data-bg-type="random"] .randomActionBar {
 .black-theme .wallpaperActionBar .downloadButton,
 .black-theme .wallpaperActionBar .destructiveBtn {
 	background-color: #454545;
-	color: #f0f0f0;
+	color: var(--darkerColor-dark);
 }
 
 .black-theme .wallpaperActionBar .tonalPillButton:hover,
@@ -7005,7 +7006,7 @@ body:not([data-bg-type="random"]) .downloadButton {
 .black-theme .settingsSearchInput,
 .black-theme .settingsSearchResult,
 .black-theme .tips {
-	background-color: #222222;
+	background-color: var(--darkColor-dark);
 }
 
 .black-theme .sectionOuter:hover,
@@ -7013,7 +7014,7 @@ body:not([data-bg-type="random"]) .downloadButton {
 .black-theme .settingsSearchInput:focus,
 .black-theme .settingsSearchResult:hover,
 .black-theme .themeIndicator {
-	background-color: #1e1e1e;
+	background-color: var(--darkColor-dark);
 }
 
 .black-theme .settingsSearchInput:focus {
@@ -7033,7 +7034,7 @@ body:not([data-bg-type="random"]) .downloadButton {
 }
 
 .black-theme .settingsNavIcon {
-	color: #f0f0f0;
+	color: var(--darkerColor-dark);
 }
 
 .black-theme .sectionInner .ttcont:not(:last-child) {
@@ -8755,11 +8756,11 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme .toggle:after {
-	background-color: #e8e8e8;
+	background-color: var(--darkerColor-dark);
 }
 
 .black-theme .tilesCont .tiles {
-	color: #e8e8e8;
+	color: var(--darkerColor-dark);
 }
 
 .black-theme .resetbtn:hover {
@@ -8832,7 +8833,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 
 .black-theme .opacityBar .thinLine::after,
 .black-theme .opacityBar .opacityHandle {
-	background-color: #f0f0f0;
+	background-color: var(--darkerColor-dark);
 }
 
 .black-theme .opacityBar:focus-visible .opacityHandle {
@@ -8840,7 +8841,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme #opacityLevel {
-	color: #f0f0f0;
+	color: var(--darkerColor-dark);
 }
 
 .black-theme .search-engine .search-engine-icon,
@@ -8857,11 +8858,11 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme #darkLightTint {
-	fill: #bfbfbf !important;
+	fill: var(--whitishColor-dark) !important;
 }
 
 .black-theme .shortcutsContainer .shortcuts .shortcutLogoContainer {
-	background: radial-gradient(circle, #bfbfbf 66%, transparent 66%);
+	background: radial-gradient(circle, var(--whitishColor-dark) 66%, transparent 66%);
 	&:not(:has(svg)) {
 		background: var(--accentLightTint-blue);
 	}
@@ -9169,7 +9170,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme .dot-icon {
-	fill: #bfbfbf;
+	fill: var(--whitishColor-dark);
 }
 
 .black-theme .menuicon {
@@ -9181,11 +9182,11 @@ body[data-bg="wallpaper"] .dropdown-content {
 	box-shadow:
 		inset 0 0 0 4px #858585,
 		inset 0 0 0 9.7px var(--accentLightTint-blue),
-		inset 0 0 0 40px #bfbfbf;
+		inset 0 0 0 40px var(--whitishColor-dark);
 }
 
 .black-theme body[data-bg="wallpaper"] #menuButton {
-	--menu-core: #bfbfbf;
+	--menu-core: var(--whitishColor-dark);
 	--menu-ring: #858585;
 	border: none;
 	box-shadow: none;
