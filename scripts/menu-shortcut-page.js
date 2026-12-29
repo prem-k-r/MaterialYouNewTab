@@ -618,6 +618,20 @@ function showRailTooltip(el) {
     railTooltip.style.left = `${Math.max(8, left)}px`;
 }
 
+function updateCollapsedSearchA11y(collapsed) {
+    if (!settingsSearchWrap) return;
+    if (collapsed && isDesktopRail()) {
+        const searchLabel = (settingsSearchInput && (settingsSearchInput.getAttribute("aria-label") || settingsSearchInput.placeholder)) || "Search settings";
+        settingsSearchWrap.setAttribute("role", "button");
+        settingsSearchWrap.setAttribute("tabindex", "0");
+        settingsSearchWrap.setAttribute("aria-label", searchLabel);
+    } else {
+        settingsSearchWrap.removeAttribute("role");
+        settingsSearchWrap.removeAttribute("tabindex");
+        settingsSearchWrap.removeAttribute("aria-label");
+    }
+}
+
 function setRailCollapsed(collapsed, save = true) {
     if (!overviewPage) return;
     overviewPage.classList.toggle("rail-collapsed", collapsed);
@@ -626,10 +640,10 @@ function setRailCollapsed(collapsed, save = true) {
         railCollapseBtn.setAttribute("aria-expanded", String(!collapsed));
         railCollapseBtn.setAttribute("aria-label", label);
     }
+    updateCollapsedSearchA11y(collapsed);
+    hideRailTooltip();
     if (collapsed) {
         clearSettingsSearch();
-    } else {
-        hideRailTooltip();
     }
     if (save) {
         localStorage.setItem(RAIL_COLLAPSED_KEY, String(collapsed));
@@ -648,13 +662,21 @@ if (railCollapseBtn) {
     });
 }
 
+function expandForSearch() {
+    if (isDesktopRail() && overviewPage && overviewPage.classList.contains("rail-collapsed")) {
+        setRailCollapsed(false, false);
+        if (settingsSearchInput) {
+            setTimeout(() => settingsSearchInput.focus(), 0);
+        }
+    }
+}
+
 if (settingsSearchWrap) {
-    settingsSearchWrap.addEventListener("click", () => {
-        if (isDesktopRail() && overviewPage && overviewPage.classList.contains("rail-collapsed")) {
-            setRailCollapsed(false, false);
-            if (settingsSearchInput) {
-                setTimeout(() => settingsSearchInput.focus(), 0);
-            }
+    settingsSearchWrap.addEventListener("click", expandForSearch);
+    settingsSearchWrap.addEventListener("keydown", (event) => {
+        if ((event.key === "Enter" || event.key === " ") && overviewPage && overviewPage.classList.contains("rail-collapsed")) {
+            event.preventDefault();
+            expandForSearch();
         }
     });
 }
