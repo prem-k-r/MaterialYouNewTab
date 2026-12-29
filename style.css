@@ -4971,10 +4971,6 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	border-end-start-radius: var(--round);
 }
 
-.menuBar .menuCont .topRounder {
-	display: none;
-}
-
 .menuCont .topDiv {
 	width: 100%;
 	height: 140px;
