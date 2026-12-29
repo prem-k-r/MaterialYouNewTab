@@ -585,7 +585,11 @@ railTooltip.className = "railTooltip";
 railTooltip.setAttribute("role", "tooltip");
 (menuBar || document.body).appendChild(railTooltip);
 
+let railTooltipTimer = null;
+
 function hideRailTooltip() {
+    clearTimeout(railTooltipTimer);
+    railTooltipTimer = null;
     railTooltip.classList.remove("visible");
 }
 
@@ -607,15 +611,20 @@ function showRailTooltip(el) {
     const text = getRailTooltipText(el);
     if (!text) return;
 
-    railTooltip.textContent = text;
-    railTooltip.classList.add("visible");
+    clearTimeout(railTooltipTimer);
+    railTooltipTimer = setTimeout(() => {
+        if (!isDesktopRail() || !overviewPage) return;
+        if (el !== railCollapseBtn && !overviewPage.classList.contains("rail-collapsed")) return;
+        railTooltip.textContent = text;
+        railTooltip.classList.add("visible");
 
-    const rect = el.getBoundingClientRect();
-    const tipWidth = railTooltip.offsetWidth;
-    const top = rect.top + rect.height / 2;
-    const left = isRTL ? rect.left - tipWidth - 10 : rect.right + 10;
-    railTooltip.style.top = `${top}px`;
-    railTooltip.style.left = `${Math.max(8, left)}px`;
+        const rect = el.getBoundingClientRect();
+        const tipWidth = railTooltip.offsetWidth;
+        const top = rect.top + rect.height / 2;
+        const left = isRTL ? rect.left - tipWidth - 10 : rect.right + 10;
+        railTooltip.style.top = `${top}px`;
+        railTooltip.style.left = `${Math.max(8, left)}px`;
+    }, 250);
 }
 
 function updateCollapsedSearchA11y(collapsed) {
