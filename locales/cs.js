@@ -357,11 +357,11 @@ const cs = {
     "changeBrowserTheme": "Změna motivu prohlížeče",
     "chromeThemeInfo": "Klepněte na tři tečky (⋮) > Další nástroje > Přizpůsobení Chrome, následně zvolte barvu, která sedí k motivu rozšíření.",
     "edgeThemeInfo": "Běžte do Nastavení > Vzhled, následně zvolte barvu, která sedí k motivu rozšíření.",
-    "braveThemeInfo": "Navštivte <a href=\"https://chromewebstore.google.com/category/themes/\" target=\"_blank\">Obchod s motivy pro Chrome</a>, stáhněte a aktivujte motiv, který sedí k rozšíření.",
-    "firefoxThemeInfo": "Navštivte <a href=\"https://addons.mozilla.org/firefox/themes/\" target=\"_blank\">Motivy vzhledu Firefox</a>, stáhněte a aktivujte motiv, který sedí k rozšíření.",
+    "braveThemeInfo": "Navštivte <a href=\"https://chromewebstore.google.com/category/themes/\" target=\"_blank\" rel=\"noopener noreferrer\">Obchod s motivy pro Chrome</a>, stáhněte a aktivujte motiv, který sedí k rozšíření.",
+    "firefoxThemeInfo": "Navštivte <a href=\"https://addons.mozilla.org/firefox/themes/\" target=\"_blank\" rel=\"noopener noreferrer\">Motivy vzhledu Firefox</a>, stáhněte a aktivujte motiv, který sedí k rozšíření.",
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Aktualizace domovské stránky",
-    "updateFirefoxHomepageInfo": "Pro změnu domovské stránky, stejně jako nové karty, navštivte <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">tento odkaz</a> a následujte instrukce (anglicky).",
+    "updateFirefoxHomepageInfo": "Pro změnu domovské stránky, stejně jako nové karty, navštivte <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\" rel=\"noopener noreferrer\">tento odkaz</a> a následujte instrukce (anglicky).",
     "dontShowTips": "Již nezobrazovat"
 };
