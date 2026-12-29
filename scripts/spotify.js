@@ -54,6 +54,7 @@ const spotifyUi = {
 let spotifyLocalPlayer = null;
 let spotifyRenderedQueueId = null;
 let spotifyCurrentUri = null;
+let spotifyCurrentIndex = null; // Separate from the URI: a playlist can contain the same song twice
 let spotifyIsSeeking = false;
 
 function formatSpotifyTime(ms) {
@@ -128,7 +129,7 @@ async function sendSpotifyCommand(cmd, args = {}) {
 
 // Current state without starting the background player
 async function getSpotifyPlayerState() {
-    if (!spotifyUsesOffscreen) return spotifyLocalPlayer?.getState() || null;
+    if (!spotifyUsesOffscreen) return spotifyLocalPlayer?.command("state") || null;
     try {
         if (!(await spotifyOffscreenExists())) return null;
         return await chrome.runtime.sendMessage({ target: "spotify-player", cmd: "state" });
@@ -194,6 +195,8 @@ function renderSpotifyList(queue) {
     spotifyUi.openLink.href = item ? `${SPOTIFY_ORIGIN}/${item.type}/${item.id}` : SPOTIFY_ORIGIN;
     spotifyRenderedQueueId = queue.id;
     spotifyCurrentUri = null;
+    spotifyCurrentIndex = null;
+    showSpotifyMessage(null); // An error belonged to the previous list
 }
 
 function renderSpotifyState(state) {
@@ -235,6 +238,10 @@ function renderSpotifyState(state) {
                 spotifyUi.art.hidden = false;
             }
         });
+    }
+
+    if (spotifyCurrentIndex !== trackIndex) {
+        spotifyCurrentIndex = trackIndex;
         spotifyUi.list.querySelectorAll(".spotifyTrack").forEach((button) => {
             const isCurrent = Number(button.dataset.index) === trackIndex;
             button.classList.toggle("active", isCurrent);
@@ -269,14 +276,8 @@ function renderSpotifyState(state) {
 }
 
 async function refreshSpotifyPanel() {
-    let state = await getSpotifyPlayerState();
-    // The saved queue was replaced (e.g. a backup was restored) while another song was playing
-    const queue = getSpotifyQueue();
-    if (state?.uri && state.queueId !== queue?.id) {
-        await stopSpotifyPlayer(false);
-        state = null;
-    }
-    renderSpotifyState(state);
+    // A player whose queue was replaced stops itself when asked for its state
+    renderSpotifyState(await getSpotifyPlayerState());
 }
 
 // ---------- Panel ----------
@@ -289,7 +290,7 @@ function toggleSpotifyPanel(forceOpen) {
 
     if (shouldOpen) {
         spotifyContainer.style.animation = "panelScaleIn 200ms cubic-bezier(0.4, 0, 0.2, 1) forwards";
-        spotifyCurrentUri = null; // Re-scroll the list to the current song
+        spotifyCurrentIndex = null; // Re-scroll the list to the current song
         refreshSpotifyPanel();
         spotifyCloseBtn.focus({ preventScroll: true }); // Move keyboard focus into the dialog
     }
@@ -348,7 +349,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const linkInput = document.getElementById("spotifyLinkInput");
     const saveLinkBtn = document.getElementById("saveSpotifyLink");
 
-    linkInput.value = localStorage.getItem(SPOTIFY_LINK_KEY) || "";
+    // Show the saved link, also when another tab changes it, but keep what the user is typing
+    let shownLink = "";
+    function syncSpotifyLinkInput() {
+        if (linkInput.value !== shownLink) return;
+        shownLink = localStorage.getItem(SPOTIFY_LINK_KEY) || "";
+        linkInput.value = shownLink;
+    }
+    linkInput.value = "";
+    syncSpotifyLinkInput();
 
     function applySpotifyVisibility() {
         const display = spotifyCheckbox.checked ? "flex" : "none";
@@ -378,6 +387,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!value) {
             await stopSpotifyPlayer();
             localStorage.removeItem(SPOTIFY_LINK_KEY);
+            shownLink = linkInput.value;
             saveSpotifyQueue(null);
             renderSpotifyState(null);
             await alertPrompt(getTranslation("spotifyLinkSaved"));
@@ -392,6 +402,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const source = await fetchSpotifySource(item);
             await stopSpotifyPlayer();
             localStorage.setItem(SPOTIFY_LINK_KEY, value);
+            shownLink = linkInput.value = value;
             saveSpotifyQueue(createSpotifyQueue(value, source));
             renderSpotifyState(null);
             await alertPrompt(getTranslation("spotifyLinkSaved"));
@@ -413,6 +424,7 @@ document.addEventListener("DOMContentLoaded", function () {
             loadCheckboxState(SPOTIFY_ENABLED_KEY, spotifyCheckbox);
             applySpotifyVisibility();
         }
+        if (event.key === null || event.key === SPOTIFY_LINK_KEY) syncSpotifyLinkInput();
         // The running player also saves its position in the queue, so only react to a different one
         const isPanelOpen = spotifyContainer.style.display === "block";
         if (event.key === SPOTIFY_QUEUE_KEY && isPanelOpen && getSpotifyQueue()?.id !== spotifyRenderedQueueId) refreshSpotifyPanel();
