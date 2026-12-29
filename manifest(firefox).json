@@ -43,9 +43,15 @@
 			"description": "Open settings"
 		},
 		"toggle-google-apps": {
+			"suggested_key": {
+				"default": "Alt+G"
+			},
 			"description": "Toggle Google apps"
 		},
 		"voice-search": {
+			"suggested_key": {
+				"default": "Alt+V"
+			},
 			"description": "Start voice search"
 		},
 		"random-wallpaper": {

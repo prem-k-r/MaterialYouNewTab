@@ -656,32 +656,46 @@ document.getElementById("randomImageTrigger").addEventListener("click", applyRan
 let randomWallpaperRunning = false;
 let lastRandomWallpaperTime = 0;
 
-chrome.runtime.onMessage.addListener((message) => {
+globalThis.chrome?.runtime?.onMessage?.addListener((message) => {
     if (message.action !== "random-wallpaper") {
         return;
     }
 
-    const now = Date.now();
+    chrome.tabs?.getCurrent?.((tab) => {
+        if (tab?.id !== message.tabId) {
+            return;
+        }
 
-    // Ignore if previous request is still loading
-    if (randomWallpaperRunning) {
-        return;
+        const now = Date.now();
+
+        // Ignore if previous request is still loading
+        if (randomWallpaperRunning) {
+            return;
+        }
+
+        // Ignore if less than 1 second since previous wallpaper change
+        if (now - lastRandomWallpaperTime < 1000) {
+            return;
+        }
+
+        randomWallpaperRunning = true;
+
+        applyRandomImage(false)
+            .then(() => {
+                lastRandomWallpaperTime = Date.now();
+                localStorage.setItem("wallpaperSyncTimestamp", String(lastRandomWallpaperTime));
+            })
+            .finally(() => {
+                randomWallpaperRunning = false;
+            });
+    });
+});
+
+// Sync newly saved random wallpaper across other open New Tab pages
+window.addEventListener("storage", (event) => {
+    if (event.key === "wallpaperSyncTimestamp") {
+        checkAndUpdateImage();
     }
-
-    // Ignore if less than 1 second since previous wallpaper change
-    if (now - lastRandomWallpaperTime < 1000) {
-        return;
-    }
-
-    randomWallpaperRunning = true;
-
-    applyRandomImage(false)
-        .then(() => {
-            lastRandomWallpaperTime = Date.now();
-        })
-        .finally(() => {
-            randomWallpaperRunning = false;
-        });
 });
 
 // Smooth Wallpaper Fade-In Toggle switch listener
