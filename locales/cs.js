@@ -226,7 +226,7 @@ const cs = {
     "greetinginfo": "Zobrazí pozdrav pod upravitelným textem",
 
     // User Text
-    "userText": "Upravíte po kliknutí",
+    "userText": "Upravíte po klepnutí",
     "userTextTitle": "Upravitelný text",
     "userTextInfo": "Zobrazí upravitelný text pod hodinami",
 
