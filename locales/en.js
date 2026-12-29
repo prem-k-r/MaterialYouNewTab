@@ -344,6 +344,8 @@ const en = {
     "restoreText": "Restore",
     "resetsettings": "Reset Settings",
     "menuCloseText": "Close",
+    "railCollapse": "Collapse",
+    "railExpand": "Expand",
 
     // Backup and Restore Alerts
     "failedbackup": "Backup failed: ",

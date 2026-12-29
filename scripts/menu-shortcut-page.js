@@ -206,6 +206,9 @@ function navigateToPage(fromPage, toPage, direction = "forward", pushHistory = t
 }
 
 desktopRailQuery.addEventListener("change", () => {
+    if (overviewPage) {
+        updateCollapsedSearchA11y(overviewPage.classList.contains("rail-collapsed"));
+    }
     if (isMenuOpen()) {
         pageReset();
     }
@@ -574,3 +577,139 @@ if (dontShowTipsBtn) {
         }
     });
 }
+
+// ------------Collapsible Desktop Settings Rail---------------
+const railCollapseBtn = document.getElementById("railCollapseBtn");
+const settingsSearchWrap = overviewPage ? overviewPage.querySelector(".settingsSearchWrap") : null;
+const RAIL_COLLAPSED_KEY = "settingsRailCollapsed";
+
+const railTooltip = document.createElement("div");
+railTooltip.className = "railTooltip";
+railTooltip.setAttribute("role", "tooltip");
+(menuBar || document.body).appendChild(railTooltip);
+
+let railTooltipTimer = null;
+
+function hideRailTooltip() {
+    clearTimeout(railTooltipTimer);
+    railTooltipTimer = null;
+    railTooltip.classList.remove("visible");
+}
+
+function getRailTooltipText(el) {
+    if (!el) return "";
+    if (el === railCollapseBtn) {
+        return el.getAttribute("aria-label") || "";
+    }
+    if (el === settingsSearchWrap) {
+        return (settingsSearchInput && (settingsSearchInput.getAttribute("aria-label") || settingsSearchInput.placeholder)) || "Search";
+    }
+    const label = el.querySelector(".settingsNavLabel") || el.querySelector("span");
+    return label ? label.textContent.trim() : "";
+}
+
+function showRailTooltip(el) {
+    if (!isDesktopRail() || !overviewPage) return;
+    if (el !== railCollapseBtn && !overviewPage.classList.contains("rail-collapsed")) return;
+    const text = getRailTooltipText(el);
+    if (!text) return;
+
+    clearTimeout(railTooltipTimer);
+    railTooltipTimer = setTimeout(() => {
+        if (!isDesktopRail() || !overviewPage) return;
+        if (el !== railCollapseBtn && !overviewPage.classList.contains("rail-collapsed")) return;
+        railTooltip.textContent = text;
+        railTooltip.classList.add("visible");
+
+        const rect = el.getBoundingClientRect();
+        const tipWidth = railTooltip.offsetWidth;
+        const top = rect.top + rect.height / 2;
+        const left = isRTL ? rect.left - tipWidth - 10 : rect.right + 10;
+        railTooltip.style.top = `${top}px`;
+        railTooltip.style.left = `${Math.max(8, left)}px`;
+    }, 250);
+}
+
+function updateCollapsedSearchA11y(collapsed) {
+    if (!settingsSearchWrap) return;
+    if (collapsed && isDesktopRail()) {
+        const searchLabel = getTranslation("searchSettingsPlaceholder", "Search settings");
+        settingsSearchWrap.setAttribute("role", "button");
+        settingsSearchWrap.setAttribute("tabindex", "0");
+        settingsSearchWrap.setAttribute("aria-label", searchLabel);
+    } else {
+        settingsSearchWrap.removeAttribute("role");
+        settingsSearchWrap.removeAttribute("tabindex");
+        settingsSearchWrap.removeAttribute("aria-label");
+    }
+}
+
+function setRailCollapsed(collapsed, save = true) {
+    if (!overviewPage) return;
+    overviewPage.classList.toggle("rail-collapsed", collapsed);
+    if (railCollapseBtn) {
+        const label = getTranslation(collapsed ? "railExpand" : "railCollapse", collapsed ? "Expand" : "Collapse");
+        railCollapseBtn.setAttribute("aria-expanded", String(!collapsed));
+        railCollapseBtn.setAttribute("aria-label", label);
+    }
+    updateCollapsedSearchA11y(collapsed);
+    hideRailTooltip();
+    if (collapsed) {
+        clearSettingsSearch();
+    }
+    if (save) {
+        localStorage.setItem(RAIL_COLLAPSED_KEY, String(collapsed));
+    }
+}
+
+if (overviewPage) {
+    setRailCollapsed(localStorage.getItem(RAIL_COLLAPSED_KEY) === "true", false);
+    overviewPage.addEventListener("scroll", hideRailTooltip, { passive: true });
+}
+
+if (railCollapseBtn) {
+    railCollapseBtn.addEventListener("click", () => {
+        const nextCollapsed = !overviewPage.classList.contains("rail-collapsed");
+        setRailCollapsed(nextCollapsed);
+    });
+}
+
+function expandForSearch() {
+    if (isDesktopRail() && overviewPage && overviewPage.classList.contains("rail-collapsed")) {
+        setRailCollapsed(false, false);
+        if (settingsSearchInput) {
+            setTimeout(() => settingsSearchInput.focus(), 0);
+        }
+    }
+}
+
+if (settingsSearchWrap) {
+    settingsSearchWrap.addEventListener("click", expandForSearch);
+    settingsSearchWrap.addEventListener("keydown", (event) => {
+        if ((event.key === "Enter" || event.key === " ") && isDesktopRail() && overviewPage && overviewPage.classList.contains("rail-collapsed")) {
+            event.preventDefault();
+            expandForSearch();
+        }
+    });
+}
+
+const railTooltipTargets = overviewPage
+    ? [...overviewPage.querySelectorAll(".settingsNavItem, .railFooterLinks .tiles, .settingsSearchWrap, #railCollapseBtn")]
+    : [];
+
+railTooltipTargets.forEach((el) => {
+    el.addEventListener("mouseenter", () => showRailTooltip(el));
+    el.addEventListener("mouseleave", hideRailTooltip);
+    el.addEventListener("focusin", () => showRailTooltip(el));
+    el.addEventListener("focusout", hideRailTooltip);
+    el.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") hideRailTooltip();
+    });
+});
+
+const railMenuCloseBtn = document.getElementById("menuCloseButton");
+if (railMenuCloseBtn) {
+    railMenuCloseBtn.addEventListener("click", hideRailTooltip);
+}
+
+window.addEventListener("resize", hideRailTooltip);

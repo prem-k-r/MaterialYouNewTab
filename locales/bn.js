@@ -346,6 +346,8 @@ const bn = {
     "restoreText": "পুনরুদ্ধার করুন",
     "resetsettings": "সেটিংস পুনরায় সেট করুন",
     "menuCloseText": "বন্ধ করুন",
+    "railCollapse": "সংকুচিত করুন",
+    "railExpand": "প্রসারিত করুন",
 
     // Backup and Restore Alerts
     "failedbackup": "ব্যাকআপ ব্যর্থ: ",

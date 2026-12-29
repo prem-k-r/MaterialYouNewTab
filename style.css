@@ -6,11 +6,28 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-@import url("https://fonts.googleapis.com/css2?family=Poppins&display=swap");
+@font-face {
+	font-family: "poppins";
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	src: url("./fonts/Poppins-Regular.ttf") format("truetype");
+}
 
 @font-face {
 	font-family: "poppins";
-	src: url("./fonts/Poppins-Regular.ttf") format("truetype");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+	src: url("./fonts/Poppins-Medium.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "poppins";
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+	src: url("./fonts/Poppins-SemiBold.ttf") format("truetype");
 }
 
 * {
@@ -120,7 +137,8 @@
 	--darkerColor-dark: #eeeeee;
 	--darkColor-dark: #212121;
 	--textColorDark-dark: #d6d6d6;
-	--whitishColor-dark: #cccccc;
+	--whitishColor-dark: #bfbfbf;
+	--surfaceHover-dark: #2c2c2c;
 
 	/* ----------------- */
 
@@ -1225,7 +1243,7 @@ body #bookmarkButton.bookmark-button.rotate {
 	background: var(--bg-color-blue);
 	color: var(--textColorDark-blue);
 	font-size: 0.72rem;
-	font-weight: 600;
+	font-weight: 500;
 }
 
 .bm-section-header .bookmark-more-button {
@@ -4159,7 +4177,7 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 .black-theme .googleAppsCont[data-shortcut]::after,
 .black-theme #menuButton[data-shortcut]::after,
 .black-theme .micIcon[data-shortcut]::before {
-	background-color: #bfbfbf;
+	background-color: var(--whitishColor-dark);
 }
 
 .black-theme .aiToolsCont .toolsCont a[data-shortcut]::after,
@@ -4169,7 +4187,7 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 .black-theme .googleAppsCont[data-shortcut]::after,
 .black-theme #menuButton[data-shortcut]::after,
 .black-theme .micIcon[data-shortcut]::before {
-	color: #1f1f1f;
+	color: var(--darkColor-dark);
 }
 
 .shortcutsContainer.show-shortcut-numbers .shortcuts a[data-shortcut]::after,
@@ -4953,10 +4971,6 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	border-end-start-radius: var(--round);
 }
 
-.menuBar .menuCont .topRounder {
-	display: none;
-}
-
 .menuCont .topDiv {
 	width: 100%;
 	height: 140px;
@@ -5132,8 +5146,8 @@ html[dir="rtl"] #shortcutEditButton svg {
 
 .black-theme #shortcutEditButton,
 .black-theme #aiToolsEditButton {
-	color: #e8e8e8;
-	fill: #e8e8e8;
+	color: var(--darkerColor-dark);
+	fill: var(--darkerColor-dark);
 	background: #2b2b2b;
 }
 
@@ -5173,7 +5187,7 @@ html[dir="rtl"] #shortcutEditButton svg {
 }
 
 .black-theme .switch input:focus-visible + .toggle {
-	outline-color: #f0f0f0;
+	outline-color: var(--darkerColor-dark);
 }
 
 /* Styling for the slider */
@@ -5509,7 +5523,7 @@ html[dir="rtl"] .settingsSearchInput {
 
 .settingsSearchResultTitle {
 	font-size: 0.85rem;
-	font-weight: 600;
+	font-weight: 500;
 	line-height: 1.3;
 }
 
@@ -5756,14 +5770,14 @@ html[dir="rtl"] .subPageBackBtn svg {
 .subGroupLabel {
 	margin: 18px 0 8px 14px;
 	font-size: 0.78rem;
-	font-weight: 600;
+	font-weight: 500;
 	letter-spacing: 0.03em;
 	color: var(--darkerColor-blue);
 	opacity: 0.85;
 }
 
 .black-theme .subGroupLabel {
-	color: #d8d8d8;
+	color: var(--textColorDark-dark);
 }
 
 html[dir="rtl"] .subGroupLabel {
@@ -5865,7 +5879,7 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 
 .black-theme .menuCont .topDiv #menuCloseButton {
 	background-color: #ffffff14;
-	color: #e8e8e8;
+	color: var(--darkerColor-dark);
 }
 
 .black-theme .menuCont .topDiv #menuCloseButton:hover {
@@ -5932,16 +5946,16 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 	}
 
 	.black-theme #overviewPage .tilesCont.railFooterLinks .tiles {
-		background-color: #222222;
-		color: #e8e8e8;
+		background-color: var(--darkColor-dark);
+		color: var(--darkerColor-dark);
 	}
 
 	.black-theme #overviewPage .tilesCont.railFooterLinks .tiles:hover {
-		background-color: #2c2c2c;
+		background-color: var(--surfaceHover-dark);
 	}
 
 	.black-theme #overviewPage .tilesCont.railFooterLinks .tiles .icon svg {
-		color: #d8d8d8;
+		color: var(--textColorDark-dark);
 	}
 
 	#overviewPage .settingsSearchWrap {
@@ -5966,6 +5980,40 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 	}
 }
 
+.railCollapseBtn {
+	display: none;
+}
+
+.railTooltip {
+	position: fixed;
+	z-index: 1100;
+	padding: 6px 10px;
+	border-radius: 10px;
+	background-color: var(--textColorDark-blue);
+	color: var(--accentLightTint-blue);
+	font-size: 0.78rem;
+	font-weight: 500;
+	line-height: 1.2;
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(-50%) scale(0.96);
+	transition:
+		opacity 0.14s ease,
+		transform 0.14s var(--md-motion-ease);
+}
+
+.railTooltip.visible {
+	opacity: 1;
+	transform: translateY(-50%) scale(1);
+}
+
+.black-theme .railTooltip {
+	background-color: #2b2b2b;
+	color: var(--darkerColor-dark);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
 /* ===== Widened Desktop Sidebar Rail Layout ===== */
 .settingsPagesStage {
 	width: 100%;
@@ -5980,7 +6028,8 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 
 @media (min-width: 721px) {
 	.menuBar .menuCont {
-		width: min(658px, calc(100vw - 24px));
+		width: fit-content;
+		max-width: calc(100vw - 24px);
 	}
 
 	.menuCont .topDiv {
@@ -6019,6 +6068,8 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 	}
 
 	.menuCont .optCont #overviewPage {
+		--rail-ease: cubic-bezier(0.25, 0.85, 0.35, 1);
+		interpolate-size: allow-keywords;
 		position: relative;
 		width: max-content;
 		min-width: 180px;
@@ -6029,14 +6080,253 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 		overflow-y: auto;
 		overflow-x: hidden;
 		border-inline-end: 1px solid rgba(0, 0, 0, 0.08);
+		border-image: linear-gradient(
+				to bottom,
+				transparent 10px,
+				rgba(0, 0, 0, 0.08) 10px
+			)
+			1;
 		scrollbar-width: none;
-		display: block !important;
+		display: flex !important;
+		flex-direction: column;
 		opacity: 1 !important;
 		transform: none !important;
+		will-change: width;
+		transition:
+			width 0.26s var(--rail-ease),
+			min-width 0.26s var(--rail-ease),
+			max-width 0.26s var(--rail-ease),
+			padding-inline 0.26s var(--rail-ease);
+	}
+
+	.menuCont .optCont #overviewPage .settingsNavLabel,
+	.menuCont .optCont #overviewPage .tilesCont.railFooterLinks .tiles span {
+		opacity: 1;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: clip;
+		transition: opacity 0.16s var(--md-motion-ease);
+	}
+
+	@starting-style {
+		.menuCont .optCont #overviewPage .settingsNavLabel,
+		.menuCont .optCont #overviewPage .tilesCont.railFooterLinks .tiles span,
+		.menuCont .optCont #overviewPage .settingsSearchInput {
+			opacity: 0;
+		}
+	}
+
+	.menuCont .optCont #overviewPage .settingsSearchWrap {
+		border-radius: 999px;
+		background-color: color-mix(
+			in srgb,
+			var(--accentLightTint-blue) 55%,
+			white
+		);
+		transition:
+			margin-inline-start 0.26s var(--rail-ease),
+			background-color 0.24s var(--md-motion-decelerate);
+	}
+
+	.black-theme .menuCont .optCont #overviewPage .settingsSearchWrap {
+		background-color: var(--darkColor-dark);
+	}
+
+	.menuCont .optCont #overviewPage .settingsSearchInput {
+		opacity: 1;
+		background-color: transparent;
+		transition:
+			opacity 0.16s var(--md-motion-ease),
+			border-color 0.24s var(--md-motion-decelerate);
+	}
+
+	.menuCont .optCont #overviewPage .settingsSearchInput:focus {
+		background-color: color-mix(
+			in srgb,
+			var(--accentLightTint-blue) 30%,
+			white
+		);
+	}
+
+	.black-theme .menuCont .optCont #overviewPage .settingsSearchInput:focus {
+		background-color: var(--darkColor-dark);
+	}
+
+	.menuCont .optCont #overviewPage .settingsSearchIcon {
+		transition: opacity 0.18s var(--md-motion-ease);
+	}
+
+	.menuCont .optCont #overviewPage .settingsNavItem,
+	.menuCont .optCont #overviewPage .tilesCont.railFooterLinks .tiles {
+		transition:
+			padding-inline 0.26s var(--rail-ease),
+			background-color 0.24s var(--md-motion-decelerate),
+			color 0.24s var(--md-motion-decelerate),
+			transform 0.35s var(--md-spring);
+	}
+
+	.menuCont .optCont #overviewPage .railCollapseBtn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 38px;
+		height: 38px;
+		margin-top: auto;
+		margin-inline-start: 6px;
+		padding: 0;
+		align-self: flex-start;
+		flex-shrink: 0;
+		border: none;
+		border-radius: 50%;
+		background: transparent;
+		color: var(--textColorDark-blue);
+		opacity: 0.78;
+		cursor: pointer;
+		transition:
+			margin-inline-start 0.26s var(--rail-ease),
+			background-color 0.18s var(--md-motion-ease),
+			opacity 0.18s ease;
+	}
+
+	.menuCont .optCont #overviewPage .railCollapseBtn:hover {
+		background-color: color-mix(in srgb, var(--bg-color-blue) 55%, transparent);
+		opacity: 1;
+	}
+
+	.black-theme .menuCont .optCont #overviewPage .railCollapseBtn {
+		color: var(--textColorDark-dark);
+	}
+
+	.black-theme .menuCont .optCont #overviewPage .railCollapseBtn:hover {
+		background-color: var(--surfaceHover-dark);
+	}
+
+	.menuCont .optCont #overviewPage[dir="rtl"] .railCollapseBtn svg {
+		transform: scaleX(-1);
+	}
+
+	.menuCont .optCont #overviewPage .railCollapseBtn svg path {
+		transform-box: fill-box;
+		transform-origin: center;
+		transition: transform 0.38s var(--md-spring);
+	}
+
+	.menuCont .optCont #overviewPage:not(.rail-collapsed) {
+		transition:
+			width 0.32s var(--rail-ease),
+			min-width 0.32s var(--rail-ease),
+			max-width 0.32s var(--rail-ease),
+			padding-inline 0.28s var(--md-motion-ease);
+	}
+
+	.menuCont .optCont #overviewPage.rail-collapsed {
+		width: 64px;
+		min-width: 64px;
+		max-width: 64px;
+		padding-inline: 8px;
+	}
+
+	.menuCont .optCont #overviewPage.rail-collapsed .settingsSearchWrap {
+		width: 40px;
+		height: 40px;
+		margin-inline-start: 4px;
+		border-radius: 999px;
+		cursor: pointer;
+	}
+
+	.menuCont .optCont #overviewPage.rail-collapsed .settingsSearchWrap:hover {
+		background-color: color-mix(in srgb, var(--bg-color-blue) 55%, transparent);
+	}
+
+	.black-theme
+		.menuCont
+		.optCont
+		#overviewPage.rail-collapsed
+		.settingsSearchWrap:hover {
+		background-color: var(--surfaceHover-dark);
+	}
+
+	.menuCont .optCont #overviewPage.rail-collapsed .settingsSearchInput {
+		display: none;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.menuCont .optCont #overviewPage.rail-collapsed .settingsSearchIcon {
+		position: static;
+		margin: auto;
+		transform: none;
+		width: 18px;
+		height: 18px;
+		opacity: 0.78;
+	}
+
+	.menuCont .optCont #overviewPage.rail-collapsed .settingsSearchClear {
+		display: none !important;
+	}
+
+	.menuCont .optCont #overviewPage.rail-collapsed .settingsNavLabel,
+	.menuCont
+		.optCont
+		#overviewPage.rail-collapsed
+		.tilesCont.railFooterLinks
+		.tiles
+		span {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		border: 0;
+		opacity: 0;
+		transition: opacity 0.08s ease;
+	}
+
+	.menuCont .optCont #overviewPage.rail-collapsed .settingsNavItem,
+	.menuCont .optCont #overviewPage.rail-collapsed .settingsNavItem:first-child,
+	.menuCont .optCont #overviewPage.rail-collapsed .settingsNavItem:last-child {
+		width: 46px;
+		padding-inline: 8px;
+		gap: 0;
+	}
+
+	.menuCont .optCont #overviewPage.rail-collapsed .tilesCont.railFooterLinks {
+		width: 100%;
+	}
+
+	.menuCont
+		.optCont
+		#overviewPage.rail-collapsed
+		.tilesCont.railFooterLinks
+		.tiles {
+		width: 42px;
+		height: 42px;
+		padding-inline: 6px;
+		margin-inline-start: 2px;
+		gap: 0;
+	}
+
+	.menuCont
+		.optCont
+		#overviewPage.rail-collapsed
+		.tilesCont.railFooterLinks
+		.tiles::after {
+		display: none;
+	}
+
+	.menuCont .optCont #overviewPage.rail-collapsed .railCollapseBtn {
+		margin-inline-start: 5px;
+	}
+
+	.menuCont .optCont #overviewPage.rail-collapsed .railCollapseBtn svg path {
+		transform: rotate(180deg);
 	}
 
 	.black-theme .menuCont .optCont #overviewPage {
 		border-inline-end-color: #ffffff1a;
+		border-image: linear-gradient(to bottom, transparent 10px, #ffffff1a 10px) 1;
 	}
 
 	.menuCont .optCont #overviewPage::-webkit-scrollbar {
@@ -6128,7 +6418,6 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 
 	.menuCont .optCont #overviewPage .settingsSearchWrap {
 		margin-top: 2px;
-		margin-bottom: 10px;
 		padding: 0;
 	}
 
@@ -6167,7 +6456,7 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 	}
 
 	.menuCont .optCont #overviewPage .settingsNavList {
-		margin-top: 14px;
+		margin-top: 16px;
 		padding: 0;
 		gap: 3px;
 		background: transparent;
@@ -6236,7 +6525,7 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 		#overviewPage
 		.tilesCont.railFooterLinks
 		.tiles:hover {
-		background-color: #2c2c2c;
+		background-color: var(--surfaceHover-dark);
 		opacity: 1;
 	}
 
@@ -6246,12 +6535,12 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 		#overviewPage
 		.tilesCont.railFooterLinks
 		.tiles {
-		color: #d8d8d8;
+		color: var(--textColorDark-dark);
 	}
 
 	.black-theme .menuCont .optCont #overviewPage .settingsNavItem.active {
-		background-color: #222222;
-		color: #f0f0f0;
+		background-color: var(--darkColor-dark);
+		color: var(--darkerColor-dark);
 	}
 
 	.black-theme .menuCont .optCont #overviewPage .settingsNavItem.active:hover {
@@ -6283,8 +6572,8 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 		#overviewPage
 		.settingsNavItem.active
 		.settingsNavIcon {
-		background-color: #b8b8b8;
-		color: #1f1f1f;
+		background-color: var(--whitishColor-dark);
+		color: var(--darkColor-dark);
 	}
 
 	.menuCont .optCont #overviewPage .settingsNavChevron {
@@ -6302,8 +6591,10 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 	}
 
 	.settingsPagesStage {
-		flex: 1;
+		width: var(--settings-stage-width, 444px);
+		flex: 0 1 auto;
 		min-width: 0;
+		max-width: calc(100vw - 24px - 64px);
 		height: 100%;
 		overflow-y: auto;
 		overflow-x: hidden;
@@ -6553,7 +6844,7 @@ body[data-bg-type="random"] .randomActionBar {
 
 .black-theme .wallpaperActionBar .randomButton.is-loading {
 	background-color: #454545;
-	color: #f0f0f0;
+	color: var(--darkerColor-dark);
 }
 
 .wallpaperActionBar .randomButton .m3Spinner {
@@ -6633,7 +6924,7 @@ body[data-bg-type="random"] .randomActionBar {
 .black-theme .wallpaperActionBar .downloadButton,
 .black-theme .wallpaperActionBar .destructiveBtn {
 	background-color: #454545;
-	color: #f0f0f0;
+	color: var(--darkerColor-dark);
 }
 
 .black-theme .wallpaperActionBar .tonalPillButton:hover,
@@ -6723,7 +7014,7 @@ body:not([data-bg-type="random"]) .downloadButton {
 .black-theme .settingsSearchInput,
 .black-theme .settingsSearchResult,
 .black-theme .tips {
-	background-color: #222222;
+	background-color: var(--darkColor-dark);
 }
 
 .black-theme .sectionOuter:hover,
@@ -6731,7 +7022,7 @@ body:not([data-bg-type="random"]) .downloadButton {
 .black-theme .settingsSearchInput:focus,
 .black-theme .settingsSearchResult:hover,
 .black-theme .themeIndicator {
-	background-color: #1e1e1e;
+	background-color: var(--darkColor-dark);
 }
 
 .black-theme .settingsSearchInput:focus {
@@ -6751,7 +7042,7 @@ body:not([data-bg-type="random"]) .downloadButton {
 }
 
 .black-theme .settingsNavIcon {
-	color: #f0f0f0;
+	color: var(--darkerColor-dark);
 }
 
 .black-theme .sectionInner .ttcont:not(:last-child) {
@@ -8473,11 +8764,11 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme .toggle:after {
-	background-color: #e8e8e8;
+	background-color: var(--darkerColor-dark);
 }
 
 .black-theme .tilesCont .tiles {
-	color: #e8e8e8;
+	color: var(--darkerColor-dark);
 }
 
 .black-theme .resetbtn:hover {
@@ -8550,7 +8841,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 
 .black-theme .opacityBar .thinLine::after,
 .black-theme .opacityBar .opacityHandle {
-	background-color: #f0f0f0;
+	background-color: var(--darkerColor-dark);
 }
 
 .black-theme .opacityBar:focus-visible .opacityHandle {
@@ -8558,7 +8849,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme #opacityLevel {
-	color: #f0f0f0;
+	color: var(--darkerColor-dark);
 }
 
 .black-theme .search-engine .search-engine-icon,
@@ -8575,11 +8866,15 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme #darkLightTint {
-	fill: #bfbfbf !important;
+	fill: var(--whitishColor-dark) !important;
 }
 
 .black-theme .shortcutsContainer .shortcuts .shortcutLogoContainer {
-	background: radial-gradient(circle, #bfbfbf 66%, transparent 66%);
+	background: radial-gradient(
+		circle,
+		var(--whitishColor-dark) 66%,
+		transparent 66%
+	);
 	&:not(:has(svg)) {
 		background: var(--accentLightTint-blue);
 	}
@@ -8887,7 +9182,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme .dot-icon {
-	fill: #bfbfbf;
+	fill: var(--whitishColor-dark);
 }
 
 .black-theme .menuicon {
@@ -8899,11 +9194,11 @@ body[data-bg="wallpaper"] .dropdown-content {
 	box-shadow:
 		inset 0 0 0 4px #858585,
 		inset 0 0 0 9.7px var(--accentLightTint-blue),
-		inset 0 0 0 40px #bfbfbf;
+		inset 0 0 0 40px var(--whitishColor-dark);
 }
 
 .black-theme body[data-bg="wallpaper"] #menuButton {
-	--menu-core: #bfbfbf;
+	--menu-core: var(--whitishColor-dark);
 	--menu-ring: #858585;
 	border: none;
 	box-shadow: none;
@@ -9318,7 +9613,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 
 .toast-title {
 	font-size: 1.15rem;
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--darkColor-blue);
 	margin-bottom: 8px;
 	text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85);
@@ -9600,7 +9895,7 @@ body:not([data-bg-type="random"]) #wallpaperSource {
 }
 
 .cs-option.cs-option-bold .cs-option-text {
-	font-weight: 700;
+	font-weight: 500;
 }
 
 .black-theme .floating-label-field .cs-trigger {
