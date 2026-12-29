@@ -344,6 +344,8 @@ const cs = {
     "restoreText": "Obnovit",
     "resetsettings": "Obnovit výchozí nastavení",
     "menuCloseText": "Zavřít",
+    "railCollapse": "Sbalit",
+    "railExpand": "Rozbalit",
 
     // Backup and Restore Alerts
     "failedbackup": "Zálohování selhalo: ",
