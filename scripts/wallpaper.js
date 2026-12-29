@@ -346,14 +346,14 @@ async function fetchPicsumWallpaper() {
 }
 
 // Fetch and apply random image as background
-async function applyRandomImage(showConfirmation = true) {
+async function applyRandomImage(showConfirmation = true, isManual = true) {
     if (showConfirmation && !(await confirmPrompt(
         translations[currentLanguage]?.confirmWallpaper || translations["en"].confirmWallpaper
     ))) {
         return;
     }
     const opId = ++bgOpId;
-    if (!showConfirmation) {
+    if (!isManual) {
         activeAutoRefreshOpId = opId;
     }
     const randomBtn = showConfirmation ? document.getElementById("randomImageTrigger") : null;
@@ -372,7 +372,7 @@ async function applyRandomImage(showConfirmation = true) {
         const source = localStorage.getItem("wallpaperSource") || "picsum";
         let result;
         if (source === "bing") {
-            result = await fetchBingWallpaper(Boolean(showConfirmation));
+            result = await fetchBingWallpaper(Boolean(isManual));
         } else {
             result = await fetchPicsumWallpaper();
         }
@@ -393,6 +393,7 @@ async function applyRandomImage(showConfirmation = true) {
             clearBingCache();
         }
         if (opId !== bgOpId) return;
+        localStorage.setItem("wallpaperSyncTimestamp", String(Date.now()));
         displayedRandomBlob = blob;
         displayedRandomInfo = infoData;
         setBackground(blob, "random");
@@ -566,7 +567,7 @@ function checkAndUpdateImage() {
 
             const autoDaily = localStorage.getItem("autoDailyWallpaper") !== "false";
             if (autoDaily && lastUpdate.toDateString() !== now.toDateString()) {
-                applyRandomImage(false);
+                applyRandomImage(false, false);
             }
 
         })
@@ -680,10 +681,9 @@ globalThis.chrome?.runtime?.onMessage?.addListener((message) => {
 
         randomWallpaperRunning = true;
 
-        applyRandomImage(false)
+        applyRandomImage(false, true)
             .then(() => {
                 lastRandomWallpaperTime = Date.now();
-                localStorage.setItem("wallpaperSyncTimestamp", String(lastRandomWallpaperTime));
             })
             .finally(() => {
                 randomWallpaperRunning = false;
