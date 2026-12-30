@@ -132,3 +132,70 @@ const setWidgetOpacity = setupSlider(
 // Initialize with saved opacity value or default to 90%
 const savedOpacity = localStorage.getItem("bgOpacity") || 90;
 setWidgetOpacity(Number(savedOpacity));
+
+// -------------------------- Wallpaper Dim -----------------------------
+// Tints the wallpaper behind the widgets. The layer is drawn in CSS (body::after in style.css).
+
+const DIM_DEFAULT_LEVEL = 10;
+const dimColorPicker = document.getElementById("dimColorPicker");
+const dimColorReset = document.getElementById("dimColorReset");
+
+// Only show the reset button when a custom color overrides the theme default
+function updateDimResetVisibility() {
+    dimColorReset.hidden = !localStorage.getItem("wallpaperDimColor");
+}
+
+// Save a dim setting; if storage is full, it still applies to this page
+function saveDimSetting(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch (error) {
+        console.warn(`Unable to save ${key}:`, error);
+    }
+}
+
+const setDimLevel = setupSlider(
+    document.getElementById("dimBar"),
+    document.getElementById("dimLevel"),
+    value => {
+        const rounded = Math.round(value);
+        document.documentElement.style.setProperty("--wallpaper-dim-opacity", `${rounded}%`);
+        saveDimSetting("wallpaperDimOpacity", rounded);
+    }
+);
+
+// Show the active color in the picker; without a saved color it follows the theme (see style.css)
+dimColorPicker.addEventListener("click", () => {
+    dimColorPicker.value = getComputedStyle(document.documentElement)
+        .getPropertyValue("--wallpaper-dim-color").trim();
+});
+
+// Only a color the user picks is saved, so the default keeps following the theme
+dimColorPicker.addEventListener("input", e => {
+    document.documentElement.style.setProperty("--wallpaper-dim-color", e.target.value);
+    saveDimSetting("wallpaperDimColor", e.target.value);
+    updateDimResetVisibility();
+});
+
+// Reset the tint color back to the active theme default
+dimColorReset.addEventListener("click", () => {
+    try {
+        localStorage.removeItem("wallpaperDimColor");
+    } catch (error) {
+        console.warn("Unable to remove wallpaperDimColor:", error);
+    }
+    document.documentElement.style.removeProperty("--wallpaper-dim-color");
+    updateDimResetVisibility();
+});
+
+const resetLabel = getTranslation("dimColorReset");
+dimColorReset.title = resetLabel;
+dimColorReset.setAttribute("aria-label", resetLabel);
+
+// Hover text for the color swatch (reuses the existing "Pick color" string)
+document.getElementById("dimColorSwatch").title = getTranslation("rangColor");
+
+// Initialize with saved dim level or default to 10% (a saved 0 means the dim is off)
+const savedDimLevel = localStorage.getItem("wallpaperDimOpacity");
+setDimLevel(savedDimLevel === null ? DIM_DEFAULT_LEVEL : Number(savedDimLevel) || 0);
+updateDimResetVisibility();

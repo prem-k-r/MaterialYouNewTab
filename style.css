@@ -3357,7 +3357,7 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 	border-bottom: 0;
 	padding: 8px 0 4px;
 	display: flex;
-	align-items: center;
+	align-items: flex-end;
 	justify-content: space-between;
 	gap: 12px;
 }
@@ -3368,12 +3368,53 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 
 #dimTextContainer .texts {
 	flex: 1;
+	min-width: 0;
+}
+
+.dimControls {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
 }
 
 /* Fits the widest value, so the color swatch stays in place while dragging */
 #dimLevel {
-	min-width: 2.6em;
+	min-width: 2.35em;
 	text-align: end;
+	transform: translateY(1px);
+}
+
+.dimColorReset {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--darkColor-blue);
+	cursor: pointer;
+	opacity: 0.75;
+	transition:
+		background-color 0.2s ease,
+		opacity 0.2s ease;
+}
+
+.dimColorReset[hidden] {
+	display: none;
+}
+
+.dimColorReset:hover {
+	background-color: var(--accentLightTint-blue);
+	opacity: 1;
+}
+
+.dimColorReset:focus-visible {
+	outline: 2px solid var(--darkColor-blue);
+	outline-offset: 2px;
 }
 
 /* Visually hidden but still focusable and exposed to assistive technology */
@@ -3391,12 +3432,13 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 
 .dimColorSwatch {
 	flex-shrink: 0;
-	width: 28px;
-	height: 28px;
+	width: 26px;
+	height: 26px;
 	border-radius: 50%;
 	background-color: var(--wallpaper-dim-color);
-	border: 3px solid var(--whitishColor-blue);
-	box-shadow: 0 0 0 1px var(--darkColor-blue);
+	border: 2px solid var(--whitishColor-blue);
+	box-shadow: 0 0 0 1px
+		color-mix(in srgb, var(--darkColor-blue) 45%, transparent);
 	cursor: pointer;
 	transition: transform 0.2s ease;
 }
@@ -8947,6 +8989,20 @@ body[data-bg="wallpaper"] .dropdown-content {
 .black-theme #opacityLevel,
 .black-theme #dimLevel {
 	color: var(--darkerColor-dark);
+}
+
+.black-theme .dimColorReset {
+	color: var(--darkerColor-dark);
+}
+
+.black-theme .dimColorReset:hover {
+	background-color: var(--accentLightTint-dark);
+}
+
+.black-theme .dimColorSwatch {
+	border-color: var(--whitishColor-dark);
+	box-shadow: 0 0 0 1px
+		color-mix(in srgb, var(--darkerColor-dark) 45%, transparent);
 }
 
 .black-theme .search-engine .search-engine-icon,

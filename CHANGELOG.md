@@ -33,7 +33,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Added **Bing Wallpaper** as a random wallpaper source and quality options (`720p`, `1080p`, `Original`) ([@mian196](https://github.com/mian196)), ([@prem-k-r](https://github.com/prem-k-r)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
 - Added a **What's New** toggle in Settings to control whether the changelog opens after updates ([@CuteNikki](https://github.com/CuteNikki)) ([#286](https://github.com/prem-k-r/MaterialYouNewTab/pull/286))
 - Added a customizable keyboard shortcut to set a new random wallpaper and synced random wallpaper changes across open New Tabs ([@prem-k-r](https://github.com/prem-k-r)) ([#253](https://github.com/prem-k-r/MaterialYouNewTab/pull/253))
-- Added a **Dim Wallpaper** option with adjustable strength and color, to separate widgets from busy wallpapers ([@robertlevonyan](https://github.com/robertlevonyan)) ([#270](https://github.com/prem-k-r/MaterialYouNewTab/pull/270))
+- Added a **Wallpaper Tint** option with adjustable strength and color for better widget readability on busy wallpapers ([@robertlevonyan](https://github.com/robertlevonyan)) ([#270](https://github.com/prem-k-r/MaterialYouNewTab/pull/270))
 
 ### Improved
 
