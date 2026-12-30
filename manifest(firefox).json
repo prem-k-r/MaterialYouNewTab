@@ -13,7 +13,7 @@
 		"https://*.wikipedia.org/w/api.php*",
 		"https://www.bing.com/*"
 	],
-	"optional_permissions": ["topSites"],
+	"optional_permissions": ["topSites", "https://open.spotify.com/*"],
 	"background": {
 		"scripts": ["scripts/background.js"]
 	},

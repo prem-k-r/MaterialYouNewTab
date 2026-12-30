@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Player Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #0056b3;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        h3:not(:first-of-type) {
+            margin-top: 35px;
+        }
+
+        section {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        p,
+        li {
+            margin: 10px 0;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        a {
+            color: #0056b3;
+        }
+
+        code {
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #eef3fb;
+            word-break: break-word;
+        }
+
+        .tableWrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #ddd;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background: #0056b3;
+            color: #fff;
+            margin-top: 10px;
+        }
+
+        footer a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #121212;
+                color: #e0e0e0;
+            }
+
+            section {
+                background: #1e1e1e;
+            }
+
+            h1,
+            h2,
+            h3,
+            a {
+                color: #90caf9;
+            }
+
+            code {
+                background: #2a2a2a;
+            }
+
+            th,
+            td {
+                border-color: #3a3a3a;
+            }
+
+            footer {
+                background: #1e1e1e;
+                color: #90caf9;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Spotify Player Guide</h1>
+
+    <section>
+        <h2>Add a Playlist</h2>
+        <ol>
+            <li>In Spotify, open the playlist, click <strong>&bull;&bull;&bull;</strong>, then <strong>Share</strong> and
+                <strong>Copy link to playlist</strong>.</li>
+            <li>In a new tab, open the extension menu and turn on <strong>Spotify Player</strong>.</li>
+            <li>When the browser asks for access to <code>open.spotify.com</code>, click <strong>Allow</strong>. It is
+                needed to read the song list.</li>
+            <li>Paste the link into <strong>Spotify Link</strong> and click <strong>Save</strong>.</li>
+        </ol>
+        <p>Links to albums, artists, songs and podcast episodes work too. To change the playlist, save another link. To
+            remove it, clear the field and click <strong>Save</strong>.</p>
+        <p><em>Note: You don't need an API key or a Spotify developer account. The playlist must be public.</em></p>
+    </section>
+
+    <section>
+        <h2>Use the Player</h2>
+        <p>Click the <strong>music note</strong> at the top of the new tab to open the player.</p>
+        <div class="tableWrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">To do this</th>
+                        <th scope="col">Do this</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Play a song</td>
+                        <td>Click it in the list, or press the play button.</td>
+                    </tr>
+                    <tr>
+                        <td>Skip or go back</td>
+                        <td>Use the next and previous buttons. After 3 seconds, previous restarts the song.</td>
+                    </tr>
+                    <tr>
+                        <td>Shuffle</td>
+                        <td>Click the shuffle button. A dot below it means shuffle is on.</td>
+                    </tr>
+                    <tr>
+                        <td>Jump within a song</td>
+                        <td>Drag the progress bar.</td>
+                    </tr>
+                    <tr>
+                        <td>Stop music from another tab</td>
+                        <td>In Chromium-based browsers, open a new tab, click the music note and press pause. A dot on the
+                            music note means music is playing. In Firefox, go back to the new tab page that is playing and
+                            press pause there.</td>
+                    </tr>
+                    <tr>
+                        <td>Close the player</td>
+                        <td>Click outside it, or press <kbd>Esc</kbd>. Music keeps playing.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>FAQs</h2>
+
+        <h3>Why do songs stop after about 30 seconds?</h3>
+        <p>Spotify plays short previews to people who aren't signed in. Sign in at
+            <a href="https://open.spotify.com" target="_blank" rel="noopener">open.spotify.com</a> in the same browser to
+            play full songs.</p>
+
+        <h3>Does the music keep playing when I search or close the tab?</h3>
+        <p>Yes, in Chrome, Edge, Brave and other Chromium-based browsers. In Firefox, music stops when you leave the new
+            tab page.</p>
+
+        <h3>Why can't my link be loaded?</h3>
+        <ul>
+            <li>The player only works in the installed extension, not on the project's website or a preview of it.</li>
+            <li>Private playlists can't be read. Make the playlist public in Spotify and save the link again.</li>
+            <li><strong>Liked Songs</strong> has no shareable link. Add those songs to a playlist first.</li>
+            <li>Short links such as <code>spotify.link/...</code> aren't supported. Use one that starts with
+                <code>https://open.spotify.com/</code>.</li>
+        </ul>
+
+        <h3>I added songs to my playlist. Why don't I see them?</h3>
+        <p>The song list is saved when you add the link. Click <strong>Save</strong> again to refresh it. Very long
+            playlists may not be listed in full.</p>
+
+        <h3>What data is stored?</h3>
+        <p>The link, song list and last position are stored only in your browser. The extension never sees your Spotify
+            password or account.</p>
+    </section>
+
+    <section>
+        <h2>How It Works (for Contributors)</h2>
+        <p>Spotify's embed has no commands for shuffle, next or previous. The extension therefore keeps its own queue and
+            plays one song at a time in a hidden embed.</p>
+        <div class="tableWrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">File</th>
+                        <th scope="col">Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>scripts/spotify.js</code></td>
+                        <td>The panel and settings. Sends commands to the player and shows its state.</td>
+                    </tr>
+                    <tr>
+                        <td><code>scripts/spotify-engine.js</code></td>
+                        <td>The player: reads the song list, and handles the queue, shuffle, auto-next and errors.</td>
+                    </tr>
+                    <tr>
+                        <td><code>spotify-player.html</code><br><code>scripts/spotify-offscreen.js</code></td>
+                        <td>Hidden page that runs the player in Chromium-based browsers.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <ol>
+            <li><strong>Saving a link</strong> reads the song list from Spotify's public embed page and stores it as
+                <code>spotifyQueue</code> in <code>localStorage</code>.</li>
+            <li><strong>Pressing play</strong> starts an
+                <a href="https://developer.chrome.com/docs/extensions/reference/api/offscreen" target="_blank"
+                    rel="noopener">offscreen document</a>, which loads the song in Spotify's embed. It isn't part of any
+                tab, so music continues when a tab navigates or closes.</li>
+            <li><strong>The panel and player</strong> communicate through <code>chrome.runtime</code> messages. The embed
+                is controlled with <code>postMessage</code>, using the commands of Spotify's
+                <a href="https://developer.spotify.com/documentation/embeds/references/iframe-api" target="_blank"
+                    rel="noopener">iFrame API</a>.</li>
+            <li><strong>When idle for 5 minutes</strong>, the hidden page closes and playback resumes from the saved
+                position.</li>
+        </ol>
+        <p>Firefox has no offscreen documents, so the same player runs hidden inside the new tab page.</p>
+        <p><em>Known limitation: the song list comes from data in Spotify's embed page, which isn't a documented API. If
+                Spotify changes it, update <code>fetchSpotifySource()</code>.</em></p>
+    </section>
+
+    <footer>
+        <p>Music is played by <a href="https://developer.spotify.com/documentation/embeds">Spotify Embeds</a>. This
+            project is not affiliated with Spotify.</p>
+    </footer>
+</body>
+
+</html>

@@ -20,6 +20,7 @@ $copyItems = @(
     "scripts",
     "svgs",
     "index.html",
+    "spotify-player.html",
     "style.css",
     "docs\whats-new.html"
 )

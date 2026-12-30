@@ -206,6 +206,28 @@ const en = {
     "todoListText": "To Do List",
     "todoListInfo": "Show a daily To Do list",
 
+    // Spotify Player
+    "spotifyHover": "Spotify",    // Keep this short
+    "spotifyText": "Spotify Player",
+    "spotifyInfo": "Play a Spotify playlist, album or song; keeps playing in the background",
+    "spotifyLinkText": "Spotify Link",
+    "spotifyLinkInfo": "In Spotify, click Share and then Copy link, and paste it here",
+    "spotifyLinkPlaceholder": "Paste a Spotify link here",
+    "spotifyEmptyText": "Add a Spotify playlist, album or song link in Settings.",
+    "spotifyLinkSaved": "Spotify link saved.",
+    "spotifyInvalidLink": "Please paste a Spotify link that starts with https://open.spotify.com/",
+    "spotifyPermissionNeeded": "Allow access to open.spotify.com to use the Spotify Player.",
+    "spotifyExtensionOnly": "The Spotify Player only works in the installed extension, not on this website.",
+    "spotifyLoadFailed": "Couldn't load that Spotify link. Check that it is public and try again.",
+    "spotifyPlaybackError": "Spotify couldn't play this song. Try the next one.",
+    "spotifyPlay": "Play",
+    "spotifyPause": "Pause",
+    "spotifyPrevious": "Previous",
+    "spotifyNextTrack": "Next",
+    "spotifyShuffle": "Shuffle",
+    "spotifySeek": "Seek",
+    "spotifyOpenInSpotify": "Open in Spotify",
+
     // Google Apps
     "googleAppsHover": "Google Apps",    // Keep this shorter
     "googleAppsMenuText": "Google Apps",
