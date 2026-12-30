@@ -1,7 +1,7 @@
 {
 	"manifest_version": 3,
 	"name": "MYNT: Material You New Tab",
-	"version": "3.3.1227",
+	"version": "3.3.1229",
 	"description": "A Simple New Tab (browser's home page) inspired by Google's 'Material You' design.",
 	"permissions": ["search", "storage"],
 	"optional_permissions": ["bookmarks", "favicon", "readingList", "topSites"],
@@ -56,6 +56,9 @@
 		},
 		"voice-search": {
 			"description": "Start voice search"
+		},
+		"random-wallpaper": {
+			"description": "Choose a random wallpaper"
 		}
 	},
 	"incognito": "split"

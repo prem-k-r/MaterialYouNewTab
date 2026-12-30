@@ -228,7 +228,7 @@ const fr = {
     "adjustOpacityDesc": "Ajuster la transparence de l'interface",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Souhaitez-vous définir une nouvelle image comme fond d'écran pour la journée?",
+    "confirmWallpaper": "Souhaitez-vous définir une nouvelle image comme fond d'écran?",
     "Nobackgroundset": "Aucune image de fond n'est actuellement définie.",
     "clearbackgroundimage": "Êtes-vous sûr de vouloir effacer l'image de fond?",
 

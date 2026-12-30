@@ -228,7 +228,7 @@ const hu = {
     "adjustOpacityDesc": "Homályosság beállítása",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Szeretne egy újabb képet beállítani a napi háttérképének?",
+    "confirmWallpaper": "Szeretne egy újabb képet beállítani a háttérképének?",
     "Nobackgroundset": "Jelenleg nincs beállítva háttérkép.",
     "clearbackgroundimage": "Biztos, hogy törölni szeretné a háttérképet?",
 

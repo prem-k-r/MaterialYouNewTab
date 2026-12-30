@@ -118,10 +118,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const storedTheme = localStorage.getItem(themeStorageKey);
         if (storedTheme) {
             applySelectedTheme(storedTheme);
-            const selectedRadioButton = document.querySelector(`.colorPlate[value="${storedTheme}"]`);
-            if (selectedRadioButton) {
-                selectedRadioButton.checked = true;
-            }
+        }
+        // Always sync the radio button so browser form-state restoration doesn't keep an old selection after reset
+        const selectedRadioButton = document.querySelector(`.colorPlate[value="${storedTheme || "blue"}"]`);
+        if (selectedRadioButton) {
+            selectedRadioButton.checked = true;
         }
     }
 

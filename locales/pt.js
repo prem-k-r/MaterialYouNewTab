@@ -230,7 +230,7 @@ const pt = {
     "adjustOpacityDesc": "Ajustar a transparência da interface",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Você gostaria de definir uma nova imagem como seu papel de parede para o dia?",
+    "confirmWallpaper": "Você gostaria de definir uma nova imagem como seu papel de parede?",
     "Nobackgroundset": "Nenhuma imagem de fundo está atualmente definida.",
     "clearbackgroundimage": "Você tem certeza de que deseja limpar a imagem de fundo?",
 
