@@ -117,7 +117,7 @@ function openDatabase() {
             db.createObjectStore(storeName);
         };
         request.onsuccess = (event) => resolve(event.target.result);
-        request.onerror = (event) => reject("Database error: " + event.target.errorCode);
+        request.onerror = (event) => reject("Database error: " + (event.target.error?.message ?? event.target.error));
     });
 }
 

@@ -182,7 +182,15 @@ const iconUtils = (() => {
             });
 
             if (canDownscale && file.size > maxIconBytes) {
-                const { dataUrl, estimatedBytes } = await downscaleIconDataUrl(rawDataUrl, maxIconBytes);
+                let result;
+                try {
+                    result = await downscaleIconDataUrl(rawDataUrl, maxIconBytes);
+                } catch (decodeError) {
+                    console.error("Failed to decode selected icon:", decodeError);
+                    alertPrompt(getTranslation("invalidFileTypeMessage"));
+                    return null;
+                }
+                const { dataUrl, estimatedBytes } = result;
                 if (estimatedBytes > maxIconBytes) {
                     alertIconTooLarge(estimatedBytes, maxIconBytes);
                     return null;

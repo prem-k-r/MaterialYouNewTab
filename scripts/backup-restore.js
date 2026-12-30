@@ -67,7 +67,7 @@ async function validateAndRestoreData(event) {
             await alertPrompt(getTranslation("restorecompleted"));
             location.reload();
         } catch (error) {
-            await alertPrompt(getTranslation("restorefailed") + error.message);
+            await alertPrompt(getTranslation("restorefailed") + (error?.message ?? String(error)));
         }
     };
     reader.readAsText(file);
