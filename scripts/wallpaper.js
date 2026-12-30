@@ -420,6 +420,9 @@ function updateBackgroundType(bgType) {
 
     document.body.setAttribute("data-bg", hasWallpaper ? "wallpaper" : "color");
     document.body.setAttribute("data-bg-type", bgType);
+
+    // Block focus and dragging right away, not only once the collapse animation ends
+    document.getElementById("opacityBarControl")?.toggleAttribute("inert", !hasWallpaper);
     
     const downloadBtn = document.getElementById("downloadWallpaper");
     if (downloadBtn) {

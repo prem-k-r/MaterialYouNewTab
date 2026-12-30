@@ -254,6 +254,40 @@ body {
 	opacity: 1;
 }
 
+/* Wallpaper tint defaults; saved values are applied inline by preload.js */
+:root {
+	--wallpaper-dim-color: var(--darkColor-blue);
+	--wallpaper-dim-opacity: 10%;
+}
+
+:root.black-theme {
+	--wallpaper-dim-color: #000000;
+}
+
+/* Wallpaper tint overlay between #bg-img and widgets */
+body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	opacity: 0;
+	pointer-events: none;
+	background-color: color-mix(
+		in srgb,
+		var(--wallpaper-dim-color) var(--wallpaper-dim-opacity),
+		transparent
+	);
+	transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:has(#bg-img.bg-no-fade)::after {
+	transition: none;
+}
+
+body:has(#bg-img.bg-visible)::after {
+	opacity: 1;
+}
+
 /* Early-paint dark mode: applied by preload.js before deferred scripts run.
    Uses data attributes on <html> set synchronously in <head>. */
 html[data-preferred-theme="dark"]:not(:has(#darkTheme:checked)),
@@ -277,6 +311,8 @@ html:has(
 	-webkit-filter: invert(1) hue-rotate(180deg);
 
 	& #bg-img,
+	& body::after,
+	& .dimColorSwatch,
 	& #darkTheme,
 	& .favicon,
 	& #wIcon,
@@ -3047,12 +3083,21 @@ body[data-bg="wallpaper"] .opacityBarControl {
 	border-bottom: none;
 }
 
+.appearanceSection .innerSurface.wallpaperPrimarySurface #dimTextContainer,
 .appearanceSection .innerSurface.wallpaperPrimarySurface .wallpaperFadeRow {
 	margin-top: 10px;
 	padding: 14px 0 0;
 	border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
+.appearanceSection .innerSurface.wallpaperPrimarySurface #dimTextContainer {
+	padding-bottom: 4px;
+}
+
+.black-theme
+	.appearanceSection
+	.innerSurface.wallpaperPrimarySurface
+	#dimTextContainer,
 .black-theme
 	.appearanceSection
 	.innerSurface.wallpaperPrimarySurface
@@ -3297,7 +3342,8 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 	font-size: 1rem;
 }
 
-#opacityLevel {
+#opacityLevel,
+#dimLevel {
 	color: var(--darkColor-blue);
 	font-size: 0.92rem;
 	font-weight: 500;
@@ -3305,13 +3351,104 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 	flex-shrink: 0;
 }
 
-#opacityTextContainer {
+#opacityTextContainer,
+#dimTextContainer {
 	border-bottom: 0;
 	padding: 8px 0 4px;
 	display: flex;
-	align-items: center;
+	align-items: flex-end;
 	justify-content: space-between;
 	gap: 12px;
+}
+
+#dimTextContainer {
+	position: relative;
+}
+
+#dimTextContainer .texts {
+	flex: 1;
+	min-width: 0;
+}
+
+.dimControls {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-shrink: 0;
+}
+
+/* Fits the widest value, so the color swatch stays in place while dragging */
+#dimLevel {
+	min-width: 2.35em;
+	text-align: end;
+	transform: translateY(1px);
+}
+
+.dimColorReset {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--darkColor-blue);
+	cursor: pointer;
+	opacity: 0.75;
+	transition:
+		background-color 0.2s ease,
+		opacity 0.2s ease;
+}
+
+.dimColorReset[hidden] {
+	display: none;
+}
+
+.dimColorReset:hover {
+	background-color: var(--accentLightTint-blue);
+	opacity: 1;
+}
+
+.dimColorReset:focus-visible {
+	outline: 2px solid var(--darkColor-blue);
+	outline-offset: 2px;
+}
+
+/* Visually hidden but still focusable and exposed to assistive technology */
+#dimColorPicker {
+	position: absolute;
+	inset-inline-end: 0;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	border: 0;
+}
+
+.dimColorSwatch {
+	flex-shrink: 0;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background-color: var(--wallpaper-dim-color);
+	border: none;
+	outline: 2px solid var(--darkerColor-blue);
+	outline-offset: 2px;
+	cursor: pointer;
+	transition: transform 0.2s ease;
+}
+
+.dimColorSwatch:hover {
+	transform: scale(1.1);
+}
+
+#dimColorPicker:focus-visible + .dimColorSwatch {
+	outline: 2.5px solid var(--darkColor-blue);
+	outline-offset: 3px;
 }
 /* End of _____________________- */
 
@@ -7836,6 +7973,7 @@ body:not([data-bg="wallpaper"]) .clearButton {
 	will-change: transform;
 	transition:
 		background-color 0.25s ease,
+		color 0.25s ease,
 		transform 0.32s var(--md-spring),
 		opacity 0.2s ease;
 }
@@ -8848,8 +8986,18 @@ body[data-bg="wallpaper"] .dropdown-content {
 	box-shadow: 0 0 0 4px rgba(240, 240, 240, 0.22);
 }
 
-.black-theme #opacityLevel {
+.black-theme #opacityLevel,
+.black-theme #dimLevel,
+.black-theme .dimColorReset {
 	color: var(--darkerColor-dark);
+}
+
+.black-theme .dimColorReset:hover {
+	background-color: var(--accentLightTint-dark);
+}
+
+.black-theme .dimColorSwatch {
+	outline-color: var(--whitishColor-dark);
 }
 
 .black-theme .search-engine .search-engine-icon,
