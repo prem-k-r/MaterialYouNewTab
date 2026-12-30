@@ -2671,6 +2671,23 @@
                                         <!-- Opacity Bar Control  -->
                                         <div id="opacityBarControl" class="opacityBarControl" inert>
                                             <div class="opacityBarControlInner">
+                                                <!-- Smooth Wallpaper Fade Toggle Row -->
+                                                <div class="ttcont wallpaperFadeRow" id="wallpaperFadeRow">
+                                                    <div class="texts">
+                                                        <div class="bigText" id="wallpaperFadeTitle">Smooth Fade-In
+                                                        </div>
+                                                        <div class="infoText" id="wallpaperFadeDesc">Fade in wallpaper
+                                                            on
+                                                            load</div>
+                                                    </div>
+                                                    <label class="switch">
+                                                        <input id="wallpaperFadeToggle" type="checkbox"
+                                                            aria-labelledby="wallpaperFadeTitle" tabindex="-1"
+                                                            aria-hidden="true" checked>
+                                                        <span class="toggle"></span>
+                                                    </label>
+                                                </div>
+
                                                 <div class="ttcont" id="opacityTextContainer">
                                                     <div class="texts">
                                                         <div class="bigText" id="opacityTitle">Opacity</div>
@@ -2683,6 +2700,24 @@
                                                     aria-labelledby="opacityTitle" aria-valuemin="20"
                                                     aria-valuemax="100" aria-valuenow="90" aria-valuetext="90%">
                                                     <div class="opacitySlider" id="opacitySlider"></div>
+                                                    <div class="opacityHandle"></div>
+                                                    <div class="thinLine"></div>
+                                                </div>
+
+                                                <!-- Wallpaper Blur Slider -->
+                                                <div class="ttcont" id="blurTextContainer">
+                                                    <div class="texts">
+                                                        <div class="bigText" id="wallpaperBlurTitle">Wallpaper Blur
+                                                        </div>
+                                                        <div class="infoText" id="wallpaperBlurDesc">Soften the
+                                                            wallpaper</div>
+                                                    </div>
+                                                    <div id="blurLevel">0px</div>
+                                                </div>
+                                                <div class="opacityBar" id="blurBar" role="slider" tabindex="0"
+                                                    aria-labelledby="wallpaperBlurTitle" aria-valuemin="0"
+                                                    aria-valuemax="24" aria-valuenow="0" aria-valuetext="0px">
+                                                    <div class="opacitySlider"></div>
                                                     <div class="opacityHandle"></div>
                                                     <div class="thinLine"></div>
                                                 </div>
@@ -2715,23 +2750,6 @@
                                                     <div class="opacitySlider"></div>
                                                     <div class="opacityHandle"></div>
                                                     <div class="thinLine"></div>
-                                                </div>
-
-                                                <!-- Smooth Wallpaper Fade Toggle Row -->
-                                                <div class="ttcont wallpaperFadeRow" id="wallpaperFadeRow">
-                                                    <div class="texts">
-                                                        <div class="bigText" id="wallpaperFadeTitle">Smooth Fade-In
-                                                        </div>
-                                                        <div class="infoText" id="wallpaperFadeDesc">Fade in wallpaper
-                                                            on
-                                                            load</div>
-                                                    </div>
-                                                    <label class="switch">
-                                                        <input id="wallpaperFadeToggle" type="checkbox"
-                                                            aria-labelledby="wallpaperFadeTitle" tabindex="-1"
-                                                            aria-hidden="true" checked>
-                                                        <span class="toggle"></span>
-                                                    </label>
                                                 </div>
                                             </div>
                                         </div>

@@ -45,7 +45,7 @@ const translations = {
 
 // Define the width of the menu container for each language
 const menuWidths = {
-    en: "430px",
+    en: "440px",
     ta: "500px",
     pt: "513px",
     sv: "473px",
@@ -286,6 +286,8 @@ function applyLanguage(lang) {
         "resetAISettingsBtn",
         "opacityTitle",
         "adjustOpacityDesc",
+        "wallpaperBlurTitle",
+        "wallpaperBlurDesc",
         "dimWallpaperTitle",
         "dimWallpaperInfo",
         "wallpaperFadeTitle",

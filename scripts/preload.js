@@ -26,6 +26,13 @@
         root.style.setProperty('--transparency', `${Math.round(Number(savedOpacity))}%`);
     }
 
+    // --- Wallpaper blur ---
+    const savedBlur = Math.round(Number(localStorage.getItem('wallpaperBlur')));
+    if (savedBlur > 0) {
+        root.style.setProperty('--wallpaper-blur', `${Math.min(24, savedBlur)}px`);
+        root.setAttribute('data-wallpaper-blur', 'true');
+    }
+
     // --- Wallpaper dim ---
     const savedDim = localStorage.getItem('wallpaperDimOpacity');
     if (savedDim) {

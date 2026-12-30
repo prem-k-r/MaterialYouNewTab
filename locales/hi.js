@@ -309,6 +309,8 @@ const hi = {
     "clearWallpaperText": "वॉलपेपर हटाएँ",
     "opacityTitle": "अपारदर्शिता",
     "adjustOpacityDesc": "इंटरफ़ेस की पारदर्शिता समायोजित करें",
+    "wallpaperBlurTitle": "वॉलपेपर ब्लर",
+    "wallpaperBlurDesc": "वॉलपेपर को हल्का धुंधला करें",
     "dimWallpaperTitle": "वॉलपेपर टिंट",
     "dimWallpaperInfo": "वॉलपेपर को गहरा या रंगीन करें",
     "dimColorReset": "थीम रंग पर रीसेट करें",

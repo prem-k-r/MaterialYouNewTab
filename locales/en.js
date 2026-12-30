@@ -307,6 +307,8 @@ const en = {
     "clearWallpaperText": "Clear Wallpaper",
     "opacityTitle": "Opacity",
     "adjustOpacityDesc": "Adjust interface transparency",
+    "wallpaperBlurTitle": "Wallpaper Blur",
+    "wallpaperBlurDesc": "Soften the wallpaper",
     "dimWallpaperTitle": "Wallpaper Tint",
     "dimWallpaperInfo": "Dim or tint the wallpaper",
     "dimColorReset": "Reset to theme color",
