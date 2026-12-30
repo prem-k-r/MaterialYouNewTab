@@ -252,9 +252,9 @@ body {
 
 :root[data-wallpaper-blur="true"] #bg-img {
 	filter: blur(var(--wallpaper-blur));
-	inset: -28px;
-	width: calc(100% + 56px);
-	height: calc(100% + 56px);
+	inset: calc(var(--wallpaper-blur) * -3);
+	width: calc(100% + var(--wallpaper-blur) * 6);
+	height: calc(100% + var(--wallpaper-blur) * 6);
 }
 
 #bg-img.bg-no-fade {
