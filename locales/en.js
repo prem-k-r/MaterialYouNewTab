@@ -78,7 +78,7 @@ const en = {
     "shortcutDefaultName": "New Shortcut",
     "shortcutInputName": "Shortcut Name",
     "shortcutInputUrl": "Shortcut URL",
-    "shortcutInputIcon": "Custom Icon: URL or SVG (optional)",
+    "shortcutInputIcon": "Custom Icon: URL, SVG, or si:slug (optional)",
 
     // Shortcuts Tooltips
     "addShortcut": "Add shortcut",
@@ -91,6 +91,7 @@ const en = {
     "invalidFileTypeMessage": "Please select a valid image file.",
     "invalidSvgMessage": "Inserted SVG is invalid, or it contains unsafe content and cannot be used as an icon.",
     "invalidIconUrlMessage": "Please enter a valid image URL (must start with https://, http://, or data:image/).",
+    "invalidSimpleIconMessage": "That Simple Icons slug could not be loaded. Use si:slug or si:slug/hex, for example si:github or si:discord/5865f2.",
     "iconFileTooLargeMessage": "Selected file is too large: {size} KB. Please use a file smaller than {max} KB.",
     "iconStorageQuotaMessage": "Icon couldn’t be saved because the storage limit has been reached. Remove some custom icons or use a smaller image.",
 
