@@ -334,6 +334,11 @@ html:has(
 		-webkit-filter: invert(1) hue-rotate(180deg);
 	}
 
+	&[data-wallpaper-blur="true"] #bg-img {
+		filter: invert(1) hue-rotate(180deg) blur(var(--wallpaper-blur));
+		-webkit-filter: invert(1) hue-rotate(180deg) blur(var(--wallpaper-blur));
+	}
+
 	& .menuBar,
 	& #bookmarksContainer {
 		background-color: #0000000f;
@@ -5760,12 +5765,14 @@ html[dir="rtl"] .settingsNavItem {
 	padding: 9px 10px 9px 14px;
 }
 
-.settingsNavItem:first-child {
+.settingsNavItem:first-child,
+.settingsNavItem:first-child:hover {
 	border-top-left-radius: 20px;
 	border-top-right-radius: 20px;
 }
 
-.settingsNavItem:last-child {
+.settingsNavItem:last-child,
+.settingsNavItem:last-child:hover {
 	border-bottom-left-radius: 20px;
 	border-bottom-right-radius: 20px;
 }
