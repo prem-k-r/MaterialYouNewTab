@@ -215,7 +215,7 @@ const mr = {
     "adjustOpacityDesc": "इंटरफेसची अपारदर्शकता समायोजित करा",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "तुम्हाला आजचा वॉलपेपर बदलायचा आहे का?",
+    "confirmWallpaper": "तुम्हाला वॉलपेपर बदलायचा आहे का?",
     "Nobackgroundset": "सद्यस्थितीत कोणतीही पार्श्वभूमी सेट केलेली नाही.",
     "clearbackgroundimage": "तुम्हाला पार्श्वभूमी इमेज क्लिअर करायची आहे का?",
 

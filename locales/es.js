@@ -228,7 +228,7 @@ const es = {
     "adjustOpacityDesc": "Ajustar transparencia de interfaz",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "¿Deseas establecer una nueva imagen como fondo de pantalla para el día?",
+    "confirmWallpaper": "¿Deseas establecer una nueva imagen como fondo de pantalla?",
     "Nobackgroundset": "No se ha establecido ninguna imagen de fondo.",
     "clearbackgroundimage": "¿Estás seguro de que deseas borrar la imagen de fondo?",
 
