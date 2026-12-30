@@ -195,7 +195,7 @@ const de = {
     "adjustOpacityDesc": "Transparenz der Schnittstelle anpassen",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Möchten Sie ein neues Bild als Hintergrundbild für den heutigen Tag festlegen?",
+    "confirmWallpaper": "Möchten Sie ein neues Bild als Hintergrundbild festlegen?",
     "Nobackgroundset": "Es ist derzeit kein Hintergrundbild eingestellt.",
     "clearbackgroundimage": "Möchten Sie das Hintergrundbild wirklich entfernen?",
 

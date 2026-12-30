@@ -327,7 +327,7 @@ const bn = {
     "photoBy": "ছবি:",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "আপনি কি আজকের জন্য একটি নতুন ছবি ওয়ালপেপার হিসেবে সেট করতে চান?",
+    "confirmWallpaper": "আপনি কি একটি নতুন ছবি ওয়ালপেপার হিসেবে সেট করতে চান?",
     "Nobackgroundset": "বর্তমানে কোন ব্যাকগ্রাউন্ড ইমেজ সেট করা হয়নি।",
     "clearbackgroundimage": "আপনি কি ব্যাকগ্রাউন্ড ইমেজ মুছে ফেলতে চান?",
     "bingWallpaperUnsupported": "Bing ওয়ালপেপার শুধুমাত্র ব্রাউজার এক্সটেনশনে উপলব্ধ, কারণ এর জন্য bing.com-এর অনুমতি প্রয়োজন।",
@@ -340,12 +340,14 @@ const bn = {
     "languageTitle": "ভাষা",
     "updatesTitle": "আপডেট",
     "whatsNewText": "নতুন কী আছে",
-    "whatsNewInfo": "আপডেটের পরে পরিবর্তন তালিকা (Changelog) খুলুন",
+    "whatsNewInfo": "আপডেটের পরে পরিবর্তন তালিকা খুলুন",
     "backupResetTitle": "ব্যাকআপ ও রিসেট",
     "backupText": "ব্যাকআপ করুন",
     "restoreText": "পুনরুদ্ধার করুন",
     "resetsettings": "সেটিংস পুনরায় সেট করুন",
     "menuCloseText": "বন্ধ করুন",
+    "railCollapse": "সংকুচিত করুন",
+    "railExpand": "প্রসারিত করুন",
 
     // Backup and Restore Alerts
     "failedbackup": "ব্যাকআপ ব্যর্থ: ",

@@ -143,7 +143,7 @@ const sl = {
     "uploadWallpaperText": "Naloži ozadje",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Ali želite nastaviti novo sliko kot ozadje danes?",
+    "confirmWallpaper": "Ali želite nastaviti novo sliko kot ozadje?",
     "Nobackgroundset": "Trenutno ni nastavljena nobena slika za ozadje.",
     "clearbackgroundimage": "Ali ste prepričani, da želite odstraniti sliko ozadja?",
 

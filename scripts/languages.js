@@ -45,16 +45,16 @@ const translations = {
 
 // Define the width of the menu container for each language
 const menuWidths = {
-    en: "444px",
-    ta: "523px",
+    en: "430px",
+    ta: "500px",
     pt: "513px",
     sv: "473px",
-    bn: "459px",
+    bn: "450px",
     uz: "498px",
     vi: "488px",
     cs: "495px",
     es: "489px",
-    hi: "451px",
+    hi: "440px",
     mr: "461px",
     hu: "488px",
     ja: "487px",
@@ -458,12 +458,13 @@ function applyLanguage(lang) {
     const updateMenuWidth = () => {
         if (!menuCont) return;
         const langWidth = parseInt(menuWidths[lang] || menuWidths["en"], 10);
+        menuCont.style.setProperty("--settings-stage-width", `${langWidth}px`);
         if (window.innerWidth <= 523) {
             menuCont.style.width = "100vw";
         } else if (window.innerWidth <= 720) {
             menuCont.style.width = `${langWidth}px`;
         } else {
-            menuCont.style.width = `min(${langWidth + 214}px, calc(100vw - 24px))`;
+            menuCont.style.width = "";
         }
     };
     updateMenuWidth();

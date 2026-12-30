@@ -327,7 +327,7 @@ const hi = {
     "photoBy": "फ़ोटो:",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "क्या आप आज के लिए एक नई छवि को वॉलपेपर के रूप में सेट करना चाहेंगे?",
+    "confirmWallpaper": "क्या आप एक नई छवि को वॉलपेपर के रूप में सेट करना चाहेंगे?",
     "Nobackgroundset": "कोई बैकग्राउंड छवि वर्तमान में सेट नहीं है।",
     "clearbackgroundimage": "क्या आप बैकग्राउंड छवि को हटाना चाहते हैं?",
     "bingWallpaperUnsupported": "Bing वॉलपेपर केवल ब्राउज़र एक्सटेंशन में उपलब्ध है, क्योंकि इसके लिए bing.com की अनुमति आवश्यक है।",
@@ -340,12 +340,14 @@ const hi = {
     "languageTitle": "भाषा",
     "updatesTitle": "अपडेट",
     "whatsNewText": "नया क्या है",
-    "whatsNewInfo": "अपडेट के बाद बदलाव सूची (Changelog) खोलें",
+    "whatsNewInfo": "अपडेट के बाद बदलाव सूची खोलें",
     "backupResetTitle": "बैकअप और रीसेट",
     "backupText": "बैकअप करें",
     "restoreText": "रिस्टोर करें",
     "resetsettings": "सेटिंग्स रीसेट करें",
     "menuCloseText": "बंद करें",
+    "railCollapse": "संक्षिप्त करें",
+    "railExpand": "विस्तार करें",
 
     // Backup and Restore Alerts
     "failedbackup": "बैकअप विफल: ",

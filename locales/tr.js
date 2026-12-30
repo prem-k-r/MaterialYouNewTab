@@ -153,7 +153,7 @@ const tr = {
     "uploadWallpaperText": "Duvar Kağıdı Yükle",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Bugün için yeni bir duvar kağıdı ayarlamak ister misiniz?",
+    "confirmWallpaper": "Yeni bir duvar kağıdı ayarlamak ister misiniz?",
     "Nobackgroundset": "Şu anda hiçbir arka plan resmi ayarlanmamış.",
     "clearbackgroundimage": "Arka plan resmini temizlemek istediğinizden emin misiniz?",
 

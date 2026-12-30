@@ -230,7 +230,7 @@ const ko = {
     "adjustOpacityDesc": "인터페이스 투명도 조절",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "이 이미지를 오늘의 배경화면으로 설정할까요?",
+    "confirmWallpaper": "새 이미지를 배경화면으로 설정할까요?",
     "Nobackgroundset": "현재 설정된 배경 이미지가 없어요.",
     "clearbackgroundimage": "배경 이미지를 지울까요?",
 

@@ -226,7 +226,7 @@ const cs = {
     "greetinginfo": "Zobrazí pozdrav pod upravitelným textem",
 
     // User Text
-    "userText": "Upravíte po kliknutí",
+    "userText": "Upravíte po klepnutí",
     "userTextTitle": "Upravitelný text",
     "userTextInfo": "Zobrazí upravitelný text pod hodinami",
 
@@ -307,6 +307,8 @@ const cs = {
     "clearWallpaperText": "Odstranit tapetu",
     "opacityTitle": "Průhlednost",
     "adjustOpacityDesc": "Upraví průhlednost uživatelského rozhraní",
+    "wallpaperFadeTitle": "Plynulé zobrazení",
+    "wallpaperFadeDesc": "Při načítání stránky se tapeta zobrazí plynule",
     "randomWallpaperText": "Náhodná tapeta",
     "fetchRandomWallpaper": "Načíst náhodnou",
     "fetchingWallpaper": "Načítání…",
@@ -323,7 +325,7 @@ const cs = {
     "photoBy": "Autor(ka) fotografie:",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Přejete si nastavit nový obrázek jako denní tapetu?",
+    "confirmWallpaper": "Přejete si nastavit nový obrázek jako tapetu?",
     "Nobackgroundset": "Aktuálně nemáte nastavenou žádnou tapetu.",
     "clearbackgroundimage": "Opravdu si přejete odstranit tapetu?",
     "bingWallpaperUnsupported": "Tapety Bing jsou dostupné pouze v rozšíření prohlížeče, jelikož vyžadují oprávnění k bing.com.",
@@ -334,11 +336,16 @@ const cs = {
     "clearSearch": "Vymazat vyhledávaný výraz",
     "noMatchingSettings": "Výrazu neodpovídají žádná nastavení",
     "languageTitle": "Jazyk",
+    "updatesTitle": "Aktualizace",
+    "whatsNewText": "Co je nového",
+    "whatsNewInfo": "Po aktualizaci otevře seznam změn (anglicky)",
     "backupResetTitle": "Zálohování a obnovení",
     "backupText": "Zálohovat",
     "restoreText": "Obnovit",
     "resetsettings": "Obnovit výchozí nastavení",
     "menuCloseText": "Zavřít",
+    "railCollapse": "Sbalit",
+    "railExpand": "Rozbalit",
 
     // Backup and Restore Alerts
     "failedbackup": "Zálohování selhalo: ",
@@ -357,11 +364,11 @@ const cs = {
     "changeBrowserTheme": "Změna motivu prohlížeče",
     "chromeThemeInfo": "Klepněte na tři tečky (⋮) > Další nástroje > Přizpůsobení Chrome, následně zvolte barvu, která sedí k motivu rozšíření.",
     "edgeThemeInfo": "Běžte do Nastavení > Vzhled, následně zvolte barvu, která sedí k motivu rozšíření.",
-    "braveThemeInfo": "Navštivte <a href=\"https://chromewebstore.google.com/category/themes/\" target=\"_blank\">Obchod s motivy pro Chrome</a>, stáhněte a aktivujte motiv, který sedí k rozšíření.",
-    "firefoxThemeInfo": "Navštivte <a href=\"https://addons.mozilla.org/firefox/themes/\" target=\"_blank\">Motivy vzhledu Firefox</a>, stáhněte a aktivujte motiv, který sedí k rozšíření.",
+    "braveThemeInfo": "Navštivte <a href=\"https://chromewebstore.google.com/category/themes/\" target=\"_blank\" rel=\"noopener noreferrer\">Obchod s motivy pro Chrome</a>, stáhněte a aktivujte motiv, který sedí k rozšíření.",
+    "firefoxThemeInfo": "Navštivte <a href=\"https://addons.mozilla.org/firefox/themes/\" target=\"_blank\" rel=\"noopener noreferrer\">Motivy vzhledu Firefox</a>, stáhněte a aktivujte motiv, který sedí k rozšíření.",
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Aktualizace domovské stránky",
-    "updateFirefoxHomepageInfo": "Pro změnu domovské stránky, stejně jako nové karty, navštivte <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">tento odkaz</a> a následujte instrukce (anglicky).",
+    "updateFirefoxHomepageInfo": "Pro změnu domovské stránky, stejně jako nové karty, navštivte <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\" rel=\"noopener noreferrer\">tento odkaz</a> a následujte instrukce (anglicky).",
     "dontShowTips": "Již nezobrazovat"
 };

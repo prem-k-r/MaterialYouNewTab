@@ -228,7 +228,7 @@ const idn = {
     "adjustOpacityDesc": "Mengatur transparansi antarmuka",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Apakah Anda ingin memasang gambar baru sebagai wallpaper harian Anda?",
+    "confirmWallpaper": "Apakah Anda ingin memasang gambar baru sebagai wallpaper Anda?",
     "Nobackgroundset": "Tidak ada gambar latar belakang yang dipasang saat ini.",
     "clearbackgroundimage": "Apakah Anda yakin ingin menghapus gambar latar belakang?",
 

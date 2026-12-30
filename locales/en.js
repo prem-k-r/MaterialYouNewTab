@@ -327,7 +327,7 @@ const en = {
     "photoBy": "Photo by",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Would you like to set a new image as your wallpaper for the day?",
+    "confirmWallpaper": "Would you like to set a new image as your wallpaper?",
     "Nobackgroundset": "No background image is currently set.",
     "clearbackgroundimage": "Are you sure you want to clear the background image?",
     "bingWallpaperUnsupported": "Bing Wallpaper is only available in the browser extension, as it requires host permission for bing.com.",
@@ -346,6 +346,8 @@ const en = {
     "restoreText": "Restore",
     "resetsettings": "Reset Settings",
     "menuCloseText": "Close",
+    "railCollapse": "Collapse",
+    "railExpand": "Expand",
 
     // Backup and Restore Alerts
     "failedbackup": "Backup failed: ",

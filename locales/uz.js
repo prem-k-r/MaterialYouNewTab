@@ -211,7 +211,7 @@ const uz = {
     "adjustOpacityDesc": "Interfeys shaffofligini sozlash",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Bugun uchun yangi rasmni fon sifatida o'rnatmoqchimisiz?",
+    "confirmWallpaper": "Yangi rasmni fon sifatida o'rnatmoqchimisiz?",
     "Nobackgroundset": "Hozircha fon rasmi o'rnatilmagan.",
     "clearbackgroundimage": "Fon rasmini olib tashlamoqchimisiz?",
 

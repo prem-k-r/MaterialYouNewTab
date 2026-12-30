@@ -301,7 +301,7 @@ const ja = {
     "adjustOpacityDesc": "背景の透明度を調整",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "新しい画像を今日の壁紙として設定しますか？",
+    "confirmWallpaper": "新しい画像を壁紙として設定しますか？",
     "Nobackgroundset": "背景画像が設定されていません。",
     "clearbackgroundimage": "背景画像を削除しますか？",
 
