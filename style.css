@@ -233,6 +233,10 @@ body {
 	margin: 0;
 }
 
+:root {
+	--wallpaper-blur: 0px;
+}
+
 #bg-img {
 	position: fixed;
 	inset: 0;
@@ -244,6 +248,13 @@ body {
 	opacity: 0;
 	pointer-events: none;
 	transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-wallpaper-blur="true"] #bg-img {
+	filter: blur(var(--wallpaper-blur));
+	inset: -28px;
+	width: calc(100% + 56px);
+	height: calc(100% + 56px);
 }
 
 #bg-img.bg-no-fade {
@@ -3083,25 +3094,31 @@ body[data-bg="wallpaper"] .opacityBarControl {
 	border-bottom: none;
 }
 
-.appearanceSection .innerSurface.wallpaperPrimarySurface #dimTextContainer,
-.appearanceSection .innerSurface.wallpaperPrimarySurface .wallpaperFadeRow {
+.appearanceSection .innerSurface.wallpaperPrimarySurface #wallpaperFadeRow {
+	border-bottom: none;
+	padding: 14px 0 4px;
+}
+
+.appearanceSection .innerSurface.wallpaperPrimarySurface #opacityTextContainer,
+.appearanceSection .innerSurface.wallpaperPrimarySurface #blurTextContainer,
+.appearanceSection .innerSurface.wallpaperPrimarySurface #dimTextContainer {
 	margin-top: 10px;
-	padding: 14px 0 0;
+	padding: 14px 0 4px;
 	border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-.appearanceSection .innerSurface.wallpaperPrimarySurface #dimTextContainer {
-	padding-bottom: 4px;
-}
-
 .black-theme
 	.appearanceSection
 	.innerSurface.wallpaperPrimarySurface
-	#dimTextContainer,
+	#opacityTextContainer,
 .black-theme
 	.appearanceSection
 	.innerSurface.wallpaperPrimarySurface
-	.wallpaperFadeRow {
+	#blurTextContainer,
+.black-theme
+	.appearanceSection
+	.innerSurface.wallpaperPrimarySurface
+	#dimTextContainer {
 	border-top: 1px solid #ffffff1a;
 }
 
@@ -3343,6 +3360,7 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 }
 
 #opacityLevel,
+#blurLevel,
 #dimLevel {
 	color: var(--darkColor-blue);
 	font-size: 0.92rem;
@@ -3352,6 +3370,7 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 }
 
 #opacityTextContainer,
+#blurTextContainer,
 #dimTextContainer {
 	border-bottom: 0;
 	padding: 8px 0 4px;
@@ -8987,6 +9006,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme #opacityLevel,
+.black-theme #blurLevel,
 .black-theme #dimLevel,
 .black-theme .dimColorReset {
 	color: var(--darkerColor-dark);

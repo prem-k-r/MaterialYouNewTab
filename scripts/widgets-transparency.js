@@ -11,20 +11,21 @@
  * The range is read from the bar's aria-valuemin / aria-valuemax.
  *
  * @param {HTMLElement} bar - The element with role="slider".
- * @param {HTMLElement} levelLabel - Element that shows the current percentage.
+ * @param {HTMLElement} levelLabel - Element that shows the current value.
  * @param {(value: number) => void} onChange - Called with the clamped value on every change.
- * @returns {(percentage: number) => void} Function that sets the slider value.
+ * @param {string} [unit="%"] - Unit suffix for the displayed value.
+ * @returns {(value: number) => void} Function that sets the slider value.
  */
-function setupSlider(bar, levelLabel, onChange) {
+function setupSlider(bar, levelLabel, onChange, unit = "%") {
     const min = Number(bar.getAttribute("aria-valuemin"));
     const max = Number(bar.getAttribute("aria-valuemax"));
 
     // Set slider position and report the new value
-    function setSliderPosition(percentage) {
-        const value = Math.min(max, Math.max(min, percentage));
+    function setSliderPosition(rawValue) {
+        const value = Math.min(max, Math.max(min, rawValue));
         const rounded = Math.round(value);
         const visualPercent = ((value - min) / (max - min)) * 100;
-        const displayText = `${localizeNumbers(rounded.toString(), currentLanguage)}%`;
+        const displayText = `${localizeNumbers(rounded.toString(), currentLanguage)}${unit}`;
         bar.style.setProperty("--slider-pos", `${visualPercent}%`);
         bar.setAttribute("aria-valuenow", rounded);
         bar.setAttribute("aria-valuetext", displayText);
@@ -129,9 +130,29 @@ const setWidgetOpacity = setupSlider(
     }
 );
 
-// Initialize with saved opacity value or default to 90%
 const savedOpacity = localStorage.getItem("bgOpacity") || 90;
 setWidgetOpacity(Number(savedOpacity));
+
+// -------------------------- Wallpaper Blur ----------------------------
+const setWallpaperBlur = setupSlider(
+    document.getElementById("blurBar"),
+    document.getElementById("blurLevel"),
+    value => {
+        const rounded = Math.round(value);
+        const root = document.documentElement;
+        root.style.setProperty("--wallpaper-blur", `${rounded}px`);
+        if (rounded > 0) {
+            root.setAttribute("data-wallpaper-blur", "true");
+        } else {
+            root.removeAttribute("data-wallpaper-blur");
+        }
+        localStorage.setItem("wallpaperBlur", rounded);
+    },
+    "px"
+);
+
+const savedBlur = Number(localStorage.getItem("wallpaperBlur")) || 0;
+setWallpaperBlur(savedBlur);
 
 // -------------------------- Wallpaper Dim -----------------------------
 // Tints the wallpaper behind the widgets via body::after.
