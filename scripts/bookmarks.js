@@ -721,7 +721,7 @@ function bookmarksCall(method, ...args) {
 }
 
 async function deleteBookmarkNode(node) {
-    const confirmMessage = (translations[currentLanguage]?.deleteBookmark || translations["en"].deleteBookmark)
+    const confirmMessage = (getTranslation("deleteBookmark"))
         .replace("{title}", node.title || node.url);
 
     if (!(await confirmPrompt(confirmMessage))) return;
