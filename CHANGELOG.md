@@ -50,6 +50,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Added an option to show bookmark counts on folders in the bookmarks sidebar ([@prem-k-r](https://github.com/prem-k-r)) ([#295](https://github.com/prem-k-r/MaterialYouNewTab/pull/295))
 - Redesigned the settings menu with a responsive navigation rail on wide screens, split sub-pages, live search, Back/Forward navigation (`Alt + ← / →` or mouse buttons), tips card, wallpaper opacity slider, and refined toggles ([@prem-k-r](https://github.com/prem-k-r))
 - Extended Adaptive Icons styling to custom AI tool icons ([@Mugunth007](https://github.com/Mugunth007)) ([#299](https://github.com/prem-k-r/MaterialYouNewTab/pull/299))
+- Automatically downscale and compress oversized uploaded shortcut and AI tool raster icons (to max `128px` / `100 KB`) instead of rejecting them outright ([@prem-k-r](https://github.com/prem-k-r))
 
 ### Changed
 
