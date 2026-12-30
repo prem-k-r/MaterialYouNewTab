@@ -3373,7 +3373,7 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 .dimControls {
 	display: flex;
 	align-items: center;
-	gap: 6px;
+	gap: 10px;
 	flex-shrink: 0;
 }
 
@@ -3388,8 +3388,8 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 26px;
-	height: 26px;
+	width: 28px;
+	height: 28px;
 	padding: 0;
 	border: none;
 	border-radius: 50%;
