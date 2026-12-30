@@ -721,7 +721,7 @@ function bookmarksCall(method, ...args) {
 }
 
 async function deleteBookmarkNode(node) {
-    const confirmMessage = (translations[currentLanguage]?.deleteBookmark || translations["en"].deleteBookmark)
+    const confirmMessage = (getTranslation("deleteBookmark"))
         .replace("{title}", node.title || node.url);
 
     if (!(await confirmPrompt(confirmMessage))) return;
@@ -1336,8 +1336,7 @@ async function verifyBookmarkPermission() {
     else if (isChromiumBased) bookmarksPermission = chrome.permissions;
 
     if (!bookmarksPermission) {
-        await alertPrompt(translations[currentLanguage]?.UnsupportedBrowser ||
-            translations['en'].UnsupportedBrowser);
+        await alertPrompt(getTranslation("UnsupportedBrowser"));
         updateBookmarkUI(false);
         return false;
     }

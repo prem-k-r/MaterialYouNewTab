@@ -80,7 +80,7 @@ function initializeSpeechRecognition() {
                 micIcon.style.color = "var(--darkerColor-blue)";
                 // micIcon.style.transform = "scale(1.05)";
             }
-            searchInput.placeholder = `${translations[currentLanguage]?.listenPlaceholder || translations["en"].listenPlaceholder}`;
+            searchInput.placeholder = `${getTranslation("listenPlaceholder")}`;
             micIcon.classList.add("micActive");
         };
 
@@ -113,7 +113,7 @@ function initializeSpeechRecognition() {
             micIcon.style.color = "var(--darkColor-blue)"; // Reset mic color
             // micIcon.style.transform = "scale(1)"; // Reset scaling
             micIcon.classList.remove("micActive");
-            searchInput.placeholder = `${translations[currentLanguage]?.searchPlaceholder || translations["en"].searchPlaceholder}`;
+            searchInput.placeholder = `${getTranslation("searchPlaceholder")}`;
         };
 
         // Start speech recognition when mic icon is clicked

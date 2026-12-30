@@ -47,9 +47,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 async function getWeatherData() {
     // Display texts 
-    document.getElementById("conditionText").textContent = translations[currentLanguage]?.conditionText || translations["en"].conditionText;
-    document.getElementById("humidityLevel").textContent = translations[currentLanguage]?.humidityLevel || translations["en"].humidityLevel;
-    document.getElementById("location").textContent = translations[currentLanguage]?.location || translations["en"].location;
+    document.getElementById("conditionText").textContent = getTranslation("conditionText");
+    document.getElementById("humidityLevel").textContent = getTranslation("humidityLevel");
+    document.getElementById("location").textContent = getTranslation("location");
 
     // Cache DOM elements
     const userAPIInput = document.getElementById("userAPI");
@@ -73,8 +73,8 @@ async function getWeatherData() {
     minMaxTempCheckbox.checked = isMinMaxEnabled;
 
     document.getElementById("feelsLike").textContent = isMinMaxEnabled
-        ? translations[currentLanguage]?.minMaxTemp || translations["en"].minMaxTemp
-        : translations[currentLanguage]?.feelsLike || translations["en"].feelsLike;
+        ? getTranslation("minMaxTemp")
+        : getTranslation("feelsLike");
 
     // Function to simulate button click on Enter key press
     function handleEnterPress(event, buttonId) {
@@ -98,7 +98,7 @@ async function getWeatherData() {
     // Handle GPS toggle change
     gpsToggle.addEventListener("change", async () => {
         if (gpsToggle.checked) {
-            const message = translations[currentLanguage]?.GPSDisclaimer || translations["en"].GPSDisclaimer;
+            const message = getTranslation("GPSDisclaimer");
             const confirmGPS = await confirmPrompt(message, agreeText, cancelText);
 
             if (!confirmGPS) {
@@ -451,7 +451,7 @@ async function getWeatherData() {
                 const localizedMaxTempF = localizeNumbers(maxTempF.toString(), currentLanguage);
 
                 // Set humidity level
-                const humidityLabel = translations[currentLanguage]?.humidityLevel || translations["en"].humidityLevel;
+                const humidityLabel = getTranslation("humidityLevel");
                 document.getElementById("humidityLevel").textContent = isRTL
                     ? `${humidityLabel} %${localizedHumidity}` // RTL: "76% ytidimuH"
                     : `${humidityLabel} ${localizedHumidity}%`;
@@ -461,7 +461,7 @@ async function getWeatherData() {
                 const updateTemperatureDisplay = () => {
                     const tempElement = document.getElementById("temp");
                     const feelsLikeElement = document.getElementById("feelsLike");
-                    const feelsLikeLabel = translations[currentLanguage]?.feelsLike || translations["en"].feelsLike;
+                    const feelsLikeLabel = getTranslation("feelsLike");
 
                     // List of languages where a space before °F or °C is required
                     const langWithSpaceBeforeDegree = ["cs"];
@@ -553,7 +553,7 @@ async function getWeatherData() {
                 // Apply initial content
                 function updateLocationText() {
                     if (isLocationHidden) {
-                        locationText.textContent = translations[currentLanguage]?.location || translations.en.location;
+                        locationText.textContent = getTranslation("location");
                     } else {
                         const limitedText = city.length > maxLength ? city.slice(0, maxLength) + "..." : city;
                         locationText.textContent = limitedText;
