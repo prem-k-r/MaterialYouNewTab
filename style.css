@@ -254,8 +254,7 @@ body {
 	opacity: 1;
 }
 
-/* Wallpaper dim defaults: follow the theme color; black for the Black theme.
-   Saved user values are set inline on <html> by preload.js and win over these. */
+/* Wallpaper tint defaults; saved values are applied inline by preload.js */
 :root {
 	--wallpaper-dim-color: var(--darkColor-blue);
 	--wallpaper-dim-opacity: 10%;
@@ -265,7 +264,7 @@ body {
 	--wallpaper-dim-color: #000000;
 }
 
-/* Wallpaper dim: a tinted layer above #bg-img and below all widgets, fading in with the image */
+/* Wallpaper tint overlay between #bg-img and widgets */
 body::after {
 	content: "";
 	position: fixed;
@@ -3426,7 +3425,7 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 	margin: 0;
 	padding: 0;
 	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
 	border: 0;
 }
 
@@ -3436,9 +3435,9 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 	height: 26px;
 	border-radius: 50%;
 	background-color: var(--wallpaper-dim-color);
-	border: 2px solid var(--whitishColor-blue);
-	box-shadow: 0 0 0 1px
-		color-mix(in srgb, var(--darkColor-blue) 45%, transparent);
+	border: none;
+	outline: 2px solid var(--darkerColor-blue);
+	outline-offset: 2px;
 	cursor: pointer;
 	transition: transform 0.2s ease;
 }
@@ -3448,8 +3447,8 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 }
 
 #dimColorPicker:focus-visible + .dimColorSwatch {
-	outline: 2px solid var(--darkColor-blue);
-	outline-offset: 2px;
+	outline: 2.5px solid var(--darkColor-blue);
+	outline-offset: 3px;
 }
 /* End of _____________________- */
 
@@ -7974,6 +7973,7 @@ body:not([data-bg="wallpaper"]) .clearButton {
 	will-change: transform;
 	transition:
 		background-color 0.25s ease,
+		color 0.25s ease,
 		transform 0.32s var(--md-spring),
 		opacity 0.2s ease;
 }
@@ -8987,10 +8987,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme #opacityLevel,
-.black-theme #dimLevel {
-	color: var(--darkerColor-dark);
-}
-
+.black-theme #dimLevel,
 .black-theme .dimColorReset {
 	color: var(--darkerColor-dark);
 }
@@ -9000,9 +8997,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 .black-theme .dimColorSwatch {
-	border-color: var(--whitishColor-dark);
-	box-shadow: 0 0 0 1px
-		color-mix(in srgb, var(--darkerColor-dark) 45%, transparent);
+	outline-color: var(--whitishColor-dark);
 }
 
 .black-theme .search-engine .search-engine-icon,
