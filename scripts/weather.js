@@ -553,7 +553,7 @@ async function getWeatherData() {
                 // Apply initial content
                 function updateLocationText() {
                     if (isLocationHidden) {
-                        locationText.textContent = translations[currentLanguage]?.location || translations.en.location;
+                        locationText.textContent = getTranslation("location");
                     } else {
                         const limitedText = city.length > maxLength ? city.slice(0, maxLength) + "..." : city;
                         locationText.textContent = limitedText;

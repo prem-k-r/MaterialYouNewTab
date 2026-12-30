@@ -1336,8 +1336,7 @@ async function verifyBookmarkPermission() {
     else if (isChromiumBased) bookmarksPermission = chrome.permissions;
 
     if (!bookmarksPermission) {
-        await alertPrompt(translations[currentLanguage]?.UnsupportedBrowser ||
-            translations['en'].UnsupportedBrowser);
+        await alertPrompt(getTranslation("UnsupportedBrowser"));
         updateBookmarkUI(false);
         return false;
     }

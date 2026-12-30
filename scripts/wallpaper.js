@@ -216,7 +216,7 @@ async function fetchBingWallpaper(showAlert = true) {
     const unsupportedKey = showAlert ? "bingWallpaperUnsupported" : null;
     if (!isFirefox && !isChromiumBased) {
         if (showAlert) {
-            await alertPrompt(getTranslation("bingWallpaperUnsupported", "Bing Wallpaper is only available in the browser extension, as it requires host permission for bing.com."));
+            await alertPrompt(getTranslation("bingWallpaperUnsupported"));
         }
         return null;
     }
@@ -516,7 +516,7 @@ function updateWallpaperSourceUI(infoData) {
     if (showAttribution && infoData && infoData.author) {
         const prefixElement = document.getElementById("wallpaperSourcePrefix");
         const linkElement = document.getElementById("wallpaperSourceLink");
-        const photoByText = getTranslation("photoBy") || "Photo by";
+        const photoByText = getTranslation("photoBy");
 
         const fullCredit = infoData.author;
         const creditMatch = infoData.isBing ? fullCredit.match(/\(\s*©\s*([^)]+)\)/) : null;
