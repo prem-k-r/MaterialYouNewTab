@@ -40,13 +40,14 @@ const iconCore = (() => {
         return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(applyCustomSvgAccentColor(normalized));
     }
 
-    // si:<slug> or si:<slug>/<hex>, matching cdn.simpleicons.org
-    const SIMPLE_ICON_RE = /^si:([a-z0-9]+)(?:\/([0-9a-fA-F]{3}|[0-9a-fA-F]{6}))?$/;
+    // si:<slug>, si:<slug>/<hex>, or si:<slug>/accent
+    const SIMPLE_ICON_RE = /^si:([a-z0-9]+)(?:\/([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|accent))?$/;
 
     function parseSimpleIcon(raw) {
         const match = SIMPLE_ICON_RE.exec(String(raw).trim());
         if (!match) return null;
-        return { slug: match[1], color: match[2] ? match[2].toLowerCase() : "" };
+        const color = match[2] ? match[2].toLowerCase() : "";
+        return { slug: match[1], color: color === "accent" ? "" : color, accent: color === "accent" };
     }
 
     function simpleIconCdnUrl(icon) {
@@ -54,7 +55,7 @@ const iconCore = (() => {
         return `https://cdn.simpleicons.org/${path}`;
     }
 
-    return { sanitizeSvg, parseSimpleIcon, simpleIconCdnUrl };
+    return { sanitizeSvg, parseSimpleIcon, simpleIconCdnUrl, applyCustomSvgAccentColor };
 })();
 
 const iconUtils = (() => {
@@ -81,7 +82,7 @@ const iconUtils = (() => {
             .replace(/^(https?:\/\/(?:[^/?#@]*@)?)%5B([0-9a-f:.]*)%5D/i, "$1[$2]");
     }
 
-    const { sanitizeSvg, parseSimpleIcon, simpleIconCdnUrl } = iconCore;
+    const { sanitizeSvg, parseSimpleIcon, simpleIconCdnUrl, applyCustomSvgAccentColor } = iconCore;
 
     // Fetches a Simple Icon once and stores it as a sanitized data URI.
     // Returns null when the slug is unknown, the response is unsafe, or the request fails.
@@ -97,8 +98,13 @@ const iconUtils = (() => {
         }
         if (!response.ok) return null;
 
-        const svg = await response.text();
-        return sanitizeSvg(svg);
+        let svg;
+        try {
+            svg = await response.text();
+        } catch {
+            return null;
+        }
+        return sanitizeSvg(icon.accent ? applyCustomSvgAccentColor(svg) : svg);
     }
 
     // Normalizes icon input: converts raw SVG code → data URL, passes URLs through
