@@ -148,7 +148,7 @@ const vi = {
     "uploadWallpaperText": "Tải hình nền",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Bạn có muốn đặt một hình ảnh mới làm hình nền cho ngày không?",
+    "confirmWallpaper": "Bạn có muốn đặt một hình ảnh mới làm hình nền không?",
     "Nobackgroundset": "Hiện tại chưa có hình nền nào được thiết lập.",
     "clearbackgroundimage": "Bạn có chắc chắn muốn xóa hình nền không?",
 

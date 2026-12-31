@@ -12,6 +12,23 @@ const radioButtons = document.querySelectorAll("input.colorPlate");
 const colorPicker = document.getElementById("colorPicker");
 const colorPickerLabel = document.getElementById("rangColor");
 
+let themeSwitchRaf = null;
+function withoutThemeTransitions(fn) {
+    const root = document.documentElement;
+    root.classList.add("theme-switching");
+    try {
+        fn();
+    } finally {
+        if (themeSwitchRaf) cancelAnimationFrame(themeSwitchRaf);
+        themeSwitchRaf = requestAnimationFrame(() => {
+            themeSwitchRaf = requestAnimationFrame(() => {
+                root.classList.remove("theme-switching");
+                themeSwitchRaf = null;
+            });
+        });
+    }
+}
+
 // MediaQuery for system theme detection
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -39,14 +56,16 @@ syncThemeChange(systemTheme);
 
     // Apply theme mode (light/dark/system)
     function applyThemeMode(theme) {
-        localStorage.setItem(preferredThemeKey, theme);
-        segment.dataset.active = theme;
-        moveIndicator(theme);
+        withoutThemeTransitions(() => {
+            localStorage.setItem(preferredThemeKey, theme);
+            segment.dataset.active = theme;
+            moveIndicator(theme);
 
-        // Update sysTheme attribute when system mode is selected
-        if (theme === "system") {
-            syncThemeChange(systemTheme);
-        }
+            // Update sysTheme attribute when system mode is selected
+            if (theme === "system") {
+                syncThemeChange(systemTheme);
+            }
+        });
     }
 
     // Button click handlers
@@ -111,7 +130,7 @@ const resetDarkTheme = () => {
 };
 
 // Function to apply the selected theme
-const applySelectedTheme = (colorValue) => {
+const applySelectedTheme = (colorValue) => withoutThemeTransitions(() => {
     const isDarkMode = colorValue === "dark";
 
     // Reset dark theme if not in dark mode
@@ -146,7 +165,7 @@ const applySelectedTheme = (colorValue) => {
 
     changeFaviconColor();
     ApplyLoadingColor();
-};
+});
 
 function changeFaviconColor() {
     // Fetch colors from CSS variables
@@ -170,7 +189,7 @@ function changeFaviconColor() {
 changeFaviconColor();
 
 // --------------------- Color Picker ---------------------
-function applyCustomTheme(color) {
+const applyCustomTheme = (color) => withoutThemeTransitions(() => {
     resetDarkTheme();
     window.ThemeHelpers.applyCustomPalette(color);
     colorPickerLabel.style.borderColor = color;
@@ -178,7 +197,7 @@ function applyCustomTheme(color) {
 
     changeFaviconColor();
     ApplyLoadingColor();
-}
+});
 
 function applySavedAccent() {
     const color = localStorage.getItem(customThemeStorageKey);

@@ -10,9 +10,6 @@
     const launcher = document.getElementById("googleAppsCont");
     const panel = document.getElementById("iconContainer");
     const toggle = document.getElementById("googleAppsCheckbox");
-    const settings = document.getElementById("googleAppsSettings");
-    const header = document.getElementById("googleAppsSettingsHeader");
-    const settingsBody = document.getElementById("googleAppsSettingsBody");
     const list = document.getElementById("googleAppsSettingsList");
     const empty = document.getElementById("googleAppsEmpty");
     const separator = panel.querySelector(".separator");
@@ -147,11 +144,6 @@
         if (panel.style.display === "grid" && !panel.contains(event.target) && !launcher.contains(event.target)) {
             setMenuOpen(false);
         }
-    });
-    header.addEventListener("click", () => {
-        const expanded = settings.classList.contains("expanded");
-        header.setAttribute("aria-expanded", String(expanded));
-        settingsBody.inert = !expanded;
     });
     toggle.addEventListener("change", () => {
         saveCheckboxState(toggleKey, toggle);

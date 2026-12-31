@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Determine the correct key for adjustZoomInfo based on OS
     const adjustZoomInfo = document.getElementById("adjustZoomInfo");
-    let adjustZoomInfoText = translations[currentLanguage]?.adjustZoomInfo || translations["en"].adjustZoomInfo;
+    let adjustZoomInfoText = getTranslation("adjustZoomInfo");
     if (isMac) {
         adjustZoomInfoText = adjustZoomInfoText.replace(/Ctrl/g, "⌘");
     }
@@ -25,20 +25,20 @@ document.addEventListener("DOMContentLoaded", function () {
     // Change browser theme info based on the user's browser
     const changeBrowserThemeInfo = document.getElementById("changeBrowserThemeInfo");
     if (isFirefoxAll) {
-        changeBrowserThemeInfo.innerHTML = translations[currentLanguage]?.firefoxThemeInfo || translations["en"].firefoxThemeInfo;
+        changeBrowserThemeInfo.innerHTML = getTranslation("firefoxThemeInfo");
     } else if (isEdge) {
-        changeBrowserThemeInfo.innerHTML = translations[currentLanguage]?.edgeThemeInfo || translations["en"].edgeThemeInfo;
+        changeBrowserThemeInfo.innerHTML = getTranslation("edgeThemeInfo");
     } else if (isBrave) {
-        changeBrowserThemeInfo.innerHTML = translations[currentLanguage]?.braveThemeInfo || translations["en"].braveThemeInfo;
+        changeBrowserThemeInfo.innerHTML = getTranslation("braveThemeInfo");
     } else {
-        changeBrowserThemeInfo.innerHTML = translations[currentLanguage]?.chromeThemeInfo || translations["en"].chromeThemeInfo;
+        changeBrowserThemeInfo.innerHTML = getTranslation("chromeThemeInfo");
     }
 
     const firefoxHomepage = document.getElementById("firefoxHomepage");
     const updateFirefoxHomepageInfo = document.getElementById("updateFirefoxHomepageInfo");
     if (isFirefox) {
         firefoxHomepage.style.display = "block";
-        updateFirefoxHomepageInfo.innerHTML = translations[currentLanguage]?.updateFirefoxHomepageInfo || translations["en"].updateFirefoxHomepageInfo;
+        updateFirefoxHomepageInfo.innerHTML = getTranslation("updateFirefoxHomepageInfo");
     }
 
     // Hide tips
@@ -320,7 +320,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         function step(from, dir) {
-            for (let i = from + dir; i >= 0 && i < select.options.length; i += dir) {
+            const len = select.options.length;
+            if (!len) return from;
+            for (let n = 1; n <= len; n++) {
+                const i = (from + dir * n + len) % len;
                 if (!select.options[i].disabled) return i;
             }
             return from;
@@ -605,4 +608,31 @@ document.addEventListener("DOMContentLoaded", function () {
             target.el?.click();
         });
     });
+});
+
+// ------------------------------- What's New -------------------------------
+document.addEventListener("DOMContentLoaded", function () {
+    const whatsNewCheckbox = document.getElementById("whatsNewCheckbox");
+
+    // The background script can't read localStorage, so mirror the setting to extension storage
+    function syncWhatsNewSetting() {
+        if (typeof chrome === "undefined" || !chrome.storage?.local) return; // Website and live preview
+        chrome.storage.local.set({ showWhatsNew: whatsNewCheckbox.checked });
+    }
+
+    whatsNewCheckbox.addEventListener("change", function () {
+        saveCheckboxState("whatsNewCheckboxState", whatsNewCheckbox);
+        syncWhatsNewSetting();
+    });
+
+    loadCheckboxState("whatsNewCheckboxState", whatsNewCheckbox, true);
+    if (typeof chrome !== "undefined" && chrome.storage?.local) {
+        if (chrome.extension?.inIncognitoContext) {
+            chrome.storage.local.get({ showWhatsNew: true }, ({ showWhatsNew }) => {
+                whatsNewCheckbox.checked = showWhatsNew !== false;
+            });
+        } else {
+            syncWhatsNewSetting(); // Also picks up reset and restored settings
+        }
+    }
 });

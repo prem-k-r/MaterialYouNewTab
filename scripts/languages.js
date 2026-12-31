@@ -45,16 +45,16 @@ const translations = {
 
 // Define the width of the menu container for each language
 const menuWidths = {
-    en: "444px",
-    ta: "523px",
+    en: "440px",
+    ta: "500px",
     pt: "513px",
     sv: "473px",
-    bn: "459px",
+    bn: "450px",
     uz: "498px",
     vi: "488px",
     cs: "495px",
     es: "489px",
-    hi: "451px",
+    hi: "440px",
     mr: "461px",
     hu: "488px",
     ja: "487px",
@@ -246,6 +246,8 @@ function applyLanguage(lang) {
         "widgetLayoutDone",
         "backupText",
         "restoreText",
+        "whatsNewText",
+        "whatsNewInfo",
         "rangColor",
         "bookmarksText",
         "bookmarksInfo",
@@ -309,6 +311,21 @@ function applyLanguage(lang) {
         "themeOpacityLabel",
         "themeBlurLabel",
         "themeResetStyles",
+        "opacityTitle",
+        "adjustOpacityDesc",
+        "wallpaperBlurTitle",
+        "wallpaperBlurDesc",
+        "dimWallpaperTitle",
+        "dimWallpaperInfo",
+        "wallpaperFadeTitle",
+        "wallpaperFadeDesc",
+        "wallpaperQualityTitle",
+        "wallpaperQualityDesc",
+        "wallpaperQualityOriginal",
+        "wallpaperSourceSelectTitle",
+        "wallpaperSourceSelectDesc",
+        "wallpaperAttributionTitle",
+        "wallpaperAttributionDesc",
         "footerToastTitle",
         "footerToastMessage",
         "personalizationSectionTitle",
@@ -329,7 +346,8 @@ function applyLanguage(lang) {
         { id: "todoInput", key: "todoPlaceholder" },
         { id: "bookmarkSearch", key: "bookmarkSearch" },
         { id: "editBookmarkName", key: "editBookmarkName" },
-        { id: "editBookmarkURL", key: "editBookmarkURL" }
+        { id: "editBookmarkURL", key: "editBookmarkURL" },
+        { id: "settingsSearchInput", key: "searchSettingsPlaceholder" }
     ];
 
     // Mapping of elements and their different translation keys
@@ -363,6 +381,23 @@ function applyLanguage(lang) {
         { id: "cancelBookmarkFolderLabel", key: "cancelText" },
         { id: "bookmarkAddHereLabel", key: "addBookmark" },
         { id: "bookmarkRecentMenuCountLabel", key: "recentCount" },
+        { id: "aiToolsSubGroupLabel", key: "ai_tools_button" },
+        { id: "clockDisplaySubGroupLabel", key: "bookmarkDisplay" },
+        { id: "greetingCustomTextSubGroupLabel", key: "greetingCustomTextTitle" },
+        { id: "searchBarSubGroupLabel", key: "searchBarTitle" },
+        { id: "quotesSubGroupLabel", key: "quotesTitle" },
+        { id: "suggestionsSubGroupLabel", key: "suggestionsTitle" },
+        { id: "weatherDisplaySubGroupLabel", key: "bookmarkDisplay" },
+        { id: "weatherLocationSubGroupLabel", key: "weatherLocationTitle" },
+        { id: "weatherApiSubGroupLabel", key: "weatherApiTitle" },
+        { id: "wallpaperSubGroupLabel", key: "wallpaperTitle" },
+        { id: "randomWallpaperSubGroupLabel", key: "randomWallpaperText" },
+        { id: "randomWallpaperActionText", key: "fetchRandomWallpaper" },
+        { id: "randomWallpaperTitle", key: "dailyRefreshTitle" },
+        { id: "randomWallpaperDesc", key: "dailyRefreshDesc" },
+        { id: "languageSubGroupLabel", key: "languageTitle" },
+        { id: "updatesSubGroupLabel", key: "updatesTitle" },
+        { id: "backupResetSubGroupLabel", key: "backupResetTitle" }
     ];
 
     // Tooltips of icon-only buttons (also used as their accessible name)
@@ -375,7 +410,10 @@ function applyLanguage(lang) {
     // Accessible names (aria-label)
     const ariaLabelMap = [
         { id: "mostVisitedMinus", key: "decrease" },
-        { id: "mostVisitedPlus", key: "increase" }
+        { id: "mostVisitedPlus", key: "increase" },
+        { id: "settingsSearchInput", key: "searchSettingsPlaceholder" },
+        { id: "settingsSearchClear", key: "clearSearch" },
+        { id: "menuCloseButton", key: "menuCloseText" }
     ];
 
     // Function to apply translations
@@ -430,31 +468,38 @@ function applyLanguage(lang) {
     document.querySelectorAll(".shortcutSettingsEntry .iconURL")
         .forEach(el => el.placeholder = translations[lang]?.shortcutInputIcon || translations["en"].shortcutInputIcon);
 
-    // Update hover text for #menuCloseButton
-    const menuCloseButton = document.getElementById("menuCloseButton");
-    if (menuCloseButton) {
-        const hoverText = translations[lang]?.menuCloseText || translations["en"].menuCloseText;
-        menuCloseButton.setAttribute("data-lang", hoverText);
-    }
+    // Use native title (not tooltipMap's data-tooltip) so tooltips aren't clipped by overflow: hidden cards
+    [
+        { id: "downloadWallpaper", key: "downloadWallpaperText" },
+        { id: "randomImageTrigger", key: "fetchRandomWallpaper" },
+        { id: "clearImage", key: "clearWallpaperText" }
+    ].forEach(({ id, key }) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        const text = translations[lang]?.[key] || translations["en"]?.[key] || "";
+        btn.setAttribute("title", text);
+        btn.setAttribute("aria-label", text);
+    });
 
     // Update the width of the menu container based on the language
+    // On desktop rail (>720px), preserve each language's exact right-pane width + 214px left rail
     const menuCont = document.querySelector(".menuBar .menuCont");
-    if (menuCont) {
-        menuCont.style.width = menuWidths[lang] || menuWidths["en"];
-        let widthh = window.innerWidth / parseInt(menuWidths[lang] || menuWidths["en"]);
-        if (window.innerWidth < 523) {
-            let menuStyle = document.getElementById("menuStyle") || document.createElement("style");
-            menuStyle.id = "menuStyle";
-            menuStyle.innerHTML = `
-                .menuCont {
-                    scale: ${widthh} !important;
-                    height: ${(100 / widthh).toString()}dvh !important;
-                    transform-origin: top right !important;
-                }
-            `;
-            document.head.append(menuStyle);
+    const updateMenuWidth = () => {
+        if (!menuCont) return;
+        const langWidth = parseInt(menuWidths[lang] || menuWidths["en"], 10);
+        menuCont.style.setProperty("--settings-stage-width", `${langWidth}px`);
+        if (window.innerWidth <= 523) {
+            menuCont.style.width = "100vw";
+        } else if (window.innerWidth <= 720) {
+            menuCont.style.width = `${langWidth}px`;
+        } else {
+            menuCont.style.width = "";
         }
-    }
+    };
+    updateMenuWidth();
+    window.removeEventListener("resize", window._myntUpdateMenuWidth);
+    window._myntUpdateMenuWidth = updateMenuWidth;
+    window.addEventListener("resize", updateMenuWidth);
 
     // Function to dynamically load Google Fonts
     function loadFont(fontUrl) {

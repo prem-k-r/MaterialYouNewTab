@@ -42,7 +42,7 @@ async function backupData() {
 
         console.log("Backup completed successfully!");
     } catch (error) {
-        await alertPrompt((translations[currentLanguage]?.failedbackup || translations["en"].failedbackup) + error.message);
+        await alertPrompt((getTranslation("failedbackup")) + error.message);
     }
 }
 
@@ -58,7 +58,8 @@ async function validateAndRestoreData(event) {
         await alertPrompt(getTranslation("restorecompleted"));
         location.reload();
     } catch (error) {
-        await alertPrompt(getTranslation("restorefailed") + error.message);
+        const message = error?.message ?? String(error);
+        await alertPrompt(message === getTranslation("invalidBackup") ? message : getTranslation("restorefailed") + message);
     }
 }
 
@@ -118,6 +119,7 @@ async function validateBackupWallpaper(wallpaper) {
     const slideshow = wallpaper.get(wallpaperSlideshowKey);
     const invalid = () => new Error(getTranslation("invalidBackup"));
 
+    if (type !== "random" && wallpaper.has("imageInfo")) throw invalid();
     if (type === "slideshow") {
         if (!isWallpaperSlideshow(slideshow) || typeof slideshow.folder !== "string" ||
             typeof slideshow.shuffle !== "boolean" || wallpaper.has("backgroundImage") || wallpaper.has(timestampKey) ||
@@ -216,10 +218,11 @@ const resetbtn = document.getElementById("resetsettings");
 
 // Clear localStorage and reload the page
 resetbtn.addEventListener("click", async () => {
-    const confirmationMessage = translations[currentLanguage]?.confirmRestore || translations["en"].confirmRestore;
+    const confirmationMessage = getTranslation("confirmRestore");
 
     if (await confirmPrompt(confirmationMessage)) {
         localStorage.clear();
+        if (document.body.dataset.bg === "wallpaper") localStorage.setItem("hasWallpaper", "true");
         location.reload();
     }
 });

@@ -290,7 +290,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // This function shows the proxy disclaimer.
     async function showProxyDisclaimer() {
-        const message = translations[currentLanguage]?.ProxyDisclaimer || translations["en"].ProxyDisclaimer;
+        const message = getTranslation("ProxyDisclaimer");
         return await confirmPrompt(message, agreeText, cancelText);
     }
 
@@ -298,10 +298,10 @@ document.addEventListener("DOMContentLoaded", function () {
     async function requestHostPermissions() {
         return requestOptionalPermission({
             origins: [
-                "https://www.google.com/complete/search?client=*",
-                "https://duckduckgo.com/ac/?q=*",
-                "https://search.brave.com/api/suggest?q=*",
-                "https://*.wikipedia.org/w/api.php?action=opensearch&search=*"
+                "https://www.google.com/complete/search*",
+                "https://duckduckgo.com/ac/*",
+                "https://search.brave.com/api/suggest*",
+                "https://*.wikipedia.org/w/api.php*"
             ]
         });
     }

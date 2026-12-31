@@ -6,7 +6,6 @@
 
 const wallpaperSlideshowKey = "wallpaperSlideshow";
 const wallpaperSlidePrefix = "wallpaperSlide:";
-const wallpaperChanges = new BroadcastChannel("mynt-wallpaper");
 const folderInput = document.getElementById("wallpaperFolderInput");
 const folderStatus = document.getElementById("wallpaperFolderStatus");
 const slideshowControls = document.getElementById("wallpaperSlideshowControls");
@@ -29,7 +28,8 @@ function isWallpaperSlideshow(state) {
 }
 
 function notifyWallpaperChange() {
-    wallpaperChanges.postMessage("changed");
+    ++bgOpId;
+    localStorage.setItem("wallpaperSyncTimestamp", String(Date.now()));
 }
 
 function setWallpaperSlideshow(state) {
@@ -73,7 +73,7 @@ async function renderWallpaperSlide() {
     if (displayedSlide !== slide) {
         const [blob] = await readWallpaperData(wallpaperSlidePrefix + slide);
         if (blob instanceof Blob) {
-            setBackground(blob);
+            setBackground(blob, "slideshow");
             displayedSlide = slide;
         }
     }
@@ -107,6 +107,7 @@ async function importWallpaperFolder(images, folder) {
     await writeWallpaperData(store => {
         deleteWallpaperSlideshow(store);
         store.delete("backgroundImage");
+        store.delete("imageInfo");
         store.delete(timestampKey);
         images.forEach((image, index) => store.put(image, wallpaperSlidePrefix + index));
         store.put(state, wallpaperSlideshowKey);
@@ -178,7 +179,9 @@ document.addEventListener("visibilitychange", () => {
     if (document.hidden) clearTimeout(wallpaperSlideTimer);
     else if (wallpaperSlideshow) queueWallpaperSlide();
 });
-wallpaperChanges.addEventListener("message", () => {
+window.addEventListener("storage", event => {
+    if (event.key !== "wallpaperSyncTimestamp") return;
+    ++bgOpId;
     queueWallpaperOperation(() => checkAndUpdateImage(false));
 });
 

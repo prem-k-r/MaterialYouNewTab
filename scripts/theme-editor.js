@@ -136,6 +136,7 @@ function syncWidgetThemeControls() {
     const font = localStorage.getItem("themeFont");
     widgetThemeFont.value = Object.hasOwn(window.ThemeHelpers.widgetThemeFonts, font) ? font : "default";
     widgetThemeControls.forEach(updateWidgetThemeControl);
+    setWidgetOpacity(Number(document.getElementById("themeOpacity").value), false);
 }
 
 widgetThemeFont.addEventListener("change", () => {
@@ -145,6 +146,10 @@ widgetThemeFont.addEventListener("change", () => {
 });
 widgetThemeControls.forEach(control => {
     control.input.addEventListener("input", () => {
+        if (control.key === "bgOpacity") {
+            setWidgetOpacity(Number(control.input.value));
+            return;
+        }
         localStorage.setItem(control.key, control.input.value);
         window.ThemeHelpers.applyWidgetTheme();
         updateWidgetThemeControl(control);

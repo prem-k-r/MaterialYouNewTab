@@ -20,6 +20,23 @@
         localStorage.getItem('LoadingScreenColor') || '#bbd6fd'
     );
 
+    // --- Wallpaper blur ---
+    const savedBlur = Math.round(Number(localStorage.getItem('wallpaperBlur')));
+    if (savedBlur > 0) {
+        root.style.setProperty('--wallpaper-blur', `${Math.min(24, savedBlur)}px`);
+        root.setAttribute('data-wallpaper-blur', 'true');
+    }
+
+    // --- Wallpaper dim ---
+    const savedDim = localStorage.getItem('wallpaperDimOpacity');
+    if (savedDim) {
+        root.style.setProperty('--wallpaper-dim-opacity', `${Math.round(Number(savedDim))}%`);
+    }
+    const savedDimColor = localStorage.getItem('wallpaperDimColor');
+    if (/^#[0-9a-f]{6}$/i.test(savedDimColor)) {
+        root.style.setProperty('--wallpaper-dim-color', savedDimColor);
+    }
+
     // --- Light/Dark/System mode preference ---
     const preferredTheme = localStorage.getItem('preferredTheme');
     // Migrate legacy dark mode checkbox

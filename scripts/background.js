@@ -6,13 +6,16 @@
 
 // Open "What's New" page on update (set to false for silent store updates)
 const SHOW_WHATS_NEW_ON_UPDATE = true;
-
 chrome.runtime.onInstalled.addListener((details) => {
     if (!SHOW_WHATS_NEW_ON_UPDATE) return;
     const currentVersion = chrome.runtime.getManifest().version;
     if (details.reason === "update" && details.previousVersion !== currentVersion) {
-        chrome.tabs.create({
-            url: chrome.runtime.getURL("/docs/whats-new.html")
+        // Set by the "What's New" toggle in the settings menu
+        chrome.storage.local.get("showWhatsNew", (result) => {
+            if (result.showWhatsNew === false) return;
+            chrome.tabs.create({
+                url: chrome.runtime.getURL("/docs/whats-new.html")
+            });
         });
     }
 });
@@ -34,7 +37,8 @@ const COMMAND_ACTIONS = {
     "toggle-todo": "toggle-todo",
     "toggle-settings": "toggle-settings",
     "toggle-google-apps": "toggle-google-apps",
-    "voice-search": "voice-search"
+    "voice-search": "voice-search",
+    "random-wallpaper": "random-wallpaper"
 };
 
 // Keyboard shortcuts

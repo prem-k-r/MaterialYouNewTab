@@ -81,6 +81,27 @@ const hu = {
     "iconFileTooLargeMessage": "A kiválasztott fájl túl nagy: {size} KB. Kérjük, használjon {max} KB-nál kisebb fájlt.",
     "iconStorageQuotaMessage": "Az ikon mentése nem sikerült, mert elérte a tárhelykeretet. Távolítson el néhány egyéni ikont, vagy használjon kisebb képet.",
 
+    // AI Tools
+    "ai_tools_button": "MI-Eszközök",
+    "enable_ai_tools": "Parancsikon az MI-eszközökhöz",
+    "aiToolsSettingsText": "MI-eszközök Beállításai",
+    "aiToolsSettingsInfo": "MI-eszközök parancsikonjainak kezelése",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "MI Eszközök",
+    "aiSettingsIntro": "Válassza ki a MI eszközöket, amelyeket szeretne használni",
+    "resetAISettingsBtn": "Visszaállítás",
+
     // Personalization
     "personalizationSectionTitle": "Személyre szabás",
 
@@ -107,27 +128,6 @@ const hu = {
     "editBookmarkName": "Könyvjelző neve",
     "editBookmarkURL": "Könyvjelző URL-je",
     "deleteBookmark": "Biztos, hogy törölni szeretné a könyvjelzőt '{title}'?",
-
-    // AI Tools
-    "ai_tools_button": "MI-Eszközök",
-    "enable_ai_tools": "Parancsikon az MI-eszközökhöz",
-    "aiToolsSettingsText": "MI-eszközök Beállításai",
-    "aiToolsSettingsInfo": "MI-eszközök parancsikonjainak kezelése",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "MI Eszközök",
-    "aiSettingsIntro": "Válassza ki a MI eszközöket, amelyeket szeretne használni",
-    "resetAISettingsBtn": "Visszaállítás",
 
     // To-do List
     "todoListHover": "Teendő lista",
@@ -228,7 +228,7 @@ const hu = {
     "adjustOpacityDesc": "Homályosság beállítása",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Szeretne egy újabb képet beállítani a napi háttérképének?",
+    "confirmWallpaper": "Szeretne egy újabb képet beállítani a háttérképének?",
     "Nobackgroundset": "Jelenleg nincs beállítva háttérkép.",
     "clearbackgroundimage": "Biztos, hogy törölni szeretné a háttérképet?",
 
