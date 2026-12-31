@@ -3277,6 +3277,34 @@ body[data-bg-type="upload"] .opacityBarControl {
 	overflow: hidden;
 }
 
+#blurBar::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	inset-inline: 0;
+	height: 4px;
+	transform: translateY(-50%);
+	pointer-events: none;
+	z-index: 1;
+	background-image: radial-gradient(
+		circle at 2px center,
+		color-mix(in srgb, var(--darkColor-blue) 45%, transparent) 1.5px,
+		transparent 1.8px
+	);
+	background-size: calc((100% - 4px) / 24) 4px;
+	background-position: 0 center;
+	background-repeat: repeat-x;
+	clip-path: inset(0 6px 0 calc(var(--slider-pos, 0%) + 8px));
+}
+
+.page[dir="rtl"] #blurBar::before {
+	transform: translateY(-50%) scaleX(-1);
+}
+
+#blurBar .thinLine::after {
+	display: none;
+}
+
 .opacityBar .thinLine::after {
 	content: "";
 	position: absolute;
@@ -9001,6 +9029,14 @@ body[data-bg="wallpaper"] .dropdown-content {
 
 .black-theme .opacityBar .opacitySlider {
 	background-color: #d4d4d4;
+}
+
+.black-theme #blurBar::before {
+	background-image: radial-gradient(
+		circle at 2px center,
+		color-mix(in srgb, var(--darkerColor-dark) 50%, transparent) 1.5px,
+		transparent 1.8px
+	);
 }
 
 .black-theme .opacityBar .thinLine::after,

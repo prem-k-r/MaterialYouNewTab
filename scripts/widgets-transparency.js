@@ -14,15 +14,17 @@
  * @param {HTMLElement} levelLabel - Element that shows the current value.
  * @param {(value: number) => void} onChange - Called with the clamped value on every change.
  * @param {string} [unit="%"] - Unit suffix for the displayed value.
+ * @param {boolean} [snap=false] - Snap slider handle to whole integer steps.
  * @returns {(value: number) => void} Function that sets the slider value.
  */
-function setupSlider(bar, levelLabel, onChange, unit = "%") {
+function setupSlider(bar, levelLabel, onChange, unit = "%", snap = false) {
     const min = Number(bar.getAttribute("aria-valuemin"));
     const max = Number(bar.getAttribute("aria-valuemax"));
 
     // Set slider position and report the new value
     function setSliderPosition(rawValue) {
-        const value = Math.min(max, Math.max(min, rawValue));
+        const clamped = Math.min(max, Math.max(min, rawValue));
+        const value = snap ? Math.round(clamped) : clamped;
         const rounded = Math.round(value);
         const visualPercent = ((value - min) / (max - min)) * 100;
         const displayText = `${localizeNumbers(rounded.toString(), currentLanguage)}${unit}`;
@@ -148,7 +150,8 @@ const setWallpaperBlur = setupSlider(
         }
         localStorage.setItem("wallpaperBlur", rounded);
     },
-    "px"
+    "px",
+    true
 );
 
 const savedBlur = Number(localStorage.getItem("wallpaperBlur")) || 0;
