@@ -307,6 +307,8 @@ const cs = {
     "clearWallpaperText": "Odstranit tapetu",
     "opacityTitle": "Průhlednost",
     "adjustOpacityDesc": "Upraví průhlednost uživatelského rozhraní",
+    "wallpaperBlurTitle": "Rozostření tapety",
+    "wallpaperBlurDesc": "Změkčí tapetu",
     "wallpaperFadeTitle": "Plynulé zobrazení",
     "wallpaperFadeDesc": "Při načítání stránky se tapeta zobrazí plynule",
     "randomWallpaperText": "Náhodná tapeta",
