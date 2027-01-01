@@ -398,6 +398,7 @@ async function initializeClock() {
                 lastGreetingString = newGreeting;
             }
         } else if (clocktype1 === "digital") {
+            lastGreetingString = null;
             dateElement.style.display = "none";  // Hide the greeting
         }
     }
@@ -475,6 +476,7 @@ async function initializeClock() {
             digitalClock.style.display = "block";  // Show the digital clock
             analogClock.style.display = "none";    // Hide the analog clock
         }
+        document.dispatchEvent(new Event("clocktypechange"));
     }
 
     // ----------------------- End of clock display -------------------------
@@ -488,7 +490,7 @@ async function initializeClock() {
     }
 
     // Save and load toggle state
-    document.addEventListener("DOMContentLoaded", function () {
+    function initializeClockSettings() {
         const timeformatField = document.getElementById("timeformatField");
         const hourcheckbox = document.getElementById("12hourcheckbox");
         const digitalCheckbox = document.getElementById("digitalCheckbox");
@@ -539,6 +541,7 @@ async function initializeClock() {
             } else {
                 localStorage.setItem("hourformat", "false");
             }
+            updatedigiClock();
         });
 
         greetingCheckbox.addEventListener("change", () => {
@@ -550,5 +553,11 @@ async function initializeClock() {
         loadCheckboxState("hourcheckboxState", hourcheckbox);
         loadActiveStatus("timeformatField", timeformatField);
         loadActiveStatus("greetingField", greetingField);
-    });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeClockSettings, { once: true });
+    } else {
+        initializeClockSettings();
+    }
 }

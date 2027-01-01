@@ -84,16 +84,29 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 
+    // The digital clock embeds its date in the SVG and uses #date for the greeting.
+    const digitalDate = document.getElementById("digidate");
+    const digitalClock = document.getElementById("digitalClock");
+
+    function isDigitalDate(widget) {
+        return widget.id === "date" && digitalClock.style.display === "block";
+    }
+
     function applyWidget(widget, state) {
+        if (widget.visibility) widget.visibility.checked = state.hidden;
+        if (widget.id === "date") {
+            digitalDate.classList.toggle("widgetLayoutHidden", state.hidden);
+            if (isDigitalDate(widget)) state = { x: 0, y: 0, scale: 1, hidden: false };
+        }
         const adjusted = state.x !== 0 || state.y !== 0 || state.scale !== 1;
         widget.targets.forEach(element => {
             element.classList.toggle("widgetLayoutHidden", state.hidden);
             element.classList.toggle("widgetLayoutAdjusted", adjusted);
-            element.style.setProperty("--widget-layout-x", `${state.x}vw`);
-            element.style.setProperty("--widget-layout-y", `${state.y}vh`);
+            const scale = adjusted ? parentScale(element) : 1;
+            element.style.setProperty("--widget-layout-x", `${state.x / scale}vw`);
+            element.style.setProperty("--widget-layout-y", `${state.y / scale}vh`);
             element.style.setProperty("--widget-layout-scale", state.scale);
         });
-        if (widget.visibility) widget.visibility.checked = state.hidden;
     }
 
     function applyLayout() {
@@ -115,7 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function getWidgetRect(widget) {
-        if (getWidgetState(widget).hidden) return null;
+        if (isDigitalDate(widget) || getWidgetState(widget).hidden) return null;
         for (const element of widget.measured) {
             const rect = element.getBoundingClientRect();
             if (rect.width > 0 && rect.height > 0 && getComputedStyle(element).visibility === "visible") {
@@ -150,16 +163,39 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    function getWidgetChanges(state, rect, dx, dy) {
-        if (mode === "resize") {
-            const diagonalSquared = rect.width ** 2 + rect.height ** 2;
-            const growth = 2 * (dx * rect.width + dy * rect.height) / diagonalSquared;
-            return { scale: clamp(state.scale * (1 + growth), bounds.minScale, bounds.maxScale) };
+    // Responsive layouts scale entire widget columns. Store viewport units so
+    // a drag covers the same distance at every breakpoint.
+    function parentScale(element) {
+        let scale = 1;
+        for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+            scale *= parseFloat(getComputedStyle(parent).scale) || 1;
         }
-        // Keep at least the part of the widget used to grab it within reach.
-        const horizontal = clamp(dx, Math.min(0, 24 - rect.right), Math.max(0, innerWidth - 24 - rect.left));
-        const vertical = clamp(dy, Math.min(0, 24 - rect.bottom), Math.max(0, innerHeight - 24 - rect.top));
+        return scale;
+    }
+
+    function getWidgetChanges(state, rect, dx, dy, keyboard = false) {
+        let scale = state.scale;
+        if (mode === "resize") {
+            const delta = keyboard
+                ? (dx + dy) * 0.05
+                : scale * 2 * (dx * rect.width + dy * rect.height) / (rect.width ** 2 + rect.height ** 2);
+            scale = clamp(scale + delta, bounds.minScale, bounds.maxScale);
+            dx = 0;
+            dy = 0;
+        }
+
+        // Scaling around the center can pull an edge completely out of view.
+        const ratio = scale / state.scale;
+        const width = rect.width * ratio;
+        const height = rect.height * ratio;
+        const left = rect.left + (rect.width - width) / 2;
+        const top = rect.top + (rect.height - height) / 2;
+        const gripX = Math.min(24, width);
+        const gripY = Math.min(24, height);
+        const horizontal = clamp(dx, gripX - left - width, innerWidth - gripX - left);
+        const vertical = clamp(dy, gripY - top - height, innerHeight - gripY - top);
         return {
+            scale,
             x: clamp(state.x + horizontal / innerWidth * 100, -bounds.x, bounds.x),
             y: clamp(state.y + vertical / innerHeight * 100, -bounds.y, bounds.y)
         };
@@ -171,7 +207,11 @@ document.addEventListener("DOMContentLoaded", () => {
         gesture = null;
         if (widget.handle.hasPointerCapture(pointerId)) widget.handle.releasePointerCapture(pointerId);
         if (commit && changes) saveWidget(widget, changes);
-        else applyLayout();
+        else {
+            // A storage event from another tab may have arrived during the drag.
+            layout = readWidgetLayout();
+            applyLayout();
+        }
     }
 
     function setMode(nextMode) {
@@ -256,9 +296,8 @@ document.addEventListener("DOMContentLoaded", () => {
             event.stopPropagation();
             const state = getWidgetState(widget);
             const [x, y] = direction;
-            const changes = mode === "resize"
-                ? { scale: clamp(state.scale + (x + y) * 0.05, bounds.minScale, bounds.maxScale) }
-                : getWidgetChanges(state, rect, x * 10, y * 10);
+            const step = mode === "resize" ? 1 : 10;
+            const changes = getWidgetChanges(state, rect, x * step, y * step, true);
             saveWidget(widget, changes);
         });
     });
@@ -303,7 +342,8 @@ document.addEventListener("DOMContentLoaded", () => {
             applyLayout();
         }
     });
-    window.addEventListener("resize", scheduleHandles);
+    document.addEventListener("clocktypechange", applyLayout);
+    window.addEventListener("resize", applyLayout);
     window.addEventListener("scroll", scheduleHandles, { passive: true });
     document.getElementById("languageSelector").addEventListener("change", updateWidgetLabels);
     const observer = new ResizeObserver(scheduleHandles);

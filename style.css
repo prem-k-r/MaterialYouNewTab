@@ -9026,6 +9026,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 			top: 80px;
 			position: relative;
 			scale: 1.5;
+			--widget-layout-base-scale: 1.5;
 			width: calc(94vw / 0.75);
 			margin-left: calc(320px - 94vw / 1.5);
 
@@ -10530,6 +10531,7 @@ html[data-widget-blur] body[data-bg="wallpaper"] :is(#searchbar, #userText, .lre
 }
 
 .widgetLayoutAdjusted,
+#hideWeather.widgetLayoutAdjusted,
 #shortcuts-section.widgetLayoutAdjusted {
 	translate: var(--widget-layout-x) var(--widget-layout-y);
 	scale: calc(var(--widget-layout-base-scale, 1) * var(--widget-layout-scale));
