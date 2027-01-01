@@ -152,7 +152,10 @@ function initializeSpeechRecognition() {
 
         recognition.onerror = (event) => {
             if (current !== recognition) return;
-            if (event.error === "language-not-supported") installedLanguages.delete(recognition.lang);
+            // Firefox can report service-not-allowed for a missing model when install-on-start is off.
+            if (event.error === "language-not-supported" || event.error === "service-not-allowed") {
+                installedLanguages.delete(recognition.lang);
+            }
             reset();
             console.warn("Speech recognition ended:", event.error);
         };

@@ -105,6 +105,28 @@ test("an install is specific to its language and a missing pack can be installed
     assert.deepEqual(view.calls.at(-2), ["install", "zh-TW", true]);
 });
 
+test("Firefox can reinstall a missing model when automatic installation on start is off", async () => {
+    const view = page({ status: "downloadable" });
+    await view.click();
+    await view.click();
+    view.active.onerror({ error: "service-not-allowed" });
+    assert.equal(view.calls.at(-1)[0], "start");
+    await view.click();
+    assert.deepEqual(view.calls.slice(-3), [
+        ["check", "en-US", true], ["install", "en-US", true], ["message", "voiceModelReady"]
+    ]);
+});
+
+test("a microphone permission error does not trigger a new model download", async () => {
+    const view = page({ status: "downloadable" });
+    await view.click();
+    await view.click();
+    view.active.onerror({ error: "not-allowed" });
+    await view.click();
+    assert.deepEqual(view.calls.at(-1), ["start", "en-US", true]);
+    assert.equal(view.calls.filter(([action]) => action === "install").length, 1);
+});
+
 test("a successful install never overrides an unavailable language", async () => {
     let status = "downloadable";
     const view = page({ status: () => status });
