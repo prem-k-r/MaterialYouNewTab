@@ -600,7 +600,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const amount = localStorage.getItem("shortcutAmount") || presets.length;
         const items = [];
         for (let i = 0; i < amount; i++) {
-            const name = localStorage.getItem(`shortcutName${i}`) || (presets[i] ? presets[i].name : PLACEHOLDER.name);
+            const name = localStorage.getItem(`shortcutName${i}`) ?? (presets[i] ? presets[i].name : PLACEHOLDER.name);
             const url = localStorage.getItem(`shortcutURL${i}`) || (presets[i] ? presets[i].url : PLACEHOLDER.url);
             const icon = localStorage.getItem(`shortcutIcon${i}`) || "";
             const savedGroup = localStorage.getItem(`shortcutGroup${i}`);
