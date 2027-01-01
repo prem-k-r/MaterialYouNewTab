@@ -29,6 +29,12 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Added customizable keyboard shortcuts for AI Tools (`Alt + A`), To-Do list (`Alt + T`), Settings (`Alt + O`), Google Apps, and Voice Search, with `Alt`-hold badges and `Alt + 1`–`9` support for expanded AI Tools ([@prem-k-r](https://github.com/prem-k-r)) ([#287](https://github.com/prem-k-r/MaterialYouNewTab/pull/287))
 - Added a **Reading List** section to the bookmarks sidebar (with Unread/Read folders) ([@prem-k-r](https://github.com/prem-k-r)) ([#291](https://github.com/prem-k-r/MaterialYouNewTab/pull/291))
 - Added an option to show **Most Visited** sites in the shortcuts dock ([@prem-k-r](https://github.com/prem-k-r)) ([#292](https://github.com/prem-k-r/MaterialYouNewTab/pull/292))
+- Added a **Download Wallpaper** button and optional **Photographer Attribution** pill for random wallpapers ([@mian196](https://github.com/mian196)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
+- Added **Bing Wallpaper** as a random wallpaper source and quality options (`720p`, `1080p`, `Original`) ([@mian196](https://github.com/mian196)), ([@prem-k-r](https://github.com/prem-k-r)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
+- Added a **What's New** toggle in Settings to control whether the changelog opens after updates ([@CuteNikki](https://github.com/CuteNikki)) ([#286](https://github.com/prem-k-r/MaterialYouNewTab/pull/286))
+- Added a customizable keyboard shortcut to set a new random wallpaper and synced random wallpaper changes across open New Tabs ([@prem-k-r](https://github.com/prem-k-r)) ([#253](https://github.com/prem-k-r/MaterialYouNewTab/pull/253))
+- Added a **Wallpaper Tint** option with adjustable strength and color for better widget readability on busy wallpapers ([@robertlevonyan](https://github.com/robertlevonyan)) ([#270](https://github.com/prem-k-r/MaterialYouNewTab/pull/270))
+- Added a **Wallpaper Blur** slider to soften the wallpaper behind widgets ([@prem-k-r](https://github.com/prem-k-r))
 
 ### Improved
 
@@ -39,16 +45,25 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Improved fallback behavior of shortcut icons to first-letter icons when custom icons fail to load or when offline ([@prem-k-r](https://github.com/prem-k-r)) ([#187](https://github.com/prem-k-r/MaterialYouNewTab/pull/187/))
 - Disabled dragging for weather and location icons ([@anndiy](https://github.com/anndiy)) ([#183](https://github.com/prem-k-r/MaterialYouNewTab/pull/183))
 - Added support for right-click to access AI Tools settings ([@prem-k-r](https://github.com/prem-k-r)) ([#210](https://github.com/prem-k-r/MaterialYouNewTab/pull/210/))
+- Added smooth wallpaper fade-in on page load ([@prem-k-r](https://github.com/prem-k-r)) ([#217](https://github.com/prem-k-r/MaterialYouNewTab/pull/217/))
 - Added `Alt` + `B` shortcut (customizable) to open the bookmarks sidebar ([@prem-k-r](https://github.com/prem-k-r)) ([#275](https://github.com/prem-k-r/MaterialYouNewTab/pull/275))
 - Redesigned the bookmarks UI with an improved layout, new options, and additional sort modes (`Browser order`, `Z-A`, and `New-Old`) ([@prem-k-r](https://github.com/prem-k-r)) ([#275](https://github.com/prem-k-r/MaterialYouNewTab/pull/275))
 - Added the ability to create new bookmarks and choose a folder when adding or editing them ([@prem-k-r](https://github.com/prem-k-r)) ([#275](https://github.com/prem-k-r/MaterialYouNewTab/pull/275))
 - Added an option to show bookmark counts on folders in the bookmarks sidebar ([@prem-k-r](https://github.com/prem-k-r)) ([#295](https://github.com/prem-k-r/MaterialYouNewTab/pull/295))
+- Redesigned the settings menu with a responsive navigation rail on wide screens, split sub-pages, live search, Back/Forward navigation (`Alt + ← / →` or mouse buttons), tips card, wallpaper opacity slider, and refined toggles ([@prem-k-r](https://github.com/prem-k-r))
+- Extended Adaptive Icons styling to custom AI tool icons ([@Mugunth007](https://github.com/Mugunth007)) ([#299](https://github.com/prem-k-r/MaterialYouNewTab/pull/299))
+- Automatically downscale and compress oversized uploaded shortcut and AI tool raster icons (to max `128px` / `100 KB`) instead of rejecting them outright ([@prem-k-r](https://github.com/prem-k-r))
+
+### Changed
+
+- Resetting settings now also clears the stored wallpaper ([@prem-k-r](https://github.com/prem-k-r)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
 
 ### Fixed
 
 - Fixed an issue where rapid clicks on the AI Tools icon caused race conditions, leading to inconsistent shortcuts panel visibility. ([@prem-k-r](https://github.com/prem-k-r)) ([#118](https://github.com/prem-k-r/MaterialYouNewTab/pull/118))
 - Fixed shortcut name and URLs hover behavior by replacing ellipsis with clipped text for improved readability ([@prem-k-r](https://github.com/prem-k-r)) ([283f78d](https://github.com/prem-k-r/MaterialYouNewTab/pull/199/changes/283f78d6e4b202a075ca3d670c1b30cbc701c3a4))
 - Fixed wallpaper disappearing on load due to blob URL being revoked too early ([@prem-k-r](https://github.com/prem-k-r)) ([#209](https://github.com/prem-k-r/MaterialYouNewTab/pull/209))
+- Fixed widget transparency delay on page load when wallpaper is set ([@prem-k-r](https://github.com/prem-k-r)) ([#217](https://github.com/prem-k-r/MaterialYouNewTab/pull/217/))
 - Fixed the page briefly flashing blue (FOUC) when opening a new tab by applying saved themes before the page renders ([@itz-rj-here](https://github.com/itz-rj-here)) ([#238](https://github.com/prem-k-r/MaterialYouNewTab/pull/238))
 - Fixed `Alt + 1`–`9` shortcuts opening when shortcuts are disabled or hidden, and added support for `Alt + Shift + 1`–`9`, Right `Alt` (`AltGraph`), and macOS `Option` keys ([@prem-k-r](https://github.com/prem-k-r)) ([#287](https://github.com/prem-k-r/MaterialYouNewTab/pull/287))
 - Fixed hairline gaps and overlap seams on the quote author badge corners ([@devansh-jagtap](https://github.com/devansh-jagtap)) ([#258](https://github.com/prem-k-r/MaterialYouNewTab/pull/258))
@@ -59,7 +74,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 
 - Translation updated for:
   - Japanese ([@kons10](https://github.com/kons10))
-  - Arabic ([@heshamoomar](https://github.com/heshamoomar))
+  - Arabic ([@heshamoomar](https://github.com/heshamoomar)), ([@moamen-ui](https://github.com/moamen-ui))
   - Spanish ([@palacios22c](https://github.com/palacios22c)), ([@deeferentleeg](https://github.com/deeferentleeg))
   - Russian ([@C0dwiz](https://github.com/C0dwiz), [@giwih](https://github.com/giwih)), ([@smurf11k](https://github.com/smurf11k))
   - Czech ([@ceskyDJ](https://github.com/ceskyDJ))
@@ -76,6 +91,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
   - Korean ([@channel101](https://github.com/channel101))
   - Persian ([@AMIRHOSSEIN-AHMADI-IRAN](https://github.com/AMIRHOSSEIN-AHMADI-IRAN))
   - Portuguese (Brazil) ([@arthurhguedes](https://github.com/arthurhguedes))
+  - Urdu ([@mian196](https://github.com/mian196))
 - Corrected abbreviations for months and days of the week in Russian ([@Ayyas-RF](https://github.com/Ayyas-RF)) ([#105](https://github.com/prem-k-r/MaterialYouNewTab/pull/105))
 - Added support for Ukrainian ([@lozik4](https://github.com/lozik4)) ([#106](https://github.com/prem-k-r/MaterialYouNewTab/pull/106))
 - Added support for Swedish ([@empohello-imamempogitub](https://github.com/empohello-imamempogitub)) ([#179](https://github.com/prem-k-r/MaterialYouNewTab/pull/179))

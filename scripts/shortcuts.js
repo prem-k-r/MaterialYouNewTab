@@ -1,6 +1,6 @@
 /*
  * Material You New Tab
- * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+ * Copyright (c) 2024-2027 Prem, 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  */
 
@@ -75,37 +75,84 @@ const iconUtils = (() => {
         if (/<svg[\s>]/i.test(raw)) {
             const { value } = processIconInput(raw);
             if (!value) {
-                alertPrompt(translations[currentLanguage]?.invalidSvgMessage || translations["en"]?.invalidSvgMessage);
+                alertPrompt(getTranslation("invalidSvgMessage"));
                 input.value = "";
             } else {
                 input.value = value;
             }
         } else {
             if (!isValidCustomIconUrl(raw)) {
-                alertPrompt(translations[currentLanguage]?.invalidIconUrlMessage || translations["en"]?.invalidIconUrlMessage);
+                alertPrompt(getTranslation("invalidIconUrlMessage"));
                 input.value = "";
             }
         }
     }
 
-    // Reads an uploaded icon file, returns a data URL or null (after alerting the user) if unusable
+    function alertIconTooLarge(byteSize, maxBytes) {
+        const iconFileTooLargeMessage = getTranslation("iconFileTooLargeMessage");
+        const fileSizeKB = localizeNumbers((byteSize / 1024).toFixed(1), currentLanguage);
+        const maxSizeKB = localizeNumbers((maxBytes / 1024).toFixed(0), currentLanguage);
+        alertPrompt(
+            iconFileTooLargeMessage
+                .replace("{size}", fileSizeKB)
+                .replace("{max}", maxSizeKB)
+        );
+    }
+
+    // Downscales and compresses an oversized raster icon to fit within maxBytes
+    function downscaleIconDataUrl(dataUrl, maxBytes, maxSide = 128) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+                if (!img.naturalWidth || !img.naturalHeight) {
+                    reject(new Error("Invalid image dimensions"));
+                    return;
+                }
+                const longest = Math.max(img.naturalWidth, img.naturalHeight);
+                const scale = longest > maxSide ? maxSide / longest : 1;
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+                canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+                const ctx = canvas.getContext("2d");
+                if (!ctx) {
+                    resolve({ dataUrl, estimatedBytes: Math.round(dataUrl.length * 0.75) });
+                    return;
+                }
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                const maxDataUrlLen = Math.floor(maxBytes / 0.75);
+                let lastEncoded = dataUrl;
+                for (const quality of [0.88, 0.78, 0.65]) {
+                    let encoded = canvas.toDataURL("image/webp", quality);
+                    if (!encoded.startsWith("data:image/webp")) {
+                        encoded = canvas.toDataURL("image/png");
+                    }
+                    lastEncoded = encoded;
+                    if (encoded.length <= maxDataUrlLen) {
+                        resolve({ dataUrl: encoded, estimatedBytes: Math.round(encoded.length * 0.75) });
+                        return;
+                    }
+                    if (encoded.startsWith("data:image/png")) break;
+                }
+                resolve({ dataUrl: lastEncoded, estimatedBytes: Math.round(lastEncoded.length * 0.75) });
+            };
+            img.onerror = () => reject(new Error("Image decode failed"));
+            img.src = dataUrl;
+        });
+    }
+
+    // Reads an uploaded icon file, downscaling oversized raster images, or returns null (after alerting) if unusable
     async function readIconFile(file) {
         if (!file.type.startsWith("image/")) {
-            const invalidFileTypeMessage = translations[currentLanguage]?.invalidFileTypeMessage || translations["en"]?.invalidFileTypeMessage;
+            const invalidFileTypeMessage = getTranslation("invalidFileTypeMessage");
             alertPrompt(invalidFileTypeMessage);
             return null;
         }
 
         const maxIconBytes = 100 * 1024;
-        if (file.size > maxIconBytes) {
-            const iconFileTooLargeMessage = translations[currentLanguage]?.iconFileTooLargeMessage || translations["en"].iconFileTooLargeMessage;
-            const fileSizeKB = localizeNumbers((file.size / 1024).toFixed(1), currentLanguage);
-            const maxSizeKB = localizeNumbers((maxIconBytes / 1024).toFixed(0), currentLanguage);
-
-            const message = iconFileTooLargeMessage
-                .replace("{size}", fileSizeKB)
-                .replace("{max}", maxSizeKB);
-            alertPrompt(message);
+        const canDownscale = file.type !== "image/svg+xml" && file.type !== "image/gif";
+        if (!canDownscale && file.size > maxIconBytes) {
+            alertIconTooLarge(file.size, maxIconBytes);
             return null;
         }
 
@@ -113,18 +160,37 @@ const iconUtils = (() => {
             if (file.type === "image/svg+xml") {
                 const sanitized = sanitizeSvg(await file.text());
                 if (!sanitized) {
-                    alertPrompt(translations[currentLanguage]?.invalidSvgMessage || translations["en"]?.invalidSvgMessage);
+                    alertPrompt(getTranslation("invalidSvgMessage"));
                     return null;
                 }
                 return sanitized;
             }
 
-            return await new Promise((resolve, reject) => {
+            const rawDataUrl = await new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = () => resolve(reader.result);
                 reader.onerror = () => reject(reader.error);
                 reader.readAsDataURL(file);
             });
+
+            if (canDownscale && file.size > maxIconBytes) {
+                let result;
+                try {
+                    result = await downscaleIconDataUrl(rawDataUrl, maxIconBytes);
+                } catch (decodeError) {
+                    console.error("Failed to decode selected icon:", decodeError);
+                    alertPrompt(getTranslation("invalidFileTypeMessage"));
+                    return null;
+                }
+                const { dataUrl, estimatedBytes } = result;
+                if (estimatedBytes > maxIconBytes) {
+                    alertIconTooLarge(estimatedBytes, maxIconBytes);
+                    return null;
+                }
+                return dataUrl;
+            }
+
+            return rawDataUrl;
         } catch (error) {
             console.error("Failed to read selected file:", error);
             return null;
@@ -267,11 +333,11 @@ document.addEventListener("DOMContentLoaded", function () {
     // Constants
     const MAX_SHORTCUTS = 50;
     const PLACEHOLDER = {
-        get name() { return translations[currentLanguage]?.shortcutDefaultName || translations["en"].shortcutDefaultName; },
+        get name() { return getTranslation("shortcutDefaultName"); },
         url: "https://github.com/prem-k-r/MaterialYouNewTab",
-        get inputName() { return translations[currentLanguage]?.shortcutInputName || translations["en"].shortcutInputName; },
-        get inputUrl() { return translations[currentLanguage]?.shortcutInputUrl || translations["en"].shortcutInputUrl; },
-        get inputIcon() { return translations[currentLanguage]?.shortcutInputIcon || translations["en"].shortcutInputIcon; },
+        get inputName() { return getTranslation("shortcutInputName"); },
+        get inputUrl() { return getTranslation("shortcutInputUrl"); },
+        get inputIcon() { return getTranslation("shortcutInputIcon"); },
     };
 
     const { normalizeUrl, validateIconInput, getLogoHtml, setIconType, readIconFile } = iconUtils;
@@ -372,11 +438,18 @@ document.addEventListener("DOMContentLoaded", function () {
         updateMostVisitedUI(true);
 
         // Apply adaptive icon style if enabled
-        if (dom.adaptiveIconToggle.checked) {
-            dom.shortcutsContainer.classList.add("adaptive-icons");
-        } else {
-            dom.shortcutsContainer.classList.remove("adaptive-icons");
-        }
+        syncAdaptiveIconsClass(dom.adaptiveIconToggle.checked);
+    }
+
+    function syncAdaptiveIconsClass(enabled) {
+        const targets = [
+            dom.shortcutsContainer,
+            document.getElementById("aiToolsCont"),
+            document.getElementById("aiToolsSettingsModal"),
+        ];
+        targets.forEach(el => {
+            if (el) el.classList.toggle("adaptive-icons", Boolean(enabled));
+        });
     }
 
     // Sets up all event listeners
@@ -964,8 +1037,10 @@ document.addEventListener("DOMContentLoaded", function () {
         dom.shortcuts.style.display = dockVisible ? "flex" : "none";
         saveDisplayStatus("shortcutsDisplayStatus", dockVisible ? "flex" : "none");
 
-        dom.adaptiveIconField.classList.toggle("inactive", !dockVisible);
-        saveActiveStatus("adaptiveIconField", dockVisible ? "active" : "inactive");
+        const aiToolsVisible = Boolean(document.getElementById("aiToolsCheckbox")?.checked);
+        const adaptiveFieldActive = dockVisible || aiToolsVisible;
+        dom.adaptiveIconField.classList.toggle("inactive", !adaptiveFieldActive);
+        saveActiveStatus("adaptiveIconField", adaptiveFieldActive ? "active" : "inactive");
     }
 
     // ---- Most Visited Sites ----
@@ -1106,11 +1181,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Handles the adaptive icon toggle checkbox change
     function handleAdaptiveIconToggle() {
         saveCheckboxState("adaptiveIconToggle", this);
-        if (this.checked) {
-            dom.shortcutsContainer.classList.add("adaptive-icons");
-        } else {
-            dom.shortcutsContainer.classList.remove("adaptive-icons");
-        }
+        syncAdaptiveIconsClass(this.checked);
     }
 
     // Adds a new shortcut
@@ -1178,7 +1249,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Resets all shortcuts to default
     async function resetShortcuts() {
-        if (!(await confirmPrompt(translations[currentLanguage]?.resetShortcutsPrompt || translations["en"].resetShortcutsPrompt)))
+        if (!(await confirmPrompt(getTranslation("resetShortcutsPrompt"))))
             return;
 
         // Animation for shortcut elements
@@ -1230,7 +1301,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 iconInput.value = "";
                 localStorage.removeItem(`shortcutIcon${index}`);
 
-                const iconStorageQuotaMessage = translations[currentLanguage]?.iconStorageQuotaMessage || translations["en"].iconStorageQuotaMessage;
+                const iconStorageQuotaMessage = getTranslation("iconStorageQuotaMessage");
                 alertPrompt(iconStorageQuotaMessage);
             } else {
                 throw iconError;

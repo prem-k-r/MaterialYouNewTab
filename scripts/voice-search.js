@@ -1,5 +1,5 @@
 /*
- * Material You NewTab
+ * Material You New Tab
  * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
@@ -80,7 +80,7 @@ function initializeSpeechRecognition() {
                 micIcon.style.color = "var(--darkerColor-blue)";
                 // micIcon.style.transform = "scale(1.05)";
             }
-            searchInput.placeholder = `${translations[currentLanguage]?.listenPlaceholder || translations["en"].listenPlaceholder}`;
+            searchInput.placeholder = `${getTranslation("listenPlaceholder")}`;
             micIcon.classList.add("micActive");
         };
 
@@ -113,7 +113,7 @@ function initializeSpeechRecognition() {
             micIcon.style.color = "var(--darkColor-blue)"; // Reset mic color
             // micIcon.style.transform = "scale(1)"; // Reset scaling
             micIcon.classList.remove("micActive");
-            searchInput.placeholder = `${translations[currentLanguage]?.searchPlaceholder || translations["en"].searchPlaceholder}`;
+            searchInput.placeholder = `${getTranslation("searchPlaceholder")}`;
         };
 
         // Start speech recognition when mic icon is clicked

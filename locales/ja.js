@@ -18,7 +18,7 @@ const ja = {
     "searchOnHint": "次で検索",
 
     // Search Engines
-    "defaultEngine": "デフォルト",
+    "defaultEngine": "既定",
     "googleEngine": "Google",
     "duckEngine": "Duck",
     "bingEngine": "Bing",
@@ -49,7 +49,7 @@ const ja = {
     "okText": "OK",
     "yesText": "はい",
     "noText": "いいえ",
-    "agreeText": "同意する",
+    "agreeText": "同意",
     "cancelText": "キャンセル",
     "saveAPI": "保存",
 
@@ -66,6 +66,13 @@ const ja = {
     "editShortcutsListInfo": "\"+\" アイコンをクリックして新しいショートカットを追加したり、名前やURLをクリックして既存のものを編集できます。\nアイコンをリセットするには、画像のURLを空にしてください。",
     "adaptiveIconText": "アダプティブアイコン",
     "adaptiveIconInfoText": "ショートカットアイコンをテーマに適応させます",
+    "mostVisitedText": "よくアクセスするページ",
+    "mostVisitedInfo": "ショートカットによくアクセスするページを表示",
+    "mostVisitedCountText": "よくアクセスするページの件数",
+    "mostVisitedCountInfo": "表示するよくアクセスするページの件数",
+    "mostVisitedUnsupported": "お使いのブラウザではよくアクセスするページはサポートされていません。",
+    "decrease": "減らす",
+    "increase": "増やす",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "新しいショートカット",
@@ -86,67 +93,6 @@ const ja = {
     "invalidIconUrlMessage": "有効な画像のURLを入力してください（https://、http://、またはdata:image/で始まる必要があります）。",
     "iconFileTooLargeMessage": "選択されたファイルが大きすぎます: {size} KB。{max} KB 未満のファイルを使用してください。",
     "iconStorageQuotaMessage": "ストレージ制限に達したため、アイコンを保存できませんでした。いくつかのカスタムアイコンを削除するか、より小さな画像を使用してください。",
-
-    // Personalization
-    "personalizationSectionTitle": "カスタマイズ",
-
-    // Bookmarks
-    "bookmarksText": "ブックマーク",
-    "bookmarksInfo": "ブックマークのサイドバーを表示",
-    "UnsupportedBrowser": "お使いのブラウザではブックマークは利用できません",
-
-    // Bookmarks - Sidebar
-    "bookmarksHeading": "ブックマーク",
-    "bookmarkSearch": "ブックマークを検索",
-    "favoriteBookmarks": "お気に入り",
-    "recentlyAddedBookmarks": "最近追加された項目",
-    "foldersSection": "フォルダ",
-
-    // Bookmarks - Options menu
-    "bookmarkDisplay": "表示",
-    "bookmarkSortBy": "並び替え",
-    "sortDefault": "ブラウザの順序",
-    "sortAlphabetical": "A-Z",
-    "sortAlphabeticalDesc": "Z-A",
-    "sortTimeAdded": "追加順",
-    "sortTimeAddedDesc": "新しい順",
-    "bookmarkViewAs": "表示形式",
-    "bookmarkViewGrid": "グリッド",
-    "bookmarkViewList": "リスト",
-    "addBookmark": "ブックマークを追加",
-    "showRecent": "最近の項目を表示",
-    "recentCount": "最近の件数",
-    "showFavorites": "お気に入りを表示",
-
-    // Bookmarks - Item and section menus
-    "hideFavorites": "お気に入りを非表示にする",
-    "hideRecent": "最近の項目を非表示にする",
-    "addToFavorite": "お気に入りに追加",
-    "removeFromFavorite": "お気に入りから削除",
-    "moveFavoriteUp": "上へ移動",
-    "moveFavoriteDown": "下へ移動",
-    "addToShortcuts": "ショートカットに追加",
-    "shortcutLimitReached": "ショートカットに追加できませんでした。ショートカットの上限（{max}件）に達しています。",
-    "editBookmarkLabel": "ブックマークを編集",
-    "deleteBookmarkLabel": "ブックマークを削除",
-    "deleteBookmarkFolderLabel": "フォルダとブックマークを削除",
-
-    // Bookmarks - Modal
-    "editBookmarkHeading": "ブックマークを編集",
-    "editBookmarkName": "ブックマーク名",
-    "editBookmarkURL": "ブックマークのURL",
-    "deleteBookmark": "ブックマーク「{title}」を削除してもよろしいですか？",
-
-    // Bookmarks - Folder picker
-    "addBookmarkHeading": "ブックマークを追加",
-    "bookmarkFolder": "フォルダ",
-    "newFolderName": "新しいフォルダ名",
-    "newFolderIn": "作成場所",
-    "untitledFolder": "無題のフォルダ",
-    "deleteBookmarkFolder": "フォルダ「{title}」とその中の{count}件のブックマークを削除してもよろしいですか？この操作は元に戻せません。",
-    "invalidBookmarkUrl": "有効なURLを入力してください",
-    "newFolderButton": "新しいフォルダ",
-    "createFolderButton": "フォルダを作成",
 
     // AI Tools
     "ai_tools_button": "AIツール",
@@ -177,6 +123,82 @@ const ja = {
     "aiToolEditLabel": "{name}を編集",
     "aiToolDeleteLabel": "{name}を削除",
     "resetAISettingsBtn": "リセット",
+
+    // Personalization
+    "personalizationSectionTitle": "カスタマイズ",
+
+    // Bookmarks
+    "bookmarksText": "ブックマーク",
+    "bookmarksInfo": "ブックマークのサイドバーを表示",
+    "UnsupportedBrowser": "お使いのブラウザではブックマークは利用できません",
+
+    // Bookmarks - Sidebar
+    "bookmarksHeading": "ブックマーク",
+    "bookmarkSearch": "ブックマークを検索",
+    "favoriteBookmarks": "お気に入り",
+    "recentlyAddedBookmarks": "最近追加された項目",
+    "foldersSection": "フォルダ",
+    "readingListSection": "リーディングリスト",
+    "readingListUnread": "未読",
+    "readingListRead": "既読",
+
+    // Bookmarks - Options menu
+    "bookmarkDisplay": "表示",
+    "bookmarkSortBy": "並び替え",
+    "sortDefault": "ブラウザの順序",
+    "sortAlphabetical": "A-Z",
+    "sortAlphabeticalDesc": "Z-A",
+    "sortTimeAdded": "追加順",
+    "sortTimeAddedDesc": "新しい順",
+    "bookmarkViewAs": "表示形式",
+    "bookmarkViewGrid": "グリッド",
+    "bookmarkViewList": "リスト",
+    "addBookmark": "ブックマークを追加",
+    "showRecent": "最近の項目を表示",
+    "recentCount": "最近の件数",
+    "showFavorites": "お気に入りを表示",
+    "showReadingList": "リーディングリストを表示",
+    "showFolderCount": "フォルダ内の件数を表示",
+    "readingListUnsupported": "お使いのブラウザではリーディングリストはサポートされていません。",
+
+    // Bookmarks - Item and section menus
+    "hideFavorites": "お気に入りを非表示にする",
+    "hideRecent": "最近の項目を非表示にする",
+    "hideReadingList": "リーディングリストを非表示にする",
+    "addToFavorite": "お気に入りに追加",
+    "removeFromFavorite": "お気に入りから削除",
+    "moveFavoriteUp": "上へ移動",
+    "moveFavoriteDown": "下へ移動",
+    "addToShortcuts": "ショートカットに追加",
+    "addToReadingList": "リーディングリストに追加",
+    "addToBookmarks": "ブックマークに追加",
+    "shortcutLimitReached": "ショートカットに追加できませんでした。ショートカットの上限（{max}件）に達しています。",
+    "editBookmarkLabel": "ブックマークを編集",
+    "deleteBookmarkLabel": "ブックマークを削除",
+    "deleteBookmarkFolderLabel": "フォルダとブックマークを削除",
+    "markAsRead": "既読にする",
+    "markAsUnread": "未読にする",
+    "removeFromReadingListLabel": "リーディングリストから削除",
+    "markAllAsRead": "すべて既読にする",
+    "clearAllRead": "既読をすべてクリア",
+    "clearAllReadConfirm": "リーディングリストから既読の{count}件をすべて削除してもよろしいですか？",
+
+    // Bookmarks - Modal
+    "editBookmarkHeading": "ブックマークを編集",
+    "editBookmarkName": "ブックマーク名",
+    "editBookmarkURL": "ブックマークのURL",
+    "deleteBookmark": "ブックマーク「{title}」を削除してもよろしいですか？",
+
+    // Bookmarks - Folder picker
+    "addBookmarkHeading": "ブックマークを追加",
+    "bookmarkFolder": "フォルダ",
+    "newFolderName": "新しいフォルダ名",
+    "newFolderIn": "作成場所",
+    "untitledFolder": "無題のフォルダ",
+    "deleteBookmarkFolder": "フォルダ「{title}」とその中の{count}件のブックマークを削除してもよろしいですか？この操作は元に戻せません。",
+    "invalidBookmarkUrl": "有効なURLを入力してください",
+    "newFolderButton": "新しいフォルダ",
+    "createFolderButton": "フォルダを作成",
 
     // To-do List
     "todoListHover": "To Doリスト",
@@ -279,7 +301,7 @@ const ja = {
     "adjustOpacityDesc": "背景の透明度を調整",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "新しい画像を今日の壁紙として設定しますか？",
+    "confirmWallpaper": "新しい画像を壁紙として設定しますか？",
     "Nobackgroundset": "背景画像が設定されていません。",
     "clearbackgroundimage": "背景画像を削除しますか？",
 

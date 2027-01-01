@@ -81,6 +81,27 @@ const pt = {
     "iconFileTooLargeMessage": "O arquivo selecionado é muito grande: {size} KB. Use um arquivo menor que {max} KB.",
     "iconStorageQuotaMessage": "Não foi possível salvar o ícone porque o limite de armazenamento foi atingido. Remova alguns ícones personalizados ou use uma imagem menor.",
 
+    // AI Tools
+    "ai_tools_button": "Ferramentas de IA",
+    "enable_ai_tools": "Mostrar atalhos para ferramentas de IA",
+    "aiToolsSettingsText": "Configurações de IA",
+    "aiToolsSettingsInfo": "Gerenciar atalhos de ferramentas de IA",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "Ferramentas de IA",
+    "aiSettingsIntro": "Selecione quais ferramentas de IA exibir",
+    "resetAISettingsBtn": "Redefinir",
+
     // Personalization
     "personalizationSectionTitle": "Personalização",
 
@@ -107,27 +128,6 @@ const pt = {
     "editBookmarkName": "Nome do Favorito",
     "editBookmarkURL": "URL do Favorito",
     "deleteBookmark": "Você tem certeza de que deseja excluir o favorito \"{title}\"?",
-
-    // AI Tools
-    "ai_tools_button": "Ferramentas de IA",
-    "enable_ai_tools": "Mostrar atalhos para ferramentas de IA",
-    "aiToolsSettingsText": "Configurações de IA",
-    "aiToolsSettingsInfo": "Gerenciar atalhos de ferramentas de IA",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "Ferramentas de IA",
-    "aiSettingsIntro": "Selecione quais ferramentas de IA exibir",
-    "resetAISettingsBtn": "Redefinir",
 
     // To-do List
     "todoListHover": "Lista de Tarefas",
@@ -230,7 +230,7 @@ const pt = {
     "adjustOpacityDesc": "Ajustar a transparência da interface",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Você gostaria de definir uma nova imagem como seu papel de parede para o dia?",
+    "confirmWallpaper": "Você gostaria de definir uma nova imagem como seu papel de parede?",
     "Nobackgroundset": "Nenhuma imagem de fundo está atualmente definida.",
     "clearbackgroundimage": "Você tem certeza de que deseja limpar a imagem de fundo?",
 
@@ -263,6 +263,6 @@ const pt = {
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Atualizar Pagina Inicial",
-    "updateFirefoxHomepageInfo": "Para mudar sua página inicial como o NewTab, visite <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">este link</a> e siga as instruções.",
+    "updateFirefoxHomepageInfo": "Para mudar sua página inicial como o New Tab, visite <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">este link</a> e siga as instruções.",
     "dontShowTips": "Não mostrar novamente"
 };

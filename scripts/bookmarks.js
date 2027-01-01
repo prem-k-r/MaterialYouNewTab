@@ -1,5 +1,5 @@
 /* 
- * Material You NewTab
+ * Material You New Tab
  * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program. 
@@ -476,7 +476,7 @@ function syncBookmarkItemMenuState(node, context = {}) {
                     addReadingBtn.disabled = true;
                 }
             })
-            .catch(() => {});
+            .catch(() => { });
     }
 
     // Folder actions: new bookmarks can't go into read-only folders, and top folders can't be deleted
@@ -721,7 +721,7 @@ function bookmarksCall(method, ...args) {
 }
 
 async function deleteBookmarkNode(node) {
-    const confirmMessage = (translations[currentLanguage]?.deleteBookmark || translations["en"].deleteBookmark)
+    const confirmMessage = (getTranslation("deleteBookmark"))
         .replace("{title}", node.title || node.url);
 
     if (!(await confirmPrompt(confirmMessage))) return;
@@ -1336,8 +1336,7 @@ async function verifyBookmarkPermission() {
     else if (isChromiumBased) bookmarksPermission = chrome.permissions;
 
     if (!bookmarksPermission) {
-        await alertPrompt(translations[currentLanguage]?.UnsupportedBrowser ||
-            translations['en'].UnsupportedBrowser);
+        await alertPrompt(getTranslation("UnsupportedBrowser"));
         updateBookmarkUI(false);
         return false;
     }

@@ -71,6 +71,27 @@ const mr = {
     // Shortcuts Alerts
     "resetShortcutsPrompt": "जतन केलेले सर्व शॉर्टकट्स हटवले जातील आणि पूर्ववत केले जातील. तुम्हाला खरंच पुढे जायचे आहे का?",
 
+    // AI Tools
+    "ai_tools_button": "AI साधने",
+    "enable_ai_tools": "AI साधनांसाठी शॉर्टकट्स दाखवा",
+    "aiToolsSettingsText": "AI साधनांची सेटिंग्ज",
+    "aiToolsSettingsInfo": "AI साधनांच्या शॉर्टकट्सचे व्यवस्थापन करा",
+
+    // AI Tools - Pills
+    "chatGPT": "चॅटGPT",
+    "gemini": "जेमिनी",
+    "copilot": "कोपायलट",
+    "claude": "क्लॉड",
+    "grok": "ग्रोक",
+    "perplexity": "पर्प्लेक्सिटी",
+    "deepseek": "डीपसीक",
+    "metaAI": "मेटा AI",
+
+    // AI Tools - Modal
+    "ai_tools": "AI साधने",
+    "aiSettingsIntro": "कोणती AI साधने दाखवायची, ते निवडा.",
+    "resetAISettingsBtn": "रीसेट करा",
+
     // Personalization
     "personalizationSectionTitle": "वैयक्तिकरण",
 
@@ -96,27 +117,6 @@ const mr = {
     "editBookmarkName": "बुकमार्कचे नाव",
     "editBookmarkURL": "बुकमार्कचे URL",
     "deleteBookmark": "तुम्हाला \"{title}\" बुकमार्क डिलीट करायचा आहे का?",
-
-    // AI Tools
-    "ai_tools_button": "AI साधने",
-    "enable_ai_tools": "AI साधनांसाठी शॉर्टकट्स दाखवा",
-    "aiToolsSettingsText": "AI साधनांची सेटिंग्ज",
-    "aiToolsSettingsInfo": "AI साधनांच्या शॉर्टकट्सचे व्यवस्थापन करा",
-
-    // AI Tools - Pills
-    "chatGPT": "चॅटGPT",
-    "gemini": "जेमिनी",
-    "copilot": "कोपायलट",
-    "claude": "क्लॉड",
-    "grok": "ग्रोक",
-    "perplexity": "पर्प्लेक्सिटी",
-    "deepseek": "डीपसीक",
-    "metaAI": "मेटा AI",
-
-    // AI Tools - Modal
-    "ai_tools": "AI साधने",
-    "aiSettingsIntro": "कोणती AI साधने दाखवायची, ते निवडा.",
-    "resetAISettingsBtn": "रीसेट करा",
 
     // To-do List
     "todoListHover": "कार्य सूची",
@@ -215,7 +215,7 @@ const mr = {
     "adjustOpacityDesc": "इंटरफेसची अपारदर्शकता समायोजित करा",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "तुम्हाला आजचा वॉलपेपर बदलायचा आहे का?",
+    "confirmWallpaper": "तुम्हाला वॉलपेपर बदलायचा आहे का?",
     "Nobackgroundset": "सद्यस्थितीत कोणतीही पार्श्वभूमी सेट केलेली नाही.",
     "clearbackgroundimage": "तुम्हाला पार्श्वभूमी इमेज क्लिअर करायची आहे का?",
 
