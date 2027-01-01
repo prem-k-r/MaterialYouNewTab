@@ -3338,7 +3338,12 @@ body[data-bg-type="upload"] .opacityBarControl {
 .humidityBar .slider {
 	width: calc(10% - 60px);
 	/*100-60px because humidityIconContainer is 40px Width and 20px is margin which is = to 60*/
-	min-width: 42%;
+	min-width: fit-content;
+	max-width: calc(100% - 60px);
+	box-sizing: border-box;
+	padding-inline: 20px 18px;
+	display: flex;
+	align-items: center;
 	transition: width 1s;
 }
 
@@ -3389,13 +3394,7 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 
 #humidityLevel {
 	color: var(--whitishColor-blue);
-	width: fit-content;
-	position: absolute;
-	bottom: 0;
-	top: 0;
-	margin: auto;
-	inset-inline-start: 20px;
-	height: fit-content;
+	white-space: nowrap;
 	font-size: 1rem;
 }
 
@@ -8281,6 +8280,7 @@ body[data-bg="wallpaper"] #menuButton {
 	border-radius: 16px;
 	position: absolute;
 	min-width: 160px;
+	width: max-content;
 	box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
 	z-index: 1;
 	top: 50px;
@@ -8351,6 +8351,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 
 .dropdown-content .engine-name {
 	font-size: 1rem;
+	white-space: nowrap;
 }
 
 .dropdown-item {

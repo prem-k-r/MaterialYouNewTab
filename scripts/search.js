@@ -9,7 +9,11 @@
 const searchbar = document.getElementById("searchbar");
 const searchInput = document.getElementById("searchQ");
 
-const languageCode = (localStorage.getItem("selectedLanguage") || "en").slice(0, 2);
+const wikipediaLanguageMap = {
+    fil: "tl" // Filipino/Tagalog Wikipedia uses "tl" (slicing would hit Finnish "fi")
+};
+const selectedLang = localStorage.getItem("selectedLanguage") || "en";
+const languageCode = wikipediaLanguageMap[selectedLang] || selectedLang.slice(0, 2);
 const searchQueryURLs = {
     engine1: "https://www.google.com/search?q=",
     engine2: "https://duckduckgo.com/?q=",
