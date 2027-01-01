@@ -1,5 +1,5 @@
 /*
- * Material You NewTab
+ * Material You New Tab
  * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
@@ -13,19 +13,10 @@ function saveCheckboxState(key, checkbox) {
     localStorage.setItem(key, checkbox.checked ? "checked" : "unchecked");
 }
 
-const bookmarkGridCheckbox = document.getElementById("bookmarkGridCheckbox");
 // Function to load and apply checkbox state from localStorage
-function loadCheckboxState(key, checkbox) {
+function loadCheckboxState(key, checkbox, defaultValue = false) {
     const savedState = localStorage.getItem(key);
-    checkbox.checked = savedState === "checked";
-    if (key === "bookmarkGridCheckboxState") {
-        if (!savedState) {
-            bookmarkGridCheckbox.click();
-        } else {
-            bookmarkGridCheckbox.click();
-            bookmarkGridCheckbox.click();
-        }
-    }
+    checkbox.checked = savedState === null ? defaultValue : savedState === "checked";
 }
 
 // Function to save display status to localStorage

@@ -1,5 +1,5 @@
 /*
- * Material You NewTab
+ * Material You New Tab
  * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
@@ -267,7 +267,7 @@ async function getAutocompleteSuggestions(query) {
             return data[1];
         }
     } catch (error) {
-        console.error("Error fetching autocomplete suggestions:", error);
+        console.warn("Unable to fetch autocomplete suggestions:", error);
         return [];
     }
 }
@@ -290,31 +290,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // This function shows the proxy disclaimer.
     async function showProxyDisclaimer() {
-        const message = translations[currentLanguage]?.ProxyDisclaimer || translations["en"].ProxyDisclaimer;
+        const message = getTranslation("ProxyDisclaimer");
         return await confirmPrompt(message, agreeText, cancelText);
     }
 
     // Requests optional host permissions for suggestion APIs
     async function requestHostPermissions() {
-        if (!chrome?.permissions?.request)
-            return false;
-
-        return new Promise((resolve) => {
-            chrome.permissions.request({
-                origins: [
-                    "https://www.google.com/complete/search?client=*",
-                    "https://duckduckgo.com/ac/?q=*",
-                    "https://search.brave.com/api/suggest?q=*",
-                    "https://*.wikipedia.org/w/api.php?action=opensearch&search=*"
-                ]
-            }, (granted) => {
-                resolve(granted);
-            });
+        return requestOptionalPermission({
+            origins: [
+                "https://www.google.com/complete/search*",
+                "https://duckduckgo.com/ac/*",
+                "https://search.brave.com/api/suggest*",
+                "https://*.wikipedia.org/w/api.php*"
+            ]
         });
     }
 
     function applySearchSuggestionsState(enabled) {
         proxyOptions.classList.toggle("not-applicable", !enabled);
+        proxyOptions.inert = !enabled;
         proxybypassField.classList.toggle("inactive", !enabled);
 
         if (!enabled) {
@@ -322,21 +316,24 @@ document.addEventListener("DOMContentLoaded", function () {
             saveCheckboxState("useproxyCheckboxState", useproxyCheckbox);
             proxyinputField.classList.add("inactive");
             saveActiveStatus("proxyinputField", "inactive");
-            setTimeout(() => searchSuggestionsHeader.style.borderBottom = "none", 80);
-        } else
-            searchSuggestionsHeader.style.borderBottom = "";
+        }
     }
 
     // Add change event listeners for the checkboxes
     searchsuggestionscheckbox.addEventListener("change", async function () {
-        saveCheckboxState("searchsuggestionscheckboxState", searchsuggestionscheckbox);
-
         const enabled = searchsuggestionscheckbox.checked;
-        applySearchSuggestionsState(enabled);
-
-        if (enabled && !isFirefoxAll) {
-            await requestHostPermissions();
+        if (enabled && !isFirefoxAll && (isFirefox || isChromiumBased)) {
+            const granted = await requestHostPermissions();
+            if (!granted) {
+                searchsuggestionscheckbox.checked = false;
+                saveCheckboxState("searchsuggestionscheckboxState", searchsuggestionscheckbox);
+                applySearchSuggestionsState(false);
+                return;
+            }
         }
+
+        saveCheckboxState("searchsuggestionscheckboxState", searchsuggestionscheckbox);
+        applySearchSuggestionsState(enabled);
     });
 
     useproxyCheckbox.addEventListener("change", async function () {

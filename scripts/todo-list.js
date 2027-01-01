@@ -1,5 +1,5 @@
 /*
- * Material You NewTab
+ * Material You New Tab
  * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
@@ -198,7 +198,7 @@ function ShowToDoList() {
 
         todoulList.appendChild(fragment); // Append all `li` to the `ul` at once
     } catch (error) {
-        console.error("Error loading from localStorage:", error);
+        console.warn("Unable to load saved to-do items; resetting stored data:", error);
         localStorage.setItem("todoList", "{}"); // Reset corrupted data
     }
 }

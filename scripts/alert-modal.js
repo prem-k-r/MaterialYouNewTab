@@ -1,5 +1,5 @@
 /*
- * Material You NewTab
+ * Material You New Tab
  * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
@@ -55,10 +55,10 @@ function alertPrompt(message, isAlert = true, okText, cancelText) {
 
         // Default button text with translations
         if (isAlert) {
-            okText = okText || translations[currentLanguage]?.okText || translations["en"].okText;
+            okText = okText || getTranslation("okText");
         } else {
-            okText = okText || translations[currentLanguage]?.yesText || translations["en"].yesText;
-            cancelText = cancelText || translations[currentLanguage]?.noText || translations["en"].noText;
+            okText = okText || getTranslation("yesText");
+            cancelText = cancelText || getTranslation("noText");
         }
 
         // Create OK button
@@ -148,7 +148,7 @@ function confirmPrompt(message, okText, cancelText) {
     return alertPrompt(message, false, okText, cancelText);
 }
 
-const agreeText = translations[currentLanguage]?.agreeText || translations["en"].agreeText;
-const cancelText = translations[currentLanguage]?.cancelText || translations["en"].cancelText;
-//const saveText = translations[currentLanguage]?.saveAPI || translations["en"].saveAPI;
-//const deleteText = translations[currentLanguage]?.deleteText || translations["en"].deleteText;
+const agreeText = getTranslation("agreeText");
+const cancelText = getTranslation("cancelText");
+//const saveText = getTranslation("saveAPI");
+//const deleteText = getTranslation("deleteText");
