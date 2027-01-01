@@ -117,7 +117,7 @@ function openDatabase() {
             db.createObjectStore(storeName);
         };
         request.onsuccess = (event) => resolve(event.target.result);
-        request.onerror = (event) => reject("Database error: " + event.target.errorCode);
+        request.onerror = (event) => reject("Database error: " + (event.target.error?.message ?? event.target.error));
     });
 }
 
@@ -216,7 +216,7 @@ async function fetchBingWallpaper(showAlert = true) {
     const unsupportedKey = showAlert ? "bingWallpaperUnsupported" : null;
     if (!isFirefox && !isChromiumBased) {
         if (showAlert) {
-            await alertPrompt(getTranslation("bingWallpaperUnsupported", "Bing Wallpaper is only available in the browser extension, as it requires host permission for bing.com."));
+            await alertPrompt(getTranslation("bingWallpaperUnsupported"));
         }
         return null;
     }
@@ -346,14 +346,14 @@ async function fetchPicsumWallpaper() {
 }
 
 // Fetch and apply random image as background
-async function applyRandomImage(showConfirmation = true) {
+async function applyRandomImage(showConfirmation = true, isManual = true) {
     if (showConfirmation && !(await confirmPrompt(
-        translations[currentLanguage]?.confirmWallpaper || translations["en"].confirmWallpaper
+        getTranslation("confirmWallpaper")
     ))) {
         return;
     }
     const opId = ++bgOpId;
-    if (!showConfirmation) {
+    if (!isManual) {
         activeAutoRefreshOpId = opId;
     }
     const randomBtn = showConfirmation ? document.getElementById("randomImageTrigger") : null;
@@ -364,15 +364,14 @@ async function applyRandomImage(showConfirmation = true) {
         randomBtn.setAttribute("aria-busy", "true");
         if (randomLabel) {
             randomLabel.textContent =
-                translations[currentLanguage]?.fetchingWallpaper ||
-                translations["en"].fetchingWallpaper;
+                getTranslation("fetchingWallpaper");
         }
     }
     try {
         const source = localStorage.getItem("wallpaperSource") || "picsum";
         let result;
         if (source === "bing") {
-            result = await fetchBingWallpaper(Boolean(showConfirmation));
+            result = await fetchBingWallpaper(Boolean(isManual));
         } else {
             result = await fetchPicsumWallpaper();
         }
@@ -393,6 +392,7 @@ async function applyRandomImage(showConfirmation = true) {
             clearBingCache();
         }
         if (opId !== bgOpId) return;
+        localStorage.setItem("wallpaperSyncTimestamp", String(Date.now()));
         displayedRandomBlob = blob;
         displayedRandomInfo = infoData;
         setBackground(blob, "random");
@@ -407,8 +407,7 @@ async function applyRandomImage(showConfirmation = true) {
             randomBtn.removeAttribute("aria-busy");
             if (randomLabel) {
                 randomLabel.textContent =
-                    translations[currentLanguage]?.fetchRandomWallpaper ||
-                    translations["en"].fetchRandomWallpaper;
+                    getTranslation("fetchRandomWallpaper");
             }
         }
     }
@@ -421,6 +420,9 @@ function updateBackgroundType(bgType) {
 
     document.body.setAttribute("data-bg", hasWallpaper ? "wallpaper" : "color");
     document.body.setAttribute("data-bg-type", bgType);
+
+    // Block focus and dragging right away, not only once the collapse animation ends
+    document.getElementById("opacityBarControl")?.toggleAttribute("inert", !hasWallpaper);
     
     const downloadBtn = document.getElementById("downloadWallpaper");
     if (downloadBtn) {
@@ -517,7 +519,7 @@ function updateWallpaperSourceUI(infoData) {
     if (showAttribution && infoData && infoData.author) {
         const prefixElement = document.getElementById("wallpaperSourcePrefix");
         const linkElement = document.getElementById("wallpaperSourceLink");
-        const photoByText = translations[currentLanguage]?.photoBy || translations["en"].photoBy || "Photo by";
+        const photoByText = getTranslation("photoBy");
 
         const fullCredit = infoData.author;
         const creditMatch = infoData.isBing ? fullCredit.match(/\(\s*©\s*([^)]+)\)/) : null;
@@ -566,7 +568,7 @@ function checkAndUpdateImage() {
 
             const autoDaily = localStorage.getItem("autoDailyWallpaper") !== "false";
             if (autoDaily && lastUpdate.toDateString() !== now.toDateString()) {
-                applyRandomImage(false);
+                applyRandomImage(false, false);
             }
 
         })
@@ -599,11 +601,11 @@ document.getElementById("clearImage").addEventListener("click", async function (
         const hasBgSet = currentBgUrl || document.body.getAttribute("data-bg") === "wallpaper";
         const [blob] = await loadImageAndDetails();
         if (!blob && !hasBgSet) {
-            await alertPrompt(translations[currentLanguage]?.Nobackgroundset || translations["en"].Nobackgroundset);
+            await alertPrompt(getTranslation("Nobackgroundset"));
             return;
         }
 
-        const confirmationMessage = translations[currentLanguage]?.clearbackgroundimage || translations["en"].clearbackgroundimage;
+        const confirmationMessage = getTranslation("clearbackgroundimage");
         if (await confirmPrompt(confirmationMessage)) {
             ++bgOpId;
             try {
@@ -651,6 +653,51 @@ document.getElementById("clearImage").addEventListener("click", async function (
 });
 
 document.getElementById("randomImageTrigger").addEventListener("click", applyRandomImage);
+
+// Keyboard shortcut for random wallpaper
+let randomWallpaperRunning = false;
+let lastRandomWallpaperTime = 0;
+
+globalThis.chrome?.runtime?.onMessage?.addListener((message) => {
+    if (message.action !== "random-wallpaper") {
+        return;
+    }
+
+    chrome.tabs?.getCurrent?.((tab) => {
+        if (tab?.id !== message.tabId) {
+            return;
+        }
+
+        const now = Date.now();
+
+        // Ignore if previous request is still loading
+        if (randomWallpaperRunning) {
+            return;
+        }
+
+        // Ignore if less than 1 second since previous wallpaper change
+        if (now - lastRandomWallpaperTime < 1000) {
+            return;
+        }
+
+        randomWallpaperRunning = true;
+
+        applyRandomImage(false, true)
+            .then(() => {
+                lastRandomWallpaperTime = Date.now();
+            })
+            .finally(() => {
+                randomWallpaperRunning = false;
+            });
+    });
+});
+
+// Sync newly saved random wallpaper across other open New Tab pages
+window.addEventListener("storage", (event) => {
+    if (event.key === "wallpaperSyncTimestamp") {
+        checkAndUpdateImage();
+    }
+});
 
 // Smooth Wallpaper Fade-In Toggle switch listener
 const wallpaperFadeToggle = document.getElementById("wallpaperFadeToggle");

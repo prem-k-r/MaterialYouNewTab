@@ -183,7 +183,7 @@ const it = {
     "uploadWallpaperText": "Carica immagine",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Vuoi impostare una nuova immagine come sfondo per oggi?",
+    "confirmWallpaper": "Vuoi impostare una nuova immagine come sfondo?",
     "Nobackgroundset": "Nessuna immagine di sfondo è attualmente impostata.",
     "clearbackgroundimage": "Sei sicuro di voler rimuovere l'immagine di sfondo?",
 

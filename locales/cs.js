@@ -325,7 +325,7 @@ const cs = {
     "photoBy": "Autor(ka) fotografie:",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Přejete si nastavit nový obrázek jako denní tapetu?",
+    "confirmWallpaper": "Přejete si nastavit nový obrázek jako tapetu?",
     "Nobackgroundset": "Aktuálně nemáte nastavenou žádnou tapetu.",
     "clearbackgroundimage": "Opravdu si přejete odstranit tapetu?",
     "bingWallpaperUnsupported": "Tapety Bing jsou dostupné pouze v rozšíření prohlížeče, jelikož vyžadují oprávnění k bing.com.",

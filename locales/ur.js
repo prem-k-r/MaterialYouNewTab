@@ -126,7 +126,7 @@ const ur = {
     "photoBy": "تصویر از",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "کیا آپ آج کے لیے ایک نئی تصویر کو وال پیپر کے طور پر سیٹ کرنا چاہتے ہیں؟",
+    "confirmWallpaper": "کیا آپ ایک نئی تصویر کو وال پیپر کے طور پر سیٹ کرنا چاہتے ہیں؟",
     "Nobackgroundset": "اس وقت کوئی پس منظر تصویر سیٹ نہیں ہے۔",
     "clearbackgroundimage": "کیا آپ واقعی پس منظر کی تصویر کو ہٹانا چاہتے ہیں؟",
     "bingWallpaperUnsupported": "Bing وال پیپر صرف براؤزر ایکسٹینشن میں دستیاب ہے، کیونکہ اس کے لیے bing.com کی اجازت درکار ہے۔",

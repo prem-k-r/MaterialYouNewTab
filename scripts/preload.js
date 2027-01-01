@@ -26,6 +26,23 @@
         root.style.setProperty('--transparency', `${Math.round(Number(savedOpacity))}%`);
     }
 
+    // --- Wallpaper blur ---
+    const savedBlur = Math.round(Number(localStorage.getItem('wallpaperBlur')));
+    if (savedBlur > 0) {
+        root.style.setProperty('--wallpaper-blur', `${Math.min(24, savedBlur)}px`);
+        root.setAttribute('data-wallpaper-blur', 'true');
+    }
+
+    // --- Wallpaper dim ---
+    const savedDim = localStorage.getItem('wallpaperDimOpacity');
+    if (savedDim) {
+        root.style.setProperty('--wallpaper-dim-opacity', `${Math.round(Number(savedDim))}%`);
+    }
+    const savedDimColor = localStorage.getItem('wallpaperDimColor');
+    if (/^#[0-9a-f]{6}$/i.test(savedDimColor)) {
+        root.style.setProperty('--wallpaper-dim-color', savedDimColor);
+    }
+
     // Watch for the <body> to be created and instantly set it to "wallpaper" before the screen paints
     // if (localStorage.getItem('hasWallpaper') === 'true') {
     //     const observer = new MutationObserver(function () {

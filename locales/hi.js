@@ -309,6 +309,11 @@ const hi = {
     "clearWallpaperText": "वॉलपेपर हटाएँ",
     "opacityTitle": "अपारदर्शिता",
     "adjustOpacityDesc": "इंटरफ़ेस की पारदर्शिता समायोजित करें",
+    "wallpaperBlurTitle": "वॉलपेपर ब्लर",
+    "wallpaperBlurDesc": "वॉलपेपर को हल्का धुंधला करें",
+    "dimWallpaperTitle": "वॉलपेपर टिंट",
+    "dimWallpaperInfo": "वॉलपेपर को गहरा या रंगीन करें",
+    "dimColorReset": "थीम रंग पर रीसेट करें",
     "wallpaperFadeTitle": "स्मूथ फ़ेड-इन",
     "wallpaperFadeDesc": "लोड होने पर वॉलपेपर धीरे-धीरे दिखाएँ",
     "randomWallpaperText": "रैंडम वॉलपेपर",
@@ -327,7 +332,7 @@ const hi = {
     "photoBy": "फ़ोटो:",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "क्या आप आज के लिए एक नई छवि को वॉलपेपर के रूप में सेट करना चाहेंगे?",
+    "confirmWallpaper": "क्या आप एक नई छवि को वॉलपेपर के रूप में सेट करना चाहेंगे?",
     "Nobackgroundset": "कोई बैकग्राउंड छवि वर्तमान में सेट नहीं है।",
     "clearbackgroundimage": "क्या आप बैकग्राउंड छवि को हटाना चाहते हैं?",
     "bingWallpaperUnsupported": "Bing वॉलपेपर केवल ब्राउज़र एक्सटेंशन में उपलब्ध है, क्योंकि इसके लिए bing.com की अनुमति आवश्यक है।",

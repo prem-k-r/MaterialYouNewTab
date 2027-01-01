@@ -33,6 +33,9 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Added a **Download Wallpaper** button and optional **Photographer Attribution** pill for random wallpapers ([@mian196](https://github.com/mian196)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
 - Added **Bing Wallpaper** as a random wallpaper source and quality options (`720p`, `1080p`, `Original`) ([@mian196](https://github.com/mian196)), ([@prem-k-r](https://github.com/prem-k-r)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
 - Added a **What's New** toggle in Settings to control whether the changelog opens after updates ([@CuteNikki](https://github.com/CuteNikki)) ([#286](https://github.com/prem-k-r/MaterialYouNewTab/pull/286))
+- Added a customizable keyboard shortcut to set a new random wallpaper and synced random wallpaper changes across open New Tabs ([@prem-k-r](https://github.com/prem-k-r)) ([#253](https://github.com/prem-k-r/MaterialYouNewTab/pull/253))
+- Added a **Wallpaper Tint** option with adjustable strength and color for better widget readability on busy wallpapers ([@robertlevonyan](https://github.com/robertlevonyan)) ([#270](https://github.com/prem-k-r/MaterialYouNewTab/pull/270))
+- Added a **Wallpaper Blur** slider to soften the wallpaper behind widgets ([@prem-k-r](https://github.com/prem-k-r))
 
 ### Improved
 
@@ -50,6 +53,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Added an option to show bookmark counts on folders in the bookmarks sidebar ([@prem-k-r](https://github.com/prem-k-r)) ([#295](https://github.com/prem-k-r/MaterialYouNewTab/pull/295))
 - Redesigned the settings menu with a responsive navigation rail on wide screens, split sub-pages, live search, Back/Forward navigation (`Alt + ← / →` or mouse buttons), tips card, wallpaper opacity slider, and refined toggles ([@prem-k-r](https://github.com/prem-k-r))
 - Extended Adaptive Icons styling to custom AI tool icons ([@Mugunth007](https://github.com/Mugunth007)) ([#299](https://github.com/prem-k-r/MaterialYouNewTab/pull/299))
+- Automatically downscale and compress oversized uploaded shortcut and AI tool raster icons (to max `128px` / `100 KB`) instead of rejecting them outright ([@prem-k-r](https://github.com/prem-k-r))
 
 ### Changed
 

@@ -117,7 +117,7 @@ const az = {
     "uploadWallpaperText": "Divar kağızı yükləyin",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Gün üçün divar kağızı olaraq yeni bir şəkil təyin etmək istərdinizmi?",
+    "confirmWallpaper": "Divar kağızı olaraq yeni bir şəkil təyin etmək istərdinizmi?",
     "Nobackgroundset": "Hazırda heç bir fon şəkli qurulmayıb.",
     "clearbackgroundimage": "Arxa fon şəklini təmizləmək istədiyinizə əminsinizmi?",
 

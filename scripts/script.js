@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Determine the correct key for adjustZoomInfo based on OS
     const adjustZoomInfo = document.getElementById("adjustZoomInfo");
-    let adjustZoomInfoText = translations[currentLanguage]?.adjustZoomInfo || translations["en"].adjustZoomInfo;
+    let adjustZoomInfoText = getTranslation("adjustZoomInfo");
     if (isMac) {
         adjustZoomInfoText = adjustZoomInfoText.replace(/Ctrl/g, "⌘");
     }
@@ -25,20 +25,20 @@ document.addEventListener("DOMContentLoaded", function () {
     // Change browser theme info based on the user's browser
     const changeBrowserThemeInfo = document.getElementById("changeBrowserThemeInfo");
     if (isFirefoxAll) {
-        changeBrowserThemeInfo.innerHTML = translations[currentLanguage]?.firefoxThemeInfo || translations["en"].firefoxThemeInfo;
+        changeBrowserThemeInfo.innerHTML = getTranslation("firefoxThemeInfo");
     } else if (isEdge) {
-        changeBrowserThemeInfo.innerHTML = translations[currentLanguage]?.edgeThemeInfo || translations["en"].edgeThemeInfo;
+        changeBrowserThemeInfo.innerHTML = getTranslation("edgeThemeInfo");
     } else if (isBrave) {
-        changeBrowserThemeInfo.innerHTML = translations[currentLanguage]?.braveThemeInfo || translations["en"].braveThemeInfo;
+        changeBrowserThemeInfo.innerHTML = getTranslation("braveThemeInfo");
     } else {
-        changeBrowserThemeInfo.innerHTML = translations[currentLanguage]?.chromeThemeInfo || translations["en"].chromeThemeInfo;
+        changeBrowserThemeInfo.innerHTML = getTranslation("chromeThemeInfo");
     }
 
     const firefoxHomepage = document.getElementById("firefoxHomepage");
     const updateFirefoxHomepageInfo = document.getElementById("updateFirefoxHomepageInfo");
     if (isFirefox) {
         firefoxHomepage.style.display = "block";
-        updateFirefoxHomepageInfo.innerHTML = translations[currentLanguage]?.updateFirefoxHomepageInfo || translations["en"].updateFirefoxHomepageInfo;
+        updateFirefoxHomepageInfo.innerHTML = getTranslation("updateFirefoxHomepageInfo");
     }
 
     // Hide tips

@@ -91,7 +91,7 @@ const en = {
     "invalidFileTypeMessage": "Please select a valid image file.",
     "invalidSvgMessage": "Inserted SVG is invalid, or it contains unsafe content and cannot be used as an icon.",
     "invalidIconUrlMessage": "Please enter a valid image URL (must start with https://, http://, or data:image/).",
-    "invalidSimpleIconMessage": "That Simple Icons slug could not be loaded. Use si:slug or si:slug/hex, for example si:github or si:discord/5865f2.",
+    "invalidSimpleIconMessage": "That Simple Icons slug could not be loaded. Use si:slug, si:slug/hex, si:slug/accent, or si:slug/brand, for example si:github or si:discord/5865f2.",
     "iconFileTooLargeMessage": "Selected file is too large: {size} KB. Please use a file smaller than {max} KB.",
     "iconStorageQuotaMessage": "Icon couldn’t be saved because the storage limit has been reached. Remove some custom icons or use a smaller image.",
 
@@ -308,6 +308,11 @@ const en = {
     "clearWallpaperText": "Clear Wallpaper",
     "opacityTitle": "Opacity",
     "adjustOpacityDesc": "Adjust interface transparency",
+    "wallpaperBlurTitle": "Wallpaper Blur",
+    "wallpaperBlurDesc": "Soften the wallpaper",
+    "dimWallpaperTitle": "Wallpaper Tint",
+    "dimWallpaperInfo": "Dim or tint the wallpaper",
+    "dimColorReset": "Reset to theme color",
     "wallpaperFadeTitle": "Smooth Fade-In",
     "wallpaperFadeDesc": "Fade in wallpaper on load",
     "randomWallpaperText": "Random Wallpaper",
@@ -326,7 +331,7 @@ const en = {
     "photoBy": "Photo by",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Would you like to set a new image as your wallpaper for the day?",
+    "confirmWallpaper": "Would you like to set a new image as your wallpaper?",
     "Nobackgroundset": "No background image is currently set.",
     "clearbackgroundimage": "Are you sure you want to clear the background image?",
     "bingWallpaperUnsupported": "Bing Wallpaper is only available in the browser extension, as it requires host permission for bing.com.",

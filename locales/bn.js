@@ -309,6 +309,11 @@ const bn = {
     "clearWallpaperText": "ওয়ালপেপার মুছুন",
     "opacityTitle": "অস্বচ্ছতা",
     "adjustOpacityDesc": "ইন্টারফেসের স্বচ্ছতা সামঞ্জস্য করুন",
+    "wallpaperBlurTitle": "ওয়ালপেপার ব্লার",
+    "wallpaperBlurDesc": "ওয়ালপেপারটি হালকা ঝাপসা করুন",
+    "dimWallpaperTitle": "ওয়ালপেপার টিন্ট",
+    "dimWallpaperInfo": "ওয়ালপেপার গাঢ় বা রঙিন করুন",
+    "dimColorReset": "থিম রঙে রিসেট করুন",
     "wallpaperFadeTitle": "স্মুথ ফেড-ইন",
     "wallpaperFadeDesc": "লোড হওয়ার সময় ওয়ালপেপার ধীরে ধীরে দেখান",
     "randomWallpaperText": "র‍্যান্ডম ওয়ালপেপার",
@@ -327,7 +332,7 @@ const bn = {
     "photoBy": "ছবি:",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "আপনি কি আজকের জন্য একটি নতুন ছবি ওয়ালপেপার হিসেবে সেট করতে চান?",
+    "confirmWallpaper": "আপনি কি একটি নতুন ছবি ওয়ালপেপার হিসেবে সেট করতে চান?",
     "Nobackgroundset": "বর্তমানে কোন ব্যাকগ্রাউন্ড ইমেজ সেট করা হয়নি।",
     "clearbackgroundimage": "আপনি কি ব্যাকগ্রাউন্ড ইমেজ মুছে ফেলতে চান?",
     "bingWallpaperUnsupported": "Bing ওয়ালপেপার শুধুমাত্র ব্রাউজার এক্সটেনশনে উপলব্ধ, কারণ এর জন্য bing.com-এর অনুমতি প্রয়োজন।",
