@@ -11,7 +11,7 @@
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
-	src: url("./fonts/Poppins-Regular.ttf") format("truetype");
+	src: url("./fonts/Poppins-Regular.woff2") format("woff2");
 }
 
 @font-face {
@@ -19,7 +19,7 @@
 	font-weight: 500;
 	font-style: normal;
 	font-display: swap;
-	src: url("./fonts/Poppins-Medium.ttf") format("truetype");
+	src: url("./fonts/Poppins-Medium.woff2") format("woff2");
 }
 
 @font-face {
@@ -27,7 +27,7 @@
 	font-weight: 600;
 	font-style: normal;
 	font-display: swap;
-	src: url("./fonts/Poppins-SemiBold.ttf") format("truetype");
+	src: url("./fonts/Poppins-SemiBold.woff2") format("woff2");
 }
 
 * {
