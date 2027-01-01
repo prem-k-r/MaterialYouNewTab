@@ -74,9 +74,8 @@ function initializeSpeechRecognition() {
     const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Recognition || (isFirefoxAll && !isSupportedBrowser())) return;
 
-    // A successful Firefox install can be followed by another "downloadable" check.
-    // Remember it only on this page and only for the language Firefox installed.
-    const installedLanguages = new Set();
+    // Firefox can prompt for another download from start() until the pack is available.
+    const pendingLanguages = new Set();
     let current = null;
     let listening = false;
 
@@ -94,6 +93,11 @@ function initializeSpeechRecognition() {
         reset();
         previous.abort();
     });
+
+    function showModelMessage(key) {
+        reset();
+        return alertPrompt(getTranslation(key));
+    }
 
     function failedToStart(error) {
         reset();
@@ -152,10 +156,6 @@ function initializeSpeechRecognition() {
 
         recognition.onerror = (event) => {
             if (current !== recognition) return;
-            // Firefox can report service-not-allowed for a missing model when install-on-start is off.
-            if (event.error === "language-not-supported" || event.error === "service-not-allowed") {
-                installedLanguages.delete(recognition.lang);
-            }
             reset();
             console.warn("Speech recognition ended:", event.error);
         };
@@ -169,24 +169,28 @@ function initializeSpeechRecognition() {
                 recognition.processLocally = true;
                 if (!recognition.processLocally) throw new Error("Local recognition unavailable");
                 const options = { langs: [recognition.lang], processLocally: true };
-                const status = await Recognition.available(options);
+                let status = await Recognition.available(options);
                 if (current !== recognition) return;
 
-                const needsDownload = status === "downloadable" || status === "downloading";
-                const alreadyInstalled = needsDownload && installedLanguages.has(recognition.lang);
-                if (status !== "available" && !alreadyInstalled) {
-                    installedLanguages.delete(recognition.lang);
-                    let message = "voiceModelUnavailable";
-                    if (needsDownload && Recognition.install) {
-                        // Firefox asks before downloading. Never open the mic after a delayed install.
-                        const installed = await Recognition.install(options);
-                        if (current !== recognition) return;
-                        if (installed) installedLanguages.add(recognition.lang);
-                        message = installed ? "voiceModelReady" : "voiceModelNotInstalled";
-                    }
-                    reset();
-                    return alertPrompt(getTranslation(message));
+                let justInstalled = false;
+                if (status === "downloadable" && !pendingLanguages.has(recognition.lang) && Recognition.install) {
+                    justInstalled = await Recognition.install(options);
+                    if (current !== recognition) return;
+                    if (!justInstalled) return showModelMessage("voiceModelNotInstalled");
+
+                    pendingLanguages.add(recognition.lang);
+                    status = await Recognition.available(options);
+                    if (current !== recognition) return;
                 }
+
+                if (status === "downloading" || (status === "downloadable" && pendingLanguages.has(recognition.lang))) {
+                    return showModelMessage("voiceModelPending");
+                }
+                if (status !== "available") return showModelMessage("voiceModelUnavailable");
+
+                pendingLanguages.delete(recognition.lang);
+                // Even a confirmed install needs a fresh click before opening the mic.
+                if (justInstalled) return showModelMessage("voiceModelReady");
             }
             recognition.start();
         } catch (error) {

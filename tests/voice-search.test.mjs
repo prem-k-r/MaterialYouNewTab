@@ -66,59 +66,74 @@ test("uses the same locale and local-only mode for availability and recognition"
     }
 });
 
-test("a missing pack is installed only on request, with a fresh click required to listen", async () => {
-    for (const status of ["downloadable", "downloading"]) {
-        const { click, calls } = page({ status });
-        await click();
-        assert.deepEqual(calls.slice(0, 2), [["check", "en-US", true], ["install", "en-US", true]]);
-        assert.deepEqual(calls[2], ["message", "voiceModelReady"]);
-        assert.ok(!calls.some(([action]) => action === "start"));
-    }
+test("an install is verified before announcing readiness and never starts the mic", async () => {
+    const statuses = ["downloadable", "available", "available"];
+    const { click, calls } = page({ status: () => statuses.shift() });
+    await click();
+    assert.deepEqual(calls, [
+        ["check", "en-US", true], ["install", "en-US", true],
+        ["check", "en-US", true], ["message", "voiceModelReady"]
+    ]);
+    await click();
+    assert.deepEqual(calls.slice(-2), [["check", "en-US", true], ["start", "en-US", true]]);
 });
 
-test("a successful install prevents a second setup prompt for the same language", async () => {
-    for (const status of ["downloadable", "downloading"]) {
-        const view = page({ status });
+test("a stale install triggers neither a second download nor Firefox's install on start", async () => {
+    for (const waiting of ["downloadable", "downloading"]) {
+        let status = "downloadable";
+        const view = page({ status: () => status });
         await view.click();
+        status = waiting;
         await view.click();
-        assert.deepEqual(view.calls, [
-            ["check", "en-US", true], ["install", "en-US", true], ["message", "voiceModelReady"],
-            ["check", "en-US", true], ["start", "en-US", true]
+        assert.deepEqual(view.calls.slice(-3), [
+            ["message", "voiceModelPending"], ["check", "en-US", true], ["message", "voiceModelPending"]
         ]);
-        view.active.onend();
-        await view.click();
         assert.equal(view.calls.filter(([action]) => action === "install").length, 1);
-        assert.equal(view.calls.filter(([action]) => action === "start").length, 2);
+        assert.equal(view.active, undefined);
+        status = "available";
+        await view.click();
+        assert.deepEqual(view.calls.at(-1), ["start", "en-US", true]);
     }
 });
 
-test("an install is specific to its language and a missing pack can be installed again", async () => {
+test("a download already in progress is never restarted", async () => {
+    const { click, calls } = page({ status: "downloading" });
+    await click();
+    assert.deepEqual(calls, [["check", "en-US", true], ["message", "voiceModelPending"]]);
+});
+
+test("a pending install is specific to its language", async () => {
     const view = page({ status: "downloadable" });
     await view.click();
     view.setLanguage("zh_TW");
     await view.click();
-    assert.deepEqual(view.calls[4], ["install", "zh-TW", true]);
+    view.setLanguage("en");
     await view.click();
-    assert.deepEqual(view.calls.at(-1), ["start", "zh-TW", true]);
-    view.active.onerror({ error: "language-not-supported" });
-    await view.click();
-    assert.deepEqual(view.calls.at(-2), ["install", "zh-TW", true]);
+    assert.deepEqual(view.calls.filter(([action]) => action === "install"), [
+        ["install", "en-US", true], ["install", "zh-TW", true]
+    ]);
+    assert.deepEqual(view.calls.at(-1), ["message", "voiceModelPending"]);
+    assert.equal(view.active, undefined);
 });
 
-test("Firefox can reinstall a missing model when automatic installation on start is off", async () => {
-    const view = page({ status: "downloadable" });
-    await view.click();
-    await view.click();
-    view.active.onerror({ error: "service-not-allowed" });
-    assert.equal(view.calls.at(-1)[0], "start");
-    await view.click();
-    assert.deepEqual(view.calls.slice(-3), [
-        ["check", "en-US", true], ["install", "en-US", true], ["message", "voiceModelReady"]
-    ]);
+test("a pack can be installed again after Firefox confirms it and later loses it", async () => {
+    for (const error of ["language-not-supported", "service-not-allowed"]) {
+        let status = "downloadable";
+        const view = page({ status: () => status });
+        await view.click();
+        status = "available";
+        await view.click();
+        view.active.onerror({ error });
+        assert.equal(view.calls.at(-1)[0], "start");
+        status = "downloadable";
+        await view.click();
+        assert.equal(view.calls.filter(([action]) => action === "install").length, 2);
+    }
 });
 
 test("a microphone permission error does not trigger a new model download", async () => {
-    const view = page({ status: "downloadable" });
+    const statuses = ["downloadable", "available", "available", "available"];
+    const view = page({ status: () => statuses.shift() });
     await view.click();
     await view.click();
     view.active.onerror({ error: "not-allowed" });
@@ -128,16 +143,28 @@ test("a microphone permission error does not trigger a new model download", asyn
 });
 
 test("a successful install never overrides an unavailable language", async () => {
-    let status = "downloadable";
-    const view = page({ status: () => status });
-    await view.click();
-    status = "unavailable";
+    const statuses = ["downloadable", "unavailable", "unavailable"];
+    const view = page({ status: () => statuses.shift() });
     await view.click();
     assert.deepEqual(view.calls.at(-1), ["message", "voiceModelUnavailable"]);
-    status = "downloadable";
     await view.click();
-    assert.deepEqual(view.calls.at(-2), ["install", "en-US", true]);
+    assert.deepEqual(view.calls.at(-1), ["message", "voiceModelUnavailable"]);
     assert.equal(view.active, undefined);
+});
+
+test("hiding the button during the post-install check cancels the ready message", async () => {
+    let finish;
+    const pending = new Promise(resolve => { finish = resolve; });
+    const statuses = ["downloadable", pending, "downloadable"];
+    const view = page({ status: () => statuses.shift() });
+    await view.click();
+    view.hide(true);
+    view.hide(false);
+    finish("available");
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(view.calls.map(([action]) => action), ["check", "install", "check"]);
+    await view.click();
+    assert.deepEqual(view.calls.slice(-2), [["check", "en-US", true], ["message", "voiceModelPending"]]);
 });
 
 test("a declined or cancelled install does not authorize a later start", async () => {
