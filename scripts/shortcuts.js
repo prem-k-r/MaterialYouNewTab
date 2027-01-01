@@ -1417,7 +1417,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const refreshed = refreshStoredShortcuts();
         // A replaced select belongs to the old row. Let the user choose again from the refreshed list.
-        if (refreshed && field === "groupId") return;
+        if (refreshed && field === "groupId") {
+            alertPrompt(getTranslation("shortcutGroupAssignmentCanceled"));
+            return;
+        }
 
         const current = shortcutsCache[index];
         // After a deletion or reorder, the same slot may belong to another shortcut.

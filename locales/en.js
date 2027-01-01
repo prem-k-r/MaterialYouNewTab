@@ -85,6 +85,7 @@ const en = {
     "closeShortcutGroup": "Close",
     "shortcutGroupUngrouped": "Ungrouped",
     "shortcutGroupAssignment": "Group for {shortcut}",
+    "shortcutGroupAssignmentCanceled": "Shortcuts changed in another tab. Your group change was canceled. Find the shortcut in the updated list and choose its group again.",
     "shortcutGroupIcon": "Group icon URL or SVG (optional)",
     "shortcutGroupShowName": "Always show group name",
     "shortcutGroupDelete": "Delete group",
