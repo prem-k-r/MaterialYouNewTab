@@ -1,5 +1,5 @@
 name: General Question / Help Needed
-description: Ask a question or seek help related to Material You NewTab.
+description: Ask a question or seek help related to Material You New Tab.
 title: "[Question]: "
 labels: ["help wanted"]
 assignees: []
@@ -94,7 +94,7 @@ body:
     attributes:
       label: Agreement
       options:
-        - label: I have searched the FAQs and existing issues before submitting.
+        - label: I have searched existing issues before submitting.
           required: true
         - label: I agree to follow this project's [Code of Conduct](https://github.com/prem-k-r/MaterialYouNewTab/blob/main/CODE_OF_CONDUCT.md).
           required: true

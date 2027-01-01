@@ -11,7 +11,7 @@
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
-	src: url("./fonts/Poppins-Regular.ttf") format("truetype");
+	src: url("./fonts/Poppins-Regular.woff2") format("woff2");
 }
 
 @font-face {
@@ -19,7 +19,7 @@
 	font-weight: 500;
 	font-style: normal;
 	font-display: swap;
-	src: url("./fonts/Poppins-Medium.ttf") format("truetype");
+	src: url("./fonts/Poppins-Medium.woff2") format("woff2");
 }
 
 @font-face {
@@ -27,7 +27,7 @@
 	font-weight: 600;
 	font-style: normal;
 	font-display: swap;
-	src: url("./fonts/Poppins-SemiBold.ttf") format("truetype");
+	src: url("./fonts/Poppins-SemiBold.woff2") format("woff2");
 }
 
 * {
@@ -2828,6 +2828,7 @@ body #bookmarkButton.bookmark-button.rotate {
 	font-size: 1.36rem;
 	display: block;
 	word-wrap: break-word;
+	white-space: pre-wrap;
 	max-width: 18.75rem;
 	max-height: 4.3rem;
 	min-height: 2.5rem;
@@ -2850,6 +2851,12 @@ body[data-bg="wallpaper"] #userText {
 		var(--accentLightTint-blue) var(--transparency),
 		transparent
 	);
+}
+
+#userText:empty:not(:focus)::before {
+	content: attr(data-placeholder);
+	opacity: 0.75;
+	pointer-events: none;
 }
 
 #userText::-webkit-scrollbar {
@@ -4607,10 +4614,20 @@ body[data-bg="wallpaper"] .aiToolsCont .hangno {
 	}
 }
 
+.aiToolsCont .toolsContClip {
+	display: flex;
+	height: 100%;
+	overflow-x: clip;
+	overflow-y: visible;
+	margin-inline-start: -25px;
+	padding-inline-start: 55px;
+	pointer-events: none;
+}
+
 .aiToolsCont .toolsCont {
 	display: none;
 	position: relative;
-	margin-inline-start: 30px;
+	pointer-events: auto;
 	transition: all 500ms;
 	gap: 0;
 	transform-origin: left;
@@ -9908,7 +9925,6 @@ body[data-bg="wallpaper"] .dropdown-content {
 #wallpaperSource a {
 	color: inherit;
 	text-decoration: underline;
-	font-weight: 500;
 	transition: color 0.3s ease;
 	display: inline-block;
 	max-inline-size: 150px;

@@ -427,10 +427,6 @@ function applyLanguage(lang) {
     if (translations[lang]) {
         const placeholder = translations[lang]?.userText || translations["en"].userText;
         userTextDiv.dataset.placeholder = placeholder; // Update the placeholder in data attribute
-        // Only set the text content if there's nothing in localStorage
-        if (!localStorage.getItem("userText")) {
-            userTextDiv.innerText = placeholder;
-        }
     }
 
     // Update placeholders on already-rendered shortcut inputs
