@@ -671,17 +671,20 @@ document.addEventListener("DOMContentLoaded", function () {
             </div>
         `;
 
-        const inputs = entry.querySelectorAll("input.shortcutName, input.URL, input.iconURL");
+        const inputs = {
+            name: entry.querySelector(".shortcutName"),
+            url: entry.querySelector(".URL"),
+            icon: entry.querySelector(".iconURL")
+        };
         const uploadButton = entry.querySelector(".uploadCustomIconButton");
         const fileInput = entry.querySelector(".iconFileInput");
-        const iconInput = entry.querySelector(".iconURL");
         const deleteBtn = entry.querySelector(".shortcutDelete button");
         const groupSelect = entry.querySelector(".shortcutGroupSelect");
 
         attachInputListeners(inputs, entry);
         updateShortcutGroupSelect(entry, groupId);
         groupSelect.addEventListener("change", () => {
-            saveShortcut(entry);
+            saveShortcut(entry, "groupId", groupSelect.value);
         });
 
         // Tooltip and accessible name
@@ -700,8 +703,8 @@ document.addEventListener("DOMContentLoaded", function () {
             fileInput.value = "";
             if (iconValue === null) return;
 
-            iconInput.value = iconValue;
-            saveShortcut(entry);
+            inputs.icon.value = iconValue;
+            saveShortcut(entry, "icon", iconValue);
         });
 
         deleteBtn.addEventListener("click", () => deleteShortcut(entry));
@@ -777,20 +780,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Attaches event listeners to shortcut input fields
     function attachInputListeners(inputs, entry) {
-        inputs.forEach(input => {
+        for (const [field, input] of Object.entries(inputs)) {
             input.addEventListener("blur", () => {
-                if (input.classList.contains("iconURL")) {
-                    validateIconInput(input);
-                }
-
-                saveShortcut(entry);
+                if (field === "icon") validateIconInput(input);
+                saveShortcut(entry, field, input.value);
             });
             input.addEventListener("focus", e => e.target.select());
-        });
+        }
 
-        inputs[0].addEventListener("keydown", e => e.key === "Enter" && inputs[1].focus());
-        inputs[1].addEventListener("keydown", e => e.key === "Enter" && inputs[2].focus());
-        inputs[2].addEventListener("keydown", e => {
+        inputs.name.addEventListener("keydown", e => e.key === "Enter" && inputs.url.focus());
+        inputs.url.addEventListener("keydown", e => e.key === "Enter" && inputs.icon.focus());
+        inputs.icon.addEventListener("keydown", e => {
             if (e.key !== "Enter") return;
             e.preventDefault();
             e.stopPropagation();
@@ -981,11 +981,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 draggedElement.classList.remove("dragging");
             }
 
-            // Only update if we actually made changes
-            if (pendingReorder) {
-                saveShortcutOrder();
-                pendingReorder = false;
-            }
+            // A stale reorder would write the same outdated rows as a stale deletion.
+            if (pendingReorder && !refreshStoredShortcuts()) saveShortcutOrder();
+            pendingReorder = false;
 
             // Reset state
             dom.shortcutSettingsContainer.classList.remove("dragging-ongoing");
@@ -1328,7 +1326,9 @@ document.addEventListener("DOMContentLoaded", function () {
             renderShortcutGroupSettings();
         }
         const saved = readShortcuts();
-        if (groupsChanged || hasOrderChanged(saved)) loadShortcuts(saved);
+        if (!groupsChanged && !hasOrderChanged(saved)) return false;
+        loadShortcuts(saved);
+        return true;
     }
 
     // Adds a new shortcut
@@ -1360,6 +1360,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function deleteShortcut(entry) {
+        // Refreshing replaces the rows. Let the user choose again from the new list.
+        if (refreshStoredShortcuts() || !entry.isConnected) return;
         const currentAmount = shortcutsCache.length;
         if (currentAmount <= 1) return;
 
@@ -1407,14 +1409,28 @@ document.addEventListener("DOMContentLoaded", function () {
         loadShortcuts();
     }
 
-    function saveShortcut(entry) {
-        const next = shortcutsCache.slice();
-        const item = readShortcutEntry(entry);
-        next[entry._index] = item;
-        if (!persistShortcuts(next)) return;
+    function saveShortcut(entry, field, value) {
+        if (!entry.isConnected) return;
+        const index = entry._index;
+        const previous = shortcutsCache[index];
+        if (previous[field] === value) return;
 
-        const groupSelect = entry.querySelector(".shortcutGroupSelect");
-        groupSelect.setAttribute("aria-label", getTranslation("shortcutGroupAssignment").replace("{shortcut}", () => item.name));
+        const refreshed = refreshStoredShortcuts();
+        const current = shortcutsCache[index];
+        // After a deletion or reorder, the same slot may belong to another shortcut.
+        if (!current || (current.name !== previous.name && current.url !== previous.url)) return;
+        if (field === "groupId" && value && !shortcutGroups.some(group => group.id === value)) return;
+
+        const next = shortcutsCache.slice();
+        const item = { ...current, [field]: value };
+        next[index] = item;
+        if (!persistShortcuts(next)) return;
+        if (refreshed) {
+            renderShortcutEntries();
+        } else if (field === "name") {
+            const groupSelect = entry.querySelector(".shortcutGroupSelect");
+            groupSelect.setAttribute("aria-label", getTranslation("shortcutGroupAssignment").replace("{shortcut}", () => item.name));
+        }
         renderAllShortcuts();
     }
 
