@@ -81,6 +81,27 @@ const zh = {
     "iconFileTooLargeMessage": "所选文件过大：{size}KB。请选择小于{max}KB的文件",
     "iconStorageQuotaMessage": "存储空间已满，无法保存图标。请删除一些自定义图标或使用更小的图片",
 
+    // AI Tools
+    "ai_tools_button": "AI工具",
+    "enable_ai_tools": "显示AI工具快捷方式",
+    "aiToolsSettingsText": "AI工具设置",
+    "aiToolsSettingsInfo": "管理AI工具快捷方式",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "AI工具",
+    "aiSettingsIntro": "选择要显示的AI工具",
+    "resetAISettingsBtn": "重置",
+
     // Personalization
     "personalizationSectionTitle": "个性化",
 
@@ -107,27 +128,6 @@ const zh = {
     "editBookmarkName": "书签名称",
     "editBookmarkURL": "书签URL",
     "deleteBookmark": "确定要删除书签“{title}”吗？",
-
-    // AI Tools
-    "ai_tools_button": "AI工具",
-    "enable_ai_tools": "显示AI工具快捷方式",
-    "aiToolsSettingsText": "AI工具设置",
-    "aiToolsSettingsInfo": "管理AI工具快捷方式",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "AI工具",
-    "aiSettingsIntro": "选择要显示的AI工具",
-    "resetAISettingsBtn": "重置",
 
     // To-do List
     "todoListHover": "待办清单",
@@ -228,7 +228,7 @@ const zh = {
     "adjustOpacityDesc": "调整界面透明度",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "要将此图片设为今日壁纸吗？",
+    "confirmWallpaper": "要将新图片设为壁纸吗？",
     "Nobackgroundset": "当前未设置背景图片",
     "clearbackgroundimage": "确定要清除背景图片吗？",
 

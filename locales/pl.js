@@ -195,7 +195,7 @@ const pl = {
     "adjustOpacityDesc": "Dostosuj przezroczystość interfejsu",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Czy chcesz ustawić nowy obraz jako tapetę dnia?",
+    "confirmWallpaper": "Czy chcesz ustawić nowy obraz jako tapetę?",
     "Nobackgroundset": "Obecnie nie ustawiono obrazu tła.",
     "clearbackgroundimage": "Czy na pewno chcesz usunąć obraz tła?",
 

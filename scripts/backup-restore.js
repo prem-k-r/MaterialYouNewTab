@@ -1,6 +1,6 @@
 /*
  * Material You New Tab
- * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+ * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
  * If not, see <https://www.gnu.org/licenses/>.
@@ -42,7 +42,7 @@ async function backupData() {
 
         console.log("Backup completed successfully!");
     } catch (error) {
-        await alertPrompt((translations[currentLanguage]?.failedbackup || translations["en"].failedbackup) + error.message);
+        await alertPrompt((getTranslation("failedbackup")) + error.message);
     }
 }
 
@@ -58,16 +58,16 @@ async function validateAndRestoreData(event) {
 
             // Validate the structure of the JSON file
             if (!isValidBackupFile(backup)) {
-                await alertPrompt(translations[currentLanguage]?.invalidBackup || translations["en"].invalidBackup);
+                await alertPrompt(getTranslation("invalidBackup"));
                 return;
             }
 
             await restoreData(backup);
 
-            await alertPrompt(translations[currentLanguage]?.restorecompleted || translations["en"].restorecompleted);
+            await alertPrompt(getTranslation("restorecompleted"));
             location.reload();
         } catch (error) {
-            await alertPrompt(translations[currentLanguage]?.restorefailed || translations["en"].restorefailed + error.message);
+            await alertPrompt(getTranslation("restorefailed") + (error?.message ?? String(error)));
         }
     };
     reader.readAsText(file);
@@ -197,9 +197,17 @@ const resetbtn = document.getElementById("resetsettings");
 
 // Clear localStorage and reload the page
 resetbtn.addEventListener("click", async () => {
-    const confirmationMessage = translations[currentLanguage]?.confirmRestore || translations["en"].confirmRestore;
+    const confirmationMessage = getTranslation("confirmRestore");
 
     if (await confirmPrompt(confirmationMessage)) {
+        if (typeof clearImageFromIndexedDB === "function") {
+            try {
+                await clearImageFromIndexedDB();
+            } catch (error) {
+                console.error("Failed to clear wallpaper during reset:", error);
+                return;
+            }
+        }
         localStorage.clear();
         location.reload();
     }

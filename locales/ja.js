@@ -94,6 +94,36 @@ const ja = {
     "iconFileTooLargeMessage": "選択されたファイルが大きすぎます: {size} KB。{max} KB 未満のファイルを使用してください。",
     "iconStorageQuotaMessage": "ストレージ制限に達したため、アイコンを保存できませんでした。いくつかのカスタムアイコンを削除するか、より小さな画像を使用してください。",
 
+    // AI Tools
+    "ai_tools_button": "AIツール",
+    "enable_ai_tools": "AIツールのショートカットを表示",
+    "aiToolsSettingsText": "AIツール設定",
+    "aiToolsSettingsInfo": "AIツールのショートカットを管理",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "AIツール",
+    "aiSettingsIntro": "表示するAIツールを選択",
+    "aiToolAddButton": "AIツールを追加",
+    "aiToolAddTitle": "AIツールを追加します",
+    "aiToolEditTitle": "AIツールを編集",
+    "aiToolAddConfirm": "追加",
+    "aiToolName": "名前",
+    "aiToolUrl": "URL",
+    "aiToolIcon": "アイコンのURLまたはSVG（任意）",
+    "aiToolEditLabel": "{name}を編集",
+    "aiToolDeleteLabel": "{name}を削除",
+    "resetAISettingsBtn": "リセット",
+
     // Personalization
     "personalizationSectionTitle": "カスタマイズ",
 
@@ -169,36 +199,6 @@ const ja = {
     "invalidBookmarkUrl": "有効なURLを入力してください",
     "newFolderButton": "新しいフォルダ",
     "createFolderButton": "フォルダを作成",
-
-    // AI Tools
-    "ai_tools_button": "AIツール",
-    "enable_ai_tools": "AIツールのショートカットを表示",
-    "aiToolsSettingsText": "AIツール設定",
-    "aiToolsSettingsInfo": "AIツールのショートカットを管理",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "AIツール",
-    "aiSettingsIntro": "表示するAIツールを選択",
-    "aiToolAddButton": "AIツールを追加",
-    "aiToolAddTitle": "AIツールを追加します",
-    "aiToolEditTitle": "AIツールを編集",
-    "aiToolAddConfirm": "追加",
-    "aiToolName": "名前",
-    "aiToolUrl": "URL",
-    "aiToolIcon": "アイコンのURLまたはSVG（任意）",
-    "aiToolEditLabel": "{name}を編集",
-    "aiToolDeleteLabel": "{name}を削除",
-    "resetAISettingsBtn": "リセット",
 
     // To-do List
     "todoListHover": "To Doリスト",
@@ -301,7 +301,7 @@ const ja = {
     "adjustOpacityDesc": "背景の透明度を調整",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "新しい画像を今日の壁紙として設定しますか？",
+    "confirmWallpaper": "新しい画像を壁紙として設定しますか？",
     "Nobackgroundset": "背景画像が設定されていません。",
     "clearbackgroundimage": "背景画像を削除しますか？",
 

@@ -81,6 +81,27 @@ const ru = {
     "iconFileTooLargeMessage": "Выбранный файл слишком большой: {size} КБ. Пожалуйста, используйте файл размером менее {max} КБ.",
     "iconStorageQuotaMessage": "Не удалось сохранить иконку, так как достигнут лимит хранилища. Удалите некоторые пользовательские иконки или используйте изображение меньшего размера.",
 
+    // AI Tools
+    "ai_tools_button": "Инструменты ИИ",
+    "enable_ai_tools": "Включить/Отключить ярлыки ИИ",
+    "aiToolsSettingsText": "Настройки ИИ",
+    "aiToolsSettingsInfo": "Управление ярлыками ИИ",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "Нейросети",
+    "aiSettingsIntro": "Выберите, какие инструменты искусственного интеллекта отображать",
+    "resetAISettingsBtn": "Сбросить",
+
     // Personalization
     "personalizationSectionTitle": "Персонализация",
 
@@ -107,27 +128,6 @@ const ru = {
     "editBookmarkName": "Имя закладки",
     "editBookmarkURL": "URL закладки",
     "deleteBookmark": "Вы уверены, что хотите удалить эту закладку \"{title}\"?",
-
-    // AI Tools
-    "ai_tools_button": "Инструменты ИИ",
-    "enable_ai_tools": "Включить/Отключить ярлыки ИИ",
-    "aiToolsSettingsText": "Настройки ИИ",
-    "aiToolsSettingsInfo": "Управление ярлыками ИИ",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "Нейросети",
-    "aiSettingsIntro": "Выберите, какие инструменты искусственного интеллекта отображать",
-    "resetAISettingsBtn": "Сбросить",
 
     // To-do List
     "todoListHover": "Список дел",
@@ -228,7 +228,7 @@ const ru = {
     "adjustOpacityDesc": "Настройка прозрачности интерфейса",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "Хотите установить новое изображение в качестве обоев на весь день?",
+    "confirmWallpaper": "Хотите установить новое изображение в качестве обоев?",
     "Nobackgroundset": "В настоящее время обои не установлены.",
     "clearbackgroundimage": "Вы уверены, что хотите убрать обои?",
 

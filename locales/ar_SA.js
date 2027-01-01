@@ -90,6 +90,36 @@ const ar_SA = {
     "invalidIconUrlMessage": "يرجى إدخال عنوان URL صالح لصورة (يجب أن يبدأ بـ https:// أو http:// أو data:image/).",
     "iconFileTooLargeMessage": "حجم الملف المحدد كبير جدًا: {size} KB. يرجى اختيار ملف أصغر من {max} KB.",
     "iconStorageQuotaMessage": "تعذّر حفظ الأيقونة لأنه تم بلوغ حد التخزين. أزِل بعض الأيقونات المخصصة أو استخدم صورة أصغر حجمًا.",
+    // AI Tools
+    "ai_tools_button": "أدوات الذكاء الاصطناعي",
+    "enable_ai_tools": "إظهار اختصارات أدوات الذكاء الاصطناعي",
+    "aiToolsSettingsText": "إعدادات أدوات الذكاء الاصطناعي",
+    "aiToolsSettingsInfo": "إدارة اختصارات أدوات الذكاء الاصطناعي",
+
+    // AI Tools - Pills
+    "chatGPT": "ChatGPT",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "claude": "Claude",
+    "grok": "Grok",
+    "perplexity": "Perplexity",
+    "deepseek": "DeepSeek",
+    "metaAI": "Meta AI",
+
+    // AI Tools - Modal
+    "ai_tools": "أدوات الذكاء الاصطناعي",
+    "aiSettingsIntro": "اختر أدوات الذكاء الاصطناعي التي تريد عرضها",
+    "aiToolAddButton": "إضافة أداة",
+    "aiToolAddTitle": "إضافة أداة ذكاء اصطناعي مخصصة",
+    "aiToolEditTitle": "تعديل أداة الذكاء الاصطناعي المخصصة",
+    "aiToolAddConfirm": "إضافة",
+    "aiToolName": "الاسم",
+    "aiToolUrl": "عنوان URL",
+    "aiToolIcon": "عنوان URL للأيقونة أو SVG (اختياري)",
+    "aiToolEditLabel": "تعديل {name}",
+    "aiToolDeleteLabel": "حذف {name}",
+    "resetAISettingsBtn": "إعادة تعيين",
+
     // Personalization
     "personalizationSectionTitle": "التخصيص",
 
@@ -164,36 +194,6 @@ const ar_SA = {
     "invalidBookmarkUrl": "يرجى إدخال عنوان URL صالح",
     "newFolderButton": "مجلد جديد",
     "createFolderButton": "إنشاء مجلد",
-
-    // AI Tools
-    "ai_tools_button": "أدوات الذكاء الاصطناعي",
-    "enable_ai_tools": "إظهار اختصارات أدوات الذكاء الاصطناعي",
-    "aiToolsSettingsText": "إعدادات أدوات الذكاء الاصطناعي",
-    "aiToolsSettingsInfo": "إدارة اختصارات أدوات الذكاء الاصطناعي",
-
-    // AI Tools - Pills
-    "chatGPT": "ChatGPT",
-    "gemini": "Gemini",
-    "copilot": "Copilot",
-    "claude": "Claude",
-    "grok": "Grok",
-    "perplexity": "Perplexity",
-    "deepseek": "DeepSeek",
-    "metaAI": "Meta AI",
-
-    // AI Tools - Modal
-    "ai_tools": "أدوات الذكاء الاصطناعي",
-    "aiSettingsIntro": "اختر أدوات الذكاء الاصطناعي التي تريد عرضها",
-    "aiToolAddButton": "إضافة أداة",
-    "aiToolAddTitle": "إضافة أداة ذكاء اصطناعي مخصصة",
-    "aiToolEditTitle": "تعديل أداة الذكاء الاصطناعي المخصصة",
-    "aiToolAddConfirm": "إضافة",
-    "aiToolName": "الاسم",
-    "aiToolUrl": "عنوان URL",
-    "aiToolIcon": "عنوان URL للأيقونة أو SVG (اختياري)",
-    "aiToolEditLabel": "تعديل {name}",
-    "aiToolDeleteLabel": "حذف {name}",
-    "resetAISettingsBtn": "إعادة تعيين",
 
     // To-do List
     "todoListHover": "قائمة المهام",
@@ -298,7 +298,7 @@ const ar_SA = {
     "adjustOpacityDesc": "ضبط عتامة الواجهة",
 
     // Wallpaper Alerts
-    "confirmWallpaper": "هل ترغب في تعيين صورة جديدة كخلفية اليوم؟",
+    "confirmWallpaper": "هل ترغب في تعيين صورة جديدة كخلفية؟",
     "Nobackgroundset": "لا توجد خلفية معينة حاليًا.",
     "clearbackgroundimage": "هل أنت متأكد أنك تريد مسح صورة الخلفية؟",
     // Settings

@@ -1,6 +1,6 @@
 /*
  * Material You New Tab
- * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+ * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
  * If not, see <https://www.gnu.org/licenses/>.
@@ -51,9 +51,24 @@ async function requestOptionalPermission(permissionRequest, unsupportedKey = nul
         return isFirefox
             ? Boolean(await permApi.request(permissionRequest))
             : await new Promise(resolve => permApi.request(permissionRequest, granted => {
-                resolve(chrome.runtime.lastError ? false : Boolean(granted));
+                if (chrome.runtime.lastError) {
+                    console.warn("Optional permission request failed:", chrome.runtime.lastError.message);
+                    resolve(false);
+                    return;
+                }
+                resolve(Boolean(granted));
             }));
-    } catch {
+    } catch (error) {
+        if (isFirefox && permApi.contains) {
+            try {
+                if (await permApi.contains(permissionRequest)) {
+                    return true;
+                }
+            } catch {
+                // Fall through to warning/alert below
+            }
+        }
+        console.warn("Optional permission request failed:", error);
         if (unsupportedKey) await alertPrompt(getTranslation(unsupportedKey));
         return false;
     }

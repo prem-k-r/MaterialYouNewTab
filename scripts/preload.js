@@ -1,6 +1,6 @@
 /*
  * Material You New Tab
- * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+ * Copyright (c) 2024-2027 Prem, 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
  * If not, see <https://www.gnu.org/licenses/>.
@@ -24,6 +24,23 @@
     const savedOpacity = localStorage.getItem('bgOpacity');
     if (savedOpacity) {
         root.style.setProperty('--transparency', `${Math.round(Number(savedOpacity))}%`);
+    }
+
+    // --- Wallpaper blur ---
+    const savedBlur = Math.round(Number(localStorage.getItem('wallpaperBlur')));
+    if (savedBlur > 0) {
+        root.style.setProperty('--wallpaper-blur', `${Math.min(24, savedBlur)}px`);
+        root.setAttribute('data-wallpaper-blur', 'true');
+    }
+
+    // --- Wallpaper dim ---
+    const savedDim = localStorage.getItem('wallpaperDimOpacity');
+    if (savedDim) {
+        root.style.setProperty('--wallpaper-dim-opacity', `${Math.round(Number(savedDim))}%`);
+    }
+    const savedDimColor = localStorage.getItem('wallpaperDimColor');
+    if (/^#[0-9a-f]{6}$/i.test(savedDimColor)) {
+        root.style.setProperty('--wallpaper-dim-color', savedDimColor);
     }
 
     // Watch for the <body> to be created and instantly set it to "wallpaper" before the screen paints
