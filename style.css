@@ -2828,6 +2828,7 @@ body #bookmarkButton.bookmark-button.rotate {
 	font-size: 1.36rem;
 	display: block;
 	word-wrap: break-word;
+	white-space: pre-wrap;
 	max-width: 18.75rem;
 	max-height: 4.3rem;
 	min-height: 2.5rem;
@@ -2850,6 +2851,12 @@ body[data-bg="wallpaper"] #userText {
 		var(--accentLightTint-blue) var(--transparency),
 		transparent
 	);
+}
+
+#userText:empty:not(:focus)::before {
+	content: attr(data-placeholder);
+	opacity: 0.75;
+	pointer-events: none;
 }
 
 #userText::-webkit-scrollbar {
