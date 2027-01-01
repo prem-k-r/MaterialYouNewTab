@@ -52,6 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
     userTextDiv.addEventListener("blur", () => {
         const text = userTextDiv.innerText.trim();
         saveUserText(text);
-        if (!text) userTextDiv.textContent = "";
+        userTextDiv.textContent = text;
     });
 });
