@@ -28,8 +28,8 @@ function isWallpaperSlideshow(state) {
 }
 
 function notifyWallpaperChange() {
-    localStorage.setItem("wallpaperSyncTimestamp", String(Date.now()));
     ++bgOpId;
+    localStorage.setItem("wallpaperSyncTimestamp", String(Date.now()));
 }
 
 function setWallpaperSlideshow(state) {
@@ -157,21 +157,25 @@ folderInput.addEventListener("change", async () => {
         file.type.startsWith("image/") ||
         (!file.type && /\.(avif|bmp|gif|ico|jpe?g|png|svg|webp)$/i.test(file.name))
     ));
+    await runWallpaperLibraryAction(() => validateAndImportFolder(candidates));
+});
+
+async function validateAndImportFolder(candidates) {
     // Decode one file at a time to bound memory use for large folders.
     const images = [];
     for (const file of candidates) {
         if (await canLoadWallpaperImage(file)) images.push(file);
     }
     if (!images.length) {
-        await alertPrompt(getTranslation("wallpaperFolderEmpty"));
+        alertPrompt(getTranslation("wallpaperFolderEmpty"));
         return;
     }
 
     const folder = images[0].webkitRelativePath.split("/")[0];
     const collator = new Intl.Collator(undefined, { numeric: true });
     images.sort((left, right) => collator.compare(left.webkitRelativePath, right.webkitRelativePath));
-    await runWallpaperLibraryAction(() => importWallpaperFolder(images, folder));
-});
+    await importWallpaperFolder(images, folder);
+}
 
 slideshowControls.addEventListener("change", () => {
     const minutes = Number(slideshowInterval.value);

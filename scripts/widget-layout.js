@@ -74,8 +74,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let gesture;
     let frame;
 
-    function getWidgetState(widget) {
-        const state = layout[widget.id] || {};
+    function getWidgetState(widget, source = layout) {
+        const state = source[widget.id] || {};
         return {
             x: Number.isFinite(state.x) ? clamp(state.x, -bounds.x, bounds.x) : 0,
             y: Number.isFinite(state.y) ? clamp(state.y, -bounds.y, bounds.y) : 0,
@@ -116,6 +116,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function saveWidget(widget, changes) {
         const saved = readWidgetLayout();
+        // A shrink in another tab can put the grip outside the viewport on release.
+        const latest = getWidgetState(widget, saved);
+        if (mode === "move" && latest.scale !== getWidgetState(widget).scale) {
+            const moved = { ...latest, ...changes };
+            applyWidget(widget, moved);
+            const rect = getWidgetRect(widget);
+            if (rect) changes = getWidgetChanges(moved, rect, 0, 0);
+        }
         saved[widget.id] = { ...saved[widget.id], ...changes };
         try {
             localStorage.setItem(widgetLayoutStorageKey, JSON.stringify(saved));

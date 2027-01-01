@@ -569,11 +569,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // Handles the new shortcut button click with animation and focus
     let focusTimeoutId;
     function handleNewShortcutClick() {
-        if (this.classList.contains("inactive")) return;
-
-        const currentAmount = parseInt(localStorage.getItem("shortcutAmount")) || shortcutsCache.length;
-        if (currentAmount >= MAX_SHORTCUTS) return;
-
         if (!addNewShortcut()) return;
 
         // Scroll to the new shortcut and focus on the URL input
@@ -592,12 +587,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Loads shortcuts from localStorage or uses presets if none exist
-    function loadShortcuts() {
+    function readShortcuts() {
         const amount = localStorage.getItem("shortcutAmount") || presets.length;
-        const deleteInactive = amount <= 1;
-
-        shortcutsCache = [];
-
+        const items = [];
         for (let i = 0; i < amount; i++) {
             const name = localStorage.getItem(`shortcutName${i}`) || (presets[i] ? presets[i].name : PLACEHOLDER.name);
             const url = localStorage.getItem(`shortcutURL${i}`) || (presets[i] ? presets[i].url : PLACEHOLDER.url);
@@ -605,17 +597,21 @@ document.addEventListener("DOMContentLoaded", function () {
             const savedGroup = localStorage.getItem(`shortcutGroup${i}`);
             const groupId = shortcutGroups.some(group => group.id === savedGroup) ? savedGroup : "";
 
-            shortcutsCache.push({ name, url, icon, groupId });
-
-            const entry = createShortcutEntry(name, url, icon, deleteInactive, i, groupId);
-            dom.shortcutSettingsContainer.appendChild(entry);
+            items.push({ name, url, icon, groupId });
         }
+        return items;
+    }
 
-        // Disable new shortcut button if max reached
-        if (amount >= MAX_SHORTCUTS) {
-            dom.newShortcutButton.classList.add("inactive");
-        }
+    function renderShortcutEntries() {
+        dom.shortcutSettingsContainer.replaceChildren(...shortcutsCache.map((item, index) =>
+            createShortcutEntry(item.name, item.url, item.icon, shortcutsCache.length === 1, index, item.groupId)
+        ));
+        dom.newShortcutButton.classList.toggle("inactive", shortcutsCache.length >= MAX_SHORTCUTS);
+    }
 
+    function loadShortcuts(items = readShortcuts()) {
+        shortcutsCache = items;
+        renderShortcutEntries();
         renderAllShortcuts();
     }
 
@@ -1074,9 +1070,7 @@ document.addEventListener("DOMContentLoaded", function () {
             for (const [key, value] of previous) {
                 if (value !== null) localStorage.setItem(key, value);
             }
-            dom.shortcutSettingsContainer.replaceChildren(...shortcutsCache.map((item, index) =>
-                createShortcutEntry(item.name, item.url, item.icon, shortcutsCache.length === 1, index, item.groupId)
-            ));
+            renderShortcutEntries();
             console.error("Could not save shortcuts:", error);
             alertPrompt(getTranslation("shortcutSaveError"));
             return false;
@@ -1318,7 +1312,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Adds a new shortcut
     function addNewShortcut(name = PLACEHOLDER.name, url = PLACEHOLDER.url) {
-        const currentAmount = parseInt(localStorage.getItem("shortcutAmount")) || shortcutsCache.length;
+        // Another tab may have added, edited or removed entries since this tab opened.
+        const groups = readShortcutGroups();
+        const groupsChanged = JSON.stringify(groups) !== JSON.stringify(shortcutGroups);
+        if (groupsChanged) {
+            shortcutGroups = groups;
+            renderShortcutGroupSettings();
+        }
+        const saved = readShortcuts();
+        if (groupsChanged || hasOrderChanged(saved)) loadShortcuts(saved);
+
+        const currentAmount = shortcutsCache.length;
         if (currentAmount >= MAX_SHORTCUTS) {
             alertPrompt(getTranslation("shortcutLimitReached").replace("{max}", localizeNumbers(String(MAX_SHORTCUTS), currentLanguage)));
             return;
@@ -1388,9 +1392,6 @@ document.addEventListener("DOMContentLoaded", function () {
         await new Promise(resolve => setTimeout(resolve, 300));
 
         // Reset UI
-        dom.shortcutSettingsContainer.innerHTML = "";
-        dom.shortcutsContainer.innerHTML = "";
-        dom.newShortcutButton.classList.remove("inactive");
         setTimeout(() => svg.classList.remove("rotate-animation"), 500);
 
         // Reload

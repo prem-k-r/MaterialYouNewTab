@@ -40,12 +40,16 @@
         };
     }
 
-    function savePreferences({ order, hidden }) {
+    async function savePreferences({ order, hidden }) {
         try {
             localStorage.setItem(preferencesKey, JSON.stringify({ order, hidden: [...hidden] }));
         } catch (error) {
             console.error("Could not save Google Apps preferences:", error);
-            alertPrompt(getTranslation("googleAppsSaveError"));
+            renderPreferences();
+            const focused = list.contains(document.activeElement) ? document.activeElement : null;
+            await alertPrompt(getTranslation("googleAppsSaveError"));
+            if (focused?.isConnected && !focused.disabled) focused.focus();
+            return;
         }
         renderPreferences();
     }
