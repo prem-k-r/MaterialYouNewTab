@@ -1416,6 +1416,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if (previous[field] === value) return;
 
         const refreshed = refreshStoredShortcuts();
+        // A replaced select belongs to the old row. Let the user choose again from the refreshed list.
+        if (refreshed && field === "groupId") return;
+
         const current = shortcutsCache[index];
         // After a deletion or reorder, the same slot may belong to another shortcut.
         if (!current || (current.name !== previous.name && current.url !== previous.url)) return;
