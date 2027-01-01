@@ -326,7 +326,7 @@ MYNT is free, ad-free, and telemetry-free. If you enjoy using MYNT, consider sup
 
 ## 📜 License
 
-Copyright (C) 2024-2026 Prem Kumar
+Copyright (C) 2024-2027 Prem Kumar
 
 Copyright (C) 2023-2025 XengShi
 

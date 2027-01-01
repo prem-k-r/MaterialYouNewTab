@@ -11,7 +11,7 @@
       ```javascript
       /* 
        * Material You New Tab
-       * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+       * Copyright (c) 2024-2027 Prem, 2023-2025 XengShi
        * Licensed under the GNU General Public License v3.0 (GPL-3.0)
        */
       ```  
