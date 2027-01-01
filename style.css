@@ -4614,10 +4614,20 @@ body[data-bg="wallpaper"] .aiToolsCont .hangno {
 	}
 }
 
+.aiToolsCont .toolsContClip {
+	display: flex;
+	height: 100%;
+	overflow-x: clip;
+	overflow-y: visible;
+	margin-inline-start: -25px;
+	padding-inline-start: 55px;
+	pointer-events: none;
+}
+
 .aiToolsCont .toolsCont {
 	display: none;
 	position: relative;
-	margin-inline-start: 30px;
+	pointer-events: auto;
 	transition: all 500ms;
 	gap: 0;
 	transform-origin: left;
