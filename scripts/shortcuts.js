@@ -468,26 +468,31 @@ document.addEventListener("DOMContentLoaded", function () {
             remove.textContent = getTranslation("shortcutGroupDelete");
             remove.addEventListener("click", () => deleteShortcutGroup(group.id));
 
-            const update = () => {
+            const update = changes => {
+                refreshStoredShortcuts();
                 const current = shortcutGroups.find(item => item.id === group.id);
                 if (!current) return;
-                name.value = name.value.trim() || current.name;
-                const next = { id: group.id, name: name.value, icon: icon.value.trim(), showName: showName.checked };
+
+                // Only replace the edited field; another tab may have changed the others.
+                const next = { ...current, ...changes };
+                next.name = next.name.trim() || current.name;
+                name.value = next.name;
                 if (!saveShortcutGroups(shortcutGroups.map(item => item.id === group.id ? next : item))) {
                     name.value = current.name;
                     icon.value = current.icon || "";
                     showName.checked = current.showName !== false;
                     return;
                 }
+                if (!row.isConnected) renderShortcutGroupSettings();
                 refreshShortcutGroupSelects();
                 renderAllShortcuts();
             };
-            name.addEventListener("change", update);
+            name.addEventListener("change", () => update({ name: name.value }));
             icon.addEventListener("change", () => {
                 validateIconInput(icon);
-                update();
+                update({ icon: icon.value.trim() });
             });
-            showName.addEventListener("change", update);
+            showName.addEventListener("change", () => update({ showName: showName.checked }));
             row.append(name, icon, label, remove);
             groupsList.append(row);
         });
@@ -498,6 +503,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!group || !(await confirmPrompt(getTranslation("shortcutGroupDeleteConfirm").replace("{group}", () => group.name)))) {
             return;
         }
+        // Assignments and groups can both change while the confirmation is open.
+        refreshStoredShortcuts();
+        if (!shortcutGroups.some(item => item.id === groupId)) return;
         if (!saveShortcutGroups(shortcutGroups.filter(item => item.id !== groupId))) return;
         shortcutsCache.forEach((item, index) => {
             if (item.groupId === groupId) {
@@ -554,6 +562,7 @@ document.addEventListener("DOMContentLoaded", function () {
             event.preventDefault();
             const name = groupNameInput.value.trim();
             if (!name) return;
+            refreshStoredShortcuts();
             if (!saveShortcutGroups([...shortcutGroups, { id: crypto.randomUUID(), name, icon: "", showName: true }])) return;
             groupForm.reset();
             renderShortcutGroupSettings();
@@ -1310,8 +1319,7 @@ document.addEventListener("DOMContentLoaded", function () {
         syncAdaptiveIconsClass(this.checked);
     }
 
-    // Adds a new shortcut
-    function addNewShortcut(name = PLACEHOLDER.name, url = PLACEHOLDER.url) {
+    function refreshStoredShortcuts() {
         // Another tab may have added, edited or removed entries since this tab opened.
         const groups = readShortcutGroups();
         const groupsChanged = JSON.stringify(groups) !== JSON.stringify(shortcutGroups);
@@ -1321,7 +1329,11 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         const saved = readShortcuts();
         if (groupsChanged || hasOrderChanged(saved)) loadShortcuts(saved);
+    }
 
+    // Adds a new shortcut
+    function addNewShortcut(name = PLACEHOLDER.name, url = PLACEHOLDER.url) {
+        refreshStoredShortcuts();
         const currentAmount = shortcutsCache.length;
         if (currentAmount >= MAX_SHORTCUTS) {
             alertPrompt(getTranslation("shortcutLimitReached").replace("{max}", localizeNumbers(String(MAX_SHORTCUTS), currentLanguage)));
@@ -1376,12 +1388,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const svg = dom.resetShortcutsButton.querySelector("svg");
         svg.classList.add("rotate-animation");
 
-        // Clear storage
-        for (let i = 0; i < shortcutsCache.length; i++) {
-            localStorage.removeItem(`shortcutName${i}`);
-            localStorage.removeItem(`shortcutURL${i}`);
-            localStorage.removeItem(`shortcutIcon${i}`);
-            localStorage.removeItem(`shortcutGroup${i}`);
+        // Clear persisted slots, including entries added by another tab or left by an earlier reset.
+        for (const key of Object.keys(localStorage)) {
+            if (/^shortcut(?:Name|URL|Icon|Group)\d+$/.test(key)) localStorage.removeItem(key);
         }
         localStorage.removeItem("shortcutAmount");
         localStorage.removeItem(groupsKey);
