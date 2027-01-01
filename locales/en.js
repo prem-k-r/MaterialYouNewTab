@@ -213,6 +213,7 @@ const en = {
     "gappsHeaderTitle": "Your favorites",
     "gappsCancelBtn": "Cancel",
     "gappsDoneBtn": "Done",
+    "gappsSaveFailed": "Could not save Google Apps changes. Please try again.",
 
     // Clock
     "clockSectionTitle": "Clock",

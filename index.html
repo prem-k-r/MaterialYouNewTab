@@ -101,6 +101,10 @@
             <path
                 d="M8 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0m0 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0m-2 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4m8-14a2 2 0 1 1-4 0 2 2 0 0 1 4 0m-2 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4m2 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4-10a2 2 0 1 0 0-4 2 2 0 0 0 0 4m2 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0m-2 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4" />
         </symbol>
+        <symbol id="mynt-edit" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z" />
+        </symbol>
         <symbol id="mynt-feels-like" viewBox="0 0 24 24">
             <path d="M8 10.255V5a4 4 0 0 1 8 0v5.255a7 7 0 1 1-8 0ZM8 16a4 4 0 1 0 8 0H8Z" />
         </symbol>
@@ -836,9 +840,8 @@
         <div class="gapps-header">
             <span class="gapps-header-title" id="gappsHeaderTitle">Your favorites</span>
             <button class="gapps-edit-btn" id="gappsEditBtn" title="Edit favorites" aria-label="Edit favorites">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
-                    <path fill="currentColor"
-                        d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z" />
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#mynt-edit" />
                 </svg>
             </button>
             <div class="gapps-edit-actions" id="gappsEditActions" style="display: none;">

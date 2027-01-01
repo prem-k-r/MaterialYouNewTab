@@ -620,6 +620,7 @@ body[data-bg="wallpaper"] .tooltip-text {
 		transparent
 	);
 	transform: translateY(-4px);
+	z-index: 2;
 }
 
 /* Expand label on hover to show full name.
@@ -637,16 +638,18 @@ body[data-bg="wallpaper"] .tooltip-text {
 .icon-item:hover .label::after {
 	content: attr(data-label);
 	position: absolute;
-	top: 0;
+	top: -2px;
 	left: 50%;
 	transform: translateX(-50%);
 	width: max-content;
 	max-width: 90px;
+	padding: 2px 6px;
+	border-radius: 8px;
+	background-color: var(--bg-color-blue);
 	color: var(--textColorDark-blue);
 	white-space: normal;
 	word-break: break-word;
-	z-index: 1;
-	pointer-events: none;
+	z-index: 2;
 }
 
 /* Customize scrollbar to appear on the border */
@@ -960,20 +963,15 @@ body[data-bg="wallpaper"] .tooltip-text {
 	pointer-events: none;
 }
 
-/* Hidden app style */
-.icon-item.hidden-app {
+/* Hidden app style — fade only the icon and label so action buttons stay crisp */
+.icon-item.hidden-app .menuicon,
+.icon-item.hidden-app .label {
 	opacity: 0.35;
 }
 
-.icon-item.hidden-app:hover {
+.icon-item.hidden-app:hover .menuicon,
+.icon-item.hidden-app:hover .label {
 	opacity: 0.6;
-}
-
-/* Keep unhide (show) button fully visible on hidden apps */
-.icon-item.hidden-app .gapps-hide-btn {
-	opacity: 1;
-	/* Override parent's reduced opacity to keep the button actionable-looking */
-	filter: brightness(calc(1 / 0.35));
 }
 
 /* --- Drag & Drop States --- */

@@ -7,8 +7,8 @@
  */
 
 // ------------------------Google App Menu-----------------------------------
-// ---- App Registry: all Google apps with SVG icons ----
-const GOOGLE_APPS_REGISTRY = [
+// ---- All Google apps with SVG icons ----
+const GOOGLE_APPS = [
     {
         id: "account",
         name: "Account",
@@ -55,7 +55,7 @@ const GOOGLE_APPS_REGISTRY = [
         id: "drive",
         name: "Drive",
         url: "https://drive.google.com/",
-        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" fill="currentColor"><mask id="a" width="168" height="154" x="12" y="18" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path d="M63.09 37c14.6-25.3 51.193-25.3 65.8 0l45.033 78c14.62 25.334-3.6 57.001-32.91 57.001H50.967c-29.2 0-47.536-31.667-32.91-57"/></mask><g mask="url(#a)"><path d="M211.905 172.02h-91.888l-19.015-32.934 45.944-79.5m-166.865 112.42L45.04 59.494v.002L26.032 92.422h38.02L110 172"/><path d="M96.007-25.085 141.954 54.5l-19.011 32.928H3"/></g></svg>`
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" fill="currentColor"><mask id="gapps-drive-mask" width="168" height="154" x="12" y="18" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path d="M63.09 37c14.6-25.3 51.193-25.3 65.8 0l45.033 78c14.62 25.334-3.6 57.001-32.91 57.001H50.967c-29.2 0-47.536-31.667-32.91-57"/></mask><g mask="url(#gapps-drive-mask)"><path d="M211.905 172.02h-91.888l-19.015-32.934 45.944-79.5m-166.865 112.42L45.04 59.494v.002L26.032 92.422h38.02L110 172"/><path d="M96.007-25.085 141.954 54.5l-19.011 32.928H3"/></g></svg>`
     },
     {
         id: "photos",
@@ -91,7 +91,7 @@ const GOOGLE_APPS_REGISTRY = [
         id: "news",
         name: "News",
         url: "https://news.google.com/",
-        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"><path fill="currentColor" d="M21.267 21.2a.614.614 0 0 1-.613.613H3.344a.614.614 0 0 1-.612-.613V8.115a.614.614 0 0 1 .613-.613h17.309a.614.614 0 0 1 .613.613zm-3.032-3.42v-1.195a.08.08 0 0 0-.08-.08h-5.373v1.361h5.373a.08.08 0 0 0 .08-.083zm.817-2.587v-1.201a.08.08 0 0 0-.079-.082h-6.19v1.362h6.189a.08.08 0 0 0 .08-.078v-.004zm-.817-2.588V11.4a.08.08 0 0 0-.08-.08h-5.373v1.361h5.373a.08.08 0 0 0 .08-.079zM8.15 14.045v1.226h1.77c-.145.748-.804 1.292-1.77 1.292a1.976 1.976 0 0 1 0-3.95 1.77 1.77 0 0 1 1.253.49l.934-.932a3.14 3.14 0 0 0-2.187-.853 3.268 3.268 0 1 0 0 6.537c1.89 0 3.133-1.328 3.133-3.197a4 4 0 0 0-.052-.619zM2.27 7.654a.616.616 0 0 1 .613-.613h12.154l-1.269-3.49a.595.595 0 0 0-.743-.383L.368 7.775a.594.594 0 0 0-.323.775l2.225 6.112za.616.616 0 0 1 .613-.613h12.154l-1.269-3.49a.595.595 0 0 0-.743-.383L.368 7.775a.594.594 0 0 0-.323.775l2.225 6.112zm21.312-.31-8.803-2.37.751 2.067h5.584a.614.614 0 0 1 .613.613v8.794l2.247-8.365a.59.59 0 0 0-.392-.74m-4.496-1.675V2.795a.61.61 0 0 0-.611-.608H5.524a.61.61 0 0 0-.616.605v2.837l8.39-3.052a.594.594 0 0 1 .743.39l.544 1.497z"/></svg>`
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"><path fill="currentColor" d="M21.267 21.2a.614.614 0 0 1-.613.613H3.344a.614.614 0 0 1-.612-.613V8.115a.614.614 0 0 1 .613-.613h17.309a.614.614 0 0 1 .613.613zm-3.032-3.42v-1.195a.08.08 0 0 0-.08-.08h-5.373v1.361h5.373a.08.08 0 0 0 .08-.083zm.817-2.587v-1.201a.08.08 0 0 0-.079-.082h-6.19v1.362h6.189a.08.08 0 0 0 .08-.078v-.004zm-.817-2.588V11.4a.08.08 0 0 0-.08-.08h-5.373v1.361h5.373a.08.08 0 0 0 .08-.079zM8.15 14.045v1.226h1.77c-.145.748-.804 1.292-1.77 1.292a1.976 1.976 0 0 1 0-3.95 1.77 1.77 0 0 1 1.253.49l.934-.932a3.14 3.14 0 0 0-2.187-.853 3.268 3.268 0 1 0 0 6.537c1.89 0 3.133-1.328 3.133-3.197a4 4 0 0 0-.052-.619zM2.27 7.654a.616.616 0 0 1 .613-.613h12.154l-1.269-3.49a.595.595 0 0 0-.743-.383L.368 7.775a.594.594 0 0 0-.323.775l2.225 6.112zm21.312-.31-8.803-2.37.751 2.067h5.584a.614.614 0 0 1 .613.613v8.794l2.247-8.365a.59.59 0 0 0-.392-.74m-4.496-1.675V2.795a.61.61 0 0 0-.611-.608H5.524a.61.61 0 0 0-.616.605v2.837l8.39-3.052a.594.594 0 0 1 .743.39l.544 1.497z"/></svg>`
     },
     {
         id: "contacts",
@@ -237,7 +237,7 @@ const GOOGLE_APPS_REGISTRY = [
         id: "merchantcenter",
         name: "Merchant Center",
         url: "https://merchants.google.com/",
-        svg: `<svg height="250" width="250" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0.02 0.02 40.98 40.96"><defs><path id="b" d="M13.75 20.1a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1m16.536 4.763-9.36-9.36a2.07 2.07 0 0 0-1.466-.603h-7.28a2.073 2.073 0 0 0-2.08 2.08v7.28c0 .572.229 1.092.614 1.466l9.35 9.36c.384.375.904.614 1.476.614s1.092-.239 1.466-.614l7.28-7.28c.385-.374.614-.894.614-1.466 0-.582-.239-1.102-.614-1.477"/></defs><g fill="none" fill-rule="evenodd"><path d="M.02 9.833h40.96v27.734a3.413 3.413 0 0 1-3.413 3.413H3.433A3.414 3.414 0 0 1 .02 37.567z" fill="currentColor"/><path d="m14.471 29.421 10.637-9.726L41 35.563l-.007 2.004a3.43 3.43 0 0 1-3.426 3.413H26.081z" fill="url(#a)"/><path d="M.02 3.433A3.413 3.413 0 0 1 3.433.02h34.134a3.413 3.413 0 0 1 3.413 3.413v6.4H.02z" fill="currentColor" opacity=".8"/><path d="M18.793 4.713h-4.054a1.493 1.493 0 0 0 0 2.986H26.26a1.493 1.493 0 0 0 0-2.986h-4.054v-.427a1.707 1.707 0 1 0-3.414 0z" fill="#fff"/><use fill="#fff" xlink:href="#b"/></g></svg>`
+        svg: `<svg height="250" width="250" xmlns="http://www.w3.org/2000/svg" viewBox="0.02 0.02 40.98 40.96"><defs><path id="gapps-merchant-tag" d="M13.75 20.1a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1m16.536 4.763-9.36-9.36a2.07 2.07 0 0 0-1.466-.603h-7.28a2.073 2.073 0 0 0-2.08 2.08v7.28c0 .572.229 1.092.614 1.466l9.35 9.36c.384.375.904.614 1.476.614s1.092-.239 1.466-.614l7.28-7.28c.385-.374.614-.894.614-1.466 0-.582-.239-1.102-.614-1.477"/></defs><g fill="none" fill-rule="evenodd"><path d="M.02 9.833h40.96v27.734a3.413 3.413 0 0 1-3.413 3.413H3.433A3.414 3.414 0 0 1 .02 37.567z" fill="currentColor"/><path d="M.02 3.433A3.413 3.413 0 0 1 3.433.02h34.134a3.413 3.413 0 0 1 3.413 3.413v6.4H.02z" fill="currentColor" opacity=".8"/><path d="M18.793 4.713h-4.054a1.493 1.493 0 0 0 0 2.986H26.26a1.493 1.493 0 0 0 0-2.986h-4.054v-.427a1.707 1.707 0 1 0-3.414 0z" fill="#fff"/><use fill="#fff" href="#gapps-merchant-tag"/></g></svg>`
     },
     {
         id: "wallet",
@@ -272,7 +272,7 @@ const GOOGLE_APPS_REGISTRY = [
 ];
 
 // Default first 18 apps are favorites (matching the original above-separator apps)
-const DEFAULT_FAVORITE_IDS = GOOGLE_APPS_REGISTRY.slice(0, 18).map(app => app.id);
+const DEFAULT_FAVORITE_IDS = GOOGLE_APPS.slice(0, 18).map(app => app.id);
 
 // ---- State Management ----
 // Both lists are persisted together under one key; the legacy per-list keys are read as a fallback.
@@ -340,7 +340,7 @@ let snapshotFavoriteIds = null;
 let snapshotHiddenIds = null;
 
 function getAppById(id) {
-    return GOOGLE_APPS_REGISTRY.find(app => app.id === id);
+    return GOOGLE_APPS.find(app => app.id === id);
 }
 
 function createAppElement(app, isFavorite) {
@@ -478,12 +478,8 @@ function createAppElement(app, isFavorite) {
                 if (isHidden) {
                     // Unhide: only remove from hiddenIds, do NOT add to favorites
                     hiddenIds = hiddenIds.filter(id => id !== app.id);
-                    hideBtn.title = "Hide app";
-                    hideBtn.setAttribute("aria-label", "Hide app");
                 } else {
                     hiddenIds.push(app.id);
-                    hideBtn.title = "Show app";
-                    hideBtn.setAttribute("aria-label", "Show app");
                 }
                 renderApps();
                 // Focus the replacement Hide/Show control on the re-rendered tile
@@ -564,7 +560,7 @@ function renderApps() {
 
     // Render others (not favorited)
     let othersCount = 0;
-    GOOGLE_APPS_REGISTRY.forEach(app => {
+    GOOGLE_APPS.forEach(app => {
         if (!favoriteIds.includes(app.id)) {
             const el = createAppElement(app, false);
             // In non-edit mode, hidden apps are not shown at all
@@ -649,8 +645,7 @@ function handleDrop(e) {
         const rect = this.getBoundingClientRect();
         const isRtl = getComputedStyle(this).direction === "rtl";
         const isTrailingX = isRtl ? (e.clientX < rect.left + rect.width / 2) : (e.clientX > rect.left + rect.width / 2);
-        const isLowerY = e.clientY > rect.top + rect.height / 2;
-        const dropAfter = isTrailingX || isLowerY;
+        const dropAfter = isTrailingX;
 
         favoriteIds.splice(fromIdx, 1);
         const toIdx = favoriteIds.indexOf(toId); // recompute after removal
