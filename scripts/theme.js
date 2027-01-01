@@ -13,6 +13,9 @@ const radioButtons = document.querySelectorAll(".colorPlate");
 const colorPicker = document.getElementById("colorPicker");
 const colorPickerLabel = document.getElementById("rangColor");
 
+// TODO: Remove in a future release; clears a key no longer used since shortcut icons read the theme color from CSS
+localStorage.removeItem("accentLightTintColor");
+
 let themeSwitchRaf = null;
 function withoutThemeTransitions(fn) {
     const root = document.documentElement;

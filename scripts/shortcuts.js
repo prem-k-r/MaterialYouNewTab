@@ -202,7 +202,7 @@ const iconUtils = (() => {
         return element;
     }
 
-    // Icons are images, so CSS can't recolor them: letters and currentColor in custom SVGs get the current theme's color
+    // <img> icons can't inherit CSS color, so bake the theme color in
     function getIconColor() {
         if (document.documentElement.classList.contains("black-theme")) return "#bfbfbf";
         return getComputedStyle(document.documentElement).getPropertyValue("--accentLightTint-blue").trim() || "#e2eeff";
@@ -224,9 +224,9 @@ const iconUtils = (() => {
         setIconType(img, "letter");
     }
 
-    // Fills currentColor in a custom SVG icon with the theme's color; the SVG is saved with currentColor
+    // Saved SVGs keep currentColor; it's replaced only when drawn
     function setThemedSvgIcon(img, source) {
-        // A "#" starts the URL's fragment (e.g. #svgView(...)), which isn't part of the SVG: keep it as it is
+        // Keep any #fragment (e.g. #svgView) outside the decoded SVG
         const match = source.match(/^data:image\/svg\+xml(?:;charset=utf-8)?,([^#]*)(#.*)?$/is);
         if (!match) {
             img.src = source;
@@ -240,17 +240,18 @@ const iconUtils = (() => {
             img.src = source;
             return;
         }
-        if (!/\bcurrentColor\b/.test(svg)) {
+        const themed = svg.replace(/\bcurrentColor\b/gi, getIconColor());
+        if (themed === svg) {
             img.src = source;
             return;
         }
 
-        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace(/\bcurrentColor\b/g, getIconColor())) + (match[2] ?? "");
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(themed) + (match[2] ?? "");
         img.dataset.svgSource = source;
     }
 
-    // Themes change CSS variables and classes on <html>, so redraw the themed icons when their color changes
-    let iconColor = null;
+    // Redraw themed icons when the theme color on <html> changes
+    let iconColor = getIconColor();
     new MutationObserver(() => {
         const color = getIconColor();
         if (color === iconColor) return;
@@ -269,23 +270,20 @@ const iconUtils = (() => {
     function getLogoHtml(name, url, customIcon = "", getPresetLogo = null) {
         let hostname;
 
-        function createLetterFallback() {
-            let letter = "?";
-
-            if (name.trim()) {
-                letter = name.trim().charAt(0).toUpperCase();
-            } else {
-                try {
-                    hostname = new URL(normalizeUrl(url)).hostname.replace(/^www\./, "");
-                    letter = hostname.charAt(0).toUpperCase() || "?";
-                } catch {
-                    letter = (url.trim()?.charAt(0) || "?").toUpperCase();
-                }
+        function getFallbackLetter() {
+            if (name.trim()) return name.trim().charAt(0).toUpperCase();
+            try {
+                const host = new URL(normalizeUrl(url)).hostname.replace(/^www\./, "");
+                return host.charAt(0).toUpperCase() || "?";
+            } catch {
+                return (url.trim()?.charAt(0) || "?").toUpperCase();
             }
+        }
 
+        function createLetterFallback() {
             const img = document.createElement("img");
             img.alt = "";
-            setLetterIcon(img, letter);
+            setLetterIcon(img, getFallbackLetter());
             return img;
         }
 
@@ -296,8 +294,7 @@ const iconUtils = (() => {
             customIconImg.referrerPolicy = "no-referrer";
             setIconType(customIconImg, "custom");
             customIconImg.addEventListener("error", () => {
-                delete customIconImg.dataset.svgSource;
-                setLetterIcon(customIconImg, createLetterFallback().dataset.letter);
+                setLetterIcon(customIconImg, getFallbackLetter());
             }, { once: true });
 
             return customIconImg;
@@ -320,7 +317,7 @@ const iconUtils = (() => {
         img.referrerPolicy = "no-referrer";
         setIconType(img, "default");
         img.addEventListener("error", () => {
-            setLetterIcon(img, createLetterFallback().dataset.letter);
+            setLetterIcon(img, getFallbackLetter());
         }, { once: true });
 
         return img;
