@@ -126,6 +126,9 @@ function localizeNumbers(text, language) {
 // Right-to-left languages
 const rtlLanguages = ["ur", "fa", "ar_SA"];
 
+// Languages that put a space between a number and its unit (e.g. "10 px", "90 %")
+const unitSpaceLanguages = ["cs"];
+
 /**
  * Applies the selected language to the page.
  * Translates all text, placeholders and hover titles, loads a language-specific
