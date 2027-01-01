@@ -27,7 +27,8 @@ function setupSlider(bar, levelLabel, onChange, unit = "%", snap = false) {
         const value = snap ? Math.round(clamped) : clamped;
         const rounded = Math.round(value);
         const visualPercent = ((value - min) / (max - min)) * 100;
-        const displayText = `${localizeNumbers(rounded.toString(), currentLanguage)}${unit}`;
+        const unitSpace = unitSpaceLanguages.includes(currentLanguage) ? "\u00A0" : "";
+        const displayText = `${localizeNumbers(rounded.toString(), currentLanguage)}${unitSpace}${unit}`;
         bar.style.setProperty("--slider-pos", `${visualPercent}%`);
         bar.setAttribute("aria-valuenow", rounded);
         bar.setAttribute("aria-valuetext", displayText);

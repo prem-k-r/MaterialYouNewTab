@@ -452,9 +452,10 @@ async function getWeatherData() {
 
                 // Set humidity level
                 const humidityLabel = getTranslation("humidityLevel");
+                const unitSpace = unitSpaceLanguages.includes(currentLanguage) ? "\u00A0" : "";
                 document.getElementById("humidityLevel").textContent = isRTL
-                    ? `${humidityLabel} %${localizedHumidity}` // RTL: "76% ytidimuH"
-                    : `${humidityLabel} ${localizedHumidity}%`;
+                    ? `${humidityLabel} %${unitSpace}${localizedHumidity}` // RTL: "76% ytidimuH"
+                    : `${humidityLabel} ${localizedHumidity}${unitSpace}%`;
 
                 // Event Listener for the Fahrenheit toggle
                 const fahrenheitCheckbox = document.getElementById("fahrenheitCheckbox");
@@ -462,9 +463,6 @@ async function getWeatherData() {
                     const tempElement = document.getElementById("temp");
                     const feelsLikeElement = document.getElementById("feelsLike");
                     const feelsLikeLabel = getTranslation("feelsLike");
-
-                    // List of languages where a space before °F or °C is required
-                    const langWithSpaceBeforeDegree = ["cs"];
 
                     // Range separator for min-max temperature
                     const rangeSeparator = {
@@ -483,7 +481,7 @@ async function getWeatherData() {
                         tempElement.appendChild(tempUnitF);
 
                         // Update feels like or Min-Max temp
-                        const feelsLikeFUnit = langWithSpaceBeforeDegree.includes(currentLanguage) ? " °F" : "°F";
+                        const feelsLikeFUnit = `${unitSpace}°F`;
                         if (isMinMaxEnabled) {
                             feelsLikeElement.textContent = `${localizedMinTempF} ${separator} ${localizedMaxTempF}${feelsLikeFUnit}`;
                         }
@@ -501,7 +499,7 @@ async function getWeatherData() {
                         tempElement.appendChild(tempUnitC);
 
                         // Update feels like or Min-Max temp
-                        const feelsLikeCUnit = langWithSpaceBeforeDegree.includes(currentLanguage) ? " °C" : "°C";
+                        const feelsLikeCUnit = `${unitSpace}°C`;
                         if (isMinMaxEnabled) {
                             feelsLikeElement.textContent = `${localizedMinTempC} ${separator} ${localizedMaxTempC}${feelsLikeCUnit}`;
                         }
