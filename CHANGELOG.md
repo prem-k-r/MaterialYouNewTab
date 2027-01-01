@@ -63,7 +63,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 
 ### Changed
 
-- Resetting settings now also clears the stored wallpaper ([@prem-k-r](https://github.com/prem-k-r)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
+- Resetting settings keeps the saved wallpaper ([@prem-k-r](https://github.com/prem-k-r)) ([#221](https://github.com/prem-k-r/MaterialYouNewTab/pull/221))
 
 ### Fixed
 

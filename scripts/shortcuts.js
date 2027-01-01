@@ -529,6 +529,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function syncAdaptiveIconsClass(enabled) {
         const targets = [
             dom.shortcutsContainer,
+            groupItems,
             document.getElementById("aiToolsCont"),
             document.getElementById("aiToolsSettingsModal"),
         ];
@@ -573,7 +574,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const currentAmount = parseInt(localStorage.getItem("shortcutAmount")) || shortcutsCache.length;
         if (currentAmount >= MAX_SHORTCUTS) return;
 
-        addNewShortcut();
+        if (!addNewShortcut()) return;
 
         // Scroll to the new shortcut and focus on the URL input
         const allEntries = document.querySelectorAll(".shortcutSettingsEntry");
@@ -676,7 +677,6 @@ document.addEventListener("DOMContentLoaded", function () {
         updateShortcutGroupSelect(entry, groupId);
         groupSelect.addEventListener("change", () => {
             saveShortcut(entry);
-            renderAllShortcuts();
         });
 
         // Tooltip and accessible name
@@ -696,13 +696,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (iconValue === null) return;
 
             iconInput.value = iconValue;
-            try {
-                saveShortcut(entry);
-                renderAllShortcuts();
-            } catch (err) {
-                console.error("Failed to save icon:", err);
-                iconInput.value = "";
-            }
+            saveShortcut(entry);
         });
 
         deleteBtn.addEventListener("click", () => deleteShortcut(entry));
@@ -785,7 +779,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 saveShortcut(entry);
-                renderAllShortcuts();
             });
             input.addEventListener("focus", e => e.target.select());
         });
@@ -985,7 +978,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // Only update if we actually made changes
             if (pendingReorder) {
-                updateShortcutIndices();
                 saveShortcutOrder();
                 pendingReorder = false;
             }
@@ -1045,50 +1037,63 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Updates indices of all shortcut entries after reordering
-    function updateShortcutIndices() {
-        document.querySelectorAll(".shortcutSettingsEntry").forEach((entry, index) => {
-            entry._index = index;
-        });
-    }
-
-    // Saves the new shortcut order to localStorage
-    function saveShortcutOrder() {
-        const entries = dom.shortcutSettingsContainer.querySelectorAll(".shortcutSettingsEntry");
-        const newOrder = Array.from(entries).map(entry => ({
+    function readShortcutEntry(entry) {
+        return {
             name: entry.querySelector(".shortcutName").value,
             url: entry.querySelector(".URL").value,
             icon: entry.querySelector(".iconURL").value,
             groupId: entry.querySelector(".shortcutGroupSelect").value
-        }));
+        };
+    }
 
-        // Only save if order has changed
-        if (hasOrderChanged(newOrder)) {
-            localStorage.setItem("shortcutAmount", newOrder.length.toString());
-            newOrder.forEach((item, index) => {
-                localStorage.setItem(`shortcutName${index}`, item.name);
-                localStorage.setItem(`shortcutURL${index}`, item.url);
-                saveShortcutGroupId(index, item.groupId);
-
-                // Try to save icon, skip/clear if quota exceeded
-                try {
-                    localStorage.setItem(`shortcutIcon${index}`, item.icon || "");
-                } catch (iconError) {
-                    if (iconError.name === "QuotaExceededError" || iconError.code === 22) {
-                        // Remove icon due to quota
-                        localStorage.removeItem(`shortcutIcon${index}`);
-                        const entry = entries[index];
-                        if (entry) entry.querySelector(".iconURL").value = "";
-                        item.icon = "";
-                    } else {
-                        throw iconError;
-                    }
-                }
-            });
-
-            shortcutsCache = newOrder;
-            renderAllShortcuts();
+    // A reorder or deletion can overwrite several slots before a later write fails.
+    function persistShortcuts(next) {
+        const changes = new Map();
+        if (next.length !== shortcutsCache.length) changes.set("shortcutAmount", String(next.length));
+        for (let index = 0; index < Math.max(next.length, shortcutsCache.length); index++) {
+            const item = next[index];
+            if (item === shortcutsCache[index]) continue;
+            changes.set(`shortcutName${index}`, item?.name ?? null);
+            changes.set(`shortcutURL${index}`, item?.url ?? null);
+            changes.set(`shortcutIcon${index}`, item?.icon ?? null);
+            changes.set(`shortcutGroup${index}`, item?.groupId || null);
         }
+
+        const previous = new Map();
+        try {
+            for (const [key, value] of changes) {
+                const old = localStorage.getItem(key);
+                if (old === value) continue;
+                if (value === null) localStorage.removeItem(key);
+                else localStorage.setItem(key, value);
+                previous.set(key, old);
+            }
+        } catch (error) {
+            // Free the space taken by partial writes before restoring the original values.
+            for (const key of previous.keys()) localStorage.removeItem(key);
+            for (const [key, value] of previous) {
+                if (value !== null) localStorage.setItem(key, value);
+            }
+            dom.shortcutSettingsContainer.replaceChildren(...shortcutsCache.map((item, index) =>
+                createShortcutEntry(item.name, item.url, item.icon, shortcutsCache.length === 1, index, item.groupId)
+            ));
+            console.error("Could not save shortcuts:", error);
+            alertPrompt(getTranslation("shortcutSaveError"));
+            return false;
+        }
+        shortcutsCache = next;
+        return true;
+    }
+
+    function saveShortcutOrder() {
+        const entries = dom.shortcutSettingsContainer.querySelectorAll(".shortcutSettingsEntry");
+        const newOrder = Array.from(entries, readShortcutEntry);
+        if (hasOrderChanged(newOrder) && !persistShortcuts(newOrder)) return false;
+        entries.forEach((entry, index) => {
+            entry._index = index;
+        });
+        renderAllShortcuts();
+        return true;
     }
 
     // Checks if the shortcut order has changed
@@ -1320,7 +1325,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const newAmount = currentAmount + 1;
-        localStorage.setItem("shortcutAmount", newAmount.toString());
+        const entry = createShortcutEntry(name, url, "", false, currentAmount);
+        if (!persistShortcuts([...shortcutsCache, readShortcutEntry(entry)])) return false;
+        dom.shortcutSettingsContainer.appendChild(entry);
 
         if (currentAmount >= 1) {
             document.querySelectorAll(".shortcutDelete button.inactive").forEach(b => {
@@ -1332,33 +1339,16 @@ document.addEventListener("DOMContentLoaded", function () {
             dom.newShortcutButton.classList.add("inactive");
         }
 
-        const entry = createShortcutEntry(name, url, "", false, currentAmount);
-        dom.shortcutSettingsContainer.appendChild(entry);
-
-        saveShortcut(entry);
         renderAllShortcuts();
+        return true;
     }
 
-    // Deletes a shortcut
     function deleteShortcut(entry) {
-        const currentAmount = parseInt(localStorage.getItem("shortcutAmount")) || shortcutsCache.length;
+        const currentAmount = shortcutsCache.length;
         if (currentAmount <= 1) return;
 
-        const index = entry._index;
         entry.remove();
-
-        // Update localStorage
-        localStorage.setItem("shortcutAmount", (currentAmount - 1).toString());
-        for (let i = index; i < currentAmount - 1; i++) {
-            const nextEntry = dom.shortcutSettingsContainer.children[i];
-            nextEntry._index = i;
-            saveShortcut(nextEntry);
-        }
-        shortcutsCache.length = currentAmount - 1;
-        localStorage.removeItem(`shortcutName${currentAmount - 1}`);
-        localStorage.removeItem(`shortcutURL${currentAmount - 1}`);
-        localStorage.removeItem(`shortcutIcon${currentAmount - 1}`);
-        localStorage.removeItem(`shortcutGroup${currentAmount - 1}`);
+        if (!saveShortcutOrder()) return;
 
         if (currentAmount - 1 === 1) {
             document.querySelectorAll(".shortcutDelete button").forEach(b => {
@@ -1367,7 +1357,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         dom.newShortcutButton.classList.remove("inactive");
-        renderAllShortcuts();
     }
 
     // Resets all shortcuts to default
@@ -1408,43 +1397,15 @@ document.addEventListener("DOMContentLoaded", function () {
         loadShortcuts();
     }
 
-    // Saves a single shortcut to localStorage
     function saveShortcut(entry) {
-        const index = entry._index;
-        const name = entry.querySelector(".shortcutName").value;
-        const url = entry.querySelector(".URL").value;
-        const iconInput = entry.querySelector(".iconURL");
-        const icon = iconInput.value || "";
+        const next = shortcutsCache.slice();
+        const item = readShortcutEntry(entry);
+        next[entry._index] = item;
+        if (!persistShortcuts(next)) return;
+
         const groupSelect = entry.querySelector(".shortcutGroupSelect");
-        const groupId = groupSelect.value;
-
-        localStorage.setItem(`shortcutName${index}`, name);
-        localStorage.setItem(`shortcutURL${index}`, url);
-        saveShortcutGroupId(index, groupId);
-        groupSelect.setAttribute("aria-label", getTranslation("shortcutGroupAssignment").replace("{shortcut}", () => name));
-
-        // Try to save icon separately to handle quota errors gracefully
-        try {
-            localStorage.setItem(`shortcutIcon${index}`, icon);
-        } catch (iconError) {
-            if (iconError.name === "QuotaExceededError" || iconError.code === 22) {
-                // Icon is too large, clear it from input and localStorage
-                iconInput.value = "";
-                localStorage.removeItem(`shortcutIcon${index}`);
-
-                const iconStorageQuotaMessage = getTranslation("iconStorageQuotaMessage");
-                alertPrompt(iconStorageQuotaMessage);
-            } else {
-                throw iconError;
-            }
-        }
-
-        shortcutsCache[index] = { name, url, icon: iconInput.value || "", groupId };
-    }
-
-    function saveShortcutGroupId(index, groupId) {
-        if (groupId) localStorage.setItem(`shortcutGroup${index}`, groupId);
-        else localStorage.removeItem(`shortcutGroup${index}`);
+        groupSelect.setAttribute("aria-label", getTranslation("shortcutGroupAssignment").replace("{shortcut}", () => item.name));
+        renderAllShortcuts();
     }
 
     // Used by "Add to shortcuts" in bookmarks.js

@@ -41,7 +41,12 @@
     }
 
     function savePreferences({ order, hidden }) {
-        localStorage.setItem(preferencesKey, JSON.stringify({ order, hidden: [...hidden] }));
+        try {
+            localStorage.setItem(preferencesKey, JSON.stringify({ order, hidden: [...hidden] }));
+        } catch (error) {
+            console.error("Could not save Google Apps preferences:", error);
+            alertPrompt(getTranslation("googleAppsSaveError"));
+        }
         renderPreferences();
     }
 

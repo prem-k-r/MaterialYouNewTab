@@ -239,6 +239,20 @@ async function clearImageFromIndexedDB() {
     });
 }
 
+async function canLoadWallpaperImage(blob) {
+    const url = URL.createObjectURL(blob);
+    try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        return true;
+    } catch {
+        return false;
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+}
+
 async function canLoadWallpaperVideo(file) {
     const video = document.createElement("video");
     const url = URL.createObjectURL(file);
@@ -271,16 +285,18 @@ document.getElementById("imageUpload").addEventListener("change", async function
     if (!blob.type.startsWith("video/") && !isValidWallpaperMime(blob.type)) return;
     try {
         const saved = await queueWallpaperOperation(async () => {
-            if (blob.type.startsWith("video/") && !(await canLoadWallpaperVideo(blob))) {
-                return false;
-            }
+            const canLoad = blob.type.startsWith("video/") ? canLoadWallpaperVideo : canLoadWallpaperImage;
+            if (!(await canLoad(blob))) return false;
             await saveWallpaperToIndexedDB(blob, false);
             setWallpaperSlideshow(null);
             setBackground(blob);
             notifyWallpaperChange();
             return true;
         });
-        if (!saved) await alertPrompt(getTranslation("wallpaperVideoError"));
+        if (!saved) {
+            const message = blob.type.startsWith("video/") ? "wallpaperVideoError" : "wallpaperImageError";
+            await alertPrompt(getTranslation(message));
+        }
     } catch (error) {
         console.error("Error saving wallpaper:", error);
         await alertPrompt(getTranslation("wallpaperSaveError"));

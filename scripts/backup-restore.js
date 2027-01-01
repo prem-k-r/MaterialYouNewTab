@@ -119,7 +119,13 @@ async function validateBackupWallpaper(wallpaper) {
     const slideshow = wallpaper.get(wallpaperSlideshowKey);
     const invalid = () => new Error(getTranslation("invalidBackup"));
 
-    if (type !== "random" && wallpaper.has("imageInfo")) throw invalid();
+    if (wallpaper.has("imageInfo")) {
+        const info = wallpaper.get("imageInfo");
+        if (type !== "random" || !isPlainObject(info) || typeof info.author !== "string" ||
+            ["url", "downloadUrl", "title"].some(key => key in info && typeof info[key] !== "string")) {
+            throw invalid();
+        }
+    }
     if (type === "slideshow") {
         if (!isWallpaperSlideshow(slideshow) || typeof slideshow.folder !== "string" ||
             typeof slideshow.shuffle !== "boolean" || wallpaper.has("backgroundImage") || wallpaper.has(timestampKey) ||
@@ -148,16 +154,7 @@ async function validateBackupMedia(blob, allowVideo) {
         return;
     }
 
-    const url = URL.createObjectURL(blob);
-    try {
-        const image = new Image();
-        image.src = url;
-        await image.decode();
-    } catch {
-        throw new Error(getTranslation("invalidBackup"));
-    } finally {
-        URL.revokeObjectURL(url);
-    }
+    if (!(await canLoadWallpaperImage(blob))) throw new Error(getTranslation("invalidBackup"));
 }
 
 function replaceSettings(entries) {
@@ -191,12 +188,12 @@ async function restoreData(backup) {
                 // Apply settings while IndexedDB can still abort if localStorage rejects a write.
                 previousSettings = Object.entries(localStorage);
                 replaceSettings(settings);
+                notifyWallpaperChange();
             });
         } catch (error) {
             if (previousSettings) replaceSettings(previousSettings);
             throw error;
         }
-        notifyWallpaperChange();
     });
 }
 

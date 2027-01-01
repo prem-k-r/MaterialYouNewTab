@@ -28,8 +28,8 @@ function isWallpaperSlideshow(state) {
 }
 
 function notifyWallpaperChange() {
-    ++bgOpId;
     localStorage.setItem("wallpaperSyncTimestamp", String(Date.now()));
+    ++bgOpId;
 }
 
 function setWallpaperSlideshow(state) {
@@ -153,10 +153,15 @@ folderInput.addEventListener("change", async () => {
     folderInput.value = "";
     if (!files.length) return;
 
-    const images = files.filter(file => file.size > 0 && (
+    const candidates = files.filter(file => file.size > 0 && (
         file.type.startsWith("image/") ||
         (!file.type && /\.(avif|bmp|gif|ico|jpe?g|png|svg|webp)$/i.test(file.name))
     ));
+    // Decode one file at a time to bound memory use for large folders.
+    const images = [];
+    for (const file of candidates) {
+        if (await canLoadWallpaperImage(file)) images.push(file);
+    }
     if (!images.length) {
         await alertPrompt(getTranslation("wallpaperFolderEmpty"));
         return;

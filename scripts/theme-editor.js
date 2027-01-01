@@ -61,8 +61,12 @@ function syncAccentAppearance(apply = true) {
     autoAccent.checked = localStorage.getItem(wallpaperAccentKey) === "true";
     const accent = autoAccent.checked ? wallpaperPalette[0] : localStorage.getItem(customThemeStorageKey);
     if (apply) {
-        if (autoAccent.checked && accent) applyCustomTheme(accent);
-        else applySavedAccent();
+        if (autoAccent.checked && accent) {
+            colorPicker.value = accent;
+            applyCustomTheme(accent);
+        } else {
+            applySavedAccent();
+        }
     }
 
     accentSwatches.querySelectorAll("button").forEach(button => {

@@ -194,11 +194,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const gripY = Math.min(24, height);
         const horizontal = clamp(dx, gripX - left - width, innerWidth - gripX - left);
         const vertical = clamp(dy, gripY - top - height, innerHeight - gripY - top);
-        return {
-            scale,
+        const changes = {
             x: clamp(state.x + horizontal / innerWidth * 100, -bounds.x, bounds.x),
             y: clamp(state.y + vertical / innerHeight * 100, -bounds.y, bounds.y)
         };
+        // A move must preserve any resize saved by another tab during the drag.
+        if (mode === "resize") changes.scale = scale;
+        return changes;
     }
 
     function finishGesture(commit) {

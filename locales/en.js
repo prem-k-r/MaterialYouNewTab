@@ -90,6 +90,7 @@ const en = {
     "shortcutGroupDelete": "Delete group",
     "shortcutGroupDeleteConfirm": "Delete \"{group}\"? Its shortcuts will return to the dock.",
     "shortcutGroupSaveError": "Could not save shortcut groups. Check your available storage.",
+    "shortcutSaveError": "Could not save shortcuts. Check your available storage.",
 
     // Shortcuts Tooltips
     "addShortcut": "Add shortcut",
@@ -225,6 +226,7 @@ const en = {
     "googleAppsEmpty": "No apps selected. Choose apps in Google Apps settings.",
     "googleAppsMoveUp": "Move {app} up",
     "googleAppsMoveDown": "Move {app} down",
+    "googleAppsSaveError": "Could not save Google Apps preferences. Check your available storage.",
 
     // Clock
     "clockSectionTitle": "Clock",
@@ -335,11 +337,12 @@ const en = {
     "themeBlurLabel": "Widget blur",
     "themeResetStyles": "Reset widget styles",
     "wallpaperVideoError": "This video could not be played. Try a supported MP4 or WebM file.",
+    "wallpaperImageError": "This image could not be opened. Try another image.",
     "wallpaperSaveError": "Could not save the wallpaper. Try a smaller file or check your available storage.",
     "wallpaperFolderTrigger": "Choose wallpaper folder",
     "wallpaperIntervalLabel": "Switch every",
     "wallpaperShuffleLabel": "Shuffle",
-    "wallpaperFolderEmpty": "Choose a folder containing at least one image.",
+    "wallpaperFolderEmpty": "Choose a folder containing at least one readable image.",
     "wallpaperFolderStatus": "{folder} · {count} images",
     "widgetLayoutTitle": "Widget layout",
     "widgetLayoutMove": "Move widgets",
