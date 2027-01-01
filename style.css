@@ -4487,7 +4487,7 @@ html:has(.themeSegment[data-active="dark"]):not(:has(#darkTheme:checked))
 		.toolsCont .customToolIcon,
 		.ai-tool-preview.customToolIcon
 	)
-	img[data-icon-type="custom"],
+	img[data-icon-type="custom"]:not([data-svg-source]),
 html:has(body[sysTheme="systemDark"] .themeSegment[data-active="system"]):not(
 		:has(#darkTheme:checked)
 	)
@@ -4496,7 +4496,7 @@ html:has(body[sysTheme="systemDark"] .themeSegment[data-active="system"]):not(
 		.toolsCont .customToolIcon,
 		.ai-tool-preview.customToolIcon
 	)
-	img[data-icon-type="custom"],
+	img[data-icon-type="custom"]:not([data-svg-source]),
 body[data-bg="wallpaper"]:has(.themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	)
@@ -4505,7 +4505,7 @@ body[data-bg="wallpaper"]:has(.themeSegment[data-active="dark"]):not(
 		.toolsCont .customToolIcon,
 		.ai-tool-preview.customToolIcon
 	)
-	img[data-icon-type="custom"],
+	img[data-icon-type="custom"]:not([data-svg-source]),
 body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked))
@@ -4514,7 +4514,7 @@ body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.toolsCont .customToolIcon,
 		.ai-tool-preview.customToolIcon
 	)
-	img[data-icon-type="custom"] {
+	img[data-icon-type="custom"]:not([data-svg-source]) {
 	filter: invert(1) hue-rotate(180deg) !important;
 	mix-blend-mode: normal !important;
 }
