@@ -2948,7 +2948,7 @@ html[lang="ta"] .digiclock {
 	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-.clock-hidden-left {
+.leftDiv.clock-hidden-left {
 	display: none;
 }
 
@@ -8507,10 +8507,6 @@ body[data-bg="wallpaper"] .dropdown-content {
 		margin: var(--gap) 0;
 	}
 
-	.clock-padding-adjusted {
-		padding-top: 100px;
-	}
-
 	.rightDiv {
 		/* position: relative;
 		width: 640px; */
@@ -8557,6 +8553,10 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 @media screen and (max-width: 1200px) and (min-width: 501px) {
+	.clock-padding-adjusted {
+		padding-top: 100px;
+	}
+
 	.centerDiv:has(~ .menuBar #shortcut_switchcheckbox:checked) .searchWithCont {
 		display: none;
 	}
@@ -8640,9 +8640,6 @@ body[data-bg="wallpaper"] .dropdown-content {
 			margin: -20px 0 -60px;
 		}
 	}
-	.clock-hidden-left {
-		display: none;
-	}
 	.rightDiv {
 		scale: 0.75;
 	}
@@ -8684,6 +8681,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 		height: auto;
 		position: relative;
 		scale: 0.85;
+		--widget-layout-base-scale: 0.85;
 		width: calc(100vw / 0.85);
 		margin-left: calc(50vw - 50vw / 0.85);
 		margin-top: 0;
@@ -8781,6 +8779,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 			top: 80px;
 			position: relative;
 			scale: 1.5;
+			--widget-layout-base-scale: 1.5;
 			width: calc(94vw / 0.75);
 			margin-left: calc(320px - 94vw / 1.5);
 
@@ -8808,10 +8807,6 @@ body[data-bg="wallpaper"] .dropdown-content {
 	}
 	.toggleTextsCont .ttcont:has(#hideWeatherBox) {
 		display: flex;
-	}
-	.toggleTextsCont .ttcont:has(#hideClock),
-	#clockPage .section:has(#clockHidden) {
-		display: none;
 	}
 	.toggleTextsCont .ttcont:has(#shortcut_switchcheckbox) {
 		display: none;
@@ -10155,3 +10150,136 @@ body:not([data-bg-type="random"]) #wallpaperSource {
 	}
 }
 /* ----------------- End of Custom select ----------------- */
+
+.widgetLayoutSettings {
+	display: grid;
+	gap: 10px;
+	padding: 12px 0;
+}
+
+#widgetLayoutTitle {
+	font-size: 1rem;
+}
+
+.widgetLayoutActions .m3PillButton {
+	justify-content: center;
+	padding-inline: 8px;
+}
+
+.widgetLayoutActions {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+}
+
+#widgetLayoutVisibilityList label {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-height: 44px;
+	font-size: 0.85rem;
+	cursor: pointer;
+}
+
+#widgetLayoutVisibilityList .switch {
+	flex: none;
+}
+
+#widgetSearch {
+	display: contents;
+}
+
+#widgetSearch.widgetLayoutAdjusted {
+	display: flow-root;
+	position: relative;
+}
+
+#widgetSearch.widgetLayoutAdjusted:has(.resultBox.show, .dropdown-content.show) {
+	z-index: 3;
+}
+
+#widgetSearch.widgetLayoutAdjusted > .resultBox {
+	top: auto;
+}
+
+.widgetLayoutAdjusted,
+#hideWeather.widgetLayoutAdjusted,
+#shortcuts-section.widgetLayoutAdjusted {
+	translate: var(--widget-layout-x) var(--widget-layout-y);
+	scale: calc(var(--widget-layout-base-scale, 1) * var(--widget-layout-scale));
+}
+
+.widgetLayoutHidden,
+.widgetLayoutHidden * {
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
+
+#widgetLayoutEditor {
+	position: fixed;
+	inset: 0;
+	z-index: 100001;
+	pointer-events: none;
+}
+
+.widgetLayoutToolbar {
+	position: absolute;
+	inset-block-start: 12px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: max-content;
+	max-width: calc(100vw - 24px);
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 6px 8px 6px 14px;
+	border: 1px solid var(--darkerColor-blue);
+	border-radius: 20px;
+	background: var(--accentLightTint-blue);
+	color: var(--textColorDark-blue);
+	box-shadow: 0 2px 10px #0003;
+	font-size: 0.85rem;
+	pointer-events: auto;
+	z-index: 1;
+}
+
+.widgetLayoutToolbar .uploadButton {
+	width: auto;
+}
+
+.widgetLayoutMarker {
+	position: absolute;
+	border: 2px dashed var(--darkColor-blue);
+	border-radius: 8px;
+	box-shadow: 0 0 0 1px var(--whitishColor-blue);
+}
+
+.widgetLayoutHandle {
+	position: absolute;
+	top: 0;
+	left: 0;
+	max-width: 110px;
+	min-height: 28px;
+	padding: 4px 8px;
+	border: none;
+	border-radius: 6px;
+	background: var(--darkerColor-blue);
+	color: var(--whitishColor-blue);
+	font-size: 0.75rem;
+	cursor: grab;
+	touch-action: none;
+	pointer-events: auto;
+}
+
+#widgetLayoutEditor[data-mode="resize"] .widgetLayoutHandle {
+	top: auto;
+	left: auto;
+	bottom: 0;
+	right: 0;
+	cursor: nwse-resize;
+}
+
+.widgetLayoutHandle:active {
+	cursor: grabbing;
+}

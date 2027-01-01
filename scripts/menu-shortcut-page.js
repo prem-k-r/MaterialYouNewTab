@@ -265,7 +265,13 @@ sectionTitleIds.forEach((id) => {
     }
 });
 
-const closeMenuBar = () => {
+const closeMenuBar = (immediate = false) => {
+    if (immediate) {
+        menuBar.style.display = "none";
+        menuBar.style.opacity = "0";
+        menuCont.style.transform = "translateX(100%)";
+        return;
+    }
     requestAnimationFrame(() => {
         optCont.style.opacity = "0"
         optCont.style.transform = "translateX(100%)"
@@ -291,6 +297,7 @@ const closeMenuBar = () => {
 }
 
 const openMenuBar = () => {
+    menuBar.dispatchEvent(new Event("settingsopen"));
     setTimeout(() => {
         menuBar.style.display = "block";
         pageReset();
@@ -453,6 +460,7 @@ function buildSettingsSearchIndex() {
             { sel: "#restoreBtn", label: (el) => el.textContent.trim() },
             { sel: "#resetsettings", label: (el) => el.textContent.trim() },
             { sel: "#themeSegment", label: (el) => el.textContent.trim().replace(/\s+/g, " ") },
+            { sel: "#widgetLayoutTitle", label: (el) => el.textContent.trim() },
             { sel: "#uploadTrigger", label: (el) => el.textContent.trim() }
         ];
         extraSelectors.forEach(({ sel, label }) => {

@@ -301,6 +301,25 @@ const en = {
     "systemThemed": "System",
     "rangColor": "Pick color",    // Keep this short
 
+    // Widget layout
+    "widgetLayoutTitle": "Widget layout",
+    "widgetLayoutMove": "Move widgets",
+    "widgetLayoutResize": "Resize widgets",
+    "widgetLayoutVisibility": "Show or hide widgets",
+    "widgetLayoutReset": "Reset layout",
+    "widgetLayoutDone": "Done",
+    "widgetLayoutGreeting": "Greeting",
+    "widgetLayoutDate": "Date",
+    "widgetLayoutHideDate": "Hide date",
+    "widgetLayoutHideSearch": "Hide search bar",
+    "widgetLayoutEngines": "Search engines",
+    "widgetLayoutMoveHelp": "Drag a widget by its label, or focus the label and use the arrow keys.",
+    "widgetLayoutResizeHelp": "Drag a corner label to resize, or focus it and use the arrow keys.",
+    "widgetLayoutMoveHandle": "Move {widget}",
+    "widgetLayoutResizeHandle": "Resize {widget}",
+    "widgetLayoutResetConfirm": "Restore the default widget positions, sizes, and visibility?",
+    "widgetLayoutSaveError": "Could not save the widget layout.",
+
     // Wallpaper
     "wallpaperTitle": "Wallpaper",
     "uploadWallpaperText": "Upload",    // Keep this short

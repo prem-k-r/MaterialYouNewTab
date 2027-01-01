@@ -28,6 +28,7 @@
     <script defer src="scripts/alert-modal.js"></script>
     <script defer src="scripts/wallpaper.js"></script>
     <script defer src="scripts/widgets-transparency.js"></script>
+    <script defer src="scripts/widget-layout.js"></script>
     <script defer src="scripts/clock.js"></script>
     <script defer src="scripts/weather.js"></script>
     <script defer src="scripts/custom-text.js"></script>
@@ -1303,6 +1304,7 @@
             <!-- ------end of weather stuff------------ -->
 
             <!-- ----------searchbar-------------- -->
+            <div id="widgetSearch">
             <div class="searchbar bgLightTint" id="searchbar">
 
                 <div class="searchIcon">
@@ -1429,6 +1431,7 @@
                 </div>
             </div>
             <div id="resultBox" class="resultBox bgLightTint" style="display: none;"></div>
+            </div>
             <!-- ----------end of searchbar-------------- -->
 
             <!-- Search Engines -->
@@ -2099,6 +2102,17 @@
                                     </div>
 
                                     <div class="sectionInner">
+                                        <div class="widgetLayoutSettings">
+                                            <h3 id="widgetLayoutTitle">Widget layout</h3>
+                                            <div class="widgetLayoutActions">
+                                                <button type="button" class="uploadButton m3PillButton" id="widgetLayoutMove">Move widgets</button>
+                                                <button type="button" class="uploadButton m3PillButton" id="widgetLayoutResize">Resize widgets</button>
+                                                <button type="button" class="uploadButton m3PillButton" id="widgetLayoutVisibility"
+                                                    aria-expanded="false" aria-controls="widgetLayoutVisibilityList">Show or hide widgets</button>
+                                                <button type="button" class="uploadButton m3PillButton" id="widgetLayoutReset">Reset layout</button>
+                                            </div>
+                                            <div id="widgetLayoutVisibilityList" hidden></div>
+                                        </div>
                                         <div class="ttcont">
                                             <div class="texts">
                                                 <div class="bigText" id="bookmarksText">Bookmarks</div>
@@ -3021,6 +3035,13 @@
     </div>
 
     <div id="menuButton"></div>
+    <div id="widgetLayoutEditor" hidden>
+        <div class="widgetLayoutToolbar">
+            <span id="widgetLayoutInstructions"></span>
+            <button type="button" id="widgetLayoutDone" class="uploadButton m3PillButton">Done</button>
+        </div>
+        <div id="widgetLayoutHandles"></div>
+    </div>
     <!-- ending-of-body -->
 
 </body>
