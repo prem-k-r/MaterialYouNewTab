@@ -17,7 +17,7 @@ function page({ firefox = true, desktop = true, language = "en", visible, status
     class Recognition {
         static available(options) {
             calls.push(["check", ...options.langs, options.processLocally]);
-            return status;
+            return typeof status === "function" ? status() : status;
         }
         static install(options) {
             calls.push(["install", ...options.langs, options.processLocally]);
@@ -47,7 +47,7 @@ function page({ firefox = true, desktop = true, language = "en", visible, status
         micIconCheckbox.checked = checked;
         micIconCheckbox.dispatchEvent(new Event("change"));
     };
-    return { micIcon, click, hide, calls, searchQ, resultBox, get active() { return active; } };
+    return { micIcon, click, hide, calls, searchQ, resultBox, setLanguage(value) { language = value; }, get active() { return active; } };
 }
 
 test("only desktop Firefox with local recognition enables a new profile", () => {
@@ -74,6 +74,68 @@ test("a missing pack is installed only on request, with a fresh click required t
         assert.deepEqual(calls[2], ["message", "voiceModelReady"]);
         assert.ok(!calls.some(([action]) => action === "start"));
     }
+});
+
+test("a successful install prevents a second setup prompt for the same language", async () => {
+    for (const status of ["downloadable", "downloading"]) {
+        const view = page({ status });
+        await view.click();
+        await view.click();
+        assert.deepEqual(view.calls, [
+            ["check", "en-US", true], ["install", "en-US", true], ["message", "voiceModelReady"],
+            ["check", "en-US", true], ["start", "en-US", true]
+        ]);
+        view.active.onend();
+        await view.click();
+        assert.equal(view.calls.filter(([action]) => action === "install").length, 1);
+        assert.equal(view.calls.filter(([action]) => action === "start").length, 2);
+    }
+});
+
+test("an install is specific to its language and a missing pack can be installed again", async () => {
+    const view = page({ status: "downloadable" });
+    await view.click();
+    view.setLanguage("zh_TW");
+    await view.click();
+    assert.deepEqual(view.calls[4], ["install", "zh-TW", true]);
+    await view.click();
+    assert.deepEqual(view.calls.at(-1), ["start", "zh-TW", true]);
+    view.active.onerror({ error: "language-not-supported" });
+    await view.click();
+    assert.deepEqual(view.calls.at(-2), ["install", "zh-TW", true]);
+});
+
+test("a successful install never overrides an unavailable language", async () => {
+    let status = "downloadable";
+    const view = page({ status: () => status });
+    await view.click();
+    status = "unavailable";
+    await view.click();
+    assert.deepEqual(view.calls.at(-1), ["message", "voiceModelUnavailable"]);
+    status = "downloadable";
+    await view.click();
+    assert.deepEqual(view.calls.at(-2), ["install", "en-US", true]);
+    assert.equal(view.active, undefined);
+});
+
+test("a declined or cancelled install does not authorize a later start", async () => {
+    const denied = page({ status: "downloadable", installed: false });
+    await denied.click();
+    await denied.click();
+    assert.equal(denied.active, undefined);
+    assert.deepEqual(denied.calls.at(-1), ["message", "voiceModelNotInstalled"]);
+
+    let finish;
+    const installed = new Promise(resolve => { finish = resolve; });
+    const view = page({ status: "downloadable", installed });
+    await view.click();
+    view.hide(true);
+    view.hide(false);
+    finish(true);
+    await new Promise(resolve => setImmediate(resolve));
+    await view.click();
+    assert.equal(view.active, undefined);
+    assert.equal(view.calls.filter(([action]) => action === "install").length, 2);
 });
 
 test("unavailable languages and denied downloads never fall back to another service", async () => {

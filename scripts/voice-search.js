@@ -74,6 +74,9 @@ function initializeSpeechRecognition() {
     const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Recognition || (isFirefoxAll && !isSupportedBrowser())) return;
 
+    // A successful Firefox install can be followed by another "downloadable" check.
+    // Remember it only on this page and only for the language Firefox installed.
+    const installedLanguages = new Set();
     let current = null;
     let listening = false;
 
@@ -149,6 +152,7 @@ function initializeSpeechRecognition() {
 
         recognition.onerror = (event) => {
             if (current !== recognition) return;
+            if (event.error === "language-not-supported") installedLanguages.delete(recognition.lang);
             reset();
             console.warn("Speech recognition ended:", event.error);
         };
@@ -165,12 +169,16 @@ function initializeSpeechRecognition() {
                 const status = await Recognition.available(options);
                 if (current !== recognition) return;
 
-                if (status !== "available") {
+                const needsDownload = status === "downloadable" || status === "downloading";
+                const alreadyInstalled = needsDownload && installedLanguages.has(recognition.lang);
+                if (status !== "available" && !alreadyInstalled) {
+                    installedLanguages.delete(recognition.lang);
                     let message = "voiceModelUnavailable";
-                    if ((status === "downloadable" || status === "downloading") && Recognition.install) {
+                    if (needsDownload && Recognition.install) {
                         // Firefox asks before downloading. Never open the mic after a delayed install.
                         const installed = await Recognition.install(options);
                         if (current !== recognition) return;
+                        if (installed) installedLanguages.add(recognition.lang);
                         message = installed ? "voiceModelReady" : "voiceModelNotInstalled";
                     }
                     reset();
