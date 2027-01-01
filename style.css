@@ -9925,7 +9925,6 @@ body[data-bg="wallpaper"] .dropdown-content {
 #wallpaperSource a {
 	color: inherit;
 	text-decoration: underline;
-	font-weight: 500;
 	transition: color 0.3s ease;
 	display: inline-block;
 	max-inline-size: 150px;
