@@ -2,6 +2,7 @@
 const ar_SA = {
     // Title
     "newTabTitle": "علامة تبويب جديدة",
+
     // Body - Weather
     "conditionText": "مرحباً! كيف حالك اليوم؟",
     "humidityLevel": "الرطوبة",
@@ -72,11 +73,13 @@ const ar_SA = {
     "mostVisitedUnsupported": "المواقع الأكثر زيارة غير مدعومة في متصفحك.",
     "decrease": "تقليل",
     "increase": "زيادة",
+
     // Shortcuts Placeholder
     "shortcutDefaultName": "اختصار جديد",
     "shortcutInputName": "اسم الاختصار",
     "shortcutInputUrl": "عنوان URL للاختصار",
     "shortcutInputIcon": "أيقونة مخصصة: عنوان URL أو SVG (اختياري)",
+
     // Shortcuts Tooltips
     "addShortcut": "إضافة اختصار",
     "resetShortcuts": "إعادة تعيين الاختصارات",
@@ -90,6 +93,7 @@ const ar_SA = {
     "invalidIconUrlMessage": "يرجى إدخال عنوان URL صالح لصورة (يجب أن يبدأ بـ https:// أو http:// أو data:image/).",
     "iconFileTooLargeMessage": "حجم الملف المحدد كبير جدًا: {size} KB. يرجى اختيار ملف أصغر من {max} KB.",
     "iconStorageQuotaMessage": "تعذّر حفظ الأيقونة لأنه تم بلوغ حد التخزين. أزِل بعض الأيقونات المخصصة أو استخدم صورة أصغر حجمًا.",
+
     // AI Tools
     "ai_tools_button": "أدوات الذكاء الاصطناعي",
     "enable_ai_tools": "إظهار اختصارات أدوات الذكاء الاصطناعي",
@@ -137,10 +141,9 @@ const ar_SA = {
     "readingListSection": "قائمة القراءة",
     "readingListUnread": "غير مقروء",
     "readingListRead": "مقروء",
-    // Bookmarks - Options menu
-    "bookmarkDisplay": "العرض",
 
     // Bookmarks - Options menu
+    "bookmarkDisplay": "العرض",
     "bookmarkSortBy": "ترتيب حسب",
     "sortDefault": "ترتيب المتصفح",
     "sortAlphabetical": "أ-ي",
@@ -157,6 +160,7 @@ const ar_SA = {
     "showReadingList": "إظهار قائمة القراءة",
     "showFolderCount": "إظهار عدد العناصر في المجلدات",
     "readingListUnsupported": "قائمة القراءة غير مدعومة في متصفحك.",
+
     // Bookmarks - Item and section menus
     "hideFavorites": "إخفاء المفضلة",
     "hideRecent": "إخفاء المضافة مؤخرًا",
@@ -184,6 +188,7 @@ const ar_SA = {
     "editBookmarkName": "اسم الإشارة المرجعية",
     "editBookmarkURL": "عنوان URL للإشارة المرجعية",
     "deleteBookmark": 'هل أنت متأكد أنك تريد حذف الإشارة المرجعية "{title}"؟',
+
     // Bookmarks - Folder picker
     "addBookmarkHeading": "إضافة إشارة مرجعية",
     "bookmarkFolder": "المجلد",
@@ -205,10 +210,10 @@ const ar_SA = {
     "googleAppsHover": "تطبيقات جوجل",
     "googleAppsMenuText": "تطبيقات جوجل",
     "googleAppsMenuInfo": "إظهار اختصارات تطبيقات جوجل",
-    // Clock
-    "clockSectionTitle": "الساعة",
 
     // Clock
+    "clockSectionTitle": "الساعة",
+    "greetingCustomTextTitle": "الترحيب والنص المخصص",
     "hideClockBox": "إخفاء الساعة",
 
     // Digital Clock
@@ -224,10 +229,10 @@ const ar_SA = {
     "userText": "انقر هنا للتعديل",
     "userTextTitle": "نص قابل للتخصيص",
     "userTextInfo": "عرض نص مخصص أسفل الساعة",
-    // Search
-    "searchSectionTitle": "البحث",
 
     // Search
+    "searchSectionTitle": "البحث",
+    "searchBarTitle": "شريط البحث",
     "micIconTitle": "إخفاء أيقونة الميكروفون",
     "micIconInfo": "إذا لم تعمل الكتابة الصوتية",
     "aiModeIconTitle": "إخفاء زر وضع الذكاء الاصطناعي",
@@ -236,12 +241,14 @@ const ar_SA = {
     "hideSearchWithInfo": "التبديل بين محركات البحث بالنقر على أيقونة محرك البحث",
 
     // Quotes
+    "quotesTitle": "الاقتباسات",
     "motivationalQuotesText": "اقتباسات تحفيزية",
     "motivationalQuotesInfo": "عرض الاقتباسات أسفل شريط البحث",
     "newQuoteOnRefreshText": "اقتباس اليوم",
     "newQuoteOnRefreshInfo": "عرض اقتباس واحد في اليوم بدلًا من تغييره في كل مرة",
 
     // Search Suggestions
+    "suggestionsTitle": "الاقتراحات",
     "search_suggestions_button": "اقتراحات البحث",
     "search_suggestions_text": "تمكين اقتراحات البحث",
 
@@ -252,10 +259,9 @@ const ar_SA = {
     "ProxySubtext": "أضف وكيل تجاوز CORS الخاص بك",
     "HostproxyButton": "استضافة وكيل شخصي",
     "ProxyDisclaimer": "جميع ميزات الوكيل متوقفة عن التشغيل افتراضياً.\n\nإذا قمت بتمكين اقتراحات البحث ووكيل تجاوز CORS، فمن المستحسن بشدة استضافة وكيلك الخاص لزيادة الخصوصية.\n\nبشكل افتراضي، يتم تعيين الوكيل على https://mynt-proxy.rhythmcorehq.com، مما يعني أن جميع بياناتك ستمر عبر هذه الخدمة، مما قد يثير مخاوف تتعلق بالخصوصية.",
-    // Weather
-    "weatherSectionTitle": "الطقس",
 
     // Weather
+    "weatherSectionTitle": "الطقس",
     "hideWeatherTitle": "إخفاء الطقس",
     "hideWeatherInfo": "تعطيل أدوات الطقس",
     "hideWeatherBox": "إخفاء بطاقة الطقس",
@@ -268,6 +274,7 @@ const ar_SA = {
     "fahrenheitCelsiusText": "أعد تحميل الصفحة لتطبيق التغييرات",
 
     // Location
+    "weatherLocationTitle": "الموقع",
     "UserLocText": "أدخل موقعك",
     "UserLocSubtext": "إذا كان موقع الطقس غير صحيح",
     "userLoc": "مدينتك أو إحداثياتك (خط العرض، خط الطول)",
@@ -279,10 +286,12 @@ const ar_SA = {
     "GPSDisclaimer": "تُستخدم بيانات موقعك فقط لتوفير تحديثات دقيقة للطقس. تُخزن هذه البيانات مؤقتًا في المتصفح ولا يتم مشاركتها مع أي خدمة طرف ثالث أو يمكن الوصول إليها من قبلنا.\n\nبتمكين GPS، فإنك توافق على مشاركة موقعك مع الإضافة محليًا.",
 
     // WeatherAPI
+    "weatherApiTitle": "واجهة API",
     "WeatherApiText": "أدخل مفتاح WeatherAPI الخاص بك",
     "WeatherApiSubtext": "إذا لم تعمل وظيفة الطقس",
     "userAPI": "مفتاح WeatherAPI الخاص بك",
     "LearnMoreButton": "تعلم المزيد",
+
     // Appearance
     "appearanceSectionTitle": "المظهر",
 
@@ -293,22 +302,55 @@ const ar_SA = {
     "rangColor": "اختر لوناً",
 
     // Wallpaper
+    "wallpaperTitle": "الخلفية",
     "uploadWallpaperText": "تحميل خلفية",
+    "clearWallpaperText": "مسح الخلفية",
     "opacityTitle": "العتامة",
     "adjustOpacityDesc": "ضبط عتامة الواجهة",
+    "wallpaperBlurTitle": "تمويه الخلفية",
+    "wallpaperBlurDesc": "تنعيم الخلفية",
+    "dimWallpaperTitle": "تلوين الخلفية",
+    "dimWallpaperInfo": "تعتيم أو تلوين الخلفية",
+    "dimColorReset": "إعادة التعيين إلى لون السمة",
+    "wallpaperFadeTitle": "تلاشٍ سلس للظهور",
+    "wallpaperFadeDesc": "إظهار الخلفية تدريجيًا عند التحميل",
+    "randomWallpaperText": "خلفية عشوائية",
+    "fetchRandomWallpaper": "جلب خلفية عشوائية",
+    "fetchingWallpaper": "جارٍ الجلب...",
+    "downloadWallpaperText": "تنزيل الخلفية",
+    "dailyRefreshTitle": "تحديث يومي",
+    "dailyRefreshDesc": "جلب خلفية جديدة يوميًا",
+    "wallpaperQualityTitle": "الجودة",
+    "wallpaperQualityDesc": "دقة الصورة",
+    "wallpaperQualityOriginal": "أصلية",
+    "wallpaperSourceSelectTitle": "المصدر",
+    "wallpaperSourceSelectDesc": "مزوّد الصور",
+    "wallpaperAttributionTitle": "نسبة الصورة للمصوّر",
+    "wallpaperAttributionDesc": "إظهار اسم المصوّر",
+    "photoBy": "تصوير",
 
     // Wallpaper Alerts
     "confirmWallpaper": "هل ترغب في تعيين صورة جديدة كخلفية؟",
     "Nobackgroundset": "لا توجد خلفية معينة حاليًا.",
     "clearbackgroundimage": "هل أنت متأكد أنك تريد مسح صورة الخلفية؟",
-    // Settings
-    "settingsSectionTitle": "الإعدادات",
+    "bingWallpaperUnsupported": "تتوفر خلفية Bing فقط في إضافة المتصفح، لأنها تتطلب إذن المضيف لـ bing.com.",
 
     // Settings
+    "settingsSectionTitle": "الإعدادات",
+    "searchSettingsPlaceholder": "البحث في الإعدادات...",
+    "clearSearch": "مسح البحث",
+    "noMatchingSettings": "لا توجد إعدادات مطابقة",
+    "languageTitle": "اللغة",
+    "updatesTitle": "التحديثات",
+    "whatsNewText": "ما الجديد",
+    "whatsNewInfo": "فتح سجل التغييرات بعد التحديث",
+    "backupResetTitle": "النسخ الاحتياطي وإعادة التعيين",
     "backupText": "نسخ احتياطي",
     "restoreText": "استعادة",
     "resetsettings": "إعادة تعيين الإعدادات",
     "menuCloseText": "إغلاق",
+    "railCollapse": "طي",
+    "railExpand": "توسيع",
 
     // Backup and Restore Alerts
     "failedbackup": "فشل النسخ الاحتياطي: ",
