@@ -66,12 +66,25 @@ const ko = {
     "editShortcutsListInfo": "\"+\" 아이콘을 클릭해서 새 바로가기를 추가하거나, 이름 또는 URL을 클릭해서 수정할 수 있어요.",
     "adaptiveIconText": "테마 적용 아이콘",
     "adaptiveIconInfoText": "바로가기 아이콘이 테마에 맞춰 변해요",
+    "mostVisitedText": "자주 방문한 사이트",
+    "mostVisitedInfo": "바로가기에 자주 방문한 사이트 표시",
+    "mostVisitedCountText": "자주 방문한 사이트 수",
+    "mostVisitedCountInfo": "표시할 자주 방문한 사이트 개수",
+    "mostVisitedUnsupported": "이 브라우저에서는 자주 방문한 사이트를 지원하지 않아요.",
+    "decrease": "감소",
+    "increase": "증가",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "바로가기 생성",
     "shortcutInputName": "바로가기 제목",
     "shortcutInputUrl": "바로가기 주소",
     "shortcutInputIcon": "맞춤 아이콘: URL 혹은 SVG (선택 사항)",
+
+    // Shortcuts Tooltips
+    "addShortcut": "바로가기 추가",
+    "resetShortcuts": "바로가기 초기화",
+    "deleteShortcut": "바로가기 삭제",
+    "uploadIcon": "아이콘 업로드",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "저장된 모든 바로가기가 삭제되고 기본값으로 초기화돼요. 계속할까요?",
@@ -100,6 +113,15 @@ const ko = {
     // AI Tools - Modal
     "ai_tools": "AI 도구",
     "aiSettingsIntro": "표시할 AI 도구를 선택하세요",
+    "aiToolAddButton": "도구 추가",
+    "aiToolAddTitle": "맞춤 AI 도구 추가",
+    "aiToolEditTitle": "맞춤 AI 도구 편집",
+    "aiToolAddConfirm": "추가",
+    "aiToolName": "이름",
+    "aiToolUrl": "URL",
+    "aiToolIcon": "아이콘 URL 또는 SVG (선택 사항)",
+    "aiToolEditLabel": "{name} 편집",
+    "aiToolDeleteLabel": "{name} 삭제",
     "resetAISettingsBtn": "초기화",
 
     // Personalization
@@ -113,21 +135,70 @@ const ko = {
     // Bookmarks - Sidebar
     "bookmarksHeading": "즐겨찾기",
     "bookmarkSearch": "즐겨찾기 검색",
+    "favoriteBookmarks": "중요 표시",
     "recentlyAddedBookmarks": "최근 추가된",
+    "foldersSection": "폴더",
+    "readingListSection": "읽기 목록",
+    "readingListUnread": "읽지 않음",
+    "readingListRead": "읽음",
 
     // Bookmarks - Options menu
+    "bookmarkDisplay": "표시",
     "bookmarkSortBy": "정렬",
+    "sortDefault": "브라우저 순서",
     "sortAlphabetical": "이름순",
+    "sortAlphabeticalDesc": "역순",
     "sortTimeAdded": "추가순",
+    "sortTimeAddedDesc": "최신순",
     "bookmarkViewAs": "보기",
     "bookmarkViewGrid": "격자",
     "bookmarkViewList": "목록",
+    "addBookmark": "즐겨찾기 추가",
+    "showRecent": "최근 항목 표시",
+    "recentCount": "최근 항목 수",
+    "showFavorites": "중요 표시 보기",
+    "showReadingList": "읽기 목록 표시",
+    "showFolderCount": "폴더 개수 표시",
+    "readingListUnsupported": "이 브라우저에서는 읽기 목록을 지원하지 않아요.",
+
+    // Bookmarks - Item and section menus
+    "hideFavorites": "중요 표시 숨기기",
+    "hideRecent": "최근 항목 숨기기",
+    "hideReadingList": "읽기 목록 숨기기",
+    "addToFavorite": "중요 표시에 추가",
+    "removeFromFavorite": "중요 표시에서 제거",
+    "moveFavoriteUp": "위로 이동",
+    "moveFavoriteDown": "아래로 이동",
+    "addToShortcuts": "바로가기에 추가",
+    "addToReadingList": "읽기 목록에 추가",
+    "addToBookmarks": "즐겨찾기에 추가",
+    "shortcutLimitReached": "바로가기에 추가할 수 없어요. 바로가기 최대 개수({max}개)에 도달했어요.",
+    "editBookmarkLabel": "즐겨찾기 편집",
+    "deleteBookmarkLabel": "즐겨찾기 삭제",
+    "deleteBookmarkFolderLabel": "폴더 및 즐겨찾기 삭제",
+    "markAsRead": "읽음으로 표시",
+    "markAsUnread": "읽지 않음으로 표시",
+    "removeFromReadingListLabel": "읽기 목록에서 제거",
+    "markAllAsRead": "모두 읽음으로 표시",
+    "clearAllRead": "읽은 항목 모두 지우기",
+    "clearAllReadConfirm": "읽기 목록에서 읽은 항목 {count}개를 모두 삭제할까요?",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "즐겨찾기 편집",
     "editBookmarkName": "이름",
     "editBookmarkURL": "URL",
     "deleteBookmark": "\"{title}\" 즐겨찾기를 삭제할까요?",
+
+    // Bookmarks - Folder picker
+    "addBookmarkHeading": "즐겨찾기 추가",
+    "bookmarkFolder": "폴더",
+    "newFolderName": "새 폴더 이름",
+    "newFolderIn": "생성 위치",
+    "untitledFolder": "제목 없는 폴더",
+    "deleteBookmarkFolder": "\"{title}\" 폴더와 안에 있는 즐겨찾기 {count}개를 삭제할까요? 이 작업은 되돌릴 수 없어요.",
+    "invalidBookmarkUrl": "올바른 URL을 입력하세요",
+    "newFolderButton": "새 폴더",
+    "createFolderButton": "폴더 만들기",
 
     // To-do List
     "todoListHover": "할 일",
@@ -142,6 +213,7 @@ const ko = {
 
     // Clock
     "clockSectionTitle": "시계",
+    "greetingCustomTextTitle": "인사말 및 사용자 지정 텍스트",
     "hideClockBox": "시계 숨기기",
 
     // Digital Clock
@@ -160,6 +232,7 @@ const ko = {
 
     // Search
     "searchSectionTitle": "검색",
+    "searchBarTitle": "검색창",
     "micIconTitle": "마이크 아이콘 숨기기",
     "micIconInfo": "음성 입력이 안 될 때",
     "aiModeIconTitle": "Google AI 검색 버튼 숨기기",
@@ -168,12 +241,14 @@ const ko = {
     "hideSearchWithInfo": "아이콘을 클릭해서 검색 엔진 바꾸기",
 
     // Quotes
+    "quotesTitle": "명언",
     "motivationalQuotesText": "동기부여 명언",
     "motivationalQuotesInfo": "검색창 아래에 명언 표시",
     "newQuoteOnRefreshText": "하루 명언",
     "newQuoteOnRefreshInfo": "새로고침 할 때마다 바뀌는 명언 대신, 하루에 하나의 명언만 보기",
 
     // Search Suggestions
+    "suggestionsTitle": "검색 제안",
     "search_suggestions_button": "검색 제안",
     "search_suggestions_text": "검색 제안 켜기",
 
@@ -199,6 +274,7 @@ const ko = {
     "fahrenheitCelsiusText": "페이지를 새로고침하면 적용돼요",
 
     // Location
+    "weatherLocationTitle": "위치",
     "UserLocText": "위치 입력",
     "UserLocSubtext": "날씨 위치가 안 맞을 때",
     "userLoc": "도시명 또는 좌표 (위도, 경도)",
@@ -210,6 +286,7 @@ const ko = {
     "GPSDisclaimer": "위치 데이터는 정확한 날씨를 보여주기 위해서만 사용됩니다. 브라우저 안에서만 임시로 저장되며, 다른 서비스와 공유되지 않고 저희 또한 볼 수 없어요.\n\nGPS를 켜면 확장 프로그램 내에서만 위치 정보를 공유하는 것에 동의하게 되는것 입니다.",
 
     // WeatherAPI
+    "weatherApiTitle": "API",
     "WeatherApiText": "WeatherAPI 키 입력",
     "WeatherApiSubtext": "날씨 기능이 안 될 때",
     "userAPI": "WeatherAPI 키",
@@ -225,21 +302,55 @@ const ko = {
     "rangColor": "색상 선택",
 
     // Wallpaper
+    "wallpaperTitle": "배경화면",
     "uploadWallpaperText": "배경화면 업로드",
+    "clearWallpaperText": "배경화면 지우기",
     "opacityTitle": "투명도",
     "adjustOpacityDesc": "인터페이스 투명도 조절",
+    "wallpaperBlurTitle": "배경화면 흐림",
+    "wallpaperBlurDesc": "배경화면을 부드럽게 흐리게 표시",
+    "dimWallpaperTitle": "배경화면 색조",
+    "dimWallpaperInfo": "배경화면을 어둡게 하거나 색조 적용",
+    "dimColorReset": "테마 색상으로 초기화",
+    "wallpaperFadeTitle": "부드러운 페이드 인",
+    "wallpaperFadeDesc": "불러올 때 배경화면을 서서히 표시",
+    "randomWallpaperText": "랜덤 배경화면",
+    "fetchRandomWallpaper": "랜덤 가져오기",
+    "fetchingWallpaper": "가져오는 중...",
+    "downloadWallpaperText": "배경화면 다운로드",
+    "dailyRefreshTitle": "매일 새로고침",
+    "dailyRefreshDesc": "매일 새 배경화면 가져오기",
+    "wallpaperQualityTitle": "화질",
+    "wallpaperQualityDesc": "이미지 해상도",
+    "wallpaperQualityOriginal": "원본",
+    "wallpaperSourceSelectTitle": "출처",
+    "wallpaperSourceSelectDesc": "이미지 제공자",
+    "wallpaperAttributionTitle": "사진작가 표시",
+    "wallpaperAttributionDesc": "사진작가 이름 표시",
+    "photoBy": "사진:",
 
     // Wallpaper Alerts
     "confirmWallpaper": "새 이미지를 배경화면으로 설정할까요?",
     "Nobackgroundset": "현재 설정된 배경 이미지가 없어요.",
     "clearbackgroundimage": "배경 이미지를 지울까요?",
+    "bingWallpaperUnsupported": "Bing 배경화면은 bing.com 호스트 권한이 필요하므로 브라우저 확장 프로그램에서만 사용할 수 있어요.",
 
     // Settings
     "settingsSectionTitle": "설정",
+    "searchSettingsPlaceholder": "설정 검색...",
+    "clearSearch": "검색 지우기",
+    "noMatchingSettings": "일치하는 설정이 없어요",
+    "languageTitle": "언어",
+    "updatesTitle": "업데이트",
+    "whatsNewText": "새로운 기능",
+    "whatsNewInfo": "업데이트 후 변경 로그 열기",
+    "backupResetTitle": "백업 및 초기화",
     "backupText": "백업",
     "restoreText": "복원",
     "resetsettings": "설정 초기화",
     "menuCloseText": "닫기",
+    "railCollapse": "접기",
+    "railExpand": "펼치기",
 
     // Backup and Restore Alerts
     "failedbackup": "백업 실패: ",
@@ -258,11 +369,11 @@ const ko = {
     "changeBrowserTheme": "브라우저 테마 바꾸기",
     "chromeThemeInfo": "점 세 개(⋮) > 도구 더보기 > Chrome 맞춤설정을 클릭한 다음 확장 프로그램 테마와 어울리는 색상을 선택하세요.",
     "edgeThemeInfo": "설정 > 모양으로 가서 확장 프로그램 테마와 어울리는 색상을 선택하세요.",
-    "braveThemeInfo": "<a href=\"https://chromewebstore.google.com/category/themes/\" target=\"_blank\">Chrome 테마 스토어</a>에서 확장 프로그램과 어울리는 테마를 다운로드해서 적용하세요.",
-    "firefoxThemeInfo": "<a href=\"https://addons.mozilla.org/firefox/themes/\" target=\"_blank\">Firefox 테마</a>에서 확장 프로그램과 어울리는 테마를 다운로드해서 적용하세요.",
+    "braveThemeInfo": "<a href=\"https://chromewebstore.google.com/category/themes/\" target=\"_blank\" rel=\"noopener noreferrer\">Chrome 테마 스토어</a>에서 확장 프로그램과 어울리는 테마를 다운로드해서 적용하세요.",
+    "firefoxThemeInfo": "<a href=\"https://addons.mozilla.org/firefox/themes/\" target=\"_blank\" rel=\"noopener noreferrer\">Firefox 테마</a>에서 확장 프로그램과 어울리는 테마를 다운로드해서 적용하세요.",
 
     // Tips - Firefox
     "updateFirefoxHomepage": "홈페이지 변경",
-    "updateFirefoxHomepageInfo": "새 탭과 함께 홈페이지도 바꾸려면 <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">이 링크</a>를 확인하세요.",
+    "updateFirefoxHomepageInfo": "새 탭과 함께 홈페이지도 바꾸려면 <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\" rel=\"noopener noreferrer\">이 링크</a>를 확인하세요.",
     "dontShowTips": "다시 보지 않기"
 };

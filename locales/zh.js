@@ -66,12 +66,25 @@ const zh = {
     "editShortcutsListInfo": "点击“+”图标添加新快捷方式，或点击名称/URL编辑现有快捷方式",
     "adaptiveIconText": "自适应图标",
     "adaptiveIconInfoText": "快捷方式图标随主题变化",
+    "mostVisitedText": "最常访问",
+    "mostVisitedInfo": "在快捷方式中显示最常访问的网站",
+    "mostVisitedCountText": "最常访问数量",
+    "mostVisitedCountInfo": "要显示的最常访问网站数量",
+    "mostVisitedUnsupported": "您的浏览器不支持最常访问网站功能。",
+    "decrease": "减少",
+    "increase": "增加",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "新快捷方式",
     "shortcutInputName": "快捷方式名称",
     "shortcutInputUrl": "快捷方式URL",
     "shortcutInputIcon": "自定义图标：URL或SVG（可选）",
+
+    // Shortcuts Tooltips
+    "addShortcut": "添加快捷方式",
+    "resetShortcuts": "重置快捷方式",
+    "deleteShortcut": "删除快捷方式",
+    "uploadIcon": "上传图标",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "所有快捷方式将重置为默认值，是否继续？",
@@ -100,6 +113,15 @@ const zh = {
     // AI Tools - Modal
     "ai_tools": "AI工具",
     "aiSettingsIntro": "选择要显示的AI工具",
+    "aiToolAddButton": "添加工具",
+    "aiToolAddTitle": "添加自定义AI工具",
+    "aiToolEditTitle": "编辑自定义AI工具",
+    "aiToolAddConfirm": "添加",
+    "aiToolName": "名称",
+    "aiToolUrl": "URL",
+    "aiToolIcon": "图标URL或SVG（可选）",
+    "aiToolEditLabel": "编辑 {name}",
+    "aiToolDeleteLabel": "删除 {name}",
     "resetAISettingsBtn": "重置",
 
     // Personalization
@@ -113,21 +135,70 @@ const zh = {
     // Bookmarks - Sidebar
     "bookmarksHeading": "书签",
     "bookmarkSearch": "搜索书签",
+    "favoriteBookmarks": "收藏",
     "recentlyAddedBookmarks": "最近添加",
+    "foldersSection": "文件夹",
+    "readingListSection": "阅读清单",
+    "readingListUnread": "未读",
+    "readingListRead": "已读",
 
     // Bookmarks - Options menu
+    "bookmarkDisplay": "显示",
     "bookmarkSortBy": "排序方式",
+    "sortDefault": "浏览器顺序",
     "sortAlphabetical": "A-Z",
+    "sortAlphabeticalDesc": "Z-A",
     "sortTimeAdded": "旧-新",
+    "sortTimeAddedDesc": "新-旧",
     "bookmarkViewAs": "查看方式",
     "bookmarkViewGrid": "网格",
     "bookmarkViewList": "列表",
+    "addBookmark": "添加书签",
+    "showRecent": "显示最近添加",
+    "recentCount": "最近添加数量",
+    "showFavorites": "显示收藏",
+    "showReadingList": "显示阅读清单",
+    "showFolderCount": "显示文件夹计数",
+    "readingListUnsupported": "您的浏览器不支持阅读清单功能。",
+
+    // Bookmarks - Item and section menus
+    "hideFavorites": "隐藏收藏",
+    "hideRecent": "隐藏最近添加",
+    "hideReadingList": "隐藏阅读清单",
+    "addToFavorite": "添加到收藏",
+    "removeFromFavorite": "从收藏移除",
+    "moveFavoriteUp": "上移",
+    "moveFavoriteDown": "下移",
+    "addToShortcuts": "添加到快捷方式",
+    "addToReadingList": "添加到阅读清单",
+    "addToBookmarks": "添加到书签",
+    "shortcutLimitReached": "无法添加到快捷方式。已达到 {max} 个快捷方式的上限。",
+    "editBookmarkLabel": "编辑书签",
+    "deleteBookmarkLabel": "删除书签",
+    "deleteBookmarkFolderLabel": "删除文件夹及书签",
+    "markAsRead": "标记为已读",
+    "markAsUnread": "标记为未读",
+    "removeFromReadingListLabel": "从阅读清单移除",
+    "markAllAsRead": "全部标记为已读",
+    "clearAllRead": "清除所有已读",
+    "clearAllReadConfirm": "确定要从阅读清单中移除全部 {count} 项已读内容吗？",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "编辑书签",
     "editBookmarkName": "书签名称",
     "editBookmarkURL": "书签URL",
     "deleteBookmark": "确定要删除书签“{title}”吗？",
+
+    // Bookmarks - Folder picker
+    "addBookmarkHeading": "添加书签",
+    "bookmarkFolder": "文件夹",
+    "newFolderName": "新文件夹名称",
+    "newFolderIn": "将创建于",
+    "untitledFolder": "未命名文件夹",
+    "deleteBookmarkFolder": "确定要删除文件夹“{title}”及其中的 {count} 个书签吗？此操作无法撤销。",
+    "invalidBookmarkUrl": "请输入有效的URL",
+    "newFolderButton": "新建文件夹",
+    "createFolderButton": "创建文件夹",
 
     // To-do List
     "todoListHover": "待办清单",
@@ -142,6 +213,7 @@ const zh = {
 
     // Clock
     "clockSectionTitle": "时钟",
+    "greetingCustomTextTitle": "问候语与自定义文本",
     "hideClockBox": "隐藏时钟",
 
     // Digital Clock
@@ -160,18 +232,23 @@ const zh = {
 
     // Search
     "searchSectionTitle": "搜索",
+    "searchBarTitle": "搜索栏",
     "micIconTitle": "隐藏麦克风图标",
     "micIconInfo": "若语音输入无法使用",
+    "aiModeIconTitle": "隐藏AI模式按钮",
+    "aiModeIconInfo": "隐藏Google AI模式搜索按钮",
     "hideSearchWith": "隐藏搜索引擎",
     "hideSearchWithInfo": "点击图标切换搜索引擎",
 
     // Quotes
+    "quotesTitle": "名言",
     "motivationalQuotesText": "励志名言",
     "motivationalQuotesInfo": "在搜索栏下方显示名言",
     "newQuoteOnRefreshText": "每日名言",
     "newQuoteOnRefreshInfo": "每天显示一条名言，而不是每次刷新时更换",
 
     // Search Suggestions
+    "suggestionsTitle": "搜索建议",
     "search_suggestions_button": "搜索建议",
     "search_suggestions_text": "启用搜索建议",
 
@@ -197,6 +274,7 @@ const zh = {
     "fahrenheitCelsiusText": "刷新页面以应用更改",
 
     // Location
+    "weatherLocationTitle": "位置",
     "UserLocText": "输入您的位置",
     "UserLocSubtext": "若天气位置不准确",
     "userLoc": "城市或坐标（纬度，经度）",
@@ -208,6 +286,7 @@ const zh = {
     "GPSDisclaimer": "位置数据仅用于天气功能\n临时存储在浏览器中，不会共享给第三方\n启用GPS即表示同意本地位置共享",
 
     // WeatherAPI
+    "weatherApiTitle": "API",
     "WeatherApiText": "输入WeatherAPI密钥",
     "WeatherApiSubtext": "若天气功能无法工作",
     "userAPI": "您的WeatherAPI密钥",
@@ -223,21 +302,55 @@ const zh = {
     "rangColor": "选择颜色",
 
     // Wallpaper
+    "wallpaperTitle": "壁纸",
     "uploadWallpaperText": "上传壁纸",
+    "clearWallpaperText": "清除壁纸",
     "opacityTitle": "透明度",
     "adjustOpacityDesc": "调整界面透明度",
+    "wallpaperBlurTitle": "壁纸模糊",
+    "wallpaperBlurDesc": "柔化壁纸效果",
+    "dimWallpaperTitle": "壁纸色调",
+    "dimWallpaperInfo": "调暗或为壁纸着色",
+    "dimColorReset": "重置为主题色",
+    "wallpaperFadeTitle": "平滑淡入",
+    "wallpaperFadeDesc": "加载时淡入显示壁纸",
+    "randomWallpaperText": "随机壁纸",
+    "fetchRandomWallpaper": "获取随机壁纸",
+    "fetchingWallpaper": "获取中...",
+    "downloadWallpaperText": "下载壁纸",
+    "dailyRefreshTitle": "每日更新",
+    "dailyRefreshDesc": "每天获取新壁纸",
+    "wallpaperQualityTitle": "画质",
+    "wallpaperQualityDesc": "图片分辨率",
+    "wallpaperQualityOriginal": "原始画质",
+    "wallpaperSourceSelectTitle": "来源",
+    "wallpaperSourceSelectDesc": "图片来源",
+    "wallpaperAttributionTitle": "摄影师署名",
+    "wallpaperAttributionDesc": "显示摄影师姓名",
+    "photoBy": "摄影：",
 
     // Wallpaper Alerts
     "confirmWallpaper": "要将新图片设为壁纸吗？",
     "Nobackgroundset": "当前未设置背景图片",
     "clearbackgroundimage": "确定要清除背景图片吗？",
+    "bingWallpaperUnsupported": "必应壁纸仅在浏览器扩展中可用，因为它需要 bing.com 的主机权限。",
 
     // Settings
     "settingsSectionTitle": "设置",
+    "searchSettingsPlaceholder": "搜索设置...",
+    "clearSearch": "清除搜索",
+    "noMatchingSettings": "没有匹配的设置",
+    "languageTitle": "语言",
+    "updatesTitle": "更新",
+    "whatsNewText": "更新内容",
+    "whatsNewInfo": "更新后打开更新日志",
+    "backupResetTitle": "备份与重置",
     "backupText": "备份",
     "restoreText": "恢复",
     "resetsettings": "重置设置",
     "menuCloseText": "关闭",
+    "railCollapse": "收起",
+    "railExpand": "展开",
 
     // Backup and Restore Alerts
     "failedbackup": "备份失败：",
@@ -256,11 +369,11 @@ const zh = {
     "changeBrowserTheme": "更改浏览器主题",
     "chromeThemeInfo": "点击 ⋮ > 更多工具 > 自定义 Chrome，选择匹配主题的颜色",
     "edgeThemeInfo": "前往 设置 > 外观，选择匹配主题的颜色",
-    "braveThemeInfo": "访问 <a href=\"https://chromewebstore.google.com/category/themes/\" target=\"_blank\">Chrome主题商店</a> 下载匹配主题",
-    "firefoxThemeInfo": "访问 <a href=\"https://addons.mozilla.org/firefox/themes/\" target=\"_blank\">Firefox主题</a> 下载匹配主题",
+    "braveThemeInfo": "访问 <a href=\"https://chromewebstore.google.com/category/themes/\" target=\"_blank\" rel=\"noopener noreferrer\">Chrome主题商店</a> 下载匹配主题",
+    "firefoxThemeInfo": "访问 <a href=\"https://addons.mozilla.org/firefox/themes/\" target=\"_blank\" rel=\"noopener noreferrer\">Firefox主题</a> 下载匹配主题",
 
     // Tips - Firefox
     "updateFirefoxHomepage": "更新主页",
-    "updateFirefoxHomepageInfo": "<a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">点击此处</a>查看主页设置指南",
+    "updateFirefoxHomepageInfo": "<a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\" rel=\"noopener noreferrer\">点击此处</a>查看主页设置指南",
     "dontShowTips": "不再显示"
 };

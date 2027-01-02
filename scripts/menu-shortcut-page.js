@@ -1,5 +1,5 @@
 /*
- * Material You NewTab
+ * Material You New Tab
  * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
@@ -448,7 +448,7 @@ function buildSettingsSearchIndex() {
 
         // Include controls without .ttcont wrappers (e.g., Language, Backup, Restore, Reset)
         const extraSelectors = [
-            { sel: ".languageSection", label: () => getTranslation("languageTitle", "Language") },
+            { sel: ".languageSection", label: () => getTranslation("languageTitle") },
             { sel: "#backupBtn", label: (el) => el.textContent.trim() },
             { sel: "#restoreBtn", label: (el) => el.textContent.trim() },
             { sel: "#resetsettings", label: (el) => el.textContent.trim() },
@@ -507,7 +507,7 @@ function renderSettingsSearchResults(query) {
     if (matches.length === 0) {
         const empty = document.createElement("div");
         empty.className = "settingsSearchEmpty";
-        empty.textContent = getTranslation("noMatchingSettings", "No matching settings");
+        empty.textContent = getTranslation("noMatchingSettings");
         settingsSearchResults.appendChild(empty);
         return;
     }
@@ -633,7 +633,7 @@ function showRailTooltip(el) {
 function updateCollapsedSearchA11y(collapsed) {
     if (!settingsSearchWrap) return;
     if (collapsed && isDesktopRail()) {
-        const searchLabel = getTranslation("searchSettingsPlaceholder", "Search settings");
+        const searchLabel = getTranslation("searchSettingsPlaceholder");
         settingsSearchWrap.setAttribute("role", "button");
         settingsSearchWrap.setAttribute("tabindex", "0");
         settingsSearchWrap.setAttribute("aria-label", searchLabel);
@@ -648,7 +648,7 @@ function setRailCollapsed(collapsed, save = true) {
     if (!overviewPage) return;
     overviewPage.classList.toggle("rail-collapsed", collapsed);
     if (railCollapseBtn) {
-        const label = getTranslation(collapsed ? "railExpand" : "railCollapse", collapsed ? "Expand" : "Collapse");
+        const label = getTranslation(collapsed ? "railExpand" : "railCollapse");
         railCollapseBtn.setAttribute("aria-expanded", String(!collapsed));
         railCollapseBtn.setAttribute("aria-label", label);
     }

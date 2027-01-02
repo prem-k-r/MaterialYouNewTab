@@ -20,15 +20,12 @@
 - [ ] I have tested my changes thoroughly to ensure expected behavior.
 - [ ] I have verified compatibility across Chrome and Firefox (additional browsers if applicable).
 - [ ] I have attached relevant visual evidence (screenshots/videos) if applicable.
-- [ ] I have updated the [CHANGELOG.md](https://github.com/prem-k-r/MaterialYouNewTab/blob/main/CHANGELOG.md) under the appropriate categories with all my changes in this PR.
+- [ ] I have updated the [CHANGELOG.md](https://github.com/prem-k-r/MaterialYouNewTab/blob/main/CHANGELOG.md) under the appropriate categories with all my changes in this PR (if user-facing).
 
-## 🤖 AI Assistance (Coding)
+## 🤖 AI Assistance
 
-- [ ] None  
-- [ ] Ideas / planning  
-- [ ] Debugging / review help  
-- [ ] Small code snippets  
-- [ ] Partial implementation  
-- [ ] Major implementation help  
-- [ ] Mostly AI-generated  
-- [ ] Full vibe coded
+- [ ] None
+- [ ] Ideas / planning
+- [ ] Review / debugging
+- [ ] Partial implementation
+- [ ] Mostly / fully AI-generated

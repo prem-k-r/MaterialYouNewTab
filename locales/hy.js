@@ -66,12 +66,25 @@ const hy = {
     "editShortcutsListInfo": "Նոր հղում կարող եք ավելացնել՝ սեղմելով «+» պատկերակը, կամ խմբագրել առկաները՝ սեղմելով հղման անվան կամ URL-ի վրա։\nՀատուկ պատկերակը վերակայելու համար պարզապես ջնջեք պատկերի URL-ը։",
     "adaptiveIconText": "Հարմարվող պատկերակներ",
     "adaptiveIconInfoText": "հղումների պատկերակները կհարմարվեն թեմային",
+    "mostVisitedText": "Հաճախ այցելվողներ",
+    "mostVisitedInfo": "Ցույց տալ հաճախ այցելվող կայքերը հղումներում",
+    "mostVisitedCountText": "Հաճախ այցելվողների քանակ",
+    "mostVisitedCountInfo": "Ցուցադրվող հաճախ այցելվող կայքերի քանակը",
+    "mostVisitedUnsupported": "Ձեր դիտարկիչը չի աջակցում հաճախ այցելվող կայքերը։",
+    "decrease": "Նվազեցնել",
+    "increase": "Ավելացնել",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "Նոր հղում",
     "shortcutInputName": "Հղումի անունը",
     "shortcutInputUrl": "Հղումի URL-ը",
     "shortcutInputIcon": "Հատուկ պատկերակ՝ URL կամ SVG (ըստ ցանկության)",
+
+    // Shortcuts Tooltips
+    "addShortcut": "Ավելացնել հղում",
+    "resetShortcuts": "Վերակայել հղումները",
+    "deleteShortcut": "Ջնջել հղումը",
+    "uploadIcon": "Վերբեռնել պատկերակ",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Բոլոր պահված հղումները կջնջվեն և կվերակայվեն լռելյայնի։ Ցանկանո՞ւմ եք շարունակել։",
@@ -100,6 +113,15 @@ const hy = {
     // AI Tools - Modal
     "ai_tools": "AI գործիքներ",
     "aiSettingsIntro": "Ընտրեք, թե որ AI գործիքները ցուցադրել",
+    "aiToolAddButton": "Ավելացնել գործիք",
+    "aiToolAddTitle": "Ավելացնել հատուկ AI գործիք",
+    "aiToolEditTitle": "Խմբագրել հատուկ AI գործիքը",
+    "aiToolAddConfirm": "Ավելացնել",
+    "aiToolName": "Անուն",
+    "aiToolUrl": "URL",
+    "aiToolIcon": "Պատկերակի URL կամ SVG (ըստ ցանկության)",
+    "aiToolEditLabel": "Խմբագրել {name}",
+    "aiToolDeleteLabel": "Ջնջել {name}",
     "resetAISettingsBtn": "Վերակայել",
 
     // Personalization
@@ -113,21 +135,70 @@ const hy = {
     // Bookmarks - Sidebar
     "bookmarksHeading": "Էջանիշեր",
     "bookmarkSearch": "Որոնել էջանիշ",
+    "favoriteBookmarks": "Ընտրյալներ",
     "recentlyAddedBookmarks": "Վերջերս ավելացված",
+    "foldersSection": "Պանակներ",
+    "readingListSection": "Ընթերցման ցուցակ",
+    "readingListUnread": "Չկարդացված",
+    "readingListRead": "Կարդացված",
 
     // Bookmarks - Options menu
+    "bookmarkDisplay": "Ցուցադրում",
     "bookmarkSortBy": "Դասավորել ըստ",
+    "sortDefault": "Դիտարկիչի կարգով",
     "sortAlphabetical": "Ա-Ֆ",
+    "sortAlphabeticalDesc": "Ֆ-Ա",
     "sortTimeAdded": "Հին-Նոր",
+    "sortTimeAddedDesc": "Նոր-Հին",
     "bookmarkViewAs": "Դիտել որպես",
     "bookmarkViewGrid": "Ցանց",
     "bookmarkViewList": "Ցուցակ",
+    "addBookmark": "Ավելացնել էջանիշ",
+    "showRecent": "Ցույց տալ վերջինները",
+    "recentCount": "Վերջինների քանակը",
+    "showFavorites": "Ցույց տալ ընտրյալները",
+    "showReadingList": "Ցույց տալ ընթերցման ցուցակը",
+    "showFolderCount": "Ցույց տալ պանակի քանակը",
+    "readingListUnsupported": "Ձեր դիտարկիչը չի աջակցում ընթերցման ցուցակը։",
+
+    // Bookmarks - Item and section menus
+    "hideFavorites": "Թաքցնել ընտրյալները",
+    "hideRecent": "Թաքցնել վերջինները",
+    "hideReadingList": "Թաքցնել ընթերցման ցուցակը",
+    "addToFavorite": "Ավելացնել ընտրյալներում",
+    "removeFromFavorite": "Հեռացնել ընտրյալներից",
+    "moveFavoriteUp": "Տեղափոխել վերև",
+    "moveFavoriteDown": "Տեղափոխել ներքև",
+    "addToShortcuts": "Ավելացնել հղումներում",
+    "addToReadingList": "Ավելացնել ընթերցման ցուցակում",
+    "addToBookmarks": "Ավելացնել էջանիշերում",
+    "shortcutLimitReached": "Չհաջողվեց ավելացնել հղումներում։ Հասել եք {max} հղումների սահմանաչափին։",
+    "editBookmarkLabel": "Խմբագրել էջանիշը",
+    "deleteBookmarkLabel": "Ջնջել էջանիշը",
+    "deleteBookmarkFolderLabel": "Ջնջել պանակը և էջանիշերը",
+    "markAsRead": "Նշել որպես կարդացված",
+    "markAsUnread": "Նշել որպես չկարդացված",
+    "removeFromReadingListLabel": "Հեռացնել ընթերցման ցուցակից",
+    "markAllAsRead": "Նշել բոլորը որպես կարդացված",
+    "clearAllRead": "Մաքրել բոլոր կարդացվածները",
+    "clearAllReadConfirm": "Համոզվա՞ծ եք, որ ցանկանում եք հեռացնել բոլոր {count} կարդացված տարրերը ընթերցման ցուցակից։",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "Խմբագրել էջանիշը",
     "editBookmarkName": "Էջանիշի անունը",
     "editBookmarkURL": "Էջանիշի URL-ը",
     "deleteBookmark": "Համոզվա՞ծ եք, որ ցանկանում եք ջնջել «{title}» էջանիշը։",
+
+    // Bookmarks - Folder picker
+    "addBookmarkHeading": "Ավելացնել էջանիշ",
+    "bookmarkFolder": "Պանակ",
+    "newFolderName": "Նոր պանակի անունը",
+    "newFolderIn": "Կստեղծվի այստեղ՝",
+    "untitledFolder": "Անանուն պանակ",
+    "deleteBookmarkFolder": "Համոզվա՞ծ եք, որ ցանկանում եք ջնջել «{title}» պանակը և դրա ներսի {count} էջանիշը։ Այս գործողությունը հնարավոր չէ հետարկել։",
+    "invalidBookmarkUrl": "Խնդրում ենք մուտքագրել վավեր URL",
+    "newFolderButton": "Նոր պանակ",
+    "createFolderButton": "Ստեղծել պանակ",
 
     // To-do List
     "todoListHover": "Անելիքներ",
@@ -142,6 +213,7 @@ const hy = {
 
     // Clock
     "clockSectionTitle": "Ժամացույց",
+    "greetingCustomTextTitle": "Ողջույն և հատուկ տեքստ",
     "hideClockBox": "Թաքցնել ժամացույցը",
 
     // Digital Clock
@@ -160,6 +232,7 @@ const hy = {
 
     // Search
     "searchSectionTitle": "Որոնում",
+    "searchBarTitle": "Որոնման դաշտ",
     "micIconTitle": "Թաքցնել խոսափողի կոճակը",
     "micIconInfo": "Եթե ձայնային մուտքագրումը չի աշխատում",
     "aiModeIconTitle": "Թաքցնել AI ռեժիմի կոճակը",
@@ -168,12 +241,14 @@ const hy = {
     "hideSearchWithInfo": "Փոխեք որոնողական համակարգը՝ սեղմելով դրա պատկերակը",
 
     // Quotes
+    "quotesTitle": "Մեջբերումներ",
     "motivationalQuotesText": "Ոգեշնչող մեջբերումներ",
     "motivationalQuotesInfo": "Ցույց տալ մեջբերումներ որոնման դաշտի ներքևում",
     "newQuoteOnRefreshText": "Օրվա մեջբերում",
     "newQuoteOnRefreshInfo": "Ցույց տալ մեկ մեջբերում օրական՝ ամեն անգամ թարմացնելու փոխարեն",
 
     // Search Suggestions
+    "suggestionsTitle": "Առաջարկներ",
     "search_suggestions_button": "Որոնման առաջարկներ",
     "search_suggestions_text": "Միացնել որոնման առաջարկները",
 
@@ -199,6 +274,7 @@ const hy = {
     "fahrenheitCelsiusText": "Թարմացրեք էջը՝ փոփոխությունները կիրառելու համար",
 
     // Location
+    "weatherLocationTitle": "Տեղադրություն",
     "UserLocText": "Մուտքագրեք ձեր տեղադրությունը",
     "UserLocSubtext": "Եթե եղանակի տեղադրությունը ճիշտ չէ",
     "userLoc": "Ձեր քաղաքը կամ կոորդինատները (լայնություն, երկայնություն)",
@@ -210,6 +286,7 @@ const hy = {
     "GPSDisclaimer": "Ձեր տեղադրության տվյալներն օգտագործվում են միայն եղանակի ճշգրիտ տեղեկություններ տրամադրելու համար։ Դրանք ժամանակավորապես պահվում են դիտարկիչում, չեն փոխանցվում երրորդ կողմի ծառայություններին և մեզ հասանելի չեն։\n\nՄիացնելով GPS-ը՝ դուք համաձայնում եք ձեր տեղադրությունը տեղայնորեն տրամադրել ընդլայնմանը։",
 
     // WeatherAPI
+    "weatherApiTitle": "API",
     "WeatherApiText": "Մուտքագրեք ձեր WeatherAPI բանալին",
     "WeatherApiSubtext": "Եթե եղանակի գործառույթը չի աշխատում",
     "userAPI": "Ձեր WeatherAPI բանալին",
@@ -225,21 +302,55 @@ const hy = {
     "rangColor": "Ընտրել գույն",
 
     // Wallpaper
+    "wallpaperTitle": "Պաստառ",
     "uploadWallpaperText": "Վերբեռնել պաստառ",
+    "clearWallpaperText": "Ջնջել պաստառը",
     "opacityTitle": "Անթափանցություն",
     "adjustOpacityDesc": "Կարգավորել միջերեսի թափանցիկությունը",
+    "wallpaperBlurTitle": "Պաստառի մշուշում",
+    "wallpaperBlurDesc": "Մեղմացնել պաստառը",
+    "dimWallpaperTitle": "Պաստառի երանգավորում",
+    "dimWallpaperInfo": "Մթնեցնել կամ երանգավորել պաստառը",
+    "dimColorReset": "Վերակայել թեմայի գույնին",
+    "wallpaperFadeTitle": "Սահուն հայտնվել",
+    "wallpaperFadeDesc": "Բեռնելիս սահուն ցուցադրել պաստառը",
+    "randomWallpaperText": "Պատահական պաստառ",
+    "fetchRandomWallpaper": "Բերել պատահական",
+    "fetchingWallpaper": "Բեռնվում է...",
+    "downloadWallpaperText": "Ներբեռնել պաստառը",
+    "dailyRefreshTitle": "Օրական թարմացում",
+    "dailyRefreshDesc": "Ամեն օր բեռնել նոր պաստառ",
+    "wallpaperQualityTitle": "Որակ",
+    "wallpaperQualityDesc": "Պատկերի թույլտվություն",
+    "wallpaperQualityOriginal": "Օրիգինալ",
+    "wallpaperSourceSelectTitle": "Աղբյուր",
+    "wallpaperSourceSelectDesc": "Պատկերների մատակարար",
+    "wallpaperAttributionTitle": "Լուսանկարչի նշում",
+    "wallpaperAttributionDesc": "Ցույց տալ լուսանկարչի անունը",
+    "photoBy": "Լուսանկարը՝",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Ցանկանո՞ւմ եք նոր պատկեր սահմանել որպես պաստառ։",
     "Nobackgroundset": "Ֆոնային պատկեր ներկայումս սահմանված չէ։",
     "clearbackgroundimage": "Համոզվա՞ծ եք, որ ցանկանում եք ջնջել ֆոնային պատկերը։",
+    "bingWallpaperUnsupported": "Bing պաստառները հասանելի են միայն դիտարկիչի ընդլայնման մեջ, քանի որ պահանջում են bing.com-ի թույլտվություն։",
 
     // Settings
     "settingsSectionTitle": "Կարգավորումներ",
+    "searchSettingsPlaceholder": "Որոնել կարգավորումներ...",
+    "clearSearch": "Մաքրել որոնումը",
+    "noMatchingSettings": "Համապատասխան կարգավորումներ չեն գտնվել",
+    "languageTitle": "Լեզու",
+    "updatesTitle": "Թարմացումներ",
+    "whatsNewText": "Ինչ նորություն կա",
+    "whatsNewInfo": "Թարմացումից հետո բացել փոփոխությունների ցանկը",
+    "backupResetTitle": "Պահուստավորում և վերակայում",
     "backupText": "Պահուստավորել",
     "restoreText": "Վերականգնել",
     "resetsettings": "Վերակայել կարգավորումները",
     "menuCloseText": "Փակել",
+    "railCollapse": "Ծալել",
+    "railExpand": "Բացել",
 
     // Backup and Restore Alerts
     "failedbackup": "Պահուստավորումը ձախողվեց՝ ",
@@ -258,11 +369,11 @@ const hy = {
     "changeBrowserTheme": "Փոխել դիտարկիչի թեման",
     "chromeThemeInfo": "Սեղմեք երեք կետերը (⋮) > Լրացուցիչ գործիքներ > Անհատականացնել Chrome-ը, ապա ընտրեք ընդլայնման թեմային համապատասխան գույն։",
     "edgeThemeInfo": "Անցեք Կարգավորումներ > Արտաքին տեսք, ապա ընտրեք ընդլայնման թեմային համապատասխան գույն։",
-    "braveThemeInfo": "Այցելեք <a href=\"https://chromewebstore.google.com/category/themes/\" target=\"_blank\">Chrome-ի թեմաների խանութ</a>, ներբեռնեք և կիրառեք ընդլայնմանը համապատասխան թեմա։",
-    "firefoxThemeInfo": "Այցելեք <a href=\"https://addons.mozilla.org/firefox/themes/\" target=\"_blank\">Firefox-ի թեմաներ</a>, ներբեռնեք և կիրառեք ընդլայնմանը համապատասխան թեմա։",
+    "braveThemeInfo": "Այցելեք <a href=\"https://chromewebstore.google.com/category/themes/\" target=\"_blank\" rel=\"noopener noreferrer\">Chrome-ի թեմաների խանութ</a>, ներբեռնեք և կիրառեք ընդլայնմանը համապատասխան թեմա։",
+    "firefoxThemeInfo": "Այցելեք <a href=\"https://addons.mozilla.org/firefox/themes/\" target=\"_blank\" rel=\"noopener noreferrer\">Firefox-ի թեմաներ</a>, ներբեռնեք և կիրառեք ընդլայնմանը համապատասխան թեմա։",
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Թարմացնել գլխավոր էջը",
-    "updateFirefoxHomepageInfo": "Գլխավոր էջը նույնպես նոր ներդիրի նման դարձնելու համար այցելեք <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">այս հղումով</a> և հետևեք հրահանգներին։",
+    "updateFirefoxHomepageInfo": "Գլխավոր էջը նույնպես նոր ներդիրի նման դարձնելու համար այցելեք <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\" rel=\"noopener noreferrer\">այս հղումով</a> և հետևեք հրահանգներին։",
     "dontShowTips": "Այլևս ցույց չտալ"
 };

@@ -1,6 +1,6 @@
 /*
  * Material You New Tab
- * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+ * Copyright (c) 2024-2027 Prem, 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  */
 
@@ -29,14 +29,6 @@ const iconUtils = (() => {
             .replace(/^(https?:\/\/(?:[^/?#@]*@)?)%5B([0-9a-f:.]*)%5D/i, "$1[$2]");
     }
 
-    function applyCustomSvgAccentColor(svg) {
-        const color = localStorage.getItem("selectedTheme") === "dark"
-            ? "#bfbfbf"
-            : localStorage.getItem("accentLightTintColor") || "#e2eeff";
-
-        return svg.replace(/\bcurrentColor\b/g, color);
-    }
-
     // Sanitizes raw SVG code, returns data URL or null if unsafe
     function sanitizeSvg(raw) {
         const trimmed = raw.trim();
@@ -59,7 +51,7 @@ const iconUtils = (() => {
             if (pattern.test(normalized)) return null;
         }
 
-        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(applyCustomSvgAccentColor(normalized));
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(normalized);
     }
 
     // Normalizes icon input: converts raw SVG code → data URL, passes URLs through
@@ -83,37 +75,84 @@ const iconUtils = (() => {
         if (/<svg[\s>]/i.test(raw)) {
             const { value } = processIconInput(raw);
             if (!value) {
-                alertPrompt(translations[currentLanguage]?.invalidSvgMessage || translations["en"]?.invalidSvgMessage);
+                alertPrompt(getTranslation("invalidSvgMessage"));
                 input.value = "";
             } else {
                 input.value = value;
             }
         } else {
             if (!isValidCustomIconUrl(raw)) {
-                alertPrompt(translations[currentLanguage]?.invalidIconUrlMessage || translations["en"]?.invalidIconUrlMessage);
+                alertPrompt(getTranslation("invalidIconUrlMessage"));
                 input.value = "";
             }
         }
     }
 
-    // Reads an uploaded icon file, returns a data URL or null (after alerting the user) if unusable
+    function alertIconTooLarge(byteSize, maxBytes) {
+        const iconFileTooLargeMessage = getTranslation("iconFileTooLargeMessage");
+        const fileSizeKB = localizeNumbers((byteSize / 1024).toFixed(1), currentLanguage);
+        const maxSizeKB = localizeNumbers((maxBytes / 1024).toFixed(0), currentLanguage);
+        alertPrompt(
+            iconFileTooLargeMessage
+                .replace("{size}", fileSizeKB)
+                .replace("{max}", maxSizeKB)
+        );
+    }
+
+    // Downscales and compresses an oversized raster icon to fit within maxBytes
+    function downscaleIconDataUrl(dataUrl, maxBytes, maxSide = 128) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+                if (!img.naturalWidth || !img.naturalHeight) {
+                    reject(new Error("Invalid image dimensions"));
+                    return;
+                }
+                const longest = Math.max(img.naturalWidth, img.naturalHeight);
+                const scale = longest > maxSide ? maxSide / longest : 1;
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+                canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+                const ctx = canvas.getContext("2d");
+                if (!ctx) {
+                    resolve({ dataUrl, estimatedBytes: Math.round(dataUrl.length * 0.75) });
+                    return;
+                }
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                const maxDataUrlLen = Math.floor(maxBytes / 0.75);
+                let lastEncoded = dataUrl;
+                for (const quality of [0.88, 0.78, 0.65]) {
+                    let encoded = canvas.toDataURL("image/webp", quality);
+                    if (!encoded.startsWith("data:image/webp")) {
+                        encoded = canvas.toDataURL("image/png");
+                    }
+                    lastEncoded = encoded;
+                    if (encoded.length <= maxDataUrlLen) {
+                        resolve({ dataUrl: encoded, estimatedBytes: Math.round(encoded.length * 0.75) });
+                        return;
+                    }
+                    if (encoded.startsWith("data:image/png")) break;
+                }
+                resolve({ dataUrl: lastEncoded, estimatedBytes: Math.round(lastEncoded.length * 0.75) });
+            };
+            img.onerror = () => reject(new Error("Image decode failed"));
+            img.src = dataUrl;
+        });
+    }
+
+    // Reads an uploaded icon file, downscaling oversized raster images, or returns null (after alerting) if unusable
     async function readIconFile(file) {
         if (!file.type.startsWith("image/")) {
-            const invalidFileTypeMessage = translations[currentLanguage]?.invalidFileTypeMessage || translations["en"]?.invalidFileTypeMessage;
+            const invalidFileTypeMessage = getTranslation("invalidFileTypeMessage");
             alertPrompt(invalidFileTypeMessage);
             return null;
         }
 
         const maxIconBytes = 100 * 1024;
-        if (file.size > maxIconBytes) {
-            const iconFileTooLargeMessage = translations[currentLanguage]?.iconFileTooLargeMessage || translations["en"].iconFileTooLargeMessage;
-            const fileSizeKB = localizeNumbers((file.size / 1024).toFixed(1), currentLanguage);
-            const maxSizeKB = localizeNumbers((maxIconBytes / 1024).toFixed(0), currentLanguage);
-
-            const message = iconFileTooLargeMessage
-                .replace("{size}", fileSizeKB)
-                .replace("{max}", maxSizeKB);
-            alertPrompt(message);
+        const canDownscale = file.type !== "image/svg+xml" && file.type !== "image/gif";
+        if (!canDownscale && file.size > maxIconBytes) {
+            alertIconTooLarge(file.size, maxIconBytes);
             return null;
         }
 
@@ -121,18 +160,37 @@ const iconUtils = (() => {
             if (file.type === "image/svg+xml") {
                 const sanitized = sanitizeSvg(await file.text());
                 if (!sanitized) {
-                    alertPrompt(translations[currentLanguage]?.invalidSvgMessage || translations["en"]?.invalidSvgMessage);
+                    alertPrompt(getTranslation("invalidSvgMessage"));
                     return null;
                 }
                 return sanitized;
             }
 
-            return await new Promise((resolve, reject) => {
+            const rawDataUrl = await new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = () => resolve(reader.result);
                 reader.onerror = () => reject(reader.error);
                 reader.readAsDataURL(file);
             });
+
+            if (canDownscale && file.size > maxIconBytes) {
+                let result;
+                try {
+                    result = await downscaleIconDataUrl(rawDataUrl, maxIconBytes);
+                } catch (decodeError) {
+                    console.error("Failed to decode selected icon:", decodeError);
+                    alertPrompt(getTranslation("invalidFileTypeMessage"));
+                    return null;
+                }
+                const { dataUrl, estimatedBytes } = result;
+                if (estimatedBytes > maxIconBytes) {
+                    alertIconTooLarge(estimatedBytes, maxIconBytes);
+                    return null;
+                }
+                return dataUrl;
+            }
+
+            return rawDataUrl;
         } catch (error) {
             console.error("Failed to read selected file:", error);
             return null;
@@ -144,55 +202,99 @@ const iconUtils = (() => {
         return element;
     }
 
+    // <img> icons can't inherit CSS color, so bake the theme color in
+    function getIconColor() {
+        if (document.documentElement.classList.contains("black-theme")) return "#bfbfbf";
+        return getComputedStyle(document.documentElement).getPropertyValue("--accentLightTint-blue").trim() || "#e2eeff";
+    }
+
+    function setLetterIcon(img, letter) {
+        const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
+                <text x="50%" y="58%" text-anchor="middle" dominant-baseline="middle"
+                    font-size="30" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700"
+                    fill="${getIconColor()}">
+                    ${letter.replace(/&/g, "&amp;").replace(/</g, "&lt;")}
+                </text>
+            </svg>
+        `;
+
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        img.dataset.letter = letter;
+        setIconType(img, "letter");
+    }
+
+    // Saved SVGs keep currentColor; it's replaced only when drawn
+    function setThemedSvgIcon(img, source) {
+        // Keep any #fragment (e.g. #svgView) outside the decoded SVG
+        const match = source.match(/^data:image\/svg\+xml(?:;charset=utf-8)?,([^#]*)(#.*)?$/is);
+        if (!match) {
+            img.src = source;
+            return;
+        }
+
+        let svg;
+        try {
+            svg = decodeURIComponent(match[1]);
+        } catch {
+            img.src = source;
+            return;
+        }
+        const themed = svg.replace(/\bcurrentColor\b/gi, getIconColor());
+        if (themed === svg) {
+            img.src = source;
+            return;
+        }
+
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(themed) + (match[2] ?? "");
+        img.dataset.svgSource = source;
+    }
+
+    // Redraw themed icons when the theme color on <html> changes
+    let iconColor = getIconColor();
+    new MutationObserver(() => {
+        const color = getIconColor();
+        if (color === iconColor) return;
+        iconColor = color;
+
+        document.querySelectorAll('img[data-icon-type="letter"]').forEach(img => {
+            setLetterIcon(img, img.dataset.letter);
+        });
+        document.querySelectorAll('img[data-icon-type="custom"][data-svg-source]').forEach(img => {
+            setThemedSvgIcon(img, img.dataset.svgSource);
+        });
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
+
     // Gets the appropriate logo element for a given URL.
     // getPresetLogo(hostname) can return a custom element for known sites, or null.
     function getLogoHtml(name, url, customIcon = "", getPresetLogo = null) {
         let hostname;
 
-        function createLetterFallback() {
-            let letter = "?";
-
-            if (name.trim()) {
-                letter = name.trim().charAt(0).toUpperCase();
-            } else {
-                try {
-                    hostname = new URL(normalizeUrl(url)).hostname.replace(/^www\./, "");
-                    letter = hostname.charAt(0).toUpperCase() || "?";
-                } catch {
-                    letter = (url.trim()?.charAt(0) || "?").toUpperCase();
-                }
+        function getFallbackLetter() {
+            if (name.trim()) return name.trim().charAt(0).toUpperCase();
+            try {
+                const host = new URL(normalizeUrl(url)).hostname.replace(/^www\./, "");
+                return host.charAt(0).toUpperCase() || "?";
+            } catch {
+                return (url.trim()?.charAt(0) || "?").toUpperCase();
             }
+        }
 
-            // TODO: MutationObserver to update colors when theme changes
-            const selectedTheme = localStorage.getItem("selectedTheme");
-            const color = selectedTheme === "dark"
-                ? "#bfbfbf"
-                : localStorage.getItem("accentLightTintColor") || "#ffffff";
-            const svg = `
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
-                    <text x="50%" y="58%" text-anchor="middle" dominant-baseline="middle"
-                        font-size="30" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700"
-                        fill="${color}">
-                        ${letter.replace(/&/g, "&amp;").replace(/</g, "&lt;")}
-                    </text>
-                </svg>
-            `;
-
+        function createLetterFallback() {
             const img = document.createElement("img");
-            img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
             img.alt = "";
+            setLetterIcon(img, getFallbackLetter());
             return img;
         }
 
         if (customIcon && isValidCustomIconUrl(customIcon)) {
             const customIconImg = document.createElement("img");
-            customIconImg.src = customIcon.trim();
+            setThemedSvgIcon(customIconImg, customIcon.trim());
             customIconImg.alt = "";
             customIconImg.referrerPolicy = "no-referrer";
             setIconType(customIconImg, "custom");
             customIconImg.addEventListener("error", () => {
-                customIconImg.src = createLetterFallback().src;
-                setIconType(customIconImg, "letter");
+                setLetterIcon(customIconImg, getFallbackLetter());
             }, { once: true });
 
             return customIconImg;
@@ -215,8 +317,7 @@ const iconUtils = (() => {
         img.referrerPolicy = "no-referrer";
         setIconType(img, "default");
         img.addEventListener("error", () => {
-            img.src = createLetterFallback().src;
-            setIconType(img, "letter");
+            setLetterIcon(img, getFallbackLetter());
         }, { once: true });
 
         return img;
@@ -229,11 +330,11 @@ document.addEventListener("DOMContentLoaded", function () {
     // Constants
     const MAX_SHORTCUTS = 50;
     const PLACEHOLDER = {
-        get name() { return translations[currentLanguage]?.shortcutDefaultName || translations["en"].shortcutDefaultName; },
+        get name() { return getTranslation("shortcutDefaultName"); },
         url: "https://github.com/prem-k-r/MaterialYouNewTab",
-        get inputName() { return translations[currentLanguage]?.shortcutInputName || translations["en"].shortcutInputName; },
-        get inputUrl() { return translations[currentLanguage]?.shortcutInputUrl || translations["en"].shortcutInputUrl; },
-        get inputIcon() { return translations[currentLanguage]?.shortcutInputIcon || translations["en"].shortcutInputIcon; },
+        get inputName() { return getTranslation("shortcutInputName"); },
+        get inputUrl() { return getTranslation("shortcutInputUrl"); },
+        get inputIcon() { return getTranslation("shortcutInputIcon"); },
     };
 
     const { normalizeUrl, validateIconInput, getLogoHtml, setIconType, readIconFile } = iconUtils;
@@ -1145,7 +1246,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Resets all shortcuts to default
     async function resetShortcuts() {
-        if (!(await confirmPrompt(translations[currentLanguage]?.resetShortcutsPrompt || translations["en"].resetShortcutsPrompt)))
+        if (!(await confirmPrompt(getTranslation("resetShortcutsPrompt"))))
             return;
 
         // Animation for shortcut elements
@@ -1197,7 +1298,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 iconInput.value = "";
                 localStorage.removeItem(`shortcutIcon${index}`);
 
-                const iconStorageQuotaMessage = translations[currentLanguage]?.iconStorageQuotaMessage || translations["en"].iconStorageQuotaMessage;
+                const iconStorageQuotaMessage = getTranslation("iconStorageQuotaMessage");
                 alertPrompt(iconStorageQuotaMessage);
             } else {
                 throw iconError;

@@ -1,5 +1,5 @@
 /*
- * Material You NewTab
+ * Material You New Tab
  * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
@@ -47,9 +47,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 async function getWeatherData() {
     // Display texts 
-    document.getElementById("conditionText").textContent = translations[currentLanguage]?.conditionText || translations["en"].conditionText;
-    document.getElementById("humidityLevel").textContent = translations[currentLanguage]?.humidityLevel || translations["en"].humidityLevel;
-    document.getElementById("location").textContent = translations[currentLanguage]?.location || translations["en"].location;
+    document.getElementById("conditionText").textContent = getTranslation("conditionText");
+    document.getElementById("humidityLevel").textContent = getTranslation("humidityLevel");
+    document.getElementById("location").textContent = getTranslation("location");
 
     // Cache DOM elements
     const userAPIInput = document.getElementById("userAPI");
@@ -73,8 +73,8 @@ async function getWeatherData() {
     minMaxTempCheckbox.checked = isMinMaxEnabled;
 
     document.getElementById("feelsLike").textContent = isMinMaxEnabled
-        ? translations[currentLanguage]?.minMaxTemp || translations["en"].minMaxTemp
-        : translations[currentLanguage]?.feelsLike || translations["en"].feelsLike;
+        ? getTranslation("minMaxTemp")
+        : getTranslation("feelsLike");
 
     // Function to simulate button click on Enter key press
     function handleEnterPress(event, buttonId) {
@@ -98,7 +98,7 @@ async function getWeatherData() {
     // Handle GPS toggle change
     gpsToggle.addEventListener("change", async () => {
         if (gpsToggle.checked) {
-            const message = translations[currentLanguage]?.GPSDisclaimer || translations["en"].GPSDisclaimer;
+            const message = getTranslation("GPSDisclaimer");
             const confirmGPS = await confirmPrompt(message, agreeText, cancelText);
 
             if (!confirmGPS) {
@@ -451,20 +451,18 @@ async function getWeatherData() {
                 const localizedMaxTempF = localizeNumbers(maxTempF.toString(), currentLanguage);
 
                 // Set humidity level
-                const humidityLabel = translations[currentLanguage]?.humidityLevel || translations["en"].humidityLevel;
+                const humidityLabel = getTranslation("humidityLevel");
+                const unitSpace = unitSpaceLanguages.includes(currentLanguage) ? "\u00A0" : "";
                 document.getElementById("humidityLevel").textContent = isRTL
-                    ? `${humidityLabel} %${localizedHumidity}` // RTL: "76% ytidimuH"
-                    : `${humidityLabel} ${localizedHumidity}%`;
+                    ? `${humidityLabel} %${unitSpace}${localizedHumidity}` // RTL: "76% ytidimuH"
+                    : `${humidityLabel} ${localizedHumidity}${unitSpace}%`;
 
                 // Event Listener for the Fahrenheit toggle
                 const fahrenheitCheckbox = document.getElementById("fahrenheitCheckbox");
                 const updateTemperatureDisplay = () => {
                     const tempElement = document.getElementById("temp");
                     const feelsLikeElement = document.getElementById("feelsLike");
-                    const feelsLikeLabel = translations[currentLanguage]?.feelsLike || translations["en"].feelsLike;
-
-                    // List of languages where a space before °F or °C is required
-                    const langWithSpaceBeforeDegree = ["cs"];
+                    const feelsLikeLabel = getTranslation("feelsLike");
 
                     // Range separator for min-max temperature
                     const rangeSeparator = {
@@ -483,7 +481,7 @@ async function getWeatherData() {
                         tempElement.appendChild(tempUnitF);
 
                         // Update feels like or Min-Max temp
-                        const feelsLikeFUnit = langWithSpaceBeforeDegree.includes(currentLanguage) ? " °F" : "°F";
+                        const feelsLikeFUnit = `${unitSpace}°F`;
                         if (isMinMaxEnabled) {
                             feelsLikeElement.textContent = `${localizedMinTempF} ${separator} ${localizedMaxTempF}${feelsLikeFUnit}`;
                         }
@@ -501,7 +499,7 @@ async function getWeatherData() {
                         tempElement.appendChild(tempUnitC);
 
                         // Update feels like or Min-Max temp
-                        const feelsLikeCUnit = langWithSpaceBeforeDegree.includes(currentLanguage) ? " °C" : "°C";
+                        const feelsLikeCUnit = `${unitSpace}°C`;
                         if (isMinMaxEnabled) {
                             feelsLikeElement.textContent = `${localizedMinTempC} ${separator} ${localizedMaxTempC}${feelsLikeCUnit}`;
                         }
@@ -523,18 +521,7 @@ async function getWeatherData() {
                 };
                 wIcon.src = weatherIcon;
 
-                // Define minimum width for the slider based on the language
-                const humidityMinWidth = {
-                    idn: "47%",
-                    hu: "48%",
-                    de: "51%",
-                    ta: "46%",
-                    sv: "45%",
-                    hy: "66%",
-                    en: "42%" // Default for English and others
-                };
                 const slider = document.getElementById("slider");
-                slider.style.minWidth = humidityMinWidth[currentLanguage] || humidityMinWidth["en"];
 
                 // Set slider width based on humidity
                 if (humidity > 40) {
@@ -553,7 +540,7 @@ async function getWeatherData() {
                 // Apply initial content
                 function updateLocationText() {
                     if (isLocationHidden) {
-                        locationText.textContent = translations[currentLanguage]?.location || translations.en.location;
+                        locationText.textContent = getTranslation("location");
                     } else {
                         const limitedText = city.length > maxLength ? city.slice(0, maxLength) + "..." : city;
                         locationText.textContent = limitedText;

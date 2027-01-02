@@ -1,6 +1,6 @@
 /*
  * Material You New Tab
- * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+ * Copyright (c) 2024-2027 Prem, 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
  * If not, see <https://www.gnu.org/licenses/>.
@@ -117,7 +117,7 @@ function openDatabase() {
             db.createObjectStore(storeName);
         };
         request.onsuccess = (event) => resolve(event.target.result);
-        request.onerror = (event) => reject("Database error: " + event.target.errorCode);
+        request.onerror = (event) => reject("Database error: " + (event.target.error?.message ?? event.target.error));
     });
 }
 
@@ -216,7 +216,7 @@ async function fetchBingWallpaper(showAlert = true) {
     const unsupportedKey = showAlert ? "bingWallpaperUnsupported" : null;
     if (!isFirefox && !isChromiumBased) {
         if (showAlert) {
-            await alertPrompt(getTranslation("bingWallpaperUnsupported", "Bing Wallpaper is only available in the browser extension, as it requires host permission for bing.com."));
+            await alertPrompt(getTranslation("bingWallpaperUnsupported"));
         }
         return null;
     }
@@ -348,7 +348,7 @@ async function fetchPicsumWallpaper() {
 // Fetch and apply random image as background
 async function applyRandomImage(showConfirmation = true, isManual = true) {
     if (showConfirmation && !(await confirmPrompt(
-        translations[currentLanguage]?.confirmWallpaper || translations["en"].confirmWallpaper
+        getTranslation("confirmWallpaper")
     ))) {
         return;
     }
@@ -364,8 +364,7 @@ async function applyRandomImage(showConfirmation = true, isManual = true) {
         randomBtn.setAttribute("aria-busy", "true");
         if (randomLabel) {
             randomLabel.textContent =
-                translations[currentLanguage]?.fetchingWallpaper ||
-                translations["en"].fetchingWallpaper;
+                getTranslation("fetchingWallpaper");
         }
     }
     try {
@@ -408,8 +407,7 @@ async function applyRandomImage(showConfirmation = true, isManual = true) {
             randomBtn.removeAttribute("aria-busy");
             if (randomLabel) {
                 randomLabel.textContent =
-                    translations[currentLanguage]?.fetchRandomWallpaper ||
-                    translations["en"].fetchRandomWallpaper;
+                    getTranslation("fetchRandomWallpaper");
             }
         }
     }
@@ -422,6 +420,9 @@ function updateBackgroundType(bgType) {
 
     document.body.setAttribute("data-bg", hasWallpaper ? "wallpaper" : "color");
     document.body.setAttribute("data-bg-type", bgType);
+
+    // Block focus and dragging right away, not only once the collapse animation ends
+    document.getElementById("opacityBarControl")?.toggleAttribute("inert", !hasWallpaper);
     
     const downloadBtn = document.getElementById("downloadWallpaper");
     if (downloadBtn) {
@@ -518,7 +519,7 @@ function updateWallpaperSourceUI(infoData) {
     if (showAttribution && infoData && infoData.author) {
         const prefixElement = document.getElementById("wallpaperSourcePrefix");
         const linkElement = document.getElementById("wallpaperSourceLink");
-        const photoByText = translations[currentLanguage]?.photoBy || translations["en"].photoBy || "Photo by";
+        const photoByText = getTranslation("photoBy");
 
         const fullCredit = infoData.author;
         const creditMatch = infoData.isBing ? fullCredit.match(/\(\s*©\s*([^)]+)\)/) : null;
@@ -600,11 +601,11 @@ document.getElementById("clearImage").addEventListener("click", async function (
         const hasBgSet = currentBgUrl || document.body.getAttribute("data-bg") === "wallpaper";
         const [blob] = await loadImageAndDetails();
         if (!blob && !hasBgSet) {
-            await alertPrompt(translations[currentLanguage]?.Nobackgroundset || translations["en"].Nobackgroundset);
+            await alertPrompt(getTranslation("Nobackgroundset"));
             return;
         }
 
-        const confirmationMessage = translations[currentLanguage]?.clearbackgroundimage || translations["en"].clearbackgroundimage;
+        const confirmationMessage = getTranslation("clearbackgroundimage");
         if (await confirmPrompt(confirmationMessage)) {
             ++bgOpId;
             try {

@@ -56,7 +56,7 @@ foreach ($target in $targets) {
 
     $noticeText = @"
 MYNT: Material You New Tab
-Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+Copyright (c) 2024-2027 Prem, 2023-2025 XengShi
 Licensed under the GNU General Public License v3.0 (GPL-3.0)
 Source code: https://github.com/prem-k-r/MaterialYouNewTab
 License text: https://www.gnu.org/licenses/gpl-3.0.html

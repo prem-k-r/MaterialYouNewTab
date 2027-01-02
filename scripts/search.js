@@ -1,6 +1,6 @@
 /*
  * Material You New Tab
- * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+ * Copyright (c) 2024-2027 Prem, 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
  * If not, see <https://www.gnu.org/licenses/>.
@@ -9,7 +9,11 @@
 const searchbar = document.getElementById("searchbar");
 const searchInput = document.getElementById("searchQ");
 
-const languageCode = (localStorage.getItem("selectedLanguage") || "en").slice(0, 2);
+const wikipediaLanguageMap = {
+    fil: "tl" // Filipino/Tagalog Wikipedia uses "tl" (slicing would hit Finnish "fi")
+};
+const selectedLang = localStorage.getItem("selectedLanguage") || "en";
+const languageCode = wikipediaLanguageMap[selectedLang] || selectedLang.slice(0, 2);
 const searchQueryURLs = {
     engine1: "https://www.google.com/search?q=",
     engine2: "https://duckduckgo.com/?q=",
@@ -66,7 +70,7 @@ function toggleSearchEngines(category) {
     };
     const checkeditem = localStorage.getItem(`selectedSearchEngine-${category}`) || defaultItems[category];
     const searchModeName = category === "search-with" ? "searchWithHint" : "searchOnHint";
-    searchWith.innerText = translations[currentLanguage]?.[searchModeName] || translations["en"][searchModeName];
+    searchWith.innerText = getTranslation(searchModeName);
 
     searchEngines.forEach(engine => {
         if (engine.getAttribute("data-category") === category) {

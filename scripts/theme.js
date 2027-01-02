@@ -1,6 +1,6 @@
 /*
  * Material You New Tab
- * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+ * Copyright (c) 2024-2027 Prem, 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  */
 
@@ -12,6 +12,9 @@ const storedCustomColor = localStorage.getItem(customThemeStorageKey);
 const radioButtons = document.querySelectorAll(".colorPlate");
 const colorPicker = document.getElementById("colorPicker");
 const colorPickerLabel = document.getElementById("rangColor");
+
+// TODO: Remove in a future release; clears a key no longer used since shortcut icons read the theme color from CSS
+localStorage.removeItem("accentLightTintColor");
 
 let themeSwitchRaf = null;
 function withoutThemeTransitions(fn) {
@@ -195,8 +198,6 @@ function changeFaviconColor() {
     const rootStyles = getComputedStyle(document.documentElement);
     const darkColor = rootStyles.getPropertyValue("--darkColor-blue");
     //const bgColor = rootStyles.getPropertyValue("--bg-color-blue");
-    let accentLightTintColor = rootStyles.getPropertyValue("--accentLightTint-blue");
-    localStorage.setItem("accentLightTintColor", accentLightTintColor);
 
     const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">

@@ -1,6 +1,6 @@
 ﻿<!--
      Material You New Tab
-     Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+     Copyright (c) 2024-2027 Prem, 2023-2025 XengShi
      Licensed under the GNU General Public License v3.0 (GPL-3.0)
      You should have received a copy of the GNU General Public License along with this program.
      If not, see <https://www.gnu.org/licenses/>.
@@ -77,6 +77,10 @@
     <script src="locales/uk.js"></script>
     <script src="locales/sv.js"></script>
     <script src="locales/hy.js"></script>
+    <script src="locales/nl.js"></script>
+    <script src="locales/pt_PT.js"></script>
+    <script src="locales/ro.js"></script>
+    <script src="locales/fil.js"></script>
 </head>
 
 <body data-bg="color" data-bg-type="color">
@@ -305,6 +309,10 @@
         <symbol id="mynt-reset" viewBox="0 0 24 24">
             <path
                 d="M13 15.75v-1.5h4v1.5zM14.5 21v-1.25H13v-1.5h1.5V17H16v4zm2.5-1.25v-1.5h4v1.5zM18 17v-4h1.5v1.25H21v1.5h-1.5V17zm2.775-7H18.7q-.65-2.2-2.475-3.6T12 5Q9.075 5 7.037 7.038T5 12q0 1.8.813 3.3T8 17.75V15h2v6H4v-2h2.35Q4.8 17.75 3.9 15.938T3 12q0-1.875.713-3.512t1.924-2.85t2.85-1.925T12 3q3.225 0 5.663 1.988T20.775 10" />
+        </symbol>
+        <symbol id="mynt-tint-reset" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M18 14c0-4-6-10.8-6-10.8s-1.33 1.51-2.73 3.52l8.59 8.59c.09-.42.14-.86.14-1.31m-.88 3.12L12.5 12.5L5.27 5.27L4 6.55l3.32 3.32C6.55 11.32 6 12.79 6 14c0 3.31 2.69 6 6 6c1.52 0 2.9-.57 3.96-1.5l2.63 2.63l1.27-1.27z" />
         </symbol>
         <symbol id="mynt-backup" viewBox="0 0 24 24">
             <path fill="currentColor"
@@ -1239,7 +1247,7 @@
             <!-- ____________end of clock______________ -->
 
             <div class="ttteexxtt">
-                <div id="userText" contenteditable="true" spellcheck="false">Click here to edit</div>
+                <div id="userText" contenteditable="true" spellcheck="false" data-placeholder="Click here to edit"></div>
                 <div id="date"></div>
             </div>
         </div>
@@ -1556,88 +1564,90 @@
         </div>
         <!-- --------tools-------- -->
 
-        <div class="toolsCont" id="toolsCont">
-            <!-- ---------------- -->
-            <a href="https://chatgpt.com/">
-                <div class="tIcon">
-                    <svg height="100%" viewBox="0 0 24 24" width="100%" aria-hidden="true">
-                        <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
-                        <use class="bgLightTint notTargeted" href="#ai-chatgpt" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="chatGPT">ChatGPT</div>
-            </a>
-            <!-- ---------------- -->
-            <a href="https://gemini.google.com/app">
-                <div class="tIcon">
-                    <svg height="100%" viewBox="0 0 24 24" width="100%" aria-hidden="true">
-                        <rect class="accentColor aiDarkIcons" height="100%" rx="50%" width="100%" />
-                        <use class="bgLightTint notTargeted" href="#ai-gemini" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="gemini">Gemini</div>
-            </a>
-            <!-- ---------------- -->
-            <a href="https://claude.ai/new/">
-                <div class="tIcon">
-                    <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
-                        <rect class="accentColor aiDarkIcons" height="100%" rx="50%" width="100%" />
-                        <use class="bgLightTint notTargeted" href="#ai-claude" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="claude">Claude</div>
-            </a>
-            <!-- ---------------- -->
-            <a href="https://copilot.microsoft.com/">
-                <div class="tIcon">
-                    <svg height="100%" width="100%" viewBox="0 0 30 30" aria-hidden="true">
-                        <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
-                        <use class="lessDark" href="#ai-copilot-back" />
-                        <use class="bgLightTint notTargeted" href="#ai-copilot-front" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="copilot">Copilot</div>
-            </a>
-            <!-- ---------------- -->
-            <a href="https://chat.deepseek.com/">
-                <div class="tIcon">
-                    <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
-                        <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
-                        <use class="bgLightTint notTargeted" href="#ai-deepseek" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="deepseek">DeepSeek</div>
-            </a>
-            <!-- ---------------- -->
-            <a href="https://www.perplexity.ai/">
-                <div class="tIcon">
-                    <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle class="accentColor aiDarkIcons" cx="50%" cy="50%" r="50%" />
-                        <use class="bgLightTint notTargeted" href="#ai-perplexity" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="perplexity">Perplexity</div>
-            </a>
-            <!-- ---------------- -->
-            <a href="https://grok.com/">
-                <div class="tIcon">
-                    <svg height="100%" width="100%" viewBox="0 0 50 50" aria-hidden="true">
-                        <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
-                        <use class="bgLightTint notTargeted" href="#ai-grok" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="grok">Grok</div>
-            </a>
-            <!-- ---------------- -->
-            <a href="https://www.meta.ai/">
-                <div class="tIcon">
-                    <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
-                        <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
-                        <use class="bgLightTint notTargeted" href="#ai-meta" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="metaAI">Meta AI</div>
-            </a>
+        <div class="toolsContClip">
+            <div class="toolsCont" id="toolsCont">
+                <!-- ---------------- -->
+                <a href="https://chatgpt.com/">
+                    <div class="tIcon">
+                        <svg height="100%" viewBox="0 0 24 24" width="100%" aria-hidden="true">
+                            <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
+                            <use class="bgLightTint notTargeted" href="#ai-chatgpt" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="chatGPT">ChatGPT</div>
+                </a>
+                <!-- ---------------- -->
+                <a href="https://gemini.google.com/app">
+                    <div class="tIcon">
+                        <svg height="100%" viewBox="0 0 24 24" width="100%" aria-hidden="true">
+                            <rect class="accentColor aiDarkIcons" height="100%" rx="50%" width="100%" />
+                            <use class="bgLightTint notTargeted" href="#ai-gemini" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="gemini">Gemini</div>
+                </a>
+                <!-- ---------------- -->
+                <a href="https://claude.ai/new/">
+                    <div class="tIcon">
+                        <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect class="accentColor aiDarkIcons" height="100%" rx="50%" width="100%" />
+                            <use class="bgLightTint notTargeted" href="#ai-claude" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="claude">Claude</div>
+                </a>
+                <!-- ---------------- -->
+                <a href="https://copilot.microsoft.com/">
+                    <div class="tIcon">
+                        <svg height="100%" width="100%" viewBox="0 0 30 30" aria-hidden="true">
+                            <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
+                            <use class="lessDark" href="#ai-copilot-back" />
+                            <use class="bgLightTint notTargeted" href="#ai-copilot-front" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="copilot">Copilot</div>
+                </a>
+                <!-- ---------------- -->
+                <a href="https://chat.deepseek.com/">
+                    <div class="tIcon">
+                        <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
+                            <use class="bgLightTint notTargeted" href="#ai-deepseek" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="deepseek">DeepSeek</div>
+                </a>
+                <!-- ---------------- -->
+                <a href="https://www.perplexity.ai/">
+                    <div class="tIcon">
+                        <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle class="accentColor aiDarkIcons" cx="50%" cy="50%" r="50%" />
+                            <use class="bgLightTint notTargeted" href="#ai-perplexity" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="perplexity">Perplexity</div>
+                </a>
+                <!-- ---------------- -->
+                <a href="https://grok.com/">
+                    <div class="tIcon">
+                        <svg height="100%" width="100%" viewBox="0 0 50 50" aria-hidden="true">
+                            <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
+                            <use class="bgLightTint notTargeted" href="#ai-grok" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="grok">Grok</div>
+                </a>
+                <!-- ---------------- -->
+                <a href="https://www.meta.ai/">
+                    <div class="tIcon">
+                        <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
+                            <use class="bgLightTint notTargeted" href="#ai-meta" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="metaAI">Meta AI</div>
+                </a>
+            </div>
         </div>
     </div>
     <span class="tooltip-text aiToolsTooltip" id="ai_tools">AI Tools</span>
@@ -1876,8 +1886,8 @@
                         </a>
                     </div>
 
-                    <button type="button" id="railCollapseBtn" class="railCollapseBtn"
-                        aria-label="Collapse" aria-expanded="true">
+                    <button type="button" id="railCollapseBtn" class="railCollapseBtn" aria-label="Collapse"
+                        aria-expanded="true">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect x="3" y="3" width="18" height="18" rx="3" />
@@ -1919,8 +1929,8 @@
                                 <div class="bigText" id="updateFirefoxHomepage">Update Homepage</div>
                                 <div class="infoText" id="updateFirefoxHomepageInfo">To change your homepage
                                     like the new tab as well, visit <a
-                                        href="https://github.com/prem-k-r/MaterialYouNewTab#-firefox"
-                                        target="_blank" rel="noopener noreferrer">this link</a> and follow the instructions.
+                                        href="https://github.com/prem-k-r/MaterialYouNewTab#-firefox" target="_blank"
+                                        rel="noopener noreferrer">this link</a> and follow the instructions.
                                 </div>
                             </div>
                         </div>
@@ -1959,7 +1969,8 @@
                                                 </div>
                                             </div>
                                             <label class="switch">
-                                                <input id="shortcutsCheckbox" type="checkbox" aria-labelledby="shortcutsText">
+                                                <input id="shortcutsCheckbox" type="checkbox"
+                                                    aria-labelledby="shortcutsText">
                                                 <span class="toggle"></span>
                                             </label>
                                         </div>
@@ -2023,7 +2034,8 @@
                                                     the theme</div>
                                             </div>
                                             <label class="switch">
-                                                <input id="adaptiveIconToggle" type="checkbox" aria-labelledby="adaptiveIconText">
+                                                <input id="adaptiveIconToggle" type="checkbox"
+                                                    aria-labelledby="adaptiveIconText">
                                                 <span class="toggle"></span>
                                             </label>
                                         </div>
@@ -2043,7 +2055,8 @@
                                                 </div>
                                             </div>
                                             <label class="switch">
-                                                <input id="aiToolsCheckbox" type="checkbox" aria-labelledby="ai_tools_button">
+                                                <input id="aiToolsCheckbox" type="checkbox"
+                                                    aria-labelledby="ai_tools_button">
                                                 <span class="toggle"></span>
                                             </label>
                                         </div>
@@ -2096,7 +2109,8 @@
                                                 <div class="infoText" id="bookmarksInfo">Show bookmarks sidebar</div>
                                             </div>
                                             <label class="switch">
-                                                <input id="bookmarksCheckbox" type="checkbox" aria-labelledby="bookmarksText">
+                                                <input id="bookmarksCheckbox" type="checkbox"
+                                                    aria-labelledby="bookmarksText">
                                                 <span class="toggle"></span>
                                             </label>
                                         </div>
@@ -2109,7 +2123,8 @@
                                                 </div>
                                             </div>
                                             <label class="switch">
-                                                <input id="googleAppsCheckbox" type="checkbox" aria-labelledby="googleAppsMenuText">
+                                                <input id="googleAppsCheckbox" type="checkbox"
+                                                    aria-labelledby="googleAppsMenuText">
                                                 <span class="toggle"></span>
                                             </label>
                                         </div>
@@ -2120,7 +2135,8 @@
                                                 <div class="infoText" id="todoListInfo">Show a daily To Do list</div>
                                             </div>
                                             <label class="switch">
-                                                <input id="todoListCheckbox" type="checkbox" aria-labelledby="todoListText">
+                                                <input id="todoListCheckbox" type="checkbox"
+                                                    aria-labelledby="todoListText">
                                                 <span class="toggle"></span>
                                             </label>
                                         </div>
@@ -2179,7 +2195,8 @@
                                                     </div>
                                                 </div>
                                                 <label class="switch">
-                                                    <input id="digitalCheckbox" type="checkbox" aria-labelledby="digitalclocktitle">
+                                                    <input id="digitalCheckbox" type="checkbox"
+                                                        aria-labelledby="digitalclocktitle">
                                                     <span class="toggle"></span>
                                                 </label>
                                             </div>
@@ -2191,7 +2208,8 @@
                                                     </div>
                                                 </div>
                                                 <label class="switch">
-                                                    <input id="12hourcheckbox" type="checkbox" aria-labelledby="timeformattitle">
+                                                    <input id="12hourcheckbox" type="checkbox"
+                                                        aria-labelledby="timeformattitle">
                                                     <span class="toggle"></span>
                                                 </label>
                                             </div>
@@ -2212,7 +2230,8 @@
                                                     </div>
                                                 </div>
                                                 <label class="switch">
-                                                    <input id="greetingcheckbox" type="checkbox" aria-labelledby="greetingtitle">
+                                                    <input id="greetingcheckbox" type="checkbox"
+                                                        aria-labelledby="greetingtitle">
                                                     <span class="toggle"></span>
                                                 </label>
                                             </div>
@@ -2225,7 +2244,8 @@
                                                     </div>
                                                 </div>
                                                 <label class="switch">
-                                                    <input id="userTextCheckbox" type="checkbox" aria-labelledby="userTextTitle">
+                                                    <input id="userTextCheckbox" type="checkbox"
+                                                        aria-labelledby="userTextTitle">
                                                     <span class="toggle"></span>
                                                 </label>
                                             </div>
@@ -2264,7 +2284,8 @@
                                                 </div>
                                             </div>
                                             <label class="switch">
-                                                <input id="micIconCheckbox" type="checkbox" aria-labelledby="micIconTitle">
+                                                <input id="micIconCheckbox" type="checkbox"
+                                                    aria-labelledby="micIconTitle">
                                                 <span class="toggle"></span>
                                             </label>
                                         </div>
@@ -2277,7 +2298,8 @@
                                                 </div>
                                             </div>
                                             <label class="switch">
-                                                <input id="aiModeIconCheckbox" type="checkbox" aria-labelledby="aiModeIconTitle">
+                                                <input id="aiModeIconCheckbox" type="checkbox"
+                                                    aria-labelledby="aiModeIconTitle">
                                                 <span class="toggle"></span>
                                             </label>
                                         </div>
@@ -2290,7 +2312,8 @@
                                                     by clicking its icon</div>
                                             </div>
                                             <label class="switch">
-                                                <input id="shortcut_switchcheckbox" type="checkbox" aria-labelledby="hideSearchWith">
+                                                <input id="shortcut_switchcheckbox" type="checkbox"
+                                                    aria-labelledby="hideSearchWith">
                                                 <span class="toggle"></span>
                                             </label>
                                         </div>
@@ -2310,7 +2333,8 @@
                                                     searchbar</div>
                                             </div>
                                             <label class="switch">
-                                                <input id="motivationalQuotesCheckbox" type="checkbox" aria-labelledby="motivationalQuotesText">
+                                                <input id="motivationalQuotesCheckbox" type="checkbox"
+                                                    aria-labelledby="motivationalQuotesText">
                                                 <span class="toggle"></span>
                                             </label>
                                         </div>
@@ -2324,7 +2348,8 @@
                                                         instead of refreshing each time</div>
                                                 </div>
                                                 <label class="switch">
-                                                    <input id="newQuoteOnRefreshCheckbox" type="checkbox" aria-labelledby="newQuoteOnRefreshText">
+                                                    <input id="newQuoteOnRefreshCheckbox" type="checkbox"
+                                                        aria-labelledby="newQuoteOnRefreshText">
                                                     <span class="toggle"></span>
                                                 </label>
                                             </div>
@@ -2346,7 +2371,8 @@
                                                 </div>
                                             </div>
                                             <label class="switch">
-                                                <input id="searchsuggestionscheckbox" type="checkbox" aria-labelledby="search_suggestions_button" checked>
+                                                <input id="searchsuggestionscheckbox" type="checkbox"
+                                                    aria-labelledby="search_suggestions_button" checked>
                                                 <span class="toggle"></span>
                                             </label>
                                         </div>
@@ -2359,7 +2385,8 @@
                                                         working</div>
                                                 </div>
                                                 <label class="switch">
-                                                    <input id="useproxyCheckbox" type="checkbox" aria-labelledby="useproxytitletext">
+                                                    <input id="useproxyCheckbox" type="checkbox"
+                                                        aria-labelledby="useproxytitletext">
                                                     <span class="toggle"></span>
                                                 </label>
                                             </div>
@@ -2375,7 +2402,8 @@
                                                     type="text">
                                                 <div class="bottom">
                                                     <a href="https://github.com/Minuga-RC/MYNT-CORS-Bypass-Proxy"
-                                                        id="HostproxyButton" target="_blank" rel="noopener noreferrer">Host your own proxy</a>
+                                                        id="HostproxyButton" target="_blank"
+                                                        rel="noopener noreferrer">Host your own proxy</a>
                                                     <button class="savebtn" id="saveproxy">Save</button>
                                                 </div>
                                             </div>
@@ -2414,7 +2442,8 @@
                                             </div>
 
                                             <label class="switch">
-                                                <input id="hideWeatherCheckbox" type="checkbox" aria-labelledby="hideWeatherTitle">
+                                                <input id="hideWeatherCheckbox" type="checkbox"
+                                                    aria-labelledby="hideWeatherTitle">
                                                 <span class="toggle"></span>
                                             </label>
                                         </div>
@@ -2435,7 +2464,8 @@
                                                     </div>
                                                 </div>
                                                 <label class="switch">
-                                                    <input id="hideWeatherCard" type="checkbox" aria-labelledby="hideWeatherBox">
+                                                    <input id="hideWeatherCard" type="checkbox"
+                                                        aria-labelledby="hideWeatherBox">
                                                     <span class="toggle"></span>
                                                 </label>
                                             </div>
@@ -2448,7 +2478,8 @@
                                                         minimum and maximum temperature</div>
                                                 </div>
                                                 <label class="switch">
-                                                    <input id="minMaxTempCheckbox" type="checkbox" aria-labelledby="minMaxTempText">
+                                                    <input id="minMaxTempCheckbox" type="checkbox"
+                                                        aria-labelledby="minMaxTempText">
                                                     <span class="toggle"></span>
                                                 </label>
                                             </div>
@@ -2462,7 +2493,8 @@
                                                         apply changes</div>
                                                 </div>
                                                 <label class="switch">
-                                                    <input id="fahrenheitCheckbox" type="checkbox" aria-labelledby="fahrenheitCelsiusCheckbox">
+                                                    <input id="fahrenheitCheckbox" type="checkbox"
+                                                        aria-labelledby="fahrenheitCelsiusCheckbox">
                                                     <span class="toggle"></span>
                                                 </label>
                                             </div>
@@ -2491,7 +2523,8 @@
 
                                                 <div class="bottom">
                                                     <a href="https://prem-k-r.github.io/MaterialYouNewTab/privacy-policy.html"
-                                                        id="PrivacyPolicy" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+                                                        id="PrivacyPolicy" target="_blank"
+                                                        rel="noopener noreferrer">Privacy policy</a>
                                                     <button class="savebtn" id="saveLoc">Save</button>
                                                 </div>
                                             </div>
@@ -2526,7 +2559,8 @@
                                                 <input id="userAPI" placeholder="Your weatherAPI key" type="text">
                                                 <div class="bottom">
                                                     <a href="https://prem-k-r.github.io/MaterialYouNewTab/docs/Get_WeatherAPI_Key.html"
-                                                        id="LearnMoreButton" target="_blank" rel="noopener noreferrer">Learn more</a>
+                                                        id="LearnMoreButton" target="_blank"
+                                                        rel="noopener noreferrer">Learn more</a>
                                                     <button class="savebtn" id="saveAPI">Save</button>
                                                 </div>
                                             </div>
@@ -2641,29 +2675,15 @@
                                         </div>
 
                                         <!-- Opacity Bar Control  -->
-                                        <div id="opacityBarControl" class="opacityBarControl">
+                                        <div id="opacityBarControl" class="opacityBarControl" inert>
                                             <div class="opacityBarControlInner">
-                                                <div class="ttcont" id="opacityTextContainer">
-                                                    <div class="texts">
-                                                        <div class="bigText" id="opacityTitle">Opacity</div>
-                                                        <div class="infoText" id="adjustOpacityDesc">Adjust interface
-                                                            transparency</div>
-                                                    </div>
-                                                    <div id="opacityLevel">90%</div>
-                                                </div>
-                                                <div class="opacityBar" role="slider" tabindex="0"
-                                                    aria-labelledby="opacityTitle" aria-valuemin="20" aria-valuemax="100"
-                                                    aria-valuenow="90" aria-valuetext="90%">
-                                                    <div class="opacitySlider" id="opacitySlider"></div>
-                                                    <div class="opacityHandle"></div>
-                                                    <div class="thinLine"></div>
-                                                </div>
-
                                                 <!-- Smooth Wallpaper Fade Toggle Row -->
                                                 <div class="ttcont wallpaperFadeRow" id="wallpaperFadeRow">
                                                     <div class="texts">
-                                                        <div class="bigText" id="wallpaperFadeTitle">Smooth Fade-In</div>
-                                                        <div class="infoText" id="wallpaperFadeDesc">Fade in wallpaper on
+                                                        <div class="bigText" id="wallpaperFadeTitle">Smooth Fade-In
+                                                        </div>
+                                                        <div class="infoText" id="wallpaperFadeDesc">Fade in wallpaper
+                                                            on
                                                             load</div>
                                                     </div>
                                                     <label class="switch">
@@ -2672,6 +2692,70 @@
                                                             aria-hidden="true" checked>
                                                         <span class="toggle"></span>
                                                     </label>
+                                                </div>
+
+                                                <div class="ttcont" id="opacityTextContainer">
+                                                    <div class="texts">
+                                                        <div class="bigText" id="opacityTitle">Opacity</div>
+                                                        <div class="infoText" id="adjustOpacityDesc">Adjust interface
+                                                            transparency</div>
+                                                    </div>
+                                                    <div id="opacityLevel">90%</div>
+                                                </div>
+                                                <div class="opacityBar" id="opacityBar" role="slider" tabindex="0"
+                                                    aria-labelledby="opacityTitle" aria-valuemin="20"
+                                                    aria-valuemax="100" aria-valuenow="90" aria-valuetext="90%">
+                                                    <div class="opacitySlider" id="opacitySlider"></div>
+                                                    <div class="opacityHandle"></div>
+                                                    <div class="thinLine"></div>
+                                                </div>
+
+                                                <!-- Wallpaper Blur Slider -->
+                                                <div class="ttcont" id="blurTextContainer">
+                                                    <div class="texts">
+                                                        <div class="bigText" id="wallpaperBlurTitle">Wallpaper Blur
+                                                        </div>
+                                                        <div class="infoText" id="wallpaperBlurDesc">Soften the
+                                                            wallpaper</div>
+                                                    </div>
+                                                    <div id="blurLevel">0px</div>
+                                                </div>
+                                                <div class="opacityBar" id="blurBar" role="slider" tabindex="0"
+                                                    aria-labelledby="wallpaperBlurTitle" aria-valuemin="0"
+                                                    aria-valuemax="24" aria-valuenow="0" aria-valuetext="0px">
+                                                    <div class="opacitySlider"></div>
+                                                    <div class="opacityHandle"></div>
+                                                    <div class="thinLine"></div>
+                                                </div>
+
+                                                <!-- Wallpaper Dim Slider -->
+                                                <div class="ttcont" id="dimTextContainer">
+                                                    <div class="texts">
+                                                        <div class="bigText" id="dimWallpaperTitle">Wallpaper Tint</div>
+                                                        <div class="infoText" id="dimWallpaperInfo">Dim or tint the
+                                                            wallpaper</div>
+                                                    </div>
+                                                    <div class="dimControls">
+                                                        <button type="button" class="dimColorReset" id="dimColorReset"
+                                                            hidden>
+                                                            <svg width="20" height="20" viewBox="0 0 24 24"
+                                                                aria-hidden="true">
+                                                                <use href="#mynt-tint-reset" />
+                                                            </svg>
+                                                        </button>
+                                                        <input type="color" id="dimColorPicker" autocomplete="off"
+                                                            value="#000000" aria-labelledby="dimWallpaperTitle" />
+                                                        <label class="dimColorSwatch" id="dimColorSwatch"
+                                                            for="dimColorPicker"></label>
+                                                        <div id="dimLevel">10%</div>
+                                                    </div>
+                                                </div>
+                                                <div class="opacityBar" id="dimBar" role="slider" tabindex="0"
+                                                    aria-labelledby="dimWallpaperTitle" aria-valuemin="0"
+                                                    aria-valuemax="80" aria-valuenow="10" aria-valuetext="10%">
+                                                    <div class="opacitySlider"></div>
+                                                    <div class="opacityHandle"></div>
+                                                    <div class="thinLine"></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -2817,7 +2901,9 @@
                                             <option value="zh">Chinese (Simplified) (简体中文)</option>
                                             <option value="zh_TW">Chinese (Traditional) (繁體中文)</option>
                                             <option value="cs">Czech (Čeština)</option>
+                                            <option value="nl">Dutch (Nederlands)</option>
                                             <option value="en" class="cs-option-bold">English (ENGLISH)</option>
+                                            <option value="fil">Filipino (Tagalog)</option>
                                             <option value="fr">French (Français)</option>
                                             <option value="de">German (Deutsch)</option>
                                             <option value="el">Greek (Ελληνικά)</option>
@@ -2832,6 +2918,8 @@
                                             <option value="fa">Persian (فارسی)</option>
                                             <option value="pl">Polish (Polski)</option>
                                             <option value="pt">Portuguese (Brazil) (Português)</option>
+                                            <option value="pt_PT">Portuguese (Portugal) (Português)</option>
+                                            <option value="ro">Romanian (Română)</option>
                                             <option value="ru">Russian (Русский)</option>
                                             <option value="sl">Slovenian (Slovenščina)</option>
                                             <option value="es">Spanish (Español)</option>

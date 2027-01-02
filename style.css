@@ -1,6 +1,6 @@
 /* 
  * Material You New Tab
- * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+ * Copyright (c) 2024-2027 Prem, 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program. 
  * If not, see <https://www.gnu.org/licenses/>.
@@ -11,7 +11,7 @@
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
-	src: url("./fonts/Poppins-Regular.ttf") format("truetype");
+	src: url("./fonts/Poppins-Regular.woff2") format("woff2");
 }
 
 @font-face {
@@ -19,7 +19,7 @@
 	font-weight: 500;
 	font-style: normal;
 	font-display: swap;
-	src: url("./fonts/Poppins-Medium.ttf") format("truetype");
+	src: url("./fonts/Poppins-Medium.woff2") format("woff2");
 }
 
 @font-face {
@@ -27,7 +27,7 @@
 	font-weight: 600;
 	font-style: normal;
 	font-display: swap;
-	src: url("./fonts/Poppins-SemiBold.ttf") format("truetype");
+	src: url("./fonts/Poppins-SemiBold.woff2") format("woff2");
 }
 
 * {
@@ -233,6 +233,10 @@ body {
 	margin: 0;
 }
 
+:root {
+	--wallpaper-blur: 0px;
+}
+
 #bg-img {
 	position: fixed;
 	inset: 0;
@@ -246,11 +250,52 @@ body {
 	transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+:root[data-wallpaper-blur="true"] #bg-img {
+	filter: blur(var(--wallpaper-blur));
+	inset: calc(var(--wallpaper-blur) * -3);
+	width: calc(100% + var(--wallpaper-blur) * 6);
+	height: calc(100% + var(--wallpaper-blur) * 6);
+}
+
 #bg-img.bg-no-fade {
 	transition: none;
 }
 
 #bg-img.bg-visible {
+	opacity: 1;
+}
+
+/* Wallpaper tint defaults; saved values are applied inline by preload.js */
+:root {
+	--wallpaper-dim-color: var(--darkColor-blue);
+	--wallpaper-dim-opacity: 10%;
+}
+
+:root.black-theme {
+	--wallpaper-dim-color: #000000;
+}
+
+/* Wallpaper tint overlay between #bg-img and widgets */
+body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	opacity: 0;
+	pointer-events: none;
+	background-color: color-mix(
+		in srgb,
+		var(--wallpaper-dim-color) var(--wallpaper-dim-opacity),
+		transparent
+	);
+	transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:has(#bg-img.bg-no-fade)::after {
+	transition: none;
+}
+
+body:has(#bg-img.bg-visible)::after {
 	opacity: 1;
 }
 
@@ -277,6 +322,8 @@ html:has(
 	-webkit-filter: invert(1) hue-rotate(180deg);
 
 	& #bg-img,
+	& body::after,
+	& .dimColorSwatch,
 	& #darkTheme,
 	& .favicon,
 	& #wIcon,
@@ -285,6 +332,11 @@ html:has(
 		img[data-icon-type="default"] {
 		filter: invert(1) hue-rotate(180deg);
 		-webkit-filter: invert(1) hue-rotate(180deg);
+	}
+
+	&[data-wallpaper-blur="true"] #bg-img {
+		filter: invert(1) hue-rotate(180deg) blur(var(--wallpaper-blur));
+		-webkit-filter: invert(1) hue-rotate(180deg) blur(var(--wallpaper-blur));
 	}
 
 	& .menuBar,
@@ -2776,6 +2828,7 @@ body #bookmarkButton.bookmark-button.rotate {
 	font-size: 1.36rem;
 	display: block;
 	word-wrap: break-word;
+	white-space: pre-wrap;
 	max-width: 18.75rem;
 	max-height: 4.3rem;
 	min-height: 2.5rem;
@@ -2798,6 +2851,12 @@ body[data-bg="wallpaper"] #userText {
 		var(--accentLightTint-blue) var(--transparency),
 		transparent
 	);
+}
+
+#userText:empty:not(:focus)::before {
+	content: attr(data-placeholder);
+	opacity: 0.75;
+	pointer-events: none;
 }
 
 #userText::-webkit-scrollbar {
@@ -3047,16 +3106,31 @@ body[data-bg="wallpaper"] .opacityBarControl {
 	border-bottom: none;
 }
 
-.appearanceSection .innerSurface.wallpaperPrimarySurface .wallpaperFadeRow {
+.appearanceSection .innerSurface.wallpaperPrimarySurface #wallpaperFadeRow {
+	border-bottom: none;
+	padding: 14px 0 4px;
+}
+
+.appearanceSection .innerSurface.wallpaperPrimarySurface #opacityTextContainer,
+.appearanceSection .innerSurface.wallpaperPrimarySurface #blurTextContainer,
+.appearanceSection .innerSurface.wallpaperPrimarySurface #dimTextContainer {
 	margin-top: 10px;
-	padding: 14px 0 0;
+	padding: 14px 0 4px;
 	border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .black-theme
 	.appearanceSection
 	.innerSurface.wallpaperPrimarySurface
-	.wallpaperFadeRow {
+	#opacityTextContainer,
+.black-theme
+	.appearanceSection
+	.innerSurface.wallpaperPrimarySurface
+	#blurTextContainer,
+.black-theme
+	.appearanceSection
+	.innerSurface.wallpaperPrimarySurface
+	#dimTextContainer {
 	border-top: 1px solid #ffffff1a;
 }
 
@@ -3210,6 +3284,34 @@ body[data-bg-type="upload"] .opacityBarControl {
 	overflow: hidden;
 }
 
+#blurBar::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	inset-inline: 0;
+	height: 4px;
+	transform: translateY(-50%);
+	pointer-events: none;
+	z-index: 1;
+	background-image: radial-gradient(
+		circle at 2px center,
+		color-mix(in srgb, var(--darkColor-blue) 45%, transparent) 1.5px,
+		transparent 1.8px
+	);
+	background-size: calc((100% - 4px) / 24) 4px;
+	background-position: 0 center;
+	background-repeat: repeat-x;
+	clip-path: inset(0 6px 0 calc(var(--slider-pos, 0%) + 8px));
+}
+
+.page[dir="rtl"] #blurBar::before {
+	transform: translateY(-50%) scaleX(-1);
+}
+
+#blurBar .thinLine::after {
+	display: none;
+}
+
 .opacityBar .thinLine::after {
 	content: "";
 	position: absolute;
@@ -3236,7 +3338,12 @@ body[data-bg-type="upload"] .opacityBarControl {
 .humidityBar .slider {
 	width: calc(10% - 60px);
 	/*100-60px because humidityIconContainer is 40px Width and 20px is margin which is = to 60*/
-	min-width: 42%;
+	min-width: fit-content;
+	max-width: calc(100% - 60px);
+	box-sizing: border-box;
+	padding-inline: 20px 18px;
+	display: flex;
+	align-items: center;
 	transition: width 1s;
 }
 
@@ -3287,17 +3394,13 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 
 #humidityLevel {
 	color: var(--whitishColor-blue);
-	width: fit-content;
-	position: absolute;
-	bottom: 0;
-	top: 0;
-	margin: auto;
-	inset-inline-start: 20px;
-	height: fit-content;
+	white-space: nowrap;
 	font-size: 1rem;
 }
 
-#opacityLevel {
+#opacityLevel,
+#blurLevel,
+#dimLevel {
 	color: var(--darkColor-blue);
 	font-size: 0.92rem;
 	font-weight: 500;
@@ -3305,13 +3408,105 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 	flex-shrink: 0;
 }
 
-#opacityTextContainer {
+#opacityTextContainer,
+#blurTextContainer,
+#dimTextContainer {
 	border-bottom: 0;
 	padding: 8px 0 4px;
 	display: flex;
-	align-items: center;
+	align-items: flex-end;
 	justify-content: space-between;
 	gap: 12px;
+}
+
+#dimTextContainer {
+	position: relative;
+}
+
+#dimTextContainer .texts {
+	flex: 1;
+	min-width: 0;
+}
+
+.dimControls {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-shrink: 0;
+}
+
+/* Fits the widest value, so the color swatch stays in place while dragging */
+#dimLevel {
+	min-width: 2.35em;
+	text-align: end;
+	transform: translateY(1px);
+}
+
+.dimColorReset {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--darkColor-blue);
+	cursor: pointer;
+	opacity: 0.75;
+	transition:
+		background-color 0.2s ease,
+		opacity 0.2s ease;
+}
+
+.dimColorReset[hidden] {
+	display: none;
+}
+
+.dimColorReset:hover {
+	background-color: var(--accentLightTint-blue);
+	opacity: 1;
+}
+
+.dimColorReset:focus-visible {
+	outline: 2px solid var(--darkColor-blue);
+	outline-offset: 2px;
+}
+
+/* Visually hidden but still focusable and exposed to assistive technology */
+#dimColorPicker {
+	position: absolute;
+	inset-inline-end: 0;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	border: 0;
+}
+
+.dimColorSwatch {
+	flex-shrink: 0;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background-color: var(--wallpaper-dim-color);
+	border: none;
+	outline: 2px solid var(--darkerColor-blue);
+	outline-offset: 2px;
+	cursor: pointer;
+	transition: transform 0.2s ease;
+}
+
+.dimColorSwatch:hover {
+	transform: scale(1.1);
+}
+
+#dimColorPicker:focus-visible + .dimColorSwatch {
+	outline: 2.5px solid var(--darkColor-blue);
+	outline-offset: 3px;
 }
 /* End of _____________________- */
 
@@ -4291,7 +4486,7 @@ html:has(.themeSegment[data-active="dark"]):not(:has(#darkTheme:checked))
 		.toolsCont .customToolIcon,
 		.ai-tool-preview.customToolIcon
 	)
-	img[data-icon-type="custom"],
+	img[data-icon-type="custom"]:not([data-svg-source]),
 html:has(body[sysTheme="systemDark"] .themeSegment[data-active="system"]):not(
 		:has(#darkTheme:checked)
 	)
@@ -4300,7 +4495,7 @@ html:has(body[sysTheme="systemDark"] .themeSegment[data-active="system"]):not(
 		.toolsCont .customToolIcon,
 		.ai-tool-preview.customToolIcon
 	)
-	img[data-icon-type="custom"],
+	img[data-icon-type="custom"]:not([data-svg-source]),
 body[data-bg="wallpaper"]:has(.themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	)
@@ -4309,7 +4504,7 @@ body[data-bg="wallpaper"]:has(.themeSegment[data-active="dark"]):not(
 		.toolsCont .customToolIcon,
 		.ai-tool-preview.customToolIcon
 	)
-	img[data-icon-type="custom"],
+	img[data-icon-type="custom"]:not([data-svg-source]),
 body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked))
@@ -4318,7 +4513,7 @@ body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.toolsCont .customToolIcon,
 		.ai-tool-preview.customToolIcon
 	)
-	img[data-icon-type="custom"] {
+	img[data-icon-type="custom"]:not([data-svg-source]) {
 	filter: invert(1) hue-rotate(180deg) !important;
 	mix-blend-mode: normal !important;
 }
@@ -4418,10 +4613,20 @@ body[data-bg="wallpaper"] .aiToolsCont .hangno {
 	}
 }
 
+.aiToolsCont .toolsContClip {
+	display: flex;
+	height: 100%;
+	overflow-x: clip;
+	overflow-y: visible;
+	margin-inline-start: -25px;
+	padding-inline-start: 55px;
+	pointer-events: none;
+}
+
 .aiToolsCont .toolsCont {
 	display: none;
 	position: relative;
-	margin-inline-start: 30px;
+	pointer-events: auto;
 	transition: all 500ms;
 	gap: 0;
 	transform-origin: left;
@@ -5604,12 +5809,14 @@ html[dir="rtl"] .settingsNavItem {
 	padding: 9px 10px 9px 14px;
 }
 
-.settingsNavItem:first-child {
+.settingsNavItem:first-child,
+.settingsNavItem:first-child:hover {
 	border-top-left-radius: 20px;
 	border-top-right-radius: 20px;
 }
 
-.settingsNavItem:last-child {
+.settingsNavItem:last-child,
+.settingsNavItem:last-child:hover {
 	border-bottom-left-radius: 20px;
 	border-bottom-right-radius: 20px;
 }
@@ -7836,6 +8043,7 @@ body:not([data-bg="wallpaper"]) .clearButton {
 	will-change: transform;
 	transition:
 		background-color 0.25s ease,
+		color 0.25s ease,
 		transform 0.32s var(--md-spring),
 		opacity 0.2s ease;
 }
@@ -8072,6 +8280,7 @@ body[data-bg="wallpaper"] #menuButton {
 	border-radius: 16px;
 	position: absolute;
 	min-width: 160px;
+	width: max-content;
 	box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
 	z-index: 1;
 	top: 50px;
@@ -8142,6 +8351,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 
 .dropdown-content .engine-name {
 	font-size: 1rem;
+	white-space: nowrap;
 }
 
 .dropdown-item {
@@ -8839,6 +9049,14 @@ body[data-bg="wallpaper"] .dropdown-content {
 	background-color: #d4d4d4;
 }
 
+.black-theme #blurBar::before {
+	background-image: radial-gradient(
+		circle at 2px center,
+		color-mix(in srgb, var(--darkerColor-dark) 50%, transparent) 1.5px,
+		transparent 1.8px
+	);
+}
+
 .black-theme .opacityBar .thinLine::after,
 .black-theme .opacityBar .opacityHandle {
 	background-color: var(--darkerColor-dark);
@@ -8848,8 +9066,19 @@ body[data-bg="wallpaper"] .dropdown-content {
 	box-shadow: 0 0 0 4px rgba(240, 240, 240, 0.22);
 }
 
-.black-theme #opacityLevel {
+.black-theme #opacityLevel,
+.black-theme #blurLevel,
+.black-theme #dimLevel,
+.black-theme .dimColorReset {
 	color: var(--darkerColor-dark);
+}
+
+.black-theme .dimColorReset:hover {
+	background-color: var(--accentLightTint-dark);
+}
+
+.black-theme .dimColorSwatch {
+	outline-color: var(--whitishColor-dark);
 }
 
 .black-theme .search-engine .search-engine-icon,
@@ -9697,7 +9926,6 @@ body[data-bg="wallpaper"] .dropdown-content {
 #wallpaperSource a {
 	color: inherit;
 	text-decoration: underline;
-	font-weight: 500;
 	transition: color 0.3s ease;
 	display: inline-block;
 	max-inline-size: 150px;

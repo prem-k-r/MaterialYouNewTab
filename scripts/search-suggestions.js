@@ -1,5 +1,5 @@
 /*
- * Material You NewTab
+ * Material You New Tab
  * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
@@ -290,7 +290,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // This function shows the proxy disclaimer.
     async function showProxyDisclaimer() {
-        const message = translations[currentLanguage]?.ProxyDisclaimer || translations["en"].ProxyDisclaimer;
+        const message = getTranslation("ProxyDisclaimer");
         return await confirmPrompt(message, agreeText, cancelText);
     }
 

@@ -63,15 +63,28 @@ const pt = {
     "editShortcutsText": "Editar Atalhos",
     "shortcutsInfoText": "Escolha quais atalhos serão exibidos",
     "editShortcutsList": "Atalhos Salvos",
-    "editShortcutsListInfo": "Você pode adicionar novos atalhos clicando no ícone \"+\" ou editar os existentes clicando no nome ou URL do atalho",
+    "editShortcutsListInfo": "Você pode adicionar novos atalhos clicando no ícone \"+\" ou editar os existentes clicando no nome ou URL do atalho.\nPara redefinir um ícone personalizado, basta limpar a URL da imagem.",
     "adaptiveIconText": "Ícones Adaptativos",
     "adaptiveIconInfoText": "Os ícones de atalho aparecerão redondos",
+    "mostVisitedText": "Mais Visitados",
+    "mostVisitedInfo": "Mostrar sites mais visitados nos atalhos",
+    "mostVisitedCountText": "Quantidade de Mais Visitados",
+    "mostVisitedCountInfo": "Número de sites mais visitados para mostrar",
+    "mostVisitedUnsupported": "Sites mais visitados não são suportados no seu navegador.",
+    "decrease": "Diminuir",
+    "increase": "Aumentar",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "Novo Atalho",
     "shortcutInputName": "Nome do Atalho",
     "shortcutInputUrl": "URL do Atalho",
     "shortcutInputIcon": "Ícone Personalizado: URL ou SVG (opcional)",
+
+    // Shortcuts Tooltips
+    "addShortcut": "Adicionar atalho",
+    "resetShortcuts": "Redefinir atalhos",
+    "deleteShortcut": "Excluir atalho",
+    "uploadIcon": "Enviar ícone",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Todos os atalhos salvos serão excluídos e redefinidos para o padrão. Deseja continuar?",
@@ -100,6 +113,15 @@ const pt = {
     // AI Tools - Modal
     "ai_tools": "Ferramentas de IA",
     "aiSettingsIntro": "Selecione quais ferramentas de IA exibir",
+    "aiToolAddButton": "Adicionar ferramenta",
+    "aiToolAddTitle": "Adicionar ferramenta de IA personalizada",
+    "aiToolEditTitle": "Editar ferramenta de IA personalizada",
+    "aiToolAddConfirm": "Adicionar",
+    "aiToolName": "Nome",
+    "aiToolUrl": "URL",
+    "aiToolIcon": "URL do ícone ou SVG (opcional)",
+    "aiToolEditLabel": "Editar {name}",
+    "aiToolDeleteLabel": "Excluir {name}",
     "resetAISettingsBtn": "Redefinir",
 
     // Personalization
@@ -113,21 +135,70 @@ const pt = {
     // Bookmarks - Sidebar
     "bookmarksHeading": "Favoritos",
     "bookmarkSearch": "Pesquisar favorito",
+    "favoriteBookmarks": "Favoritos",
     "recentlyAddedBookmarks": "Adicionados Recentemente",
+    "foldersSection": "Pastas",
+    "readingListSection": "Lista de Leitura",
+    "readingListUnread": "Não lidos",
+    "readingListRead": "Lidos",
 
     // Bookmarks - Options menu
+    "bookmarkDisplay": "Exibição",
     "bookmarkSortBy": "Ordenar por",
+    "sortDefault": "Ordem do navegador",
     "sortAlphabetical": "A-Z",
+    "sortAlphabeticalDesc": "Z-A",
     "sortTimeAdded": "Antigo-Novo",
+    "sortTimeAddedDesc": "Novo-Antigo",
     "bookmarkViewAs": "Visualizar como",
     "bookmarkViewGrid": "Grade",
     "bookmarkViewList": "Lista",
+    "addBookmark": "Adicionar favorito",
+    "showRecent": "Mostrar recentes",
+    "recentCount": "Quantidade de recentes",
+    "showFavorites": "Mostrar favoritos",
+    "showReadingList": "Mostrar lista de leitura",
+    "showFolderCount": "Mostrar contador da pasta",
+    "readingListUnsupported": "Lista de leitura não é suportada no seu navegador.",
+
+    // Bookmarks - Item and section menus
+    "hideFavorites": "Ocultar favoritos",
+    "hideRecent": "Ocultar recentes",
+    "hideReadingList": "Ocultar lista de leitura",
+    "addToFavorite": "Adicionar aos favoritos",
+    "removeFromFavorite": "Remover dos favoritos",
+    "moveFavoriteUp": "Mover para cima",
+    "moveFavoriteDown": "Mover para baixo",
+    "addToShortcuts": "Adicionar aos atalhos",
+    "addToReadingList": "Adicionar à lista de leitura",
+    "addToBookmarks": "Adicionar aos favoritos",
+    "shortcutLimitReached": "Não foi possível adicionar aos atalhos. Você atingiu o limite de {max} atalhos.",
+    "editBookmarkLabel": "Editar favorito",
+    "deleteBookmarkLabel": "Excluir favorito",
+    "deleteBookmarkFolderLabel": "Excluir pasta e favoritos",
+    "markAsRead": "Marcar como lido",
+    "markAsUnread": "Marcar como não lido",
+    "removeFromReadingListLabel": "Remover da lista de leitura",
+    "markAllAsRead": "Marcar tudo como lido",
+    "clearAllRead": "Limpar todos os lidos",
+    "clearAllReadConfirm": "Tem certeza de que deseja remover todos os {count} item(ns) lido(s) da sua lista de leitura?",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "Editar Favorito",
     "editBookmarkName": "Nome do Favorito",
     "editBookmarkURL": "URL do Favorito",
     "deleteBookmark": "Você tem certeza de que deseja excluir o favorito \"{title}\"?",
+
+    // Bookmarks - Folder picker
+    "addBookmarkHeading": "Adicionar Favorito",
+    "bookmarkFolder": "Pasta",
+    "newFolderName": "Nome da nova pasta",
+    "newFolderIn": "Será criada em",
+    "untitledFolder": "Pasta sem título",
+    "deleteBookmarkFolder": "Tem certeza de que deseja excluir a pasta \"{title}\" e os {count} favorito(s) dentro dela? Esta ação não pode ser desfeita.",
+    "invalidBookmarkUrl": "Digite uma URL válida",
+    "newFolderButton": "Nova pasta",
+    "createFolderButton": "Criar pasta",
 
     // To-do List
     "todoListHover": "Lista de Tarefas",
@@ -142,6 +213,7 @@ const pt = {
 
     // Clock
     "clockSectionTitle": "Relógio",
+    "greetingCustomTextTitle": "Saudação e texto personalizado",
     "hideClockBox": "Ocultar Relógio",
 
     // Digital Clock
@@ -160,6 +232,7 @@ const pt = {
 
     // Search
     "searchSectionTitle": "Pesquisa",
+    "searchBarTitle": "Barra de pesquisa",
     "micIconTitle": "Ocultar Ícone do Microfone",
     "micIconInfo": "Se o ditado por voz não estiver funcionando",
     "aiModeIconTitle": "Ocultar Botão do Modo IA",
@@ -168,12 +241,14 @@ const pt = {
     "hideSearchWithInfo": "Alternar entre os motores de busca clicando no ícone",
 
     // Quotes
+    "quotesTitle": "Frases",
     "motivationalQuotesText": "Frases Motivacionais",
     "motivationalQuotesInfo": "Mostrar frases motivacionais abaixo do texto personalizado",
     "newQuoteOnRefreshText": "Frase do Dia",
     "newQuoteOnRefreshInfo": "Mostrar uma frase por dia em vez de atualizar a cada vez",
 
     // Search Suggestions
+    "suggestionsTitle": "Sugestões",
     "search_suggestions_button": "Sugestões de Pesquisa",
     "search_suggestions_text": "Ativar sugestões de pesquisa",
 
@@ -187,7 +262,7 @@ const pt = {
 
     // Weather
     "weatherSectionTitle": "Clima",
-    "hideWeatherTitle": "Ocultar Cartão do Tempo",
+    "hideWeatherTitle": "Ocultar Clima",
     "hideWeatherInfo": "Desativar os widgets do clima",
     "hideWeatherBox": "Ocultar Cartão do Tempo",
     "hideWeatherBoxInfo": "Mostrar apenas o pílula de temperatura",
@@ -199,6 +274,7 @@ const pt = {
     "fahrenheitCelsiusText": "Atualize a página para aplicar as mudanças",
 
     // Location
+    "weatherLocationTitle": "Localização",
     "UserLocText": "Digite sua Localização",
     "UserLocSubtext": "Se a localização do clima não estiver correta",
     "userLoc": "Sua Cidade ou Coordenadas (Latitude, Longitude)",
@@ -210,6 +286,7 @@ const pt = {
     "GPSDisclaimer": "Os dados da sua localização são usados exclusivamente para fornecer atualizações precisas sobre o clima. Eles são armazenados temporariamente no navegador e não são compartilhados com nenhum serviço de terceiros nem acessíveis a nós.\n\nAo habilitar o GPS, você consente em compartilhar sua localização localmente com a extensão.",
 
     // WeatherAPI
+    "weatherApiTitle": "API",
     "WeatherApiText": "Digite sua chave WeatherAPI",
     "WeatherApiSubtext": "Se a funcionalidade do clima não estiver funcionando",
     "userAPI": "Sua chave weatherAPI",
@@ -225,21 +302,55 @@ const pt = {
     "rangColor": "Escolher cor",
 
     // Wallpaper
+    "wallpaperTitle": "Papel de Parede",
     "uploadWallpaperText": "Enviar Papel de Parede",
+    "clearWallpaperText": "Limpar Papel de Parede",
     "opacityTitle": "Opacidade",
     "adjustOpacityDesc": "Ajustar a transparência da interface",
+    "wallpaperBlurTitle": "Desfoque do Papel de Parede",
+    "wallpaperBlurDesc": "Suavizar o papel de parede",
+    "dimWallpaperTitle": "Tonalidade do Papel de Parede",
+    "dimWallpaperInfo": "Escurecer ou colorir o papel de parede",
+    "dimColorReset": "Redefinir para a cor do tema",
+    "wallpaperFadeTitle": "Aparição Suave",
+    "wallpaperFadeDesc": "Exibir o papel de parede gradualmente ao carregar",
+    "randomWallpaperText": "Papel de Parede Aleatório",
+    "fetchRandomWallpaper": "Obter Aleatório",
+    "fetchingWallpaper": "Buscando...",
+    "downloadWallpaperText": "Baixar Papel de Parede",
+    "dailyRefreshTitle": "Atualização Diária",
+    "dailyRefreshDesc": "Obter um novo papel de parede diariamente",
+    "wallpaperQualityTitle": "Qualidade",
+    "wallpaperQualityDesc": "Resolução da imagem",
+    "wallpaperQualityOriginal": "Original",
+    "wallpaperSourceSelectTitle": "Fonte",
+    "wallpaperSourceSelectDesc": "Provedor de imagens",
+    "wallpaperAttributionTitle": "Atribuição do Fotógrafo",
+    "wallpaperAttributionDesc": "Mostrar nome do fotógrafo",
+    "photoBy": "Foto por",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Você gostaria de definir uma nova imagem como seu papel de parede?",
     "Nobackgroundset": "Nenhuma imagem de fundo está atualmente definida.",
     "clearbackgroundimage": "Você tem certeza de que deseja limpar a imagem de fundo?",
+    "bingWallpaperUnsupported": "O Papel de Parede do Bing está disponível apenas na extensão do navegador, pois requer permissão de host para bing.com.",
 
     // Settings
     "settingsSectionTitle": "Configurações",
+    "searchSettingsPlaceholder": "Pesquisar configurações...",
+    "clearSearch": "Limpar pesquisa",
+    "noMatchingSettings": "Nenhuma configuração encontrada",
+    "languageTitle": "Idioma",
+    "updatesTitle": "Atualizações",
+    "whatsNewText": "Novidades",
+    "whatsNewInfo": "Abrir o registro de alterações após uma atualização",
+    "backupResetTitle": "Backup e Redefinição",
     "backupText": "Backup",
     "restoreText": "Restaurar",
     "resetsettings": "Redefinir Configurações",
     "menuCloseText": "Fechar",
+    "railCollapse": "Recolher",
+    "railExpand": "Expandir",
 
     // Backup and Restore Alerts
     "failedbackup": "Falha no backup: ",
@@ -252,17 +363,17 @@ const pt = {
     "switchSearchModes": "Mudar modo de pesquisa",
     "switchSearchModesInfo": "Clique no ‘Pesquisar Com’ para mudar o modo.",
     "adjustZoom": "Ajustar Zoom",
-    "adjustZoomInfo": "Aperte Ctrl + \"+\" or Ctrl + \"-\" para ajustar o zoom.",
+    "adjustZoomInfo": "Aperte Ctrl + \"+\" ou Ctrl + \"-\" para ajustar o zoom.",
 
     // Tips - Theme
     "changeBrowserTheme": "Mudar Tema do Navegador",
     "chromeThemeInfo": "Clique nos tres pontos (⋮) > Mais ferramentas > Personalizar Chrome, depois escolha uma cor que corresponde ao tema da extensão.",
     "edgeThemeInfo": "Va para Configurações > Aparencia, depois escolha uma cor que corresponde ao tema da extensão.",
-    "braveThemeInfo": 'Visite <a href="https://chromewebstore.google.com/category/themes/" target="_blank">Chrome Theme Store</a>, Baixe e aplique o tema que corresponde ao tema da extensão.',
-    "firefoxThemeInfo": 'Visite <a href="https://addons.mozilla.org/firefox/themes/" target="_blank">Firefox Themes</a>, Baixe e aplique o tema que corresponde ao tema da extensão.',
+    "braveThemeInfo": 'Visite <a href="https://chromewebstore.google.com/category/themes/" target="_blank" rel="noopener noreferrer">Chrome Theme Store</a>, Baixe e aplique o tema que corresponde ao tema da extensão.',
+    "firefoxThemeInfo": 'Visite <a href="https://addons.mozilla.org/firefox/themes/" target="_blank" rel="noopener noreferrer">Firefox Themes</a>, Baixe e aplique o tema que corresponde ao tema da extensão.',
 
     // Tips - Firefox
     "updateFirefoxHomepage": "Atualizar Pagina Inicial",
-    "updateFirefoxHomepageInfo": "Para mudar sua página inicial como o NewTab, visite <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\">este link</a> e siga as instruções.",
+    "updateFirefoxHomepageInfo": "Para mudar sua página inicial como o New Tab, visite <a href=\"https://github.com/prem-k-r/MaterialYouNewTab#-firefox\" target=\"_blank\" rel=\"noopener noreferrer\">este link</a> e siga as instruções.",
     "dontShowTips": "Não mostrar novamente"
 };

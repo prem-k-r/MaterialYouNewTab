@@ -1,6 +1,6 @@
 /*
  * Material You New Tab
- * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+ * Copyright (c) 2024-2027 Prem, 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
  * If not, see <https://www.gnu.org/licenses/>.
@@ -41,11 +41,15 @@ const translations = {
     uk: uk, // Ukrainian
     sv: sv, // Swedish
     hy: hy, // Armenian
+    nl: nl, // Dutch
+    pt_PT: pt_PT, // Portuguese (Portugal)
+    ro: ro, // Romanian
+    fil: fil, // Filipino
 };
 
 // Define the width of the menu container for each language
 const menuWidths = {
-    en: "430px",
+    en: "440px",
     ta: "500px",
     pt: "513px",
     sv: "473px",
@@ -74,6 +78,10 @@ const menuWidths = {
     pl: "498px",
     uk: "498px",
     hy: "513px",
+    nl: "498px",
+    pt_PT: "496px",
+    ro: "503px",
+    fil: "503px",
     // Add more languages and widths as needed
 };
 
@@ -103,7 +111,7 @@ function localizeNumbers(text, language) {
     const map = numberMappings[language]; // Get the numeral map for the current language
 
     // Define languages that use a comma as the decimal separator instead of a dot
-    const specialDecimalLanguages = ["cs", "it", "pt", "ru", "tr", "vi", "uz", "es", "ko", "idn", "fr", "az", "sl", "hu", "de", "fa", "el", "uk", "sv", "hy"]; // Add more languages here as needed
+    const specialDecimalLanguages = ["cs", "it", "pt", "pt_PT", "ru", "tr", "vi", "uz", "es", "ko", "idn", "fr", "az", "sl", "hu", "de", "fa", "el", "uk", "sv", "hy", "nl", "ro"]; // Add more languages here as needed
 
     if (specialDecimalLanguages.includes(language)) {
         // Replace decimal point with a comma for specific languages
@@ -125,6 +133,9 @@ function localizeNumbers(text, language) {
 
 // Right-to-left languages
 const rtlLanguages = ["ur", "fa", "ar_SA"];
+
+// Languages that put a space between a number and its unit (e.g. "10 px", "90 %")
+const unitSpaceLanguages = ["cs"];
 
 /**
  * Applies the selected language to the page.
@@ -286,6 +297,10 @@ function applyLanguage(lang) {
         "resetAISettingsBtn",
         "opacityTitle",
         "adjustOpacityDesc",
+        "wallpaperBlurTitle",
+        "wallpaperBlurDesc",
+        "dimWallpaperTitle",
+        "dimWallpaperInfo",
         "wallpaperFadeTitle",
         "wallpaperFadeDesc",
         "wallpaperQualityTitle",
@@ -423,10 +438,6 @@ function applyLanguage(lang) {
     if (translations[lang]) {
         const placeholder = translations[lang]?.userText || translations["en"].userText;
         userTextDiv.dataset.placeholder = placeholder; // Update the placeholder in data attribute
-        // Only set the text content if there's nothing in localStorage
-        if (!localStorage.getItem("userText")) {
-            userTextDiv.innerText = placeholder;
-        }
     }
 
     // Update placeholders on already-rendered shortcut inputs
