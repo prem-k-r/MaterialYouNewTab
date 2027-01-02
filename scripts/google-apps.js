@@ -6,55 +6,166 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-// ------------------------Google App Menu-----------------------------------
-const iconContainer = document.getElementById("iconContainer");
-const googleAppsCont = document.getElementById("googleAppsCont");
+(() => {
+    const launcher = document.getElementById("googleAppsCont");
+    const panel = document.getElementById("iconContainer");
+    const toggle = document.getElementById("googleAppsCheckbox");
+    const list = document.getElementById("googleAppsSettingsList");
+    const empty = document.getElementById("googleAppsEmpty");
+    const separator = panel.querySelector(".separator");
+    const firstAfterSeparator = separator.nextElementSibling;
 
-// Toggle menu and tooltip visibility
-googleAppsCont.addEventListener("click", function (event) {
-    const isMenuVisible = iconContainer.style.display === "grid";
+    const toggleKey = "googleAppsCheckboxState";
+    const displayKey = "googleAppsDisplayStatus";
+    const preferencesKey = "googleAppsPreferences";
+    const apps = new Map([...panel.querySelectorAll(".icon-item")].map(link => {
+        const label = link.querySelector(".label.full") || link.querySelector(".label.short");
+        const name = [...label.childNodes].map(node => node.textContent.trim()).filter(Boolean).join(" ");
+        return [link.href, { link, name }];
+    }));
+    const defaultOrder = [...apps.keys()];
+    const separatorIndex = defaultOrder.indexOf(firstAfterSeparator.href);
 
-    // Toggle menu visibility
-    iconContainer.style.display = isMenuVisible ? "none" : "grid";
-
-    // Add or remove the class to hide the tooltip
-    if (!isMenuVisible) {
-        iconContainer.style.animation = "panelScaleIn 200ms cubic-bezier(0.4, 0, 0.2, 1) forwards";
-        googleAppsCont.classList.add("menu-open"); // Hide tooltip
-    } else {
-        googleAppsCont.classList.remove("menu-open"); // Restore tooltip
+    function readPreferences() {
+        let saved;
+        try {
+            saved = JSON.parse(localStorage.getItem(preferencesKey));
+        } catch {
+            saved = null;
+        }
+        const order = Array.isArray(saved?.order) ? saved.order : [];
+        return {
+            order: [...new Set([...order, ...defaultOrder].filter(href => apps.has(href)))],
+            hidden: new Set(Array.isArray(saved?.hidden) ? saved.hidden.filter(href => apps.has(href)) : [])
+        };
     }
 
-    event.stopPropagation();
-});
-
-// Close menu when clicking outside
-document.addEventListener("click", function (event) {
-    const isClickInside =
-        iconContainer.contains(event.target) || googleAppsCont.contains(event.target);
-
-    if (!isClickInside && iconContainer.style.display === "grid") {
-        iconContainer.style.display = "none"; // Hide menu
-        googleAppsCont.classList.remove("menu-open"); // Restore tooltip
+    async function savePreferences({ order, hidden }) {
+        try {
+            localStorage.setItem(preferencesKey, JSON.stringify({ order, hidden: [...hidden] }));
+        } catch (error) {
+            console.error("Could not save Google Apps preferences:", error);
+            renderPreferences();
+            const focused = list.contains(document.activeElement) ? document.activeElement : null;
+            await alertPrompt(getTranslation("googleAppsSaveError"));
+            if (focused?.isConnected && !focused.disabled) focused.focus();
+            return;
+        }
+        renderPreferences();
     }
-});
-// ------------------------End of Google App Menu Setup-----------------------------------
 
-// Save and load toggle state
-document.addEventListener("DOMContentLoaded", function () {
-    const googleAppsCont = document.getElementById("googleAppsCont");
-    const googleAppsCheckbox = document.getElementById("googleAppsCheckbox");
+    function moveApp(href, direction) {
+        const preferences = readPreferences();
+        const { order } = preferences;
+        const from = order.indexOf(href);
+        const to = from + direction;
+        if (from < 0 || to < 0 || to >= order.length) return;
+        [order[from], order[to]] = [order[to], order[from]];
+        savePreferences(preferences);
+    }
 
-    googleAppsCheckbox.addEventListener("change", function () {
-        saveCheckboxState("googleAppsCheckboxState", googleAppsCheckbox);
-        if (googleAppsCheckbox.checked) {
-            googleAppsCont.style.display = "flex";
-            saveDisplayStatus("googleAppsDisplayStatus", "flex");
-        } else {
-            googleAppsCont.style.display = "none";
-            saveDisplayStatus("googleAppsDisplayStatus", "none");
+    for (const [href, app] of apps) {
+        const row = document.createElement("li");
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.autocomplete = "off";
+        label.append(checkbox, app.name);
+        checkbox.addEventListener("change", () => {
+            const preferences = readPreferences();
+            if (checkbox.checked) preferences.hidden.delete(href);
+            else preferences.hidden.add(href);
+            savePreferences(preferences);
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "googleAppsOrderActions";
+        for (const [symbol, direction] of [["↑", -1], ["↓", 1]]) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = symbol;
+            button.addEventListener("click", () => moveApp(href, direction));
+            actions.append(button);
+        }
+        const [up, down] = actions.children;
+        row.append(label, actions);
+        list.append(row);
+        Object.assign(app, { row, checkbox, up, down });
+    }
+
+    function updateButtonLabels() {
+        for (const { name, up, down } of apps.values()) {
+            const upLabel = getTranslation("googleAppsMoveUp").replace("{app}", () => name);
+            const downLabel = getTranslation("googleAppsMoveDown").replace("{app}", () => name);
+            up.setAttribute("aria-label", upLabel);
+            down.setAttribute("aria-label", downLabel);
+            up.title = upLabel;
+            down.title = downLabel;
+        }
+    }
+
+    function renderPreferences() {
+        const { order, hidden } = readPreferences();
+        const focused = list.contains(document.activeElement) ? document.activeElement : null;
+        order.forEach((href, index) => {
+            const { row, link, checkbox, up, down } = apps.get(href);
+            if (list.children[index] !== row) list.insertBefore(row, list.children[index] || null);
+            checkbox.checked = !hidden.has(href);
+            link.hidden = !checkbox.checked;
+            up.disabled = index === 0;
+            down.disabled = index === order.length - 1;
+        });
+        if (focused) {
+            const target = focused.disabled ? focused.closest("li").querySelector("input") : focused;
+            if (target !== document.activeElement) target.focus();
+        }
+
+        const orderedLinks = order.map(href => apps.get(href).link);
+        const defaultLayout = order.every((href, index) => href === defaultOrder[index]);
+        panel.append(...orderedLinks);
+        panel.insertBefore(separator, firstAfterSeparator);
+        separator.hidden = !defaultLayout || !orderedLinks.slice(0, separatorIndex).some(link => !link.hidden) ||
+            !orderedLinks.slice(separatorIndex).some(link => !link.hidden);
+        empty.hidden = hidden.size !== apps.size;
+    }
+
+    function setMenuOpen(open) {
+        panel.style.display = open ? "grid" : "none";
+        launcher.classList.toggle("menu-open", open);
+        if (open) panel.style.animation = "panelScaleIn 200ms cubic-bezier(0.4, 0, 0.2, 1) forwards";
+    }
+
+    function applyToggle() {
+        launcher.style.display = toggle.checked ? "flex" : "none";
+        if (!toggle.checked) setMenuOpen(false);
+    }
+
+    function loadToggle() {
+        loadCheckboxState(toggleKey, toggle, localStorage.getItem(displayKey) === "flex");
+        applyToggle();
+    }
+
+    launcher.addEventListener("click", event => {
+        event.stopPropagation();
+        if (toggle.checked) setMenuOpen(panel.style.display !== "grid");
+    });
+    document.addEventListener("click", event => {
+        if (panel.style.display === "grid" && !panel.contains(event.target) && !launcher.contains(event.target)) {
+            setMenuOpen(false);
         }
     });
-    loadCheckboxState("googleAppsCheckboxState", googleAppsCheckbox);
-    loadDisplayStatus("googleAppsDisplayStatus", googleAppsCont);
-});
+    toggle.addEventListener("change", () => {
+        saveCheckboxState(toggleKey, toggle);
+        applyToggle();
+        saveDisplayStatus(displayKey, launcher.style.display);
+    });
+    window.addEventListener("storage", event => {
+        if (event.key === null || event.key === preferencesKey) renderPreferences();
+        if (event.key === null || event.key === toggleKey || event.key === displayKey) loadToggle();
+    });
+    document.getElementById("languageSelector").addEventListener("change", updateButtonLabels);
+
+    loadToggle();
+    renderPreferences();
+    updateButtonLabels();
+})();

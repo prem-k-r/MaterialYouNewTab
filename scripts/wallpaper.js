@@ -11,12 +11,15 @@
 const dbName = "ImageDB";
 const storeName = "backgroundImages";
 const timestampKey = "lastUpdateTime"; // Key to store last update time
-const imageTypeKey = "imageType"; // Key to store the type of image ("random" or "upload")
+const imageTypeKey = "imageType"; // "random", "upload", or "slideshow"
 
+let currentWallpaperImageUrl = null;
+const wallpaperVideo = document.getElementById("wallpaperVideo");
+const reduceWallpaperMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let wallpaperOperations = Promise.resolve();
 let currentBgUrl = null;
 let pendingBgUrl = null;
 let bgLoadToken = 0;
-let pendingSavePromise = null;
 let bgOpId = 0;
 let activeAutoRefreshOpId = null;
 let displayedRandomBlob = null;
@@ -28,84 +31,124 @@ function isWallpaperFadeEnabled() {
     return localStorage.getItem(wallpaperFadeKey) !== "false";
 }
 
+function queueWallpaperOperation(operation) {
+    const result = wallpaperOperations.then(operation);
+    wallpaperOperations = result.catch(() => {});
+    return result;
+}
+
+function updateWallpaperPlayback() {
+    if (wallpaperVideo.hidden) return;
+    if (document.hidden || reduceWallpaperMotion.matches) {
+        wallpaperVideo.pause();
+    } else {
+        wallpaperVideo.play().catch(() => {});
+    }
+}
+
+function clearBackground() {
+    ++bgLoadToken;
+    const img = document.getElementById("bg-img");
+    img.onload = img.onerror = null;
+    img.removeAttribute("src");
+    img.classList.remove("bg-visible");
+    wallpaperVideo.classList.remove("bg-visible");
+    if (wallpaperVideo.hasAttribute("src")) {
+        wallpaperVideo.hidden = true;
+        wallpaperVideo.pause();
+        wallpaperVideo.removeAttribute("src");
+        wallpaperVideo.load();
+    }
+    if (pendingBgUrl) {
+        URL.revokeObjectURL(pendingBgUrl);
+        pendingBgUrl = null;
+    }
+    if (currentBgUrl) {
+        URL.revokeObjectURL(currentBgUrl);
+        currentBgUrl = null;
+    }
+    localStorage.removeItem("hasWallpaper");
+    displayedRandomBlob = displayedRandomInfo = null;
+    updateBackgroundType("color");
+    updateWallpaperSourceUI(null);
+    updateWallpaperImage(null);
+}
+
+function updateWallpaperImage(url) {
+    currentWallpaperImageUrl = url;
+    document.dispatchEvent(new CustomEvent("wallpaperimagechange", { detail: url }));
+}
+
+document.addEventListener("visibilitychange", updateWallpaperPlayback);
+reduceWallpaperMotion.addEventListener("change", updateWallpaperPlayback);
+
 if (localStorage.getItem("hasWallpaper") === "true") {
-    updateBackgroundType("wallpaper");
+    updateBackgroundType("upload");
 }
 
 function isValidWallpaperMime(type) {
     return !type || type === "application/octet-stream" || type.startsWith("image/");
 }
 
-// To set background image using a Blob
-function setBackground(blob, bgType) {
-    if (!(blob instanceof Blob) || !isValidWallpaperMime(blob.type)) {
-        console.warn("Invalid wallpaper blob type:", blob?.type);
+// Keep the fade, accent sampling and URL cleanup in sync when switching media.
+function setBackground(blob, bgType = "upload", infoData = null) {
+    if (!(blob instanceof Blob)) return;
+    const isVideo = bgType === "upload" && blob.type.startsWith("video/");
+    if (!isVideo && !isValidWallpaperMime(blob.type)) {
+        clearBackground();
         return;
     }
 
-    const img = document.getElementById("bg-img");
-    const previousUrl = currentBgUrl;
-    const newUrl = URL.createObjectURL(blob);
-    const loadToken = ++bgLoadToken;
-    const fadeEnabled = isWallpaperFadeEnabled();
-
-    if (pendingBgUrl) {
-        URL.revokeObjectURL(pendingBgUrl);
-        pendingBgUrl = null;
-    }
-
-    if (bgType) {
-        updateBackgroundType(bgType);
-    }
+    const media = isVideo ? wallpaperVideo : document.getElementById("bg-img");
+    const url = URL.createObjectURL(blob);
+    const token = ++bgLoadToken;
+    const fade = isWallpaperFadeEnabled();
+    if (pendingBgUrl) URL.revokeObjectURL(pendingBgUrl);
+    pendingBgUrl = url;
+    displayedRandomBlob = bgType === "random" ? blob : null;
+    displayedRandomInfo = infoData;
+    updateWallpaperSourceUI(infoData);
+    updateBackgroundType(bgType);
     localStorage.setItem("hasWallpaper", "true");
 
-    img.classList.toggle("bg-no-fade", !fadeEnabled);
-    if (fadeEnabled) {
-        img.classList.remove("bg-visible"); // reset opacity for the fade-in
-    }
-
-    img.onload = () => {
-        if (loadToken !== bgLoadToken) {
-            URL.revokeObjectURL(newUrl);
-            return;
-        }
-        if (!fadeEnabled) {
-            currentBgUrl = newUrl;
-            pendingBgUrl = null;
-            img.classList.add("bg-visible");
-            if (previousUrl) URL.revokeObjectURL(previousUrl);
-            return;
-        }
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                if (loadToken !== bgLoadToken) {
-                    URL.revokeObjectURL(newUrl);
-                    return;
-                }
-                currentBgUrl = newUrl;
-                pendingBgUrl = null;
-                img.classList.add("bg-visible"); // fade in only the image
-                if (previousUrl) URL.revokeObjectURL(previousUrl);
-            });
-        });
-    };
-
-    img.onerror = () => {
-        if (loadToken !== bgLoadToken) return;
-        URL.revokeObjectURL(newUrl);
+    media.classList.toggle("bg-no-fade", !fade);
+    media.classList.remove("bg-visible");
+    function reveal() {
+        if (token !== bgLoadToken) return;
+        if (currentBgUrl) URL.revokeObjectURL(currentBgUrl);
+        currentBgUrl = url;
         pendingBgUrl = null;
-        if (currentBgUrl) {
-            URL.revokeObjectURL(currentBgUrl);
-            currentBgUrl = null;
-        }
+        media.classList.add("bg-visible");
+        updateWallpaperImage(isVideo ? null : url);
+    }
+    function loaded() {
+        if (token !== bgLoadToken) return;
+        if (fade) requestAnimationFrame(() => requestAnimationFrame(reveal));
+        else reveal();
+    }
+    media.onerror = () => {
+        if (token === bgLoadToken) clearBackground();
+    };
+    if (isVideo) {
+        const img = document.getElementById("bg-img");
+        img.onload = img.onerror = null;
         img.classList.remove("bg-visible");
         img.removeAttribute("src");
-        localStorage.removeItem("hasWallpaper");
-        updateBackgroundType("color");
-    };
-
-    pendingBgUrl = newUrl;
-    img.src = newUrl;
+        wallpaperVideo.onloadeddata = loaded;
+        wallpaperVideo.muted = true;
+        wallpaperVideo.hidden = false;
+        wallpaperVideo.src = url;
+        updateWallpaperPlayback();
+    } else {
+        if (!wallpaperVideo.hidden) {
+            wallpaperVideo.hidden = true;
+            wallpaperVideo.pause();
+            wallpaperVideo.removeAttribute("src");
+            wallpaperVideo.load();
+        }
+        media.onload = loaded;
+        media.src = url;
+    }
 }
 
 // Open IndexedDB database
@@ -117,46 +160,67 @@ function openDatabase() {
             db.createObjectStore(storeName);
         };
         request.onsuccess = (event) => resolve(event.target.result);
-        request.onerror = (event) => reject("Database error: " + (event.target.error?.message ?? event.target.error));
+        request.onerror = (event) => reject("Database error: " + event.target.errorCode);
     });
 }
 
-// Save image Blob, timestamp, and type to IndexedDB
-async function saveImageToIndexedDB(imageBlob, isRandom, infoData = null) {
+async function writeWallpaperData(write) {
     const db = await openDatabase();
-    return new Promise((resolve, reject) => {
-        const transaction = db.transaction(storeName, "readwrite");
-        const store = transaction.objectStore(storeName);
+    try {
+        await new Promise((resolve, reject) => {
+            const transaction = db.transaction(storeName, "readwrite");
+            transaction.oncomplete = () => resolve();
+            transaction.onabort = () => reject(transaction.error);
+            try {
+                write(transaction.objectStore(storeName));
+            } catch (error) {
+                transaction.abort();
+                reject(error);
+            }
+        });
+    } finally {
+        db.close();
+    }
+}
 
-        store.put(imageBlob, "backgroundImage");
-        store.put(new Date().toISOString(), timestampKey);
-        store.put(isRandom ? "random" : "upload", imageTypeKey);
-        if (infoData) {
-            store.put(infoData, "imageInfo");
+// Use the existing record so image wallpapers and backups remain compatible.
+async function saveWallpaperToIndexedDB(blob, isRandom, infoData = null, previousTimestamp) {
+    let saved = false;
+    await writeWallpaperData(store => {
+        const save = () => {
+            deleteWallpaperSlideshow(store);
+            store.put(blob, "backgroundImage");
+            store.put(new Date().toISOString(), timestampKey);
+            store.put(isRandom ? "random" : "upload", imageTypeKey);
+            if (infoData) store.put(infoData, "imageInfo");
+            else store.delete("imageInfo");
+            saved = true;
+        };
+        if (previousTimestamp === undefined) {
+            save();
         } else {
-            store.delete("imageInfo");
+            // A scheduled refresh must not replace a wallpaper chosen while it was fetching.
+            const request = store.get(timestampKey);
+            request.onsuccess = () => {
+                if (request.result === previousTimestamp) save();
+            };
         }
-
-        transaction.oncomplete = () => resolve();
-        transaction.onerror = (event) => reject("Transaction error: " + event.target.errorCode);
     });
+    return saved;
 }
 
-// Load image Blob, timestamp, and type from IndexedDB
-async function loadImageAndDetails() {
+async function readWallpaperData(...keys) {
     const db = await openDatabase();
-    return Promise.all([
-        getFromStore(db, "backgroundImage"),
-        getFromStore(db, timestampKey),
-        getFromStore(db, imageTypeKey),
-        getFromStore(db, "imageInfo")
-    ]);
+    try {
+        const store = db.transaction(storeName, "readonly").objectStore(storeName);
+        return await Promise.all(keys.map(key => getFromStore(store, key)));
+    } finally {
+        db.close();
+    }
 }
 
-function getFromStore(db, key) {
+function getFromStore(store, key) {
     return new Promise((resolve, reject) => {
-        const transaction = db.transaction(storeName, "readonly");
-        const store = transaction.objectStore(storeName);
         const request = store.get(key);
 
         request.onsuccess = () => resolve(request.result);
@@ -166,50 +230,84 @@ function getFromStore(db, key) {
 
 // Clear image data from IndexedDB
 async function clearImageFromIndexedDB() {
-    const db = await openDatabase();
-    return new Promise((resolve, reject) => {
-        const transaction = db.transaction(storeName, "readwrite");
-        const store = transaction.objectStore(storeName);
+    await writeWallpaperData(store => {
+        deleteWallpaperSlideshow(store);
         store.delete("backgroundImage");
         store.delete(timestampKey);
         store.delete(imageTypeKey);
         store.delete("imageInfo");
-
-        transaction.oncomplete = () => resolve();
-        transaction.onerror = (event) => reject("Delete error: " + event.target.errorCode);
     });
 }
+
+async function canLoadWallpaperImage(blob) {
+    const url = URL.createObjectURL(blob);
+    try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        return true;
+    } catch {
+        return false;
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+}
+
+async function canLoadWallpaperVideo(file) {
+    const video = document.createElement("video");
+    const url = URL.createObjectURL(file);
+    video.preload = "metadata";
+    try {
+        return await new Promise(resolve => {
+            video.onloadedmetadata = () => resolve(video.videoWidth > 0);
+            video.onerror = () => resolve(false);
+            video.src = url;
+        });
+    } finally {
+        video.removeAttribute("src");
+        video.load();
+        URL.revokeObjectURL(url);
+    }
+}
+
+document.getElementById("imageUpload").addEventListener("change", async function (event) {
+    const file = event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+
+    // Some systems leave the MIME type blank for local video files.
+    const extension = file.name.split(".").pop().toLowerCase();
+    const hasVideoExtension = extension === "mp4" || extension === "webm";
+    const blob = hasVideoExtension && (!file.type || file.type === "application/octet-stream")
+        ? file.slice(0, file.size, `video/${extension}`)
+        : file;
+
+    if (!blob.type.startsWith("video/") && !isValidWallpaperMime(blob.type)) return;
+    try {
+        const saved = await queueWallpaperOperation(async () => {
+            const canLoad = blob.type.startsWith("video/") ? canLoadWallpaperVideo : canLoadWallpaperImage;
+            if (!(await canLoad(blob))) return false;
+            await saveWallpaperToIndexedDB(blob, false);
+            setWallpaperSlideshow(null);
+            setBackground(blob);
+            notifyWallpaperChange();
+            return true;
+        });
+        if (!saved) {
+            const message = blob.type.startsWith("video/") ? "wallpaperVideoError" : "wallpaperImageError";
+            await alertPrompt(getTranslation(message));
+        }
+    } catch (error) {
+        console.error("Error saving wallpaper:", error);
+        await alertPrompt(getTranslation("wallpaperSaveError"));
+    }
+});
 
 function clearBingCache() {
     localStorage.removeItem("bingWallpaperIndex");
     localStorage.removeItem("bingWallpaperDate");
     localStorage.removeItem("bingWallpaperArchive");
 }
-
-// Handle file input and save image as upload
-document.getElementById("imageUpload").addEventListener("change", function (event) {
-    const file = event.target.files[0];
-    if (file) {
-        if (!isValidWallpaperMime(file.type)) {
-            console.warn("Invalid wallpaper file type:", file.type);
-            event.target.value = "";
-            return;
-        }
-        const opId = ++bgOpId;
-        const blob = file.slice(0, file.size, file.type);
-        displayedRandomBlob = null;
-        displayedRandomInfo = null;
-        setBackground(blob, "upload");
-        updateWallpaperSourceUI(null);
-
-        pendingSavePromise = saveImageToIndexedDB(blob, false)
-            .catch(error => console.error("Error saving image:", error))
-            .finally(() => {
-                if (opId === bgOpId) pendingSavePromise = null;
-            });
-    }
-    event.target.value = "";
-});
 
 // Fetch Bing wallpaper using official Image Archive API with 8-day rotation
 async function fetchBingWallpaper(showAlert = true) {
@@ -346,7 +444,7 @@ async function fetchPicsumWallpaper() {
 }
 
 // Fetch and apply random image as background
-async function applyRandomImage(showConfirmation = true, isManual = true) {
+async function applyRandomImage(showConfirmation = true, isManual = true, previousTimestamp) {
     if (showConfirmation && !(await confirmPrompt(
         getTranslation("confirmWallpaper")
     ))) {
@@ -377,26 +475,16 @@ async function applyRandomImage(showConfirmation = true, isManual = true) {
         }
         if (!result || opId !== bgOpId) return;
 
-        if (pendingSavePromise) {
-            try {
-                await pendingSavePromise;
-            } catch (e) {
-                console.warn("Pending save error:", e);
-            }
-            if (opId !== bgOpId) return;
-        }
-
         const { blob, infoData } = result;
-        await saveImageToIndexedDB(blob, true, infoData);
-        if (source === "picsum") {
-            clearBingCache();
-        }
-        if (opId !== bgOpId) return;
-        localStorage.setItem("wallpaperSyncTimestamp", String(Date.now()));
-        displayedRandomBlob = blob;
-        displayedRandomInfo = infoData;
-        setBackground(blob, "random");
-        updateWallpaperSourceUI(infoData);
+        await queueWallpaperOperation(async () => {
+            if (opId !== bgOpId) return;
+            const saved = await saveWallpaperToIndexedDB(blob, true, infoData, previousTimestamp);
+            if (!saved) return;
+            if (source === "picsum") clearBingCache();
+            setWallpaperSlideshow(null);
+            setBackground(blob, "random", infoData);
+            notifyWallpaperChange();
+        });
     } catch (error) {
         console.error("Error fetching random image:", error);
     } finally {
@@ -423,7 +511,7 @@ function updateBackgroundType(bgType) {
 
     // Block focus and dragging right away, not only once the collapse animation ends
     document.getElementById("opacityBarControl")?.toggleAttribute("inert", !hasWallpaper);
-    
+
     const downloadBtn = document.getElementById("downloadWallpaper");
     if (downloadBtn) {
         downloadBtn.classList.toggle("hidden", !isRandom);
@@ -536,51 +624,31 @@ function updateWallpaperSourceUI(infoData) {
 }
 
 // Check and update image on page load
-function checkAndUpdateImage() {
-    const startOpId = bgOpId;
-    loadImageAndDetails()
-        .then(([blob, savedTimestamp, imageType, infoData]) => {
-            if (startOpId !== bgOpId) return;
-            const now = new Date();
-            const lastUpdate = new Date(savedTimestamp);
-
-            if (!blob || !savedTimestamp || isNaN(lastUpdate)) {
-                localStorage.removeItem("hasWallpaper");
-                displayedRandomBlob = null;
-                displayedRandomInfo = null;
-                updateBackgroundType("color");
-                updateWallpaperSourceUI(null);
-                return;
-            }
-
-            if (imageType === "upload") {
-                displayedRandomBlob = null;
-                displayedRandomInfo = null;
-                setBackground(blob, "upload");
-                updateWallpaperSourceUI(null);
-                return;
-            }
-
-            displayedRandomBlob = blob;
-            displayedRandomInfo = infoData;
-            setBackground(blob, "random");
-            updateWallpaperSourceUI(infoData);
-
-            const autoDaily = localStorage.getItem("autoDailyWallpaper") !== "false";
-            if (autoDaily && lastUpdate.toDateString() !== now.toDateString()) {
-                applyRandomImage(false, false);
-            }
-
-        })
-        .catch((error) => {
-            if (startOpId !== bgOpId) return;
-            console.warn("Unable to load image details:", error);
-            localStorage.removeItem("hasWallpaper");
-            displayedRandomBlob = null;
-            displayedRandomInfo = null;
-            updateBackgroundType("color");
-            updateWallpaperSourceUI(null);
-        });
+async function checkAndUpdateImage(refreshRandom = true) {
+    try {
+        const [blob, savedTimestamp, imageType, infoData, slideshow] = await readWallpaperData(
+            "backgroundImage", timestampKey, imageTypeKey, "imageInfo", wallpaperSlideshowKey
+        );
+        if (imageType === "slideshow" && isWallpaperSlideshow(slideshow)) {
+            setWallpaperSlideshow(slideshow);
+            return await renderWallpaperSlide();
+        }
+        setWallpaperSlideshow(null);
+        const lastUpdate = new Date(savedTimestamp);
+        if (!blob || !savedTimestamp || isNaN(lastUpdate)) {
+            clearBackground();
+            return;
+        }
+        setBackground(blob, imageType, infoData);
+        const autoDaily = localStorage.getItem("autoDailyWallpaper") !== "false";
+        if (refreshRandom && imageType === "random" && autoDaily && lastUpdate.toDateString() !== new Date().toDateString()) {
+            // Fetch outside the write queue so an upload can supersede an in-flight refresh.
+            applyRandomImage(false, false, savedTimestamp);
+        }
+    } catch (error) {
+        console.warn("Unable to load image details:", error);
+        clearBackground();
+    }
 }
 
 // Event listeners for buttons
@@ -590,47 +658,17 @@ document.getElementById("uploadTrigger").addEventListener("click", () =>
 
 document.getElementById("clearImage").addEventListener("click", async function () {
     try {
-        if (pendingSavePromise) {
-            try {
-                await pendingSavePromise;
-            } catch (e) {
-                console.warn("Pending save error:", e);
-            }
-        }
-
-        const hasBgSet = currentBgUrl || document.body.getAttribute("data-bg") === "wallpaper";
-        const [blob] = await loadImageAndDetails();
-        if (!blob && !hasBgSet) {
+        const [imageType] = await queueWallpaperOperation(() => readWallpaperData(imageTypeKey));
+        if (!imageType && document.body.dataset.bg !== "wallpaper") {
             await alertPrompt(getTranslation("Nobackgroundset"));
             return;
         }
-
-        const confirmationMessage = getTranslation("clearbackgroundimage");
-        if (await confirmPrompt(confirmationMessage)) {
-            ++bgOpId;
-            try {
+        if (await confirmPrompt(getTranslation("clearbackgroundimage"))) {
+            await queueWallpaperOperation(async () => {
                 await clearImageFromIndexedDB();
-                localStorage.removeItem("hasWallpaper");
-                displayedRandomBlob = null;
-                displayedRandomInfo = null;
-
-                const img = document.getElementById("bg-img");
-                bgLoadToken++;
-                img.onload = null;
-                img.onerror = null;
-                img.removeAttribute("src");
-                img.classList.remove("bg-visible");
-
-                if (pendingBgUrl) {
-                    URL.revokeObjectURL(pendingBgUrl);
-                    pendingBgUrl = null;
-                }
-                if (currentBgUrl) {
-                    URL.revokeObjectURL(currentBgUrl);
-                    currentBgUrl = null;
-                }
-                updateBackgroundType("color");
-                updateWallpaperSourceUI(null);
+                setWallpaperSlideshow(null);
+                clearBackground();
+                notifyWallpaperChange();
                 const fileInput = document.getElementById("imageUpload");
                 if (fileInput) fileInput.value = "";
 
@@ -643,9 +681,7 @@ document.getElementById("clearImage").addEventListener("click", async function (
                     sourceSelect.dispatchEvent(new Event("change"));
                     localStorage.removeItem("wallpaperSource");
                 }
-            } catch (error) {
-                console.error(error);
-            }
+            });
         }
     } catch (error) {
         console.error(error);
@@ -692,13 +728,6 @@ globalThis.chrome?.runtime?.onMessage?.addListener((message) => {
     });
 });
 
-// Sync newly saved random wallpaper across other open New Tab pages
-window.addEventListener("storage", (event) => {
-    if (event.key === "wallpaperSyncTimestamp") {
-        checkAndUpdateImage();
-    }
-});
-
 // Smooth Wallpaper Fade-In Toggle switch listener
 const wallpaperFadeToggle = document.getElementById("wallpaperFadeToggle");
 if (wallpaperFadeToggle) {
@@ -706,7 +735,7 @@ if (wallpaperFadeToggle) {
     wallpaperFadeToggle.addEventListener("change", (e) => {
         const enabled = e.target.checked;
         localStorage.setItem(wallpaperFadeKey, enabled ? "true" : "false");
-        const img = document.getElementById("bg-img");
+        const img = wallpaperVideo.hidden ? document.getElementById("bg-img") : wallpaperVideo;
         if (img) {
             img.classList.toggle("bg-no-fade", !enabled);
         }
@@ -854,6 +883,3 @@ async function downloadWallpaper() {
 }
 
 document.getElementById("downloadWallpaper").addEventListener("click", downloadWallpaper);
-
-// Start image check on page load
-checkAndUpdateImage();

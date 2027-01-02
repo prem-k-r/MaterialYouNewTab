@@ -15,14 +15,14 @@
  * @param {(value: number) => void} onChange - Called with the clamped value on every change.
  * @param {string} [unit="%"] - Unit suffix for the displayed value.
  * @param {boolean} [snap=false] - Snap slider handle to whole integer steps.
- * @returns {(value: number) => void} Function that sets the slider value.
+ * @returns {(value: number, notify?: boolean) => void} Pass false to sync the display without saving again.
  */
 function setupSlider(bar, levelLabel, onChange, unit = "%", snap = false) {
     const min = Number(bar.getAttribute("aria-valuemin"));
     const max = Number(bar.getAttribute("aria-valuemax"));
 
     // Set slider position and report the new value
-    function setSliderPosition(rawValue) {
+    function setSliderPosition(rawValue, notify = true) {
         const clamped = Math.min(max, Math.max(min, rawValue));
         const value = snap ? Math.round(clamped) : clamped;
         const rounded = Math.round(value);
@@ -33,7 +33,7 @@ function setupSlider(bar, levelLabel, onChange, unit = "%", snap = false) {
         bar.setAttribute("aria-valuenow", rounded);
         bar.setAttribute("aria-valuetext", displayText);
         levelLabel.textContent = displayText;
-        onChange(value);
+        if (notify) onChange(value);
     }
 
     // Handle drag or click interaction on the bar
@@ -130,11 +130,13 @@ const setWidgetOpacity = setupSlider(
     value => {
         document.documentElement.style.setProperty("--transparency", `${Math.round(value)}%`);
         localStorage.setItem("bgOpacity", value);
+        const opacity = document.getElementById("themeOpacity");
+        const text = document.getElementById("opacityLevel").textContent;
+        opacity.value = Math.round(value);
+        opacity.setAttribute("aria-valuetext", text);
+        document.getElementById("themeOpacityValue").value = text;
     }
 );
-
-const savedOpacity = localStorage.getItem("bgOpacity") || 90;
-setWidgetOpacity(Number(savedOpacity));
 
 // -------------------------- Wallpaper Blur ----------------------------
 const setWallpaperBlur = setupSlider(

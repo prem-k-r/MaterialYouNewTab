@@ -40,7 +40,7 @@
 
 :root {
 	/* Default font */
-	--main-font-family: "poppins", "Poppins", sans-serif;
+	--main-font-family: var(--theme-font, var(--locale-font-family, "poppins", "Poppins", sans-serif));
 
 	/* 🔵🔵🔵 */
 	/* ⚠️ Please don't change the color value or names for Blue (if ? modifying code would be difficult */
@@ -143,8 +143,8 @@
 	/* ----------------- */
 
 	/* Global variables */
-	--gap: 30px;
-	--round: 30px;
+	--gap: var(--theme-spacing, 30px);
+	--round: var(--theme-radius, 30px);
 	--transparency: 90%;
 
 	/* Shortcut bar */
@@ -237,7 +237,7 @@ body {
 	--wallpaper-blur: 0px;
 }
 
-#bg-img {
+:is(#bg-img, #wallpaperVideo) {
 	position: fixed;
 	inset: 0;
 	width: 100%;
@@ -250,18 +250,18 @@ body {
 	transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:root[data-wallpaper-blur="true"] #bg-img {
+:root[data-wallpaper-blur="true"] :is(#bg-img, #wallpaperVideo) {
 	filter: blur(var(--wallpaper-blur));
 	inset: calc(var(--wallpaper-blur) * -3);
 	width: calc(100% + var(--wallpaper-blur) * 6);
 	height: calc(100% + var(--wallpaper-blur) * 6);
 }
 
-#bg-img.bg-no-fade {
+:is(#bg-img, #wallpaperVideo).bg-no-fade {
 	transition: none;
 }
 
-#bg-img.bg-visible {
+:is(#bg-img, #wallpaperVideo).bg-visible {
 	opacity: 1;
 }
 
@@ -275,7 +275,7 @@ body {
 	--wallpaper-dim-color: #000000;
 }
 
-/* Wallpaper tint overlay between #bg-img and widgets */
+/* Wallpaper tint overlay between the background and widgets */
 body::after {
 	content: "";
 	position: fixed;
@@ -291,11 +291,11 @@ body::after {
 	transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body:has(#bg-img.bg-no-fade)::after {
+body:has(:is(#bg-img, #wallpaperVideo).bg-no-fade)::after {
 	transition: none;
 }
 
-body:has(#bg-img.bg-visible)::after {
+body:has(:is(#bg-img, #wallpaperVideo).bg-visible)::after {
 	opacity: 1;
 }
 
@@ -321,7 +321,7 @@ html:has(
 	filter: invert(1) hue-rotate(180deg);
 	-webkit-filter: invert(1) hue-rotate(180deg);
 
-	& #bg-img,
+	& :is(#bg-img, #wallpaperVideo),
 	& body::after,
 	& .dimColorSwatch,
 	& #darkTheme,
@@ -334,7 +334,7 @@ html:has(
 		-webkit-filter: invert(1) hue-rotate(180deg);
 	}
 
-	&[data-wallpaper-blur="true"] #bg-img {
+	&[data-wallpaper-blur="true"] :is(#bg-img, #wallpaperVideo) {
 		filter: invert(1) hue-rotate(180deg) blur(var(--wallpaper-blur));
 		-webkit-filter: invert(1) hue-rotate(180deg) blur(var(--wallpaper-blur));
 	}
@@ -534,6 +534,18 @@ body[data-bg="wallpaper"] .tooltip-text {
 .icon-container .separator {
 	grid-column: span 3;
 	/* Ensure separator spans across all columns */
+}
+
+#iconContainer > [hidden] {
+	display: none;
+}
+
+.googleAppsEmpty {
+	grid-column: 1 / -1;
+	max-width: 16rem;
+	padding: 8px;
+	text-align: center;
+	font-size: 0.875rem;
 }
 
 /* Icon Container Styling (Placed Below Dot Icon) */
@@ -2948,7 +2960,7 @@ html[lang="ta"] .digiclock {
 	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-.clock-hidden-left {
+.leftDiv.clock-hidden-left {
 	display: none;
 }
 
@@ -3207,7 +3219,7 @@ body[data-bg-type="random"]
 }
 
 /* When custom wallpaper is uploaded, opacity bar is the bottom-most item in the card */
-body[data-bg-type="upload"] .opacityBarControl {
+body:is([data-bg-type="upload"], [data-bg-type="slideshow"]) .opacityBarControl {
 	border-bottom-color: transparent !important;
 }
 
@@ -3990,7 +4002,7 @@ body[data-bg="wallpaper"] .searchWithCont .hint:hover {
 	display: flex;
 	font-size: 1rem;
 	unicode-bidi: isolate;
-	border-radius: 20px;
+	border-radius: var(--theme-radius, 20px);
 	overflow: clip;
 }
 
@@ -4302,6 +4314,7 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 }
 
 .shortcuts a[data-shortcut]::after,
+.shortcutGroupButton[data-shortcut]::after,
 .aiToolsCont .toolsCont a[data-shortcut]::after,
 .aiToolsCont .hangno[data-shortcut]::after,
 .bookmark-button[data-shortcut]::after,
@@ -4386,6 +4399,8 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 }
 
 .shortcutsContainer.show-shortcut-numbers .shortcuts a[data-shortcut]::after,
+.shortcutsContainer.show-shortcut-numbers .shortcutGroupButton[data-shortcut]::after,
+#shortcutGroupItems.show-shortcut-numbers .shortcuts a[data-shortcut]::after,
 .aiToolsCont .toolsCont.show-shortcut-numbers a[data-shortcut]::after,
 .aiToolsCont .hangno.show-shortcut-numbers[data-shortcut]::after,
 .bookmark-button.show-shortcut-numbers[data-shortcut]::after,
@@ -4417,6 +4432,162 @@ body[data-bg="wallpaper"] .shortcuts .shortcut-name {
 	object-fit: contain;
 	filter: none;
 	mix-blend-mode: normal;
+}
+
+.shortcutGroupButton {
+	position: relative;
+	width: var(--shortcut-size);
+	height: var(--shortcut-size);
+	border: 0;
+	border-radius: 50%;
+	background: var(--accentLightTint-blue);
+	color: var(--darkerColor-blue);
+	cursor: pointer;
+}
+
+.shortcutGroupButton svg {
+	width: 56%;
+	height: 56%;
+}
+
+.shortcutGroupButton .shortcut-name {
+	/* Keep the label within the dock's bottom padding at compact widths. */
+	inset-block-start: calc(100% + 2px);
+	inset-block-end: auto;
+	font-size: 0.875rem;
+	line-height: 18px;
+}
+
+.shortcutGroupNamed .shortcut-name,
+.shortcutGroupButton:focus-visible .shortcut-name {
+	visibility: visible;
+	opacity: 1;
+}
+
+.shortcutGroupSettings {
+	margin: 12px 0;
+	padding: 10px;
+	border-radius: 14px;
+	background: var(--accentLightTint-blue);
+}
+
+.shortcutGroupSettings summary {
+	cursor: pointer;
+}
+
+#newShortcutGroup,
+.shortcutGroupSettingsRow {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.shortcutGroupSettingsRow {
+	padding-top: 10px;
+	border-top: 1px solid var(--bg-color-blue);
+}
+
+.shortcutGroupSettingsRow > input {
+	grid-column: 1 / -1;
+}
+
+.shortcutGroupSettingsRow label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.8rem;
+}
+
+.shortcutGroupSettings input:not([type="checkbox"]),
+.shortcutInputGroup .shortcutGroupSelect {
+	width: 100%;
+	min-width: 0;
+	padding: 6px 8px;
+	border: 1px solid var(--bg-color-blue);
+	border-radius: 8px;
+	background: var(--whitishColor-blue);
+	color: var(--textColorDark-blue);
+}
+
+.shortcutGroupSettings .uploadButton {
+	width: auto;
+	padding: 6px 10px;
+	font-size: 0.8rem;
+}
+
+.shortcutInputGroup .shortcutGroupSelect {
+	margin-top: 4px;
+}
+
+#shortcutGroupDialog {
+	width: min(420px, calc(100vw - 32px));
+	max-height: min(520px, calc(100dvh - 32px));
+	margin: auto;
+	padding: 18px;
+	border: 0;
+	border-radius: var(--round);
+	background: var(--accentLightTint-blue);
+	color: var(--textColorDark-blue);
+}
+
+#shortcutGroupDialog::backdrop {
+	background: #0006;
+}
+
+.shortcutGroupHeader,
+#shortcutGroupItems a {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.shortcutGroupHeader {
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+
+#shortcutGroupTitle {
+	font-size: 1.2rem;
+	overflow-wrap: anywhere;
+}
+
+#shortcutGroupItems a {
+	position: relative;
+	padding: 7px 12px;
+	border-radius: 12px;
+	color: inherit;
+	text-decoration: none;
+}
+
+#shortcutGroupItems a:hover,
+#shortcutGroupItems a:focus-visible {
+	background: var(--bg-color-blue);
+}
+
+#shortcutGroupItems .shortcutLogoContainer {
+	flex: none;
+	width: 32px;
+	height: 32px;
+}
+
+#shortcutGroupItems .shortcutLogoContainer > * {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	border-radius: 50%;
+}
+
+#shortcutGroupItems .shortcut-name {
+	visibility: visible;
+	position: static;
+	transform: none;
+	min-width: 0;
+	max-width: none;
+	margin: 0;
+	opacity: 1;
+	text-align: start;
 }
 
 /* Adaptive Icons styling */
@@ -6882,6 +7053,66 @@ html[dir="rtl"] .menuCont .topDiv .tilesCont .tiles {
 	cursor: pointer;
 }
 
+#googleAppsSettingsHint {
+	margin: 10px 4px 4px;
+}
+
+#googleAppsSettingsList {
+	max-block-size: min(22rem, 50vh);
+	padding: 0 4px;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	list-style: none;
+}
+
+#googleAppsSettingsList li,
+#googleAppsSettingsList label,
+.googleAppsOrderActions {
+	display: flex;
+	align-items: center;
+}
+
+#googleAppsSettingsList li {
+	justify-content: space-between;
+	gap: 8px;
+	padding-block: 4px;
+}
+
+#googleAppsSettingsList li + li {
+	border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+
+#googleAppsSettingsList label {
+	flex: 1;
+	gap: 8px;
+	padding-block: 4px;
+	font-size: 0.875rem;
+	cursor: pointer;
+}
+
+#googleAppsSettingsList input {
+	accent-color: var(--darkerColor-blue);
+}
+
+.googleAppsOrderActions {
+	gap: 4px;
+}
+
+.googleAppsOrderActions button {
+	width: 34px;
+	height: 34px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--bg-color-blue);
+	color: var(--textColorDark-blue);
+	cursor: pointer;
+}
+
+.googleAppsOrderActions button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
 /* Header title */
 .sectionTitle {
 	font-size: 0.9rem;
@@ -7276,9 +7507,6 @@ body:not([data-bg-type="random"]) .downloadButton {
 		border-bottom-width 0s 0.18s;
 }
 
-.black-theme body[data-bg="wallpaper"] .opacityBarControl {
-	border-top: 1px solid #ffffff1a;
-}
 /* ----------- End of section ------------ */
 
 .resetbtn {
@@ -7896,7 +8124,8 @@ option:checked {
 }
 
 .colorsContainer input[value="peach"] {
-	background: linear-gradient(45deg, #bb4dee, #f8b880);
+	/* A pre-rendered swatch avoids a first-paint GPU stall when scrolling in Chrome. */
+	background: #da83b7 url("./images/peach-swatch.png") center / cover no-repeat;
 }
 
 .colorsContainer input[value="dark"] {
@@ -8114,6 +8343,41 @@ body:not([data-bg="wallpaper"]) .clearButton {
 
 #imageUpload {
 	display: none;
+}
+
+.wallpaperLibrary {
+	display: grid;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+#wallpaperFolderStatus {
+	font-size: 0.85rem;
+	overflow-wrap: anywhere;
+}
+
+#wallpaperSlideshowControls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	border: 0;
+	font-size: 0.85rem;
+}
+
+#wallpaperInterval {
+	padding: 4px 8px;
+	border: 1px solid currentColor;
+	border-radius: 8px;
+	background: var(--accentLightTint-blue);
+	color: var(--textColorDark-blue);
+}
+
+.wallpaperShuffle {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	margin-inline-start: auto;
 }
 
 /* --------- Style for Backup and Restore buttons --------- */
@@ -8508,10 +8772,6 @@ body[data-bg="wallpaper"] .dropdown-content {
 		margin: var(--gap) 0;
 	}
 
-	.clock-padding-adjusted {
-		padding-top: 100px;
-	}
-
 	.rightDiv {
 		/* position: relative;
 		width: 640px; */
@@ -8558,6 +8818,10 @@ body[data-bg="wallpaper"] .dropdown-content {
 }
 
 @media screen and (max-width: 1200px) and (min-width: 501px) {
+	.clock-padding-adjusted {
+		padding-top: 100px;
+	}
+
 	.centerDiv:has(~ .menuBar #shortcut_switchcheckbox:checked) .searchWithCont {
 		display: none;
 	}
@@ -8574,7 +8838,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 
 @media screen and (max-width: 720px) {
 	:root {
-		--gap: 1rem;
+		--gap: var(--theme-spacing, 1rem);
 		--shortcut-row-gap: 2.25rem;
 	}
 	#shortcuts-section {
@@ -8641,9 +8905,6 @@ body[data-bg="wallpaper"] .dropdown-content {
 			margin: -20px 0 -60px;
 		}
 	}
-	.clock-hidden-left {
-		display: none;
-	}
 	.rightDiv {
 		scale: 0.75;
 	}
@@ -8685,6 +8946,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 		height: auto;
 		position: relative;
 		scale: 0.85;
+		--widget-layout-base-scale: 0.85;
 		width: calc(100vw / 0.85);
 		margin-left: calc(50vw - 50vw / 0.85);
 		margin-top: 0;
@@ -8782,6 +9044,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 			top: 80px;
 			position: relative;
 			scale: 1.5;
+			--widget-layout-base-scale: 1.5;
 			width: calc(94vw / 0.75);
 			margin-left: calc(320px - 94vw / 1.5);
 
@@ -8809,10 +9072,6 @@ body[data-bg="wallpaper"] .dropdown-content {
 	}
 	.toggleTextsCont .ttcont:has(#hideWeatherBox) {
 		display: flex;
-	}
-	.toggleTextsCont .ttcont:has(#hideClock),
-	#clockPage .section:has(#clockHidden) {
-		display: none;
 	}
 	.toggleTextsCont .ttcont:has(#shortcut_switchcheckbox) {
 		display: none;
@@ -10156,3 +10415,215 @@ body:not([data-bg-type="random"]) #wallpaperSource {
 	}
 }
 /* ----------------- End of Custom select ----------------- */
+
+.widgetLayoutSettings {
+	display: grid;
+	gap: 10px;
+	padding: 12px 0;
+}
+
+.themeEditor {
+	margin-top: 14px;
+	border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.themeEditor summary {
+	padding-top: 10px;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.themeEditorControls {
+	display: grid;
+	gap: 12px;
+	margin-top: 12px;
+	font-size: 0.9rem;
+}
+
+.themeEditorSetting {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.themeEditorSetting .switch {
+	flex: none;
+}
+
+.themeEditorSetting select {
+	max-width: 55%;
+	padding: 5px 8px;
+	border: 1px solid var(--bg-color-blue);
+	border-radius: 8px;
+	background: var(--whitishColor-blue);
+	color: var(--textColorDark-blue);
+}
+
+.themeEditorRange {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 4px 10px;
+}
+
+.themeEditorRange input {
+	grid-column: 1 / -1;
+	width: 100%;
+	accent-color: var(--darkColor-blue);
+}
+
+#themeWallpaperHint {
+	font-size: 0.8rem;
+}
+
+#themeAccentSwatches {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 6px;
+}
+
+#themeAccentSwatches button {
+	width: 32px;
+	height: 32px;
+	border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+#themeAccentSwatches button[aria-pressed="true"],
+#themeAccentSwatches button:focus-visible {
+	outline: 2px solid var(--darkerColor-blue);
+	outline-offset: 1px;
+}
+
+html[data-widget-blur] body[data-bg="wallpaper"] :is(#searchbar, #userText, .lrectangle, .quotesCont) {
+	backdrop-filter: blur(var(--theme-widget-blur));
+}
+
+#widgetLayoutTitle {
+	font-size: 1rem;
+}
+
+.widgetLayoutActions .m3PillButton {
+	justify-content: center;
+	padding-inline: 8px;
+}
+
+.widgetLayoutActions {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+}
+
+#widgetLayoutVisibilityList label {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-height: 44px;
+	font-size: 0.85rem;
+	cursor: pointer;
+}
+
+#widgetLayoutVisibilityList .switch {
+	flex: none;
+}
+
+#widgetSearch {
+	display: contents;
+}
+
+#widgetSearch.widgetLayoutAdjusted {
+	display: flow-root;
+	position: relative;
+}
+
+#widgetSearch.widgetLayoutAdjusted:has(.resultBox.show, .dropdown-content.show) {
+	z-index: 3;
+}
+
+#widgetSearch.widgetLayoutAdjusted > .resultBox {
+	top: auto;
+}
+
+.widgetLayoutAdjusted,
+#hideWeather.widgetLayoutAdjusted,
+#shortcuts-section.widgetLayoutAdjusted {
+	translate: var(--widget-layout-x) var(--widget-layout-y);
+	scale: calc(var(--widget-layout-base-scale, 1) * var(--widget-layout-scale));
+}
+
+.widgetLayoutHidden,
+.widgetLayoutHidden * {
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
+
+#widgetLayoutEditor {
+	position: fixed;
+	inset: 0;
+	z-index: 100001;
+	pointer-events: none;
+}
+
+.widgetLayoutToolbar {
+	position: absolute;
+	inset-block-start: 12px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: max-content;
+	max-width: calc(100vw - 24px);
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 6px 8px 6px 14px;
+	border: 1px solid var(--darkerColor-blue);
+	border-radius: 20px;
+	background: var(--accentLightTint-blue);
+	color: var(--textColorDark-blue);
+	box-shadow: 0 2px 10px #0003;
+	font-size: 0.85rem;
+	pointer-events: auto;
+	z-index: 1;
+}
+
+.widgetLayoutToolbar .uploadButton {
+	width: auto;
+}
+
+.widgetLayoutMarker {
+	position: absolute;
+	border: 2px dashed var(--darkColor-blue);
+	border-radius: 8px;
+	box-shadow: 0 0 0 1px var(--whitishColor-blue);
+}
+
+.widgetLayoutHandle {
+	position: absolute;
+	top: 0;
+	left: 0;
+	max-width: 110px;
+	min-height: 28px;
+	padding: 4px 8px;
+	border: none;
+	border-radius: 6px;
+	background: var(--darkerColor-blue);
+	color: var(--whitishColor-blue);
+	font-size: 0.75rem;
+	cursor: grab;
+	touch-action: none;
+	pointer-events: auto;
+}
+
+#widgetLayoutEditor[data-mode="resize"] .widgetLayoutHandle {
+	top: auto;
+	left: auto;
+	bottom: 0;
+	right: 0;
+	cursor: nwse-resize;
+}
+
+.widgetLayoutHandle:active {
+	cursor: grabbing;
+}
