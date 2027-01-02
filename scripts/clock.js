@@ -477,13 +477,8 @@ async function initializeClock() {
         const analogClock = document.getElementById("analogClock");
         const digitalClock = document.getElementById("digitalClock");
 
-        if (clocktype === "analog") {
-            analogClock.style.display = "block";  // Show the analog clock
-            digitalClock.style.display = "none";  // Hide the digital clock
-        } else if (clocktype === "digital") {
-            digitalClock.style.display = "block";  // Show the digital clock
-            analogClock.style.display = "none";    // Hide the analog clock
-        }
+        analogClock.hidden = clocktype === "digital";
+        digitalClock.hidden = clocktype !== "digital";
         document.dispatchEvent(new Event("clocktypechange"));
     }
 

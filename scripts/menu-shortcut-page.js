@@ -460,10 +460,15 @@ function buildSettingsSearchIndex() {
             { sel: "#restoreBtn", label: (el) => el.textContent.trim() },
             { sel: "#resetsettings", label: (el) => el.textContent.trim() },
             { sel: "#themeSegment", label: (el) => el.textContent.trim().replace(/\s+/g, " ") },
-            { sel: "#widgetLayoutTitle", label: (el) => el.textContent.trim() },
+            {
+                sel: "#widgetLayoutTitle",
+                label: (el) => el.textContent.trim(),
+                info: (el) => Array.from(el.parentElement.querySelectorAll("button, label"),
+                    control => control.textContent.trim()).join(" ")
+            },
             { sel: "#uploadTrigger", label: (el) => el.textContent.trim() }
         ];
-        extraSelectors.forEach(({ sel, label }) => {
+        extraSelectors.forEach(({ sel, label, info }) => {
             const el = page.querySelector(sel);
             if (!el) return;
             const title = label(el);
@@ -471,7 +476,7 @@ function buildSettingsSearchIndex() {
             const key = `${page.id}:${sel}`;
             if (seen.has(key)) return;
             seen.add(key);
-            items.push({ page, target: el, title, info: "", category });
+            items.push({ page, target: el, title, info: info?.(el) || "", category });
         });
     });
 

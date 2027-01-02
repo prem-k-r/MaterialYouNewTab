@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const digitalClock = document.getElementById("digitalClock");
 
     function isDigitalDate(widget) {
-        return widget.id === "date" && digitalClock.style.display === "block";
+        return widget.id === "date" && !digitalClock.hidden;
     }
 
     function applyWidget(widget, state) {
@@ -116,13 +116,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function saveWidget(widget, changes) {
         const saved = readWidgetLayout();
-        // A shrink in another tab can put the grip outside the viewport on release.
+        // Another tab can move or resize the widget while a drag is in progress.
         const latest = getWidgetState(widget, saved);
-        if (mode === "move" && latest.scale !== getWidgetState(widget).scale) {
-            const moved = { ...latest, ...changes };
-            applyWidget(widget, moved);
+        const current = getWidgetState(widget);
+        const resizedElsewhere = mode === "move" && latest.scale !== current.scale;
+        const movedElsewhere = mode === "resize" && (latest.x !== current.x || latest.y !== current.y);
+        if (resizedElsewhere || movedElsewhere) {
+            // Recheck the visible grip after combining this edit with the other tab's change.
+            if (movedElsewhere) changes = { scale: changes.scale };
+            const combined = { ...latest, ...changes };
+            applyWidget(widget, combined);
             const rect = getWidgetRect(widget);
-            if (rect) changes = getWidgetChanges(moved, rect, 0, 0);
+            if (rect) changes = getWidgetChanges(combined, rect, 0, 0);
         }
         saved[widget.id] = { ...saved[widget.id], ...changes };
         try {

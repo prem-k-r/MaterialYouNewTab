@@ -2819,7 +2819,7 @@ body #bookmarkButton.bookmark-button.rotate {
 	top: 1.6rem;
 }
 
-#digitalClock[style="display: block;"] + .ttteexxtt {
+#digitalClock:not([hidden]) + .ttteexxtt {
 	top: 1rem;
 }
 
