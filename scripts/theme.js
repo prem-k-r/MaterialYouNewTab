@@ -50,6 +50,17 @@ syncThemeChange(systemTheme);
     const indicator = segment.querySelector(".themeIndicator");
     const buttons = segment.querySelectorAll(".themeSegBtn");
 
+    // Helper to determine and broadcast the actual color being used
+    const emitThemeChanged = (theme) => {
+        const effectiveTheme = theme === "system" 
+            ? (systemTheme.matches ? "dark" : "light") 
+            : theme;
+
+        window.dispatchEvent(new CustomEvent("themeChanged", {
+            detail: { theme, effectiveTheme }
+        }));
+    };
+
     // Move indicator to correct position
     function moveIndicator(theme) {
         const ltrIndex = theme === "light" ? 0 : theme === "dark" ? 1 : 2;
@@ -69,6 +80,9 @@ syncThemeChange(systemTheme);
             if (theme === "system") {
                 syncThemeChange(systemTheme);
             }
+
+            // Dispatch custom event for real-time synchronization
+            emitThemeChanged(theme);
         });
     }
 
@@ -79,8 +93,13 @@ syncThemeChange(systemTheme);
         });
     });
 
-    // System theme change listener
-    systemTheme.addEventListener('change', syncThemeChange);
+    // System theme change listener to handle automatic OS flips
+    systemTheme.addEventListener('change', (event) => {
+        syncThemeChange(event);
+        if (segment.dataset.active === "system") {
+            emitThemeChanged("system");
+        }
+    });
 
     function initializeThemeMode() {
         const darkModeCheckboxState = localStorage.getItem(darkModeCheckboxKey);
@@ -111,7 +130,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const storedCustomColor = localStorage.getItem(customThemeStorageKey);
     if (storedCustomColor) {
         applyCustomTheme(storedCustomColor);
-        // Uncheck all radio buttons
         radioButtons.forEach(radio => {
             radio.checked = false;
         });
@@ -129,7 +147,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Remove Loading Screen when the DOM and the theme has loaded
     document.getElementById("LoadingScreen").style.display = "none";
 
     // Clean up preload data attributes
@@ -142,28 +159,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 25);
 });
 
-// Function to load background color 
 function ApplyLoadingColor() {
     let LoadingScreenColor = getComputedStyle(document.body).getPropertyValue("background-color");
     localStorage.setItem("LoadingScreenColor", LoadingScreenColor);
 }
 
 const resetDarkTheme = () => {
-    // Remove the dark theme class
     document.documentElement.classList.remove("black-theme");
 };
 
 // Function to apply the selected theme
 const applySelectedTheme = (colorValue) => withoutThemeTransitions(() => {
     const isDarkMode = colorValue === "dark";
-
-    // Reset dark theme if not in dark mode
     if (!isDarkMode) resetDarkTheme();
-
-    // Reset color picker label border when switching to predefined theme
     colorPickerLabel.style.borderColor = "";
 
-    // Set CSS variables based on the selected color theme
     if (colorValue === "blue") {
         document.documentElement.style.setProperty("--bg-color-blue", "#BBD6FD");
         document.documentElement.style.setProperty("--accentLightTint-blue", "#E2EEFF");
@@ -184,7 +194,6 @@ const applySelectedTheme = (colorValue) => withoutThemeTransitions(() => {
         }
     }
 
-    // Handle dark mode specific changes
     if (isDarkMode) {
         document.documentElement.classList.add("black-theme");
     }
@@ -194,7 +203,6 @@ const applySelectedTheme = (colorValue) => withoutThemeTransitions(() => {
 });
 
 function changeFaviconColor() {
-    // Fetch colors from CSS variables
     const rootStyles = getComputedStyle(document.documentElement);
     const darkColor = rootStyles.getPropertyValue("--darkColor-blue");
     //const bgColor = rootStyles.getPropertyValue("--bg-color-blue");
@@ -234,37 +242,32 @@ const applyCustomTheme = (color) => withoutThemeTransitions(() => {
     ApplyLoadingColor();
 });
 
-// Handle radio button changes
 const handleThemeChange = function () {
     if (this.checked) {
         const colorValue = this.value;
         localStorage.setItem(themeStorageKey, colorValue);
-        localStorage.removeItem(customThemeStorageKey); // Clear custom theme
+        localStorage.removeItem(customThemeStorageKey); 
         applySelectedTheme(colorValue);
     }
 };
 
-// Remove any previously attached listeners and add only one
 radioButtons.forEach(radioButton => {
-    radioButton.removeEventListener("change", handleThemeChange); // Remove if already attached
-    radioButton.addEventListener("change", handleThemeChange);    // Add fresh listener
+    radioButton.removeEventListener("change", handleThemeChange);
+    radioButton.addEventListener("change", handleThemeChange);
 });
 
-// Handle color picker changes
 const handleColorPickerChange = function (event) {
     const selectedColor = event.target.value;
-    resetDarkTheme(); // Clear dark theme if active
-    localStorage.setItem(customThemeStorageKey, selectedColor); // Save custom color
-    localStorage.removeItem(themeStorageKey); // Clear predefined theme
+    resetDarkTheme(); 
+    localStorage.setItem(customThemeStorageKey, selectedColor); 
+    localStorage.removeItem(themeStorageKey); 
     applyCustomTheme(selectedColor);
 
-    // Uncheck all radio buttons
     radioButtons.forEach(radio => {
         radio.checked = false;
     });
 };
 
-// Throttle for performance optimization
 const throttle = (func, limit) => {
     let lastFunc;
     let lastRan;
@@ -284,6 +287,5 @@ const throttle = (func, limit) => {
     };
 };
 
-// Add listeners for color picker
-colorPicker.removeEventListener("input", handleColorPickerChange); // Ensure no duplicate listeners
+colorPicker.removeEventListener("input", handleColorPickerChange);
 colorPicker.addEventListener("input", throttle(handleColorPickerChange, 10));
