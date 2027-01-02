@@ -210,6 +210,10 @@ const en = {
     "googleAppsHover": "Google Apps",    // Keep this shorter
     "googleAppsMenuText": "Google Apps",
     "googleAppsMenuInfo": "Show shortcuts for Google Apps",
+    "gappsHeaderTitle": "Your favorites",
+    "gappsCancelBtn": "Cancel",
+    "gappsDoneBtn": "Done",
+    "gappsSaveFailed": "Could not save Google Apps changes. Please try again.",
 
     // Clock
     "clockSectionTitle": "Clock",
