@@ -440,7 +440,7 @@ function persistCustomTool(tool) {
     }
 }
 
-function submitAIToolEditor() {
+async function submitAIToolEditor() {
     const url = parseToolUrl(aiToolUrlInput.value);
     if (!url) {
         aiToolUrlInput.classList.add("invalid");
@@ -449,8 +449,8 @@ function submitAIToolEditor() {
     }
     const name = aiToolNameInput.value.trim() || new URL(url).hostname.replace(/^www\./, "");
 
-    // Converts pasted SVG code to a data URL, clears the field if the icon is invalid
-    iconUtils.validateIconInput(aiToolIconInput);
+    // Converts pasted SVG or a Simple Icons slug to a data URL, clears the field if the icon is invalid
+    await iconUtils.validateIconInput(aiToolIconInput);
     const icon = aiToolIconInput.value.trim();
 
     const existingTool = customToolsDraft.find(t => t.id === editingToolId);
@@ -707,8 +707,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Icon: validate pasted URL/SVG on blur, or upload a file
-    aiToolIconInput.addEventListener("blur", () => {
-        iconUtils.validateIconInput(aiToolIconInput);
+    aiToolIconInput.addEventListener("blur", async () => {
+        await iconUtils.validateIconInput(aiToolIconInput);
         updateAIToolPreview(true);
     });
     aiToolIconUploadBtn.addEventListener("click", () => aiToolIconFileInput.click());

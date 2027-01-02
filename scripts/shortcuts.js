@@ -5,28 +5,15 @@
  */
 
 // Icon helpers
-const iconUtils = (() => {
-    // Validates custom icon URL
-    function isValidCustomIconUrl(url) {
-        if (typeof url !== "string") return false;
-        const trimmedUrl = url.trim();
-        if (trimmedUrl.includes(" ")) return false;
-        const lowercaseUrl = trimmedUrl.toLowerCase();
-        return (
-            lowercaseUrl.startsWith("data:image/") ||
-            lowercaseUrl.startsWith("https://") ||
-            lowercaseUrl.startsWith("http://")
-        );
-    }
-
-    // Normalizes URLs to ensure they're valid
-    function normalizeUrl(url) {
-        url = url.trim();
-        const withScheme = /^https?:\/\//i.test(url) ? url : `https://${url}`;
-        // encodeURI re-encodes the "%" of existing escapes (%20 -> %2520) and the brackets of an IPv6 host, so undo that
-        return encodeURI(withScheme)
-            .replace(/%25([0-9a-f]{2})/gi, "%$1")
-            .replace(/^(https?:\/\/(?:[^/?#@]*@)?)%5B([0-9a-f:.]*)%5D/i, "$1[$2]");
+const iconCore = (() => {
+    // Marks Simple Icons SVGs with currentColor so setThemedSvgIcon recolors them dynamically on theme changes
+    function applySimpleIconAccentColor(svg) {
+        return svg.replace(/<svg\b([^>]*)>/i, (match, attrs) => {
+            if (/\bfill\s*=/i.test(attrs)) {
+                return `<svg${attrs.replace(/\bfill\s*=\s*(["'])(.*?)\1/i, 'fill="currentColor"')}>`;
+            }
+            return `<svg${attrs} fill="currentColor">`;
+        });
     }
 
     // Sanitizes raw SVG code, returns data URL or null if unsafe
@@ -54,6 +41,92 @@ const iconUtils = (() => {
         return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(normalized);
     }
 
+    // si:<slug>, si:<slug>/<hex>, si:<slug>/accent, or si:<slug>/brand
+    const SIMPLE_ICON_RE = /^si:([a-z0-9]+)(?:\/([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|accent|brand))?$/;
+
+    function parseSimpleIcon(raw) {
+        const match = SIMPLE_ICON_RE.exec(String(raw).trim());
+        if (!match) return null;
+        const suffix = match[2] ? match[2].toLowerCase() : "";
+        const isKeyword = suffix === "accent" || suffix === "brand";
+        return {
+            slug: match[1],
+            color: isKeyword ? "" : suffix,
+            accent: suffix === "accent",
+            brand: suffix === "brand",
+        };
+    }
+
+    function simpleIconCdnUrl(icon) {
+        const path = icon.color ? `${icon.slug}/${icon.color}` : icon.slug;
+        return `https://cdn.simpleicons.org/${path}`;
+    }
+
+    return { sanitizeSvg, parseSimpleIcon, simpleIconCdnUrl, applySimpleIconAccentColor };
+})();
+
+const iconUtils = (() => {
+    // Validates custom icon URL
+    function isValidCustomIconUrl(url) {
+        if (typeof url !== "string") return false;
+        const trimmedUrl = url.trim();
+        if (trimmedUrl.includes(" ")) return false;
+        const lowercaseUrl = trimmedUrl.toLowerCase();
+        return (
+            lowercaseUrl.startsWith("data:image/") ||
+            lowercaseUrl.startsWith("https://") ||
+            lowercaseUrl.startsWith("http://")
+        );
+    }
+
+    // Normalizes URLs to ensure they're valid
+    function normalizeUrl(url) {
+        url = url.trim();
+        const withScheme = /^https?:\/\//i.test(url) ? url : `https://${url}`;
+        // encodeURI re-encodes the "%" of existing escapes (%20 -> %2520) and the brackets of an IPv6 host, so undo that
+        return encodeURI(withScheme)
+            .replace(/%25([0-9a-f]{2})/gi, "%$1")
+            .replace(/^(https?:\/\/(?:[^/?#@]*@)?)%5B([0-9a-f:.]*)%5D/i, "$1[$2]");
+    }
+
+    const { sanitizeSvg, parseSimpleIcon, simpleIconCdnUrl, applySimpleIconAccentColor } = iconCore;
+    const pendingIconValidations = new WeakMap();
+
+    function isAdaptiveIconsEnabled() {
+        if (typeof document !== "undefined") {
+            const toggle = document.getElementById("adaptiveIconToggle");
+            if (toggle) return Boolean(toggle.checked);
+        }
+        if (typeof localStorage !== "undefined") {
+            return localStorage.getItem("adaptiveIconToggle") === "checked";
+        }
+        return false;
+    }
+
+    // Fetches a Simple Icon once and stores it as a sanitized data URI.
+    // Returns null when the slug is unknown, the response is unsafe, or the request fails.
+    async function fetchSimpleIcon(raw) {
+        const icon = parseSimpleIcon(raw);
+        if (!icon) return null;
+
+        let response;
+        try {
+            response = await fetch(simpleIconCdnUrl(icon));
+        } catch {
+            return null;
+        }
+        if (!response.ok) return null;
+
+        let svg;
+        try {
+            svg = await response.text();
+        } catch {
+            return null;
+        }
+        const useAccent = icon.accent || (!icon.color && !icon.brand && isAdaptiveIconsEnabled());
+        return sanitizeSvg(useAccent ? applySimpleIconAccentColor(svg) : svg);
+    }
+
     // Normalizes icon input: converts raw SVG code → data URL, passes URLs through
     function processIconInput(raw) {
         const trimmed = raw.trim();
@@ -67,24 +140,55 @@ const iconUtils = (() => {
         return { value: trimmed, error: null };
     }
 
-    // Validates the icon input field on blur
-    function validateIconInput(input) {
+    function rejectIcon(input, messageKey) {
+        alertPrompt(getTranslation(messageKey));
+        input.value = "";
+    }
+
+    // Validates the icon input field on blur.
+    // A Simple Icons slug is fetched once and replaced with a data URI before the caller saves.
+    async function validateIconInput(input) {
         const raw = input.value.trim();
-        if (!raw) return;
+        if (!raw) {
+            pendingIconValidations.delete(input);
+            return;
+        }
+
+        if (parseSimpleIcon(raw)) {
+            const pending = pendingIconValidations.get(input);
+            if (pending && pending.raw === raw) {
+                return pending.promise;
+            }
+            const promise = (async () => {
+                const dataUrl = await fetchSimpleIcon(raw);
+                if (!dataUrl) {
+                    rejectIcon(input, "invalidSimpleIconMessage");
+                } else {
+                    input.value = dataUrl;
+                }
+            })();
+            pendingIconValidations.set(input, { raw, promise });
+            try {
+                await promise;
+            } finally {
+                if (pendingIconValidations.get(input)?.promise === promise) {
+                    pendingIconValidations.delete(input);
+                }
+            }
+            return;
+        }
+
+        pendingIconValidations.delete(input);
 
         if (/<svg[\s>]/i.test(raw)) {
             const { value } = processIconInput(raw);
             if (!value) {
-                alertPrompt(getTranslation("invalidSvgMessage"));
-                input.value = "";
+                rejectIcon(input, "invalidSvgMessage");
             } else {
                 input.value = value;
             }
-        } else {
-            if (!isValidCustomIconUrl(raw)) {
-                alertPrompt(getTranslation("invalidIconUrlMessage"));
-                input.value = "";
-            }
+        } else if (!isValidCustomIconUrl(raw)) {
+            rejectIcon(input, "invalidIconUrlMessage");
         }
     }
 
@@ -323,7 +427,7 @@ const iconUtils = (() => {
         return img;
     }
 
-    return { normalizeUrl, validateIconInput, readIconFile, setIconType, getLogoHtml };
+    return { normalizeUrl, validateIconInput, parseSimpleIcon, fetchSimpleIcon, readIconFile, setIconType, getLogoHtml };
 })();
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -690,9 +794,9 @@ document.addEventListener("DOMContentLoaded", function () {
     // Attaches event listeners to shortcut input fields
     function attachInputListeners(inputs, entry) {
         inputs.forEach(input => {
-            input.addEventListener("blur", () => {
+            input.addEventListener("blur", async () => {
                 if (input.classList.contains("iconURL")) {
-                    validateIconInput(input);
+                    await validateIconInput(input);
                 }
 
                 saveShortcut(entry);
