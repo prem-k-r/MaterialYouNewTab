@@ -417,6 +417,37 @@ document.addEventListener("DOMContentLoaded", function () {
     // Cache for shortcuts data
     let shortcutsCache = [];
 
+    // Defer building the settings card list and preview icons until Saved Shortcuts is opened
+    let settingsEntriesBuilt = false;
+    let dragAndDropInitialized = false;
+
+    function buildSettingsEntries() {
+        settingsEntriesBuilt = true;
+        const deleteInactive = shortcutsCache.length <= 1;
+        dom.shortcutSettingsContainer.innerHTML = "";
+
+        shortcutsCache.forEach((shortcut, i) => {
+            const entry = createShortcutEntry(shortcut.name, shortcut.url, shortcut.icon, deleteInactive, i);
+            dom.shortcutSettingsContainer.appendChild(entry);
+        });
+
+        if (!dragAndDropInitialized) {
+            setupDragAndDrop();
+            dragAndDropInitialized = true;
+        }
+    }
+
+    const shortcutEditPage = document.getElementById("shortcutEditPage");
+    if (shortcutEditPage) {
+        const settingsObserver = new MutationObserver(() => {
+            if (shortcutEditPage.style.display && shortcutEditPage.style.display !== "none") {
+                buildSettingsEntries();
+                settingsObserver.disconnect();
+            }
+        });
+        settingsObserver.observe(shortcutEditPage, { attributes: true, attributeFilter: ["style"] });
+    }
+
     // Initialization
     loadSettings();
     setupEventListeners();
@@ -492,7 +523,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // Loads shortcuts from localStorage or uses presets if none exist
     function loadShortcuts() {
         const amount = localStorage.getItem("shortcutAmount") || presets.length;
-        const deleteInactive = amount <= 1;
 
         shortcutsCache = [];
 
@@ -503,8 +533,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             shortcutsCache.push({ name, url, icon });
 
-            const entry = createShortcutEntry(name, url, icon, deleteInactive, i);
-            dom.shortcutSettingsContainer.appendChild(entry);
             if (dom.shortcutsCheckbox.checked) {
                 renderShortcut(name, url, icon, i);
             }
@@ -515,7 +543,9 @@ document.addEventListener("DOMContentLoaded", function () {
             dom.newShortcutButton.classList.add("inactive");
         }
 
-        setupDragAndDrop();
+        if (settingsEntriesBuilt) {
+            buildSettingsEntries();
+        }
         loadMostVisitedShortcuts();
     }
 
@@ -1282,10 +1312,16 @@ document.addEventListener("DOMContentLoaded", function () {
             dom.newShortcutButton.classList.add("inactive");
         }
 
-        const entry = createShortcutEntry(name, url, "", false, currentAmount);
-        dom.shortcutSettingsContainer.appendChild(entry);
+        localStorage.setItem(`shortcutName${currentAmount}`, name);
+        localStorage.setItem(`shortcutURL${currentAmount}`, url);
+        localStorage.setItem(`shortcutIcon${currentAmount}`, "");
+        shortcutsCache[currentAmount] = { name, url, icon: "" };
 
-        saveShortcut(entry);
+        if (settingsEntriesBuilt) {
+            const entry = createShortcutEntry(name, url, "", false, currentAmount);
+            dom.shortcutSettingsContainer.appendChild(entry);
+        }
+
         renderShortcut(name, url, "", currentAmount);
         loadMostVisitedShortcuts();
     }
