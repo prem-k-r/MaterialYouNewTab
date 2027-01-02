@@ -1,5 +1,5 @@
 /* 
- * Material You NewTab
+ * Material You New Tab
  * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program. 
@@ -476,7 +476,7 @@ function syncBookmarkItemMenuState(node, context = {}) {
                     addReadingBtn.disabled = true;
                 }
             })
-            .catch(() => {});
+            .catch(() => { });
     }
 
     // Folder actions: new bookmarks can't go into read-only folders, and top folders can't be deleted

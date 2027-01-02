@@ -1,5 +1,5 @@
 /*
- * Material You NewTab
+ * Material You New Tab
  * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
@@ -27,32 +27,31 @@ document.addEventListener("DOMContentLoaded", () => {
     const savedLang = localStorage.getItem("selectedLanguage") || "en";
     applyLanguage(savedLang);
 
-    // Load the stored text if it exists
+    // Load the stored text if it exists (empty leaves CSS :empty::before placeholder visible)
     const storedValue = localStorage.getItem("userText");
-    if (storedValue) {
-        userTextDiv.textContent = storedValue;
-    } else {
-        // Fallback to the placeholder based on the selected language
-        const placeholder = userTextDiv.dataset.placeholder || translations["en"].userText; // Fallback to English
-        userTextDiv.textContent = placeholder;
+    userTextDiv.textContent = storedValue && storedValue.trim() !== "" ? storedValue : "";
+
+    function saveUserText(text) {
+        if (text.trim() === "") {
+            localStorage.removeItem("userText");
+        } else {
+            localStorage.setItem("userText", text);
+        }
     }
 
-    // Handle input event
-    userTextDiv.addEventListener("input", function () {
-        localStorage.setItem("userText", userTextDiv.textContent);
-    });
+    userTextDiv.addEventListener("input", () => saveUserText(userTextDiv.innerText));
 
-    // Remove placeholder text when the user starts editing
-    userTextDiv.addEventListener("focus", function () {
-        if (userTextDiv.textContent === userTextDiv.dataset.placeholder) {
-            userTextDiv.textContent = "";  // Clear the placeholder when focused
+    userTextDiv.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+            e.preventDefault();
+            userTextDiv.blur();
         }
     });
 
-    // Restore placeholder if the user leaves the div empty after editing
-    userTextDiv.addEventListener("blur", function () {
-        if (userTextDiv.textContent === "") {
-            userTextDiv.textContent = userTextDiv.dataset.placeholder;  // Show the placeholder again if empty
-        }
+    // Trim on blur and clear leftover <br>/whitespace so :empty::before shows the placeholder again
+    userTextDiv.addEventListener("blur", () => {
+        const text = userTextDiv.innerText.trim();
+        saveUserText(text);
+        userTextDiv.textContent = text;
     });
 });

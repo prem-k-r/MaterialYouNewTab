@@ -42,7 +42,7 @@ const cs = {
     "months": ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'],
 
     // Footer Toast
-    "footerToastTitle": "Vidíte baner ve spodní části obrazovky?",
+    "footerToastTitle": "Vidíte banner ve spodní části obrazovky?",
     "footerToastMessage": "Skryjete ho tak, že na něho klepnete pravým tlačítkem a zvolíte „Skrýt zápatí na stránce Nová karta“.",
 
     // Prompts and Alerts
@@ -130,7 +130,7 @@ const cs = {
     // Bookmarks
     "bookmarksText": "Záložky",
     "bookmarksInfo": "Zobrazí boční panel se záložkami",
-    "UnsupportedBrowser": "Ve vašem prohlížeči nejsou záložky podporované",
+    "UnsupportedBrowser": "Ve vašem prohlížeči nejsou záložky podporované.",
 
     // Bookmarks - Sidebar
     "bookmarksHeading": "Záložky",
@@ -147,7 +147,7 @@ const cs = {
     "bookmarkSortBy": "Seřadit podle",
     "sortDefault": "Pořadí v prohlížeči",
     "sortAlphabetical": "A–Ž",
-    "sortAlphabeticalDesc": "Ž-A",
+    "sortAlphabeticalDesc": "Ž–A",
     "sortTimeAdded": "Od nejstarších",
     "sortTimeAddedDesc": "Od nejnovějších",
     "bookmarkViewAs": "Způsob zobrazení",
@@ -196,7 +196,7 @@ const cs = {
     "newFolderIn": "Bude vložena do složky",
     "untitledFolder": "Složka bez názvu",
     "deleteBookmarkFolder": "Opravdu si přejete odstranit složku „{title}“ a {count} záložek, které jsou uvnitř? Tato operace je nevratná.",
-    "invalidBookmarkUrl": "Zadejte prosím validní URL adresu",
+    "invalidBookmarkUrl": "Zadejte prosím validní URL adresu.",
     "newFolderButton": "Nová složka",
     "createFolderButton": "Vytvořit novou složku",
 
@@ -307,6 +307,11 @@ const cs = {
     "clearWallpaperText": "Odstranit tapetu",
     "opacityTitle": "Průhlednost",
     "adjustOpacityDesc": "Upraví průhlednost uživatelského rozhraní",
+    "wallpaperBlurTitle": "Rozostření tapety",
+    "wallpaperBlurDesc": "Změkčí tapetu",
+    "dimWallpaperTitle": "Barevný nádech tapety",
+    "dimWallpaperInfo": "Ztmaví nebo zabarví tapetu",
+    "dimColorReset": "Vrátit na barvu motivu",
     "wallpaperFadeTitle": "Plynulé zobrazení",
     "wallpaperFadeDesc": "Při načítání stránky se tapeta zobrazí plynule",
     "randomWallpaperText": "Náhodná tapeta",

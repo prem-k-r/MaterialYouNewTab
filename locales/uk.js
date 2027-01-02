@@ -63,15 +63,28 @@ const uk = {
     "editShortcutsText": "Редагувати ярлики",
     "shortcutsInfoText": "Оберіть ярлики для відображення",
     "editShortcutsList": "Збережені ярлики",
-    "editShortcutsListInfo": "Ви можете додати нові ярлики, натиснувши значок «+», або редагувати існуючі, натиснувши на назву ярлика або URL-адресу.",
+    "editShortcutsListInfo": "Ви можете додати нові ярлики, натиснувши значок «+», або редагувати існуючі, натиснувши на назву ярлика або URL-адресу.\nЩоб скинути власну іконку, просто очистіть URL-адресу зображення.",
     "adaptiveIconText": "Адаптивні іконки",
     "adaptiveIconInfoText": "Ярлики будуть адаптуватись до теми",
+    "mostVisitedText": "Найчастіше відвідувані",
+    "mostVisitedInfo": "Показувати найчастіше відвідувані сайти в ярликах",
+    "mostVisitedCountText": "Кількість найчастіше відвідуваних",
+    "mostVisitedCountInfo": "Скільки найчастіше відвідуваних сайтів показувати",
+    "mostVisitedUnsupported": "Найчастіше відвідувані сайти не підтримуються у вашому браузері.",
+    "decrease": "Зменшити",
+    "increase": "Збільшити",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "Новий ярлик",
     "shortcutInputName": "Назва ярлика",
     "shortcutInputUrl": "URL ярлика",
     "shortcutInputIcon": "Користувацька іконка: URL або SVG (опціонально)",
+
+    // Shortcuts Tooltips
+    "addShortcut": "Додати ярлик",
+    "resetShortcuts": "Скинути ярлики",
+    "deleteShortcut": "Видалити ярлик",
+    "uploadIcon": "Завантажити іконку",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Усі збережені ярлики будуть видалені та скинуті до заводських налаштувань. Хочете продовжити?",
@@ -100,6 +113,15 @@ const uk = {
     // AI Tools - Modal
     "ai_tools": "ШІ Інструменти",
     "aiSettingsIntro": "Виберіть, які інструменти штучного інтелекту відображати",
+    "aiToolAddButton": "Додати інструмент",
+    "aiToolAddTitle": "Додати власний ШІ-інструмент",
+    "aiToolEditTitle": "Редагувати ШІ-інструмент",
+    "aiToolAddConfirm": "Додати",
+    "aiToolName": "Назва",
+    "aiToolUrl": "URL",
+    "aiToolIcon": "URL іконки або SVG (опціонально)",
+    "aiToolEditLabel": "Редагувати {name}",
+    "aiToolDeleteLabel": "Видалити {name}",
     "resetAISettingsBtn": "Скинути",
 
     // Personalization
@@ -113,21 +135,70 @@ const uk = {
     // Bookmarks - Sidebar
     "bookmarksHeading": "Закладки",
     "bookmarkSearch": "Пошук закладки",
+    "favoriteBookmarks": "Обрані",
     "recentlyAddedBookmarks": "Нещодавно додані",
+    "foldersSection": "Папки",
+    "readingListSection": "Список для читання",
+    "readingListUnread": "Непрочитані",
+    "readingListRead": "Прочитані",
 
     // Bookmarks - Options menu
+    "bookmarkDisplay": "Вигляд",
     "bookmarkSortBy": "Сортувати за",
+    "sortDefault": "Порядок браузера",
     "sortAlphabetical": "А-Я",
+    "sortAlphabeticalDesc": "Я-А",
     "sortTimeAdded": "Старі-Нові",
+    "sortTimeAddedDesc": "Нові-Старі",
     "bookmarkViewAs": "Переглянути як",
     "bookmarkViewGrid": "Сітка",
     "bookmarkViewList": "Список",
+    "addBookmark": "Додати закладку",
+    "showRecent": "Показувати нещодавні",
+    "recentCount": "Кількість нещодавніх",
+    "showFavorites": "Показувати обрані",
+    "showReadingList": "Показувати список для читання",
+    "showFolderCount": "Показувати кількість у папці",
+    "readingListUnsupported": "Список для читання не підтримується у вашому браузері.",
+
+    // Bookmarks - Item and section menus
+    "hideFavorites": "Приховати обрані",
+    "hideRecent": "Приховати нещодавні",
+    "hideReadingList": "Приховати список для читання",
+    "addToFavorite": "Додати до обраних",
+    "removeFromFavorite": "Прибрати з обраних",
+    "moveFavoriteUp": "Перемістити вгору",
+    "moveFavoriteDown": "Перемістити вниз",
+    "addToShortcuts": "Додати до ярликів",
+    "addToReadingList": "Додати до списку для читання",
+    "addToBookmarks": "Додати до закладок",
+    "shortcutLimitReached": "Не вдалося додати до ярликів. Досягнуто ліміту: {max}.",
+    "editBookmarkLabel": "Редагувати закладку",
+    "deleteBookmarkLabel": "Видалити закладку",
+    "deleteBookmarkFolderLabel": "Видалити папку та закладки",
+    "markAsRead": "Позначити як прочитане",
+    "markAsUnread": "Позначити як непрочитане",
+    "removeFromReadingListLabel": "Видалити зі списку для читання",
+    "markAllAsRead": "Позначити всі як прочитані",
+    "clearAllRead": "Очистити всі прочитані",
+    "clearAllReadConfirm": "Ви впевнені, що хочете видалити всі прочитані елементи ({count}) зі списку для читання?",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "Редагувати закладку",
     "editBookmarkName": "Назва закладки",
     "editBookmarkURL": "Посилання закладки",
     "deleteBookmark": "Ви впевнені, що хочете видалити закладку \"{title}\"?",
+
+    // Bookmarks - Folder picker
+    "addBookmarkHeading": "Додати закладку",
+    "bookmarkFolder": "Папка",
+    "newFolderName": "Назва нової папки",
+    "newFolderIn": "Буде створено в",
+    "untitledFolder": "Папка без назви",
+    "deleteBookmarkFolder": "Ви впевнені, що хочете видалити папку \"{title}\" і всі закладки в ній ({count})? Цю дію неможливо скасувати.",
+    "invalidBookmarkUrl": "Будь ласка, введіть коректну URL-адресу",
+    "newFolderButton": "Нова папка",
+    "createFolderButton": "Створити папку",
 
     // To-do List
     "todoListHover": "Список справ",
@@ -142,6 +213,7 @@ const uk = {
 
     // Clock
     "clockSectionTitle": "Годинник",
+    "greetingCustomTextTitle": "Привітання та текст",
     "hideClockBox": "Приховати годинник",
 
     // Digital Clock
@@ -160,18 +232,23 @@ const uk = {
 
     // Search
     "searchSectionTitle": "Пошук",
+    "searchBarTitle": "Рядок пошуку",
     "micIconTitle": "Приховати іконку мікрофона",
     "micIconInfo": "Якщо голосове введення не працює",
+    "aiModeIconTitle": "Приховати кнопку режиму ШІ",
+    "aiModeIconInfo": "Приховати кнопку пошуку Google AI Mode",
     "hideSearchWith": "Приховати пошукові системи",
     "hideSearchWithInfo": "Перемикайтеся між пошуковими системами, натискаючи на їхні значки.",
 
     // Quotes
+    "quotesTitle": "Цитати",
     "motivationalQuotesText": "Мотиваційні цитати",
     "motivationalQuotesInfo": "Показати цитати під рядком пошуку",
     "newQuoteOnRefreshText": "Щоденна цитата",
     "newQuoteOnRefreshInfo": "Показувати одну цитату на день замість оновлення щоразу",
 
     // Search Suggestions
+    "suggestionsTitle": "Підказки",
     "search_suggestions_button": "Пошукові пропозиції",
     "search_suggestions_text": "Увімкнути підказки для пошуку",
 
@@ -197,6 +274,7 @@ const uk = {
     "fahrenheitCelsiusText": "Оновіть сторінку, щоб застосувати зміни",
 
     // Location
+    "weatherLocationTitle": "Місцезнаходження",
     "UserLocText": "Введіть вашу геолокацію",
     "UserLocSubtext": "Якщо місце розташування погоди невірне",
     "userLoc": "Ваше місто або координати (широта, довгота)",
@@ -208,6 +286,7 @@ const uk = {
     "GPSDisclaimer": "Ваші дані про місцезнаходження використовуються виключно для надання точних прогнозів погоди. Вони тимчасово зберігаються в браузері і не передаються стороннім сервісам, а також недоступні для нас.\n\nУвімкнувши GPS, ви даєте згоду на передачу вашого місцезнаходження розширенню на місцевому рівні.",
 
     // WeatherAPI
+    "weatherApiTitle": "API",
     "WeatherApiText": "Введіть ваш WeatherAPI ключ",
     "WeatherApiSubtext": "Якщо функція погоди не працює",
     "userAPI": "Ваш weatherAPI ключ",
@@ -223,21 +302,55 @@ const uk = {
     "rangColor": "Оберіть колір",
 
     // Wallpaper
+    "wallpaperTitle": "Шпалери",
     "uploadWallpaperText": "Завантажити шпалери",
+    "clearWallpaperText": "Прибрати шпалери",
     "opacityTitle": "Прозорість",
     "adjustOpacityDesc": "Налаштування прозорості інтерфейсу",
+    "wallpaperBlurTitle": "Розмиття шпалер",
+    "wallpaperBlurDesc": "Пом’якшити зображення шпалер",
+    "dimWallpaperTitle": "Тонування шпалер",
+    "dimWallpaperInfo": "Затемнити або тонувати шпалери",
+    "dimColorReset": "Скинути до кольору теми",
+    "wallpaperFadeTitle": "Плавна поява",
+    "wallpaperFadeDesc": "Плавно показувати шпалери під час завантаження",
+    "randomWallpaperText": "Випадкові шпалери",
+    "fetchRandomWallpaper": "Завантажити випадкові",
+    "fetchingWallpaper": "Завантаження...",
+    "downloadWallpaperText": "Завантажити шпалери",
+    "dailyRefreshTitle": "Щоденне оновлення",
+    "dailyRefreshDesc": "Завантажувати нові шпалери щодня",
+    "wallpaperQualityTitle": "Якість",
+    "wallpaperQualityDesc": "Роздільна здатність зображення",
+    "wallpaperQualityOriginal": "Оригінал",
+    "wallpaperSourceSelectTitle": "Джерело",
+    "wallpaperSourceSelectDesc": "Постачальник зображень",
+    "wallpaperAttributionTitle": "Автор фото",
+    "wallpaperAttributionDesc": "Показувати ім’я фотографа",
+    "photoBy": "Фото:",
 
     // Wallpaper Alerts
     "confirmWallpaper": "Хочете встановити нове зображення як шпалери?",
     "Nobackgroundset": "Наразі фонове зображення не встановлено.",
     "clearbackgroundimage": "Ви впевнені, що хочете видалити фонове зображення?",
+    "bingWallpaperUnsupported": "Шпалери Bing доступні лише в розширенні браузера, оскільки потребують дозволу для bing.com.",
 
     // Settings
     "settingsSectionTitle": "Налаштування",
+    "searchSettingsPlaceholder": "Пошук налаштувань...",
+    "clearSearch": "Очистити пошук",
+    "noMatchingSettings": "Відповідних налаштувань не знайдено",
+    "languageTitle": "Мова",
+    "updatesTitle": "Оновлення",
+    "whatsNewText": "Що нового",
+    "whatsNewInfo": "Відкривати список змін після оновлення",
+    "backupResetTitle": "Резервна копія та скидання",
     "backupText": "Резервне копіювання",
     "restoreText": "Відновити",
     "resetsettings": "Скинути налаштування",
     "menuCloseText": "Закрити",
+    "railCollapse": "Згорнути",
+    "railExpand": "Розгорнути",
 
     // Backup and Restore Alerts
     "failedbackup": "Не вдалося створити резервну копію: ",

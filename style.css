@@ -1,6 +1,6 @@
 /* 
  * Material You New Tab
- * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+ * Copyright (c) 2024-2027 Prem, 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program. 
  * If not, see <https://www.gnu.org/licenses/>.
@@ -11,7 +11,7 @@
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
-	src: url("./fonts/Poppins-Regular.ttf") format("truetype");
+	src: url("./fonts/Poppins-Regular.woff2") format("woff2");
 }
 
 @font-face {
@@ -19,7 +19,7 @@
 	font-weight: 500;
 	font-style: normal;
 	font-display: swap;
-	src: url("./fonts/Poppins-Medium.ttf") format("truetype");
+	src: url("./fonts/Poppins-Medium.woff2") format("woff2");
 }
 
 @font-face {
@@ -27,7 +27,7 @@
 	font-weight: 600;
 	font-style: normal;
 	font-display: swap;
-	src: url("./fonts/Poppins-SemiBold.ttf") format("truetype");
+	src: url("./fonts/Poppins-SemiBold.woff2") format("woff2");
 }
 
 * {
@@ -2828,6 +2828,7 @@ body #bookmarkButton.bookmark-button.rotate {
 	font-size: 1.36rem;
 	display: block;
 	word-wrap: break-word;
+	white-space: pre-wrap;
 	max-width: 18.75rem;
 	max-height: 4.3rem;
 	min-height: 2.5rem;
@@ -2850,6 +2851,12 @@ body[data-bg="wallpaper"] #userText {
 		var(--accentLightTint-blue) var(--transparency),
 		transparent
 	);
+}
+
+#userText:empty:not(:focus)::before {
+	content: attr(data-placeholder);
+	opacity: 0.75;
+	pointer-events: none;
 }
 
 #userText::-webkit-scrollbar {
@@ -3331,7 +3338,12 @@ body[data-bg-type="upload"] .opacityBarControl {
 .humidityBar .slider {
 	width: calc(10% - 60px);
 	/*100-60px because humidityIconContainer is 40px Width and 20px is margin which is = to 60*/
-	min-width: 42%;
+	min-width: fit-content;
+	max-width: calc(100% - 60px);
+	box-sizing: border-box;
+	padding-inline: 20px 18px;
+	display: flex;
+	align-items: center;
 	transition: width 1s;
 }
 
@@ -3382,13 +3394,7 @@ body[data-bg="wallpaper"] .humidityBar .thinLine {
 
 #humidityLevel {
 	color: var(--whitishColor-blue);
-	width: fit-content;
-	position: absolute;
-	bottom: 0;
-	top: 0;
-	margin: auto;
-	inset-inline-start: 20px;
-	height: fit-content;
+	white-space: nowrap;
 	font-size: 1rem;
 }
 
@@ -4480,7 +4486,7 @@ html:has(.themeSegment[data-active="dark"]):not(:has(#darkTheme:checked))
 		.toolsCont .customToolIcon,
 		.ai-tool-preview.customToolIcon
 	)
-	img[data-icon-type="custom"],
+	img[data-icon-type="custom"]:not([data-svg-source]),
 html:has(body[sysTheme="systemDark"] .themeSegment[data-active="system"]):not(
 		:has(#darkTheme:checked)
 	)
@@ -4489,7 +4495,7 @@ html:has(body[sysTheme="systemDark"] .themeSegment[data-active="system"]):not(
 		.toolsCont .customToolIcon,
 		.ai-tool-preview.customToolIcon
 	)
-	img[data-icon-type="custom"],
+	img[data-icon-type="custom"]:not([data-svg-source]),
 body[data-bg="wallpaper"]:has(.themeSegment[data-active="dark"]):not(
 		:has(#darkTheme:checked)
 	)
@@ -4498,7 +4504,7 @@ body[data-bg="wallpaper"]:has(.themeSegment[data-active="dark"]):not(
 		.toolsCont .customToolIcon,
 		.ai-tool-preview.customToolIcon
 	)
-	img[data-icon-type="custom"],
+	img[data-icon-type="custom"]:not([data-svg-source]),
 body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.themeSegment[data-active="system"]
 	):not(:has(#darkTheme:checked))
@@ -4507,7 +4513,7 @@ body[data-bg="wallpaper"][sysTheme="systemDark"]:has(
 		.toolsCont .customToolIcon,
 		.ai-tool-preview.customToolIcon
 	)
-	img[data-icon-type="custom"] {
+	img[data-icon-type="custom"]:not([data-svg-source]) {
 	filter: invert(1) hue-rotate(180deg) !important;
 	mix-blend-mode: normal !important;
 }
@@ -4607,10 +4613,20 @@ body[data-bg="wallpaper"] .aiToolsCont .hangno {
 	}
 }
 
+.aiToolsCont .toolsContClip {
+	display: flex;
+	height: 100%;
+	overflow-x: clip;
+	overflow-y: visible;
+	margin-inline-start: -25px;
+	padding-inline-start: 55px;
+	pointer-events: none;
+}
+
 .aiToolsCont .toolsCont {
 	display: none;
 	position: relative;
-	margin-inline-start: 30px;
+	pointer-events: auto;
 	transition: all 500ms;
 	gap: 0;
 	transform-origin: left;
@@ -8264,6 +8280,7 @@ body[data-bg="wallpaper"] #menuButton {
 	border-radius: 16px;
 	position: absolute;
 	min-width: 160px;
+	width: max-content;
 	box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
 	z-index: 1;
 	top: 50px;
@@ -8334,6 +8351,7 @@ body[data-bg="wallpaper"] .dropdown-content {
 
 .dropdown-content .engine-name {
 	font-size: 1rem;
+	white-space: nowrap;
 }
 
 .dropdown-item {
@@ -9908,7 +9926,6 @@ body[data-bg="wallpaper"] .dropdown-content {
 #wallpaperSource a {
 	color: inherit;
 	text-decoration: underline;
-	font-weight: 500;
 	transition: color 0.3s ease;
 	display: inline-block;
 	max-inline-size: 150px;

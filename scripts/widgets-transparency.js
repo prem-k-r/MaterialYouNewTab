@@ -1,6 +1,6 @@
 /*
  * Material You New Tab
- * Copyright (c) 2024-2026 Prem, 2023-2025 XengShi
+ * Copyright (c) 2024-2027 Prem, 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
  * If not, see <https://www.gnu.org/licenses/>.
@@ -27,7 +27,8 @@ function setupSlider(bar, levelLabel, onChange, unit = "%", snap = false) {
         const value = snap ? Math.round(clamped) : clamped;
         const rounded = Math.round(value);
         const visualPercent = ((value - min) / (max - min)) * 100;
-        const displayText = `${localizeNumbers(rounded.toString(), currentLanguage)}${unit}`;
+        const unitSpace = unitSpaceLanguages.includes(currentLanguage) ? "\u00A0" : "";
+        const displayText = `${localizeNumbers(rounded.toString(), currentLanguage)}${unitSpace}${unit}`;
         bar.style.setProperty("--slider-pos", `${visualPercent}%`);
         bar.setAttribute("aria-valuenow", rounded);
         bar.setAttribute("aria-valuetext", displayText);
