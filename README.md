@@ -46,6 +46,7 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
 ## ✨ Features
 
 - **Integrated Search**: Search directly from the New Tab using your preferred search engine — Google, DuckDuckGo, Bing, Brave Search, YouTube, Wikipedia, and more, with integrated voice typing.
+  - On desktop Firefox with on-device speech recognition, uncheck **Hide Microphone Button** if needed. If Firefox prompts you to install a language pack, click the microphone again once the pack is ready. If Firefox still reports it as pending, reload the tab to retry setup. Search suggestions still follow your settings.
 - **Customizable Themes**: Choose from a selection of themes or use the built-in color picker to match your style.
 - **Wallpaper**: Upload custom wallpapers, download random wallpapers, or enable daily random wallpapers with customizable sources ([Lorem Picsum](https://picsum.photos), [Bing](https://www.bing.com)), resolution quality (720p, 1080p, Original), and optional photographer attribution.
 - **Personalized Greeting**: Add a custom message or your name, so you're greeted each time you open a new tab.

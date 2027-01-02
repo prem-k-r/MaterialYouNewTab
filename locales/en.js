@@ -14,6 +14,10 @@ const en = {
     "enterBtn": "Search",
     "searchPlaceholder": "Type here...",
     "listenPlaceholder": "Listening...",
+    "voiceModelUnavailable": "On-device voice typing is unavailable. Check your Firefox speech recognition settings or choose another language.",
+    "voiceModelPending": "Firefox hasn’t confirmed the speech model is ready. Click the microphone again in a moment. If this continues, reload the tab to retry setup.",
+    "voiceModelReady": "Your speech model is ready. Click the microphone again to start voice typing.",
+    "voiceModelNotInstalled": "Firefox did not install the speech model. Click the microphone to try again.",
     "searchWithHint": "Search With",
     "searchOnHint": "Search On",
 

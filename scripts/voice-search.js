@@ -8,7 +8,20 @@
 
 //  -----------Voice Search------------
 function isSupportedBrowser() {
-    return (isChrome || isEdge) && isDesktop && !isBrave;
+    if (!isDesktop || isBrave) return false;
+    if (!isFirefoxAll) return isChrome || isEdge;
+
+    const api = window.SpeechRecognition;
+    return typeof api === "function" && typeof api.available === "function" && "processLocally" in api.prototype;
+}
+
+// MYNT's language keys are not always speech recognition language tags.
+function firefoxSpeechLanguage(language) {
+    if (language === "en") return "en-US";
+    if (language === "idn") return "id";
+    if (language === "zh") return "zh-CN";
+    if (language === "pt") return "pt-BR";
+    return language.replace("_", "-");
 }
 
 // Set the initial state of the mic icon and checkbox based on saved state or supported browser
@@ -29,6 +42,12 @@ if (savedState !== null) {
     localStorage.setItem("micIconVisible", isMicIconVisible);
 }
 
+// Do not offer a remote recognizer when Firefox lacks local support.
+if (isFirefoxAll && !isSupportedBrowser()) {
+    isMicIconVisible = false;
+    micIconCheckbox.disabled = true;
+}
+
 // Set the checkbox state based on the saved or default state
 micIconCheckbox.checked = !isMicIconVisible; // Checked hides the mic icon
 if (isMicIconVisible) {
@@ -47,38 +66,71 @@ function toggleMicIconVisibility(isVisible) {
 micIconCheckbox.addEventListener("change", () => {
     const isChecked = micIconCheckbox.checked;
     toggleMicIconVisibility(!isChecked); // Checked hides the mic icon
-
-    // Only initialize Web Speech API if the mic icon is visible
-    if (!isChecked) {
-        initializeSpeechRecognition();
-    }
 });
 
-// Function to initialize Web Speech API if supported
 function initializeSpeechRecognition() {
     const searchInput = document.getElementById("searchQ");
     const resultBox = document.getElementById("resultBox");
-    const currentLanguage = getLanguageStatus("selectedLanguage") || "en";
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Recognition || (isFirefoxAll && !isSupportedBrowser())) return;
 
-    // Check if the browser supports SpeechRecognition API
-    const isSpeechRecognitionAvailable = "webkitSpeechRecognition" in window || "SpeechRecognition" in window;
+    // Firefox can prompt for another download from start() until the pack is available.
+    const pendingLanguages = new Set();
+    let current = null;
+    let listening = false;
 
-    if (isSpeechRecognitionAvailable) {
-        // Initialize SpeechRecognition (cross-browser compatibility)
-        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
-        recognition.continuous = false;  // Stop recognition after first result
-        recognition.interimResults = true; // Enable interim results for live transcription
-        recognition.lang = currentLanguage; // Set the language dynamically based on selected language
+    function reset() {
+        current = null;
+        listening = false;
+        micIcon.style.color = "var(--darkColor-blue)";
+        micIcon.classList.remove("micActive");
+        searchInput.placeholder = getTranslation("searchPlaceholder");
+    }
 
-        let isRecognizing = false; // Flag to check if recognition is active
+    micIconCheckbox.addEventListener("change", () => {
+        if (!micIconCheckbox.checked || !current) return;
+        const previous = current;
+        reset();
+        previous.abort();
+    });
+
+    function showModelMessage(key) {
+        reset();
+        return alertPrompt(getTranslation(key));
+    }
+
+    function failedToStart(error) {
+        reset();
+        console.warn("Could not start speech recognition:", error);
+        if (isFirefoxAll) alertPrompt(getTranslation("voiceModelUnavailable"));
+    }
+
+    micIcon.addEventListener("click", async () => {
+        if (micIconCheckbox.checked) return;
+        if (current) {
+            if (listening) current.stop();
+            return;
+        }
+
+        let recognition;
+        try {
+            recognition = new Recognition();
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            const language = getLanguageStatus("selectedLanguage") || "en";
+            recognition.lang = isFirefoxAll ? firefoxSpeechLanguage(language) : language;
+        } catch (error) {
+            return failedToStart(error);
+        }
+        current = recognition;
 
         // When speech recognition starts
         recognition.onstart = () => {
-            isRecognizing = true; // Set the flag to indicate recognition is active
+            if (current !== recognition) return;
+            listening = true;
             const selectedRadio = document.querySelector(".colorPlate:checked");
-            if (selectedRadio.value !== "dark") {
+            if (selectedRadio?.value !== "dark") {
                 micIcon.style.color = "var(--darkerColor-blue)";
-                // micIcon.style.transform = "scale(1.05)";
             }
             searchInput.placeholder = `${getTranslation("listenPlaceholder")}`;
             micIcon.classList.add("micActive");
@@ -86,6 +138,7 @@ function initializeSpeechRecognition() {
 
         // When speech recognition results are available (including interim results)
         recognition.onresult = (event) => {
+            if (current !== recognition || !event.results.length) return;
             let transcript = "";
             // Loop through results to build the transcript text
             for (let i = 0; i < event.results.length; i++) {
@@ -101,36 +154,50 @@ function initializeSpeechRecognition() {
             }
         };
 
-        // When an error occurs during speech recognition
         recognition.onerror = (event) => {
+            if (current !== recognition) return;
+            reset();
             console.warn("Speech recognition ended:", event.error);
-            isRecognizing = false; // Reset flag on error
         };
 
-        // When speech recognition ends (either by user or automatically)
         recognition.onend = () => {
-            isRecognizing = false; // Reset the flag to indicate recognition has stopped
-            micIcon.style.color = "var(--darkColor-blue)"; // Reset mic color
-            // micIcon.style.transform = "scale(1)"; // Reset scaling
-            micIcon.classList.remove("micActive");
-            searchInput.placeholder = `${getTranslation("searchPlaceholder")}`;
+            if (current === recognition) reset();
         };
 
-        // Start speech recognition when mic icon is clicked
-        micIcon.addEventListener("click", () => {
-            if (isRecognizing) {
-                recognition.stop(); // Stop recognition if it's already listening
-            } else {
-                recognition.start(); // Start recognition if it's not already listening
+        try {
+            if (isFirefoxAll) {
+                recognition.processLocally = true;
+                if (!recognition.processLocally) throw new Error("Local recognition unavailable");
+                const options = { langs: [recognition.lang], processLocally: true };
+                let status = await Recognition.available(options);
+                if (current !== recognition) return;
+
+                let justInstalled = false;
+                if (status === "downloadable" && !pendingLanguages.has(recognition.lang) && Recognition.install) {
+                    justInstalled = await Recognition.install(options);
+                    if (current !== recognition) return;
+                    if (!justInstalled) return showModelMessage("voiceModelNotInstalled");
+
+                    pendingLanguages.add(recognition.lang);
+                    status = await Recognition.available(options);
+                    if (current !== recognition) return;
+                }
+
+                if (status === "downloading" || (status === "downloadable" && pendingLanguages.has(recognition.lang))) {
+                    return showModelMessage("voiceModelPending");
+                }
+                if (status !== "available") return showModelMessage("voiceModelUnavailable");
+
+                pendingLanguages.delete(recognition.lang);
+                // Even a confirmed install needs a fresh click before opening the mic.
+                if (justInstalled) return showModelMessage("voiceModelReady");
             }
-        });
-    } else {
-        console.info("Speech Recognition API not supported in this browser.");
-    }
+            recognition.start();
+        } catch (error) {
+            if (current === recognition) failedToStart(error);
+        }
+    });
 }
 
-// Initialize SpeechRecognition only if the mic icon is visible
-if (!micIconCheckbox.checked) {
-    initializeSpeechRecognition();
-}
-//  -----------End of Voice Search------------
+// One click handler, even after hiding and showing the microphone.
+initializeSpeechRecognition();
