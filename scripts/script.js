@@ -140,8 +140,8 @@ document.addEventListener("DOMContentLoaded", function () {
  * disabled, focus(), option mutations, and "change" events continue working as usual.
  */
 (function () {
-    const CHEVRON = '<svg class="cs-chevron" viewBox="-40 -40 600 600" aria-hidden="true"><path d="M476 178 271 385c-6 6-16 6-22 0L44 178c-6-6-6-16 0-22l22-22c6-6 16-6 22 0l161 163c6 6 16 6 22 0l161-162c6-6 16-6 22 0l22 22c5 6 5 15 0 21z"/></svg>';
-    const CHECK = '<svg class="cs-check" viewBox="0 0 520 520" aria-hidden="true"><path d="M191 425 26 259c-6-6-6-16 0-22l22-22c6-6 16-6 22 0l124 125a10 10 0 0 0 15 0L452 95c6-6 16-6 22 0l22 22c6 6 6 16 0 22L213 425c-6 7-16 7-22 0z"/></svg>';
+    const CHEVRON = '<svg class="cs-chevron" viewBox="-40 -40 600 600" aria-hidden="true"><use href="#cs-chevron" /></svg>';
+    const CHECK = '<svg class="cs-check" viewBox="0 0 520 520" aria-hidden="true"><use href="#mynt-check" /></svg>';
     const valueDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
     const indexDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "selectedIndex");
     let uid = 0;

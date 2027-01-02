@@ -87,6 +87,7 @@ const bn = {
     "resetShortcuts": "শর্টকাট রিসেট করুন",
     "deleteShortcut": "শর্টকাট মুছুন",
     "uploadIcon": "আইকন আপলোড করুন",
+    "customIcon": "কাস্টম আইকন",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "সব সংরক্ষিত শর্টকাট মুছে ফেলা হবে এবং ডিফল্ট অবস্থায় পুনরায় সেট করা হবে। আপনি কি চালিয়ে যেতে চান?",

@@ -280,10 +280,10 @@ function createToolOption(toolId, isVisible) {
         </div>
         <div class="ai-tool-reorder">
             ${isCustom ? `
-            <button type="button" class="tool-edit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="14" height="14"><path fill="currentColor" d="m95 334 89 89c4 4 10 4 14 0l222-223c4-4 4-10 0-14l-88-88a10 10 0 0 0-14 0L95 321c-4 4-4 10 0 13zM361 57a10 10 0 0 0 0 14l88 88c4 4 10 4 14 0l25-25a38 38 0 0 0 0-55l-47-47a40 40 0 0 0-57 0zM21 482c-2 10 7 19 17 17l109-26c4-1 7-3 9-5l2-2c2-2 3-9-1-13l-90-90c-4-4-11-3-13-1l-2 2a20 20 0 0 0-5 9z"/></svg></button>
-            <button type="button" class="tool-delete"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></svg></button>` : ""}
-            <button type="button" class="reorder-up"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M10.974 8.192a1.465 1.465 0 0 1 2.07 0l5.527 5.524a1.465 1.465 0 1 1-2.073 2.072l-4.49-4.488-4.488 4.49a1.465 1.465 0 1 1-2.073-2.072Z"/></svg></button>
-            <button type="button" class="reorder-down"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M13.047 15.809a1.47 1.47 0 0 1-2.076 0l-5.54-5.54a1.47 1.47 0 1 1 2.077-2.076l4.501 4.5 4.501-4.5a1.469 1.469 0 0 1 2.078 2.076l-5.54 5.54z"/></svg></button>
+            <button type="button" class="tool-edit"><svg viewBox="0 0 520 520" width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#bmi-edit" /></svg></button>
+            <button type="button" class="tool-delete"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#ai-tool-delete" /></svg></button>` : ""}
+            <button type="button" class="reorder-up"><svg viewBox="0 0 24 24" fill="currentColor" style="transform:rotate(180deg)" aria-hidden="true"><use href="#mynt-chevron-down" /></svg></button>
+            <button type="button" class="reorder-down"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#mynt-chevron-down" /></svg></button>
         </div>
     `;
     // Set from the DOM (not the template) so the id is never parsed as HTML

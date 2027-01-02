@@ -85,6 +85,7 @@ const cs = {
     "resetShortcuts": "Obnovit výchozí zkratky",
     "deleteShortcut": "Odstranit zkratku",
     "uploadIcon": "Nahrát ikonu",
+    "customIcon": "Vlastní ikona",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Budou odstraněny všechny uložené zkratky a následně se obnoví výchozí sada zkratek. Přejete si pokračovat?",

@@ -85,6 +85,7 @@ const hy = {
     "resetShortcuts": "Վերակայել հղումները",
     "deleteShortcut": "Ջնջել հղումը",
     "uploadIcon": "Վերբեռնել պատկերակ",
+    "customIcon": "Հատուկ պատկերակ",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Բոլոր պահված հղումները կջնջվեն և կվերակայվեն լռելյայնի։ Ցանկանո՞ւմ եք շարունակել։",

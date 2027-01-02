@@ -85,6 +85,7 @@ const fa = {
     "resetShortcuts": "بازنشانی میانبرها",
     "deleteShortcut": "حذف میانبر",
     "uploadIcon": "آپلود آیکون",
+    "customIcon": "آیکون سفارشی",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "همه میانبرهای ذخیره‌شده حذف و به حالت پیش‌فرض بازنشانی خواهند شد. آیا می‌خواهید ادامه دهید؟",

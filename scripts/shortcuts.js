@@ -417,6 +417,37 @@ document.addEventListener("DOMContentLoaded", function () {
     // Cache for shortcuts data
     let shortcutsCache = [];
 
+    // Defer building the settings card list and preview icons until Saved Shortcuts is opened
+    let settingsEntriesBuilt = false;
+    let dragAndDropInitialized = false;
+
+    function buildSettingsEntries() {
+        settingsEntriesBuilt = true;
+        const deleteInactive = shortcutsCache.length <= 1;
+        dom.shortcutSettingsContainer.innerHTML = "";
+
+        shortcutsCache.forEach((shortcut, i) => {
+            const entry = createShortcutEntry(shortcut.name, shortcut.url, shortcut.icon, deleteInactive, i);
+            dom.shortcutSettingsContainer.appendChild(entry);
+        });
+
+        if (!dragAndDropInitialized) {
+            setupDragAndDrop();
+            dragAndDropInitialized = true;
+        }
+    }
+
+    const shortcutEditPage = document.getElementById("shortcutEditPage");
+    if (shortcutEditPage) {
+        const settingsObserver = new MutationObserver(() => {
+            if (shortcutEditPage.style.display && shortcutEditPage.style.display !== "none") {
+                buildSettingsEntries();
+                settingsObserver.disconnect();
+            }
+        });
+        settingsObserver.observe(shortcutEditPage, { attributes: true, attributeFilter: ["style"] });
+    }
+
     // Initialization
     loadSettings();
     setupEventListeners();
@@ -441,6 +472,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function syncAdaptiveIconsClass(enabled) {
         const targets = [
             dom.shortcutsContainer,
+            dom.shortcutSettingsContainer,
             document.getElementById("aiToolsCont"),
             document.getElementById("aiToolsSettingsModal"),
         ];
@@ -491,7 +523,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // Loads shortcuts from localStorage or uses presets if none exist
     function loadShortcuts() {
         const amount = localStorage.getItem("shortcutAmount") || presets.length;
-        const deleteInactive = amount <= 1;
 
         shortcutsCache = [];
 
@@ -502,8 +533,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             shortcutsCache.push({ name, url, icon });
 
-            const entry = createShortcutEntry(name, url, icon, deleteInactive, i);
-            dom.shortcutSettingsContainer.appendChild(entry);
             if (dom.shortcutsCheckbox.checked) {
                 renderShortcut(name, url, icon, i);
             }
@@ -514,72 +543,139 @@ document.addEventListener("DOMContentLoaded", function () {
             dom.newShortcutButton.classList.add("inactive");
         }
 
-        setupDragAndDrop();
+        if (settingsEntriesBuilt) {
+            buildSettingsEntries();
+        }
         loadMostVisitedShortcuts();
+    }
+
+    function updateEntryPreview(entry) {
+        const preview = entry.querySelector(".shortcutPreviewIcon");
+        if (!preview) return;
+        const name = entry.querySelector(".shortcutName")?.value || "";
+        const url = entry.querySelector(".URL")?.value || "";
+        const iconUrl = entry.querySelector(".iconURL")?.value?.trim() || "";
+        const normalizedUrl = url.trim() ? normalizeUrl(url) : url;
+
+        preview.innerHTML = "";
+        const logo = getLogoHtml(name, normalizedUrl, iconUrl, getPresetLogo);
+        if (logo) preview.appendChild(logo);
+
+        const clearBtn = entry.querySelector(".clearCustomIconButton");
+        if (clearBtn) clearBtn.hidden = !iconUrl;
+
+        const toggleBtn = entry.querySelector(".toggleCustomIconButton");
+        if (toggleBtn) toggleBtn.classList.toggle("has-custom", Boolean(iconUrl));
     }
 
     // Creates a shortcut entry element for the settings panel
     function createShortcutEntry(name, url, iconUrl, deleteInactive, index) {
         const entry = document.createElement("div");
         entry.className = "shortcutSettingsEntry";
+        if (iconUrl && iconUrl.trim()) {
+            entry.classList.add("has-custom-icon");
+        }
         entry.draggable = true;
         entry._index = index;
 
         entry.innerHTML = `
             <div class="grip-container" draggable="true">
-                <svg stroke="currentColor" width="18" height="18" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                    <circle cy="2" cx="5.5" r=".75"/>
-                    <circle cy="8" cx="5.5" r=".75"/>
-                    <circle cy="14" cx="5.5" r=".75"/>
-                    <circle cy="2" cx="10.5" r=".75"/>
-                    <circle cy="8" cx="10.5" r=".75"/>
-                    <circle cy="14" cx="10.5" r=".75"/>
+                <svg stroke="currentColor" width="18" height="18" viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true">
+                    <use href="#sc-grip" />
                 </svg>
             </div>
-            <div class="shortcutInputGroup">
-                <input class="shortcutName" placeholder="${PLACEHOLDER.inputName}" value="${escapeHtml(name)}">
-                <div class="shortcutInputRow">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39"/></svg>
-                    <input class="URL" placeholder="${PLACEHOLDER.inputUrl}" value="${escapeHtml(url)}">
-                </div>
-                <div class="shortcutInputRow">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2M8.5 13.5l2.5 3.01L14.5 12l4.5 6H5z"/></svg>
-                    <input class="iconURL" placeholder="${PLACEHOLDER.inputIcon}" value="${escapeHtml(iconUrl || "")}">
-                </div>
+            <button type="button" class="shortcutPreviewBtn has-tooltip">
+                <span class="shortcutPreviewIcon"></span>
+                <span class="shortcutPreviewOverlay" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <use href="#mynt-upload" />
+                    </svg>
+                </span>
+            </button>
+            <input class="shortcutName" placeholder="${PLACEHOLDER.inputName}" value="${escapeHtml(name)}">
+            <div class="shortcutInputRow shortcutUrlRow">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#sc-globe" /></svg>
+                <input class="URL" placeholder="${PLACEHOLDER.inputUrl}" value="${escapeHtml(url)}">
             </div>
             <div class="shortcutActions">
-                <button type="button" class="uploadCustomIconButton has-tooltip">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                        <path d="M12 3.5a.89.89 0 0 0-.641.27l-3.57 3.571a.895.895 0 0 0 1.265 1.265l2.051-2.051v8.577a.895.895 0 1 0 1.79 0V6.555l2.051 2.051a.895.895 0 0 0 1.266-1.265l-3.57-3.57A.91.91 0 0 0 12 3.5m-6.263 9.842c-.494 0-.895.4-.895.895v3.579A2.7 2.7 0 0 0 7.526 20.5h8.948a2.7 2.7 0 0 0 2.684-2.684v-3.58a.895.895 0 1 0-1.79 0v3.58c0 .505-.39.895-.894.895H7.526a.88.88 0 0 1-.894-.895v-3.58c0-.493-.401-.894-.895-.894"/>
+                <button type="button" class="toggleCustomIconButton has-tooltip" aria-expanded="${Boolean(iconUrl && iconUrl.trim())}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <use href="#sc-image" />
                     </svg>
                 </button>
                 <input type="file" class="iconFileInput" accept="image/*" hidden>
                 <div class="shortcutDelete">
-                    <button class="has-tooltip ${deleteInactive ? 'inactive' : ''}">
-                        <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24">
-                            <path d="M7.8 20.4q-.742 0-1.271-.529Q6 19.343 6 18.6v-12h-.3q-.383 0-.641-.257-.259-.258-.259-.638t.259-.643Q5.317 4.8 5.7 4.8h3.9v-.3q0-.383.259-.641.258-.259.641-.259h3q.383 0 .641.259.259.258.259.641v.3h3.9q.383 0 .641.257.259.257.259.638 0 .38-.259.643-.258.262-.641.262H18v11.99q0 .76-.529 1.285-.529.525-1.271.525Zm8.4-13.8H7.8v12h8.4zm-5.705 10.2q.38 0 .643-.259.262-.259.262-.641V9.3q0-.383-.257-.641-.258-.259-.638-.259t-.643.259Q9.6 8.917 9.6 9.3v6.6q0 .383.257.641.258.259.638.259Zm3 0q.38 0 .643-.259.262-.259.262-.641V9.3q0-.383-.257-.641-.258-.259-.638-.259t-.643.259q-.262.258-.262.641v6.6q0 .383.257.641.258.259.638.259ZM7.8 6.6v12z"/>
+                    <button type="button" class="has-tooltip ${deleteInactive ? 'inactive' : ''}">
+                        <svg height="21" viewBox="0 0 24 24" width="21" aria-hidden="true">
+                            <use href="#mynt-delete" />
                         </svg>
                     </button>
+                </div>
+            </div>
+            <div class="shortcutCustomIconPanel">
+                <div class="shortcutCustomIconInner">
+                    <div class="shortcutInputRow shortcutCustomIconRow">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#sc-image" /></svg>
+                        <div class="shortcutCustomIconField">
+                            <input class="iconURL" placeholder="${PLACEHOLDER.inputIcon}" value="${escapeHtml(iconUrl || "")}">
+                            <button type="button" class="clearCustomIconButton" aria-label="Clear custom icon" title="Clear custom icon" hidden>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <use href="#mynt-close" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         `;
 
         const inputs = entry.querySelectorAll("input.shortcutName, input.URL, input.iconURL");
-        const uploadButton = entry.querySelector(".uploadCustomIconButton");
+        const previewButton = entry.querySelector(".shortcutPreviewBtn");
+        const toggleButton = entry.querySelector(".toggleCustomIconButton");
+        const clearButton = entry.querySelector(".clearCustomIconButton");
         const fileInput = entry.querySelector(".iconFileInput");
         const iconInput = entry.querySelector(".iconURL");
         const deleteBtn = entry.querySelector(".shortcutDelete button");
 
         attachInputListeners(inputs, entry);
 
-        // Tooltip and accessible name
-        [[uploadButton, "uploadIcon"], [deleteBtn, "deleteShortcut"]].forEach(([button, key]) => {
+        // Tooltips and accessible names
+        [[previewButton, "uploadIcon"], [toggleButton, "customIcon"], [deleteBtn, "deleteShortcut"]].forEach(([button, key]) => {
             const text = getTranslation(key);
             button.dataset.tooltip = text;
             button.setAttribute("aria-label", text);
         });
 
-        uploadButton.addEventListener("click", () => fileInput.click());
+        previewButton.addEventListener("click", () => fileInput.click());
+        toggleButton.addEventListener("click", () => {
+            const isExpanded = entry.classList.toggle("icon-expanded");
+            toggleButton.setAttribute("aria-expanded", String(isExpanded || entry.classList.contains("has-custom-icon")));
+            if (isExpanded) {
+                setTimeout(() => iconInput.focus(), 120);
+            }
+        });
+        iconInput.addEventListener("input", () => {
+            clearButton.hidden = !iconInput.value;
+        });
+
+        clearButton.addEventListener("click", () => {
+            iconInput.value = "";
+            entry.classList.remove("has-custom-icon");
+            try {
+                saveShortcut(entry);
+                renderShortcut(
+                    entry.querySelector(".shortcutName").value,
+                    entry.querySelector(".URL").value,
+                    "",
+                    entry._index
+                );
+                updateEntryPreview(entry);
+                loadMostVisitedShortcuts();
+            } catch (err) {
+                console.error("Failed to clear icon:", err);
+            }
+        });
+
         fileInput.addEventListener("change", async e => {
             const selectedFile = e.target.files?.[0];
             if (!selectedFile) return;
@@ -589,6 +685,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (iconValue === null) return;
 
             iconInput.value = iconValue;
+            entry.classList.add("has-custom-icon");
             try {
                 saveShortcut(entry);
                 renderShortcut(
@@ -597,14 +694,18 @@ document.addEventListener("DOMContentLoaded", function () {
                     iconInput.value,
                     entry._index
                 );
+                updateEntryPreview(entry);
             } catch (err) {
                 console.error("Failed to save icon:", err);
                 iconInput.value = "";
+                entry.classList.remove("has-custom-icon");
+                updateEntryPreview(entry);
             }
         });
 
         deleteBtn.addEventListener("click", () => deleteShortcut(entry));
 
+        updateEntryPreview(entry);
         return entry;
     }
 
@@ -693,6 +794,7 @@ document.addEventListener("DOMContentLoaded", function () {
             input.addEventListener("blur", () => {
                 if (input.classList.contains("iconURL")) {
                     validateIconInput(input);
+                    entry.classList.toggle("has-custom-icon", Boolean(input.value.trim()));
                 }
 
                 saveShortcut(entry);
@@ -702,13 +804,21 @@ document.addEventListener("DOMContentLoaded", function () {
                     entry.querySelector(".iconURL").value,
                     entry._index
                 );
+                updateEntryPreview(entry);
                 loadMostVisitedShortcuts();
             });
             input.addEventListener("focus", e => e.target.select());
         });
 
         inputs[0].addEventListener("keydown", e => e.key === "Enter" && inputs[1].focus());
-        inputs[1].addEventListener("keydown", e => e.key === "Enter" && inputs[2].focus());
+        inputs[1].addEventListener("keydown", e => {
+            if (e.key !== "Enter") return;
+            if (entry.classList.contains("icon-expanded") || entry.classList.contains("has-custom-icon")) {
+                inputs[2].focus();
+            } else {
+                e.target.blur();
+            }
+        });
         inputs[2].addEventListener("keydown", e => {
             if (e.key !== "Enter") return;
             e.preventDefault();
@@ -1202,10 +1312,16 @@ document.addEventListener("DOMContentLoaded", function () {
             dom.newShortcutButton.classList.add("inactive");
         }
 
-        const entry = createShortcutEntry(name, url, "", false, currentAmount);
-        dom.shortcutSettingsContainer.appendChild(entry);
+        localStorage.setItem(`shortcutName${currentAmount}`, name);
+        localStorage.setItem(`shortcutURL${currentAmount}`, url);
+        localStorage.setItem(`shortcutIcon${currentAmount}`, "");
+        shortcutsCache[currentAmount] = { name, url, icon: "" };
 
-        saveShortcut(entry);
+        if (settingsEntriesBuilt) {
+            const entry = createShortcutEntry(name, url, "", false, currentAmount);
+            dom.shortcutSettingsContainer.appendChild(entry);
+        }
+
         renderShortcut(name, url, "", currentAmount);
         loadMostVisitedShortcuts();
     }

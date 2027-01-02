@@ -85,6 +85,7 @@ const zh_TW = {
     "resetShortcuts": "重設捷徑",
     "deleteShortcut": "刪除捷徑",
     "uploadIcon": "上傳圖示",
+    "customIcon": "自訂圖示",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "所有已儲存的捷徑都會被刪除並重設為預設值。是否要繼續？",

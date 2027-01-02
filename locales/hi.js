@@ -87,6 +87,7 @@ const hi = {
     "resetShortcuts": "शॉर्टकट रीसेट करें",
     "deleteShortcut": "शॉर्टकट डिलीट करें",
     "uploadIcon": "आइकन अपलोड करें",
+    "customIcon": "कस्टम आइकन",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "सभी सहेजे गए शॉर्टकट हटा दिए जाएंगे और डिफ़ॉल्ट पर रीसेट हो जाएंगे। क्या आप जारी रखना चाहते हैं?",

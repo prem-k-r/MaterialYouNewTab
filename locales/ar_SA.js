@@ -85,6 +85,7 @@ const ar_SA = {
     "resetShortcuts": "إعادة تعيين الاختصارات",
     "deleteShortcut": "حذف الاختصار",
     "uploadIcon": "رفع أيقونة",
+    "customIcon": "أيقونة مخصصة",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "سيتم حذف جميع الاختصارات المحفوظة وإعادتها إلى الإعدادات الافتراضية. هل تريد المتابعة؟",

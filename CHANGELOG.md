@@ -55,6 +55,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Automatically downscale and compress oversized uploaded shortcut and AI tool raster icons (to max `128px` / `100 KB`) instead of rejecting them outright ([@prem-k-r](https://github.com/prem-k-r))
 - Added support for new lines in custom text ([@prem-k-r](https://github.com/prem-k-r)) ([#323](https://github.com/prem-k-r/MaterialYouNewTab/pull/323))
 - Centered the search bar and quote card on wide screens when the clock is hidden ([@102508jin](https://github.com/102508jin)) ([#311](https://github.com/prem-k-r/MaterialYouNewTab/issues/311))
+- Redesigned saved shortcut cards with clickable icon previews and a collapsible custom icon field ([@prem-k-r](https://github.com/prem-k-r))
 
 ### Changed
 
@@ -74,6 +75,11 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 
 ### Localized
 
+- Added support for:
+  - Ukrainian ([@lozik4](https://github.com/lozik4)) ([#106](https://github.com/prem-k-r/MaterialYouNewTab/pull/106))
+  - Swedish ([@empohello-imamempogitub](https://github.com/empohello-imamempogitub)) ([#179](https://github.com/prem-k-r/MaterialYouNewTab/pull/179))
+  - Armenian ([@robertlevonyan](https://github.com/robertlevonyan))
+  - Dutch, Portuguese (Portugal), Romanian, and Filipino ([@prem-k-r](https://github.com/prem-k-r))
 - Translation updated for:
   - Japanese ([@kons10](https://github.com/kons10))
   - Arabic ([@heshamoomar](https://github.com/heshamoomar)), ([@moamen-ui](https://github.com/moamen-ui))
@@ -95,9 +101,6 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
   - Portuguese (Brazil) ([@arthurhguedes](https://github.com/arthurhguedes))
   - Urdu ([@mian196](https://github.com/mian196))
 - Corrected abbreviations for months and days of the week in Russian ([@Ayyas-RF](https://github.com/Ayyas-RF)) ([#105](https://github.com/prem-k-r/MaterialYouNewTab/pull/105))
-- Added support for Ukrainian ([@lozik4](https://github.com/lozik4)) ([#106](https://github.com/prem-k-r/MaterialYouNewTab/pull/106))
-- Added support for Swedish ([@empohello-imamempogitub](https://github.com/empohello-imamempogitub)) ([#179](https://github.com/prem-k-r/MaterialYouNewTab/pull/179))
-- Added support for Armenian ([@robertlevonyan](https://github.com/robertlevonyan))
 - Localized New Tab title ([@prem-k-r](https://github.com/prem-k-r))
 
 ### Other

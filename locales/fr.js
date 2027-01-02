@@ -85,6 +85,7 @@ const fr = {
     "resetShortcuts": "Réinitialiser les raccourcis",
     "deleteShortcut": "Supprimer le raccourci",
     "uploadIcon": "Importer une icône",
+    "customIcon": "Icône personnalisée",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Tous les raccourcis enregistrés seront supprimés et réinitialisés par défaut. Voulez-vous continuer?",

@@ -85,6 +85,7 @@ const sv = {
     "resetShortcuts": "Återställ genvägar",
     "deleteShortcut": "Ta bort genväg",
     "uploadIcon": "Ladda upp ikon",
+    "customIcon": "Anpassad ikon",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Alla sparade genvägar kommer att tas bort och återställas till standard. Vill du fortsätta?",

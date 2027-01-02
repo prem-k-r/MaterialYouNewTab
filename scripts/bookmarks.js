@@ -1583,7 +1583,7 @@ function createChevronButton(isOpen) {
         button.type = "button";
         button.className = "bm-chevron-btn";
         button.setAttribute("aria-label", "Expand / collapse");
-        button.innerHTML = bmIcon("chevrondown", "bm-chevron");
+        button.innerHTML = `<svg class="bm-icon bm-chevron" viewBox="0 0 520 520" aria-hidden="true"><use href="#cs-chevron"></use></svg>`;
         bookmarkChevronButtonTemplate = button;
     }
     const button = bookmarkChevronButtonTemplate.cloneNode(true);

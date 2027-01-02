@@ -85,6 +85,7 @@ const vi = {
     "resetShortcuts": "Đặt lại phím tắt",
     "deleteShortcut": "Xóa phím tắt",
     "uploadIcon": "Tải biểu tượng lên",
+    "customIcon": "Biểu tượng tùy chỉnh",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Tất cả phím tắt đã lưu sẽ bị xóa và đặt lại về mặc định. Bạn có muốn tiếp tục không?",

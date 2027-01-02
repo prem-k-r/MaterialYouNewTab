@@ -85,6 +85,7 @@ const ro = {
     "resetShortcuts": "Resetează scurtăturile",
     "deleteShortcut": "Șterge scurtătura",
     "uploadIcon": "Încarcă pictogramă",
+    "customIcon": "Pictogramă personalizată",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Toate scurtăturile salvate vor fi șterse și resetate la valorile implicite. Vrei să continui?",

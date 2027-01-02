@@ -85,6 +85,7 @@ const hu = {
     "resetShortcuts": "Parancsikonok visszaállítása",
     "deleteShortcut": "Parancsikon törlése",
     "uploadIcon": "Ikon feltöltése",
+    "customIcon": "Egyéni ikon",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Az összes mentett parancsikon törlésre kerül és visszaállításra kerülnek az alapértelmezett beállítások. Szeretné folytatni?",

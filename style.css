@@ -353,7 +353,7 @@ html:has(
 }
 
 /* Disable element transitions briefly when switching themes so colors snap together */
-html.theme-switching *:not(.themeIndicator),
+html.theme-switching *:not(.themeIndicator):not(.slider):not(.authorName),
 html.theme-switching *::before,
 html.theme-switching *::after {
 	transition: none !important;
@@ -712,7 +712,11 @@ body[data-bg="wallpaper"] .tooltip-text {
 	z-index: 2;
 	padding: 6px;
 	border-radius: 25%;
-	transition: right 0.3s ease;
+}
+
+/* Wait until after initial load so it doesn't slide from the Google Apps slot */
+.theme-transition .bookmark-button {
+	transition: inset-inline-end 0.3s var(--md-motion-ease);
 }
 
 body[data-bg="wallpaper"] .bookmark-button {
@@ -1146,15 +1150,38 @@ body #bookmarkButton.bookmark-button.rotate {
 	transform: translateY(0);
 }
 
-/* Delete button sits at the end of the row, so its tooltip is aligned to its end edge as well */
-.shortcutDelete .has-tooltip::after {
+/* Delete and image toggle buttons sit near the end of the row, so align their tooltips to the end edge */
+.shortcutDelete .has-tooltip::after,
+.toggleCustomIconButton.has-tooltip::after {
 	inset-inline-start: auto;
 	inset-inline-end: 0;
 	transform: translateY(4px);
 }
 
 .shortcutDelete .has-tooltip:hover::after,
-.shortcutDelete .has-tooltip:focus-visible::after {
+.shortcutDelete .has-tooltip:focus-visible::after,
+.toggleCustomIconButton.has-tooltip:hover::after,
+.toggleCustomIconButton.has-tooltip:focus-visible::after {
+	transform: translateY(0);
+}
+
+.shortcutSettingsEntry:first-child .has-tooltip::after {
+	bottom: auto;
+	top: calc(100% + 8px);
+	transform: translate(var(--bm-tip-x, -50%), -4px);
+}
+
+.shortcutSettingsEntry:first-child .has-tooltip:hover::after,
+.shortcutSettingsEntry:first-child .has-tooltip:focus-visible::after {
+	transform: translate(var(--bm-tip-x, -50%), 0);
+}
+
+.shortcutSettingsEntry:first-child :is(.shortcutDelete .has-tooltip, .toggleCustomIconButton.has-tooltip)::after {
+	transform: translateY(-4px);
+}
+
+.shortcutSettingsEntry:first-child :is(.shortcutDelete .has-tooltip, .toggleCustomIconButton.has-tooltip):hover::after,
+.shortcutSettingsEntry:first-child :is(.shortcutDelete .has-tooltip, .toggleCustomIconButton.has-tooltip):focus-visible::after {
 	transform: translateY(0);
 }
 
@@ -1477,7 +1504,7 @@ body #bookmarkButton.bookmark-button.rotate {
 	width: 16px;
 	height: 16px;
 	fill: currentColor;
-	transform-origin: 50% 46.7%;
+	transform-origin: 50% 52%;
 	translate: 0 0.5px;
 	transition: transform 0.25s var(--md-motion-ease);
 }
@@ -2225,7 +2252,9 @@ body #bookmarkButton.bookmark-button.rotate {
 .floating-label-field input,
 .floating-label-field select {
 	width: 100%;
-	padding: 12px 16px;
+	height: 44px;
+	box-sizing: border-box;
+	padding: 10px 16px;
 	font-size: 0.9rem;
 	border: 1px solid var(--bg-color-blue);
 	border-radius: 14px;
@@ -2253,7 +2282,7 @@ body #bookmarkButton.bookmark-button.rotate {
 .floating-label-field label {
 	position: absolute;
 	inset-inline-start: 14px;
-	top: 13.4px;
+	top: 11px;
 	padding: 0 5px;
 	color: color-mix(in srgb, var(--darkColor-blue) 75%, white);
 	font-size: 0.9rem;
@@ -2338,8 +2367,7 @@ body #bookmarkButton.bookmark-button.rotate {
 #editBookmarkModal .bm-folder-action {
 	position: relative;
 	flex: none;
-	/* margin-top 12px = .floating-label-field margin-top; 44px = height of the field next to it
-	   (12px + 12px padding + text), so the button lines up with the input / select. Keep them in sync. */
+	/* margin-top 12px = .floating-label-field margin-top; 44px = height of the field next to it. */
 	width: 44px;
 	height: 44px;
 	margin-top: 12px;
@@ -2363,6 +2391,11 @@ body #bookmarkButton.bookmark-button.rotate {
 	height: 20px;
 	fill: currentColor;
 	pointer-events: none;
+}
+
+#editBookmarkModal :is(#createBookmarkFolder, #cancelBookmarkFolder) svg {
+	width: 24px;
+	height: 24px;
 }
 
 #editBookmarkModal .new-folder-hint {
@@ -4938,7 +4971,8 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	border: none;
 	border-radius: 12px;
 	background-color: var(--accentLightTint-blue);
-	fill: var(--textColorDark-blue);
+	fill: var(--darkerColor-blue);
+	color: var(--darkerColor-blue);
 	cursor: pointer;
 	transition: 0.3s all;
 }
@@ -4946,6 +4980,7 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 .ai-settings-modal .ai-icon-upload:hover {
 	background-color: var(--darkColor-blue);
 	fill: var(--whitishColor-blue);
+	color: var(--whitishColor-blue);
 }
 
 .ai-settings-modal .ai-icon-upload svg {
@@ -5324,7 +5359,7 @@ body[data-bg="wallpaper"] .aiToolsCont .toolsCont a {
 	margin: -2px auto 0;
 	background: color-mix(
 		in srgb,
-		var(--bg-color-blue) 55%,
+		var(--bg-color-blue) 65%,
 		var(--accentLightTint-blue)
 	);
 	height: 36px;
@@ -5353,12 +5388,20 @@ html[dir="rtl"] #shortcutEditButton svg {
 .black-theme #aiToolsEditButton {
 	color: var(--darkerColor-dark);
 	fill: var(--darkerColor-dark);
-	background: #2b2b2b;
+	background: color-mix(
+		in srgb,
+		var(--bg-color-dark) 65%,
+		var(--accentLightTint-dark)
+	);
 }
 
 .black-theme #shortcutEditButton:hover,
 .black-theme #aiToolsEditButton:hover {
-	background: #3a3a3a;
+	background: color-mix(
+		in srgb,
+		var(--bg-color-dark) 85%,
+		var(--accentLightTint-dark)
+	);
 }
 
 .toggleTextsCont .ttcont.inactive {
@@ -7210,8 +7253,8 @@ body:not([data-bg-type="random"]) .downloadButton {
 }
 
 .wallpaperOptionRow .cs-chevron {
-	width: 17px;
-	height: 17px;
+	width: 14px;
+	height: 14px;
 }
 
 .black-theme .sectionOuter,
@@ -7328,7 +7371,7 @@ body:not([data-bg-type="random"]) .downloadButton {
 
 #resetButton,
 #newShortcutButton {
-	fill: var(--textColorDark-blue);
+	fill: var(--darkerColor-blue);
 	border: none;
 	background: color-mix(
 		in srgb,
@@ -7341,7 +7384,7 @@ body:not([data-bg-type="random"]) .downloadButton {
 	height: 36px;
 	width: 36px;
 	padding: 0;
-	border-radius: 12px;
+	border-radius: 10px;
 	cursor: pointer;
 	transition:
 		background-color 0.2s var(--md-motion-ease),
@@ -7396,6 +7439,8 @@ body:not([data-bg-type="random"]) .downloadButton {
 }
 
 #newShortcutButton svg {
+	width: 17px;
+	height: 17px;
 	transition: transform 0.3s ease;
 }
 
@@ -7465,29 +7510,241 @@ body:not([data-bg-type="random"]) .downloadButton {
 
 .shortcutSettingsEntry {
 	width: 100%;
-	display: flex;
-	justify-content: space-between;
+	display: grid;
+	grid-template-columns: auto auto minmax(0, 1fr) auto;
 	align-items: center;
+	column-gap: 4px;
 	margin-bottom: 10px;
-	background-color: color-mix(in srgb, var(--accentLightTint-blue) 62%, white);
-	border: 1px solid color-mix(in srgb, var(--bg-color-blue) 45%, transparent);
-	border-radius: 18px;
-	padding: 10px 10px 10px 6px;
+	background-color: color-mix(in srgb, var(--accentLightTint-blue) 70%, white);
+	border: 1px solid color-mix(in srgb, var(--bg-color-blue) 65%, transparent);
+	border-radius: 15px;
+	padding: 10px 12px 10px 6px;
 	position: relative;
 	transition:
 		transform 0.3s var(--md-motion-ease),
-		opacity 0.2s ease;
+		opacity 0.2s ease,
+		box-shadow 0.2s ease,
+		border-color 0.2s ease;
 	/* Enable hardware acceleration */
 	will-change: transform, opacity;
 }
 
-.shortcutInputGroup {
+.shortcutSettingsEntry:hover {
+	border-color: color-mix(in srgb, var(--darkColor-blue) 45%, transparent);
+}
+
+.shortcutSettingsEntry:has(.has-tooltip:hover),
+.shortcutSettingsEntry:has(.has-tooltip:focus-visible) {
+	z-index: 20;
+}
+
+.shortcutSettingsEntry > .shortcutName {
+	grid-column: 3;
+	grid-row: 1;
+	align-self: end;
+	min-width: 0;
+	margin-inline-start: 0;
+	padding: 2px 4px;
+	line-height: 1.25;
+}
+
+.shortcutUrlRow {
+	grid-column: 3;
+	grid-row: 2;
+	align-self: start;
+	width: 100%;
+	box-sizing: border-box;
+	margin-top: 2px;
+	padding-inline: 0;
+}
+
+.shortcutPreviewBtn {
+	grid-column: 2;
+	grid-row: 1 / 4;
+	align-self: center;
+	position: relative;
+	width: 36px;
+	height: 36px;
+	flex-shrink: 0;
+	border: none;
+	border-radius: 50%;
+	padding: 0;
+	margin-inline-end: 8px;
+	background-color: var(--accentLightTint-blue);
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	will-change: transform;
+	transition: transform 0.16s var(--md-motion-decelerate);
+}
+
+.shortcutPreviewBtn:hover {
+	transform: scale(1.05);
+}
+
+.shortcutPreviewBtn .bgLightTint {
+	fill: var(--accentLightTint-blue) !important;
+}
+
+.shortcutPreviewBtn:has(img[data-icon-type="letter"]),
+.shortcutPreviewBtn:has(img[data-icon-type="custom"]),
+.adaptive-icons .shortcutPreviewBtn:has(img[data-icon-type="default"]) {
+	background-color: var(--darkColor-blue);
+}
+
+.shortcutPreviewIcon {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.shortcutPreviewIcon img,
+.shortcutPreviewIcon svg {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	border-radius: 50%;
+}
+
+.shortcutPreviewIcon img[data-icon-type="custom"] {
+	border-radius: 10%;
+}
+
+.adaptive-icons .shortcutPreviewIcon img[data-icon-type="default"] {
+	width: calc(100% * 0.7071);
+	height: calc(100% * 0.7071);
+	filter: grayscale(1);
+	mix-blend-mode: screen;
+}
+
+.adaptive-icons .shortcutPreviewIcon img[data-icon-type="custom"] {
+	width: calc(100% * 0.7071);
+	height: calc(100% * 0.7071);
+}
+
+.adaptive-icons .shortcutPreviewIcon img[data-icon-type="letter"] {
+	width: 100%;
+	height: 100%;
+	filter: none;
+	mix-blend-mode: normal;
+}
+
+html:has(.themeSegment[data-active="dark"]):not(:has(#darkTheme:checked))
+	.adaptive-icons
+	.shortcutPreviewIcon
+	img[data-icon-type="default"],
+html:has(body[sysTheme="systemDark"] .themeSegment[data-active="system"]):not(
+		:has(#darkTheme:checked)
+	)
+	.adaptive-icons
+	.shortcutPreviewIcon
+	img[data-icon-type="default"] {
+	filter: grayscale(1) invert(1);
+}
+
+.shortcutPreviewOverlay {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: rgba(0, 0, 0, 0.58);
+	color: white;
+	opacity: 0;
+	transition: opacity 0.16s ease;
+}
+
+.shortcutPreviewBtn:hover .shortcutPreviewOverlay,
+.shortcutPreviewBtn:focus-visible .shortcutPreviewOverlay {
+	opacity: 1;
+}
+
+.shortcutCustomIconPanel {
+	grid-column: 3 / 5;
+	grid-row: 3;
+	display: grid;
+	grid-template-rows: 0fr;
+	transition:
+		grid-template-rows 0.2s var(--md-motion-decelerate),
+		margin-top 0.2s var(--md-motion-decelerate);
+}
+
+.shortcutCustomIconInner {
+	overflow: hidden;
+}
+
+.shortcutSettingsEntry.icon-expanded .shortcutCustomIconPanel,
+.shortcutSettingsEntry.has-custom-icon .shortcutCustomIconPanel {
+	grid-template-rows: 1fr;
+	margin-top: 2px;
+}
+
+.shortcutCustomIconRow,
+.shortcutCustomIconRow:last-child {
+	padding-inline: 0;
+	gap: 0;
+	margin: 0;
+}
+
+.shortcutCustomIconField {
 	flex: 1;
 	min-width: 0;
 	display: flex;
-	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	margin-inline-start: 2px;
+	background-color: transparent;
+	border: none;
+	border-radius: 7px;
+	padding: 2px 3px;
+	transition: background-color 0.15s ease;
+}
+
+.shortcutCustomIconField:focus-within {
+	background-color: color-mix(in srgb, var(--bg-color-blue) 30%, transparent);
+}
+
+.shortcutSettingsEntry .shortcutCustomIconField input,
+.shortcutSettingsEntry .shortcutCustomIconField input:focus {
+	background: none;
+	border-radius: 0;
+	margin-inline-start: 0;
+	padding: 0;
+	line-height: 1.25;
+}
+
+.clearCustomIconButton {
+	display: flex;
+	align-items: center;
 	justify-content: center;
-	margin: 0 4px 0 5px;
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+	border: none;
+	border-radius: 50%;
+	padding: 0;
+	background: transparent;
+	color: var(--textColorDark-blue);
+	opacity: 0.65;
+	cursor: pointer;
+	transition:
+		opacity 0.15s ease,
+		background-color 0.15s ease;
+}
+
+.clearCustomIconButton[hidden] {
+	display: none;
+}
+
+.clearCustomIconButton:hover {
+	opacity: 1;
+	background-color: color-mix(in srgb, var(--darkColor-blue) 18%, transparent);
 }
 
 .shortcutSettingsEntry:last-child {
@@ -7498,8 +7755,23 @@ body:not([data-bg-type="random"]) .downloadButton {
 	width: 100%;
 	background: none;
 	border: none;
+	border-radius: 7px;
+	padding: 2px 6px;
+	margin-inline-start: -6px;
 	color: var(--textColorDark-blue);
 	text-overflow: ellipsis;
+	transition: background-color 0.15s ease;
+}
+
+.shortcutSettingsEntry .shortcutInputRow input.URL {
+	margin-inline-start: 2px;
+	padding: 2px 3px;
+	line-height: 1.25;
+}
+
+.shortcutSettingsEntry input:focus {
+	background-color: color-mix(in srgb, var(--bg-color-blue) 30%, transparent);
+	outline: none;
 }
 
 .shortcutSettingsEntry input:hover {
@@ -7534,11 +7806,7 @@ body:not([data-bg-type="random"]) .downloadButton {
 .shortcutInputRow {
 	display: flex;
 	align-items: center;
-	gap: 4px;
-}
-
-.shortcutInputRow:last-child {
-	margin-top: 2px;
+	gap: 0;
 }
 
 .shortcutInputRow svg {
@@ -7555,8 +7823,9 @@ body:not([data-bg-type="random"]) .downloadButton {
 
 /* Drag and drop styles */
 .shortcutSettingsEntry.dragging {
-	opacity: 0.5;
+	opacity: 0.85;
 	transform: scale(1.02);
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
 	pointer-events: none;
 	transition: none;
 	z-index: 1000;
@@ -7564,14 +7833,17 @@ body:not([data-bg-type="random"]) .downloadButton {
 }
 
 .grip-container {
+	grid-column: 1;
+	grid-row: 1 / 4;
+	align-self: center;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 27px 7px;
+	padding: 10px 6px 10px 4px;
 	cursor: grab;
 	color: var(--textColor);
-	opacity: 0.5;
-	height: 54px;
+	opacity: 0.45;
+	flex-shrink: 0;
 }
 
 .grip-container:hover {
@@ -7602,45 +7874,47 @@ body:not([data-bg-type="random"]) .downloadButton {
 }
 
 .shortcutActions {
+	grid-column: 4;
+	grid-row: 1 / 3;
+	align-self: center;
 	display: flex;
 	align-items: center;
-	gap: 8px;
-	margin-inline-start: 8px;
+	gap: 6px;
+	margin-inline-start: 6px;
+	flex-shrink: 0;
 }
 
 .shortcutDelete button,
-.uploadCustomIconButton {
-	fill: var(--textColorDark-blue);
+.toggleCustomIconButton {
+	fill: var(--darkerColor-blue);
+	color: var(--darkerColor-blue);
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 38px;
-	height: 38px;
+	width: 36px;
+	height: 36px;
 	background: color-mix(in srgb, var(--bg-color-blue) 45%, transparent);
 	border: none;
-	border-radius: 12px;
+	border-radius: 10px;
 	cursor: pointer;
 	transition: 0.2s all;
 }
 
 /* Shared hover state for action buttons */
-.uploadCustomIconButton:not(.inactive):hover,
+.toggleCustomIconButton:not(.inactive):hover,
+.toggleCustomIconButton.has-custom,
 .shortcutDelete button:not(.inactive):hover {
 	fill: white;
+	color: white;
 	background: var(--darkColor-blue);
 }
 
-/* Color-specific hover for upload button */
-.uploadCustomIconButton:not(.inactive):hover {
-	color: white;
-}
-
-.uploadCustomIconButton svg {
+.toggleCustomIconButton svg {
 	pointer-events: none;
 }
 
 /* Shared inactive state for action buttons */
-.uploadCustomIconButton.inactive,
+.toggleCustomIconButton.inactive,
 .shortcutDelete button.inactive {
 	opacity: 0.5;
 	cursor: not-allowed;
@@ -9327,6 +9601,11 @@ body[data-bg="wallpaper"] .dropdown-content {
 	color: var(--textColorDark-dark);
 }
 
+.black-theme .ai-settings-modal .ai-icon-upload {
+	fill: var(--whitishColor-dark);
+	color: var(--whitishColor-dark);
+}
+
 .black-theme .ai-settings-modal .ai-icon-upload:hover,
 .black-theme .ai-settings-modal .ai-add-button:hover,
 .black-theme .ai-settings-modal .ai-add-button:active,
@@ -9492,15 +9771,36 @@ body[data-bg="wallpaper"] .dropdown-content {
 .black-theme #resetButton,
 .black-theme #newShortcutButton,
 .black-theme .shortcutDelete button,
-.black-theme .uploadCustomIconButton {
+.black-theme .toggleCustomIconButton {
 	background: #363636;
+	fill: var(--darkerColor-dark);
+	color: var(--darkerColor-dark);
 }
 
 .black-theme #resetButton:hover,
 .black-theme #newShortcutButton:hover,
-.black-theme .uploadCustomIconButton:hover,
+.black-theme .toggleCustomIconButton:hover,
+.black-theme .toggleCustomIconButton.has-custom,
 .black-theme .shortcutDelete button:hover {
 	background: #444444;
+}
+
+.black-theme .shortcutPreviewBtn {
+	background: radial-gradient(circle, var(--whitishColor-dark) 64%, #3c3c3c 65%);
+}
+
+.black-theme .shortcutPreviewBtn:has(img[data-icon-type="letter"]),
+.black-theme .shortcutPreviewBtn:has(img[data-icon-type="custom"]),
+.black-theme .adaptive-icons .shortcutPreviewBtn:has(img[data-icon-type="default"]) {
+	background: #363636;
+}
+
+.black-theme .shortcutCustomIconField {
+	background-color: transparent;
+}
+
+.black-theme .shortcutCustomIconField:focus-within {
+	background-color: #ffffff0d;
 }
 
 .black-theme #resetButton:hover,
@@ -9990,8 +10290,8 @@ body:not([data-bg-type="random"]) #wallpaperSource {
 
 .cs-chevron {
 	flex: none;
-	width: 20px;
-	height: 20px;
+	width: 16px;
+	height: 16px;
 	fill: var(--darkColor-blue);
 	opacity: 0.9;
 	transition: transform 0.2s var(--md-motion-ease, ease);
@@ -10004,7 +10304,9 @@ body:not([data-bg-type="random"]) #wallpaperSource {
 /* Looks of the native select inside a floating-label field (edit bookmark folder, ...) */
 .floating-label-field .cs-trigger {
 	width: 100%;
-	padding: 12px 16px;
+	height: 44px;
+	box-sizing: border-box;
+	padding: 10px 16px;
 	font-size: 0.9rem;
 	border: 1px solid var(--bg-color-blue);
 	border-radius: 14px;

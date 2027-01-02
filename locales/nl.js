@@ -85,6 +85,7 @@ const nl = {
     "resetShortcuts": "Snelkoppelingen herstellen",
     "deleteShortcut": "Snelkoppeling verwijderen",
     "uploadIcon": "Pictogram uploaden",
+    "customIcon": "Aangepast pictogram",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Alle opgeslagen snelkoppelingen worden verwijderd en teruggezet naar standaard. Wil je doorgaan?",

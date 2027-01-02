@@ -85,6 +85,7 @@ const es = {
     "resetShortcuts": "Restablecer accesos directos",
     "deleteShortcut": "Eliminar acceso directo",
     "uploadIcon": "Subir icono",
+    "customIcon": "Icono personalizado",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Todos los marcadores guardados serán eliminados y restablecidos ¿Deseas continuar?",

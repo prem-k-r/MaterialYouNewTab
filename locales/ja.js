@@ -85,6 +85,7 @@ const ja = {
     "resetShortcuts": "ショートカットをリセット",
     "deleteShortcut": "ショートカットを削除",
     "uploadIcon": "アイコンを読み込む",
+    "customIcon": "カスタムアイコン",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "すべての保存済みショートカットが削除され、デフォルトにリセットされます。続行しますか？",

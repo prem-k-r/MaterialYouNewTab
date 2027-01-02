@@ -85,6 +85,7 @@ const idn = {
     "resetShortcuts": "Atur ulang pintasan",
     "deleteShortcut": "Hapus pintasan",
     "uploadIcon": "Unggah ikon",
+    "customIcon": "Ikon kustom",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Semua pintasan yang tersimpan akan terhapus dan diatur ulang ke default. Apakah Anda ingin melanjutkannya?",
