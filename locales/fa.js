@@ -66,12 +66,25 @@ const fa = {
     "editShortcutsListInfo": 'می‌توانید با کلیک روی آیکون "+" میانبرهای جدید اضافه کنید یا با کلیک روی نام یا URL میانبر، موارد موجود را ویرایش کنید.\nبرای بازنشانی یک آیکون سفارشی، کافی است URL تصویر را پاک کنید.',
     "adaptiveIconText": "آیکون‌های تطبیقی",
     "adaptiveIconInfoText": "آیکون‌های میانبر با پوسته تطبیق می‌یابند",
+    "mostVisitedText": "پربازدیدترین‌ها",
+    "mostVisitedInfo": "نمایش پربازدیدترین سایت‌ها در میانبرها",
+    "mostVisitedCountText": "تعداد پربازدیدترین‌ها",
+    "mostVisitedCountInfo": "تعداد سایت‌های پربازدید برای نمایش",
+    "mostVisitedUnsupported": "پربازدیدترین سایت‌ها در مرورگر شما پشتیبانی نمی‌شوند.",
+    "decrease": "کاهش",
+    "increase": "افزایش",
 
     // Shortcuts Placeholder
     "shortcutDefaultName": "میانبر جدید",
     "shortcutInputName": "نام میانبر",
     "shortcutInputUrl": "URL میانبر",
     "shortcutInputIcon": "آیکون سفارشی: URL یا SVG (اختیاری)",
+
+    // Shortcuts Tooltips
+    "addShortcut": "افزودن میانبر",
+    "resetShortcuts": "بازنشانی میانبرها",
+    "deleteShortcut": "حذف میانبر",
+    "uploadIcon": "آپلود آیکون",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "همه میانبرهای ذخیره‌شده حذف و به حالت پیش‌فرض بازنشانی خواهند شد. آیا می‌خواهید ادامه دهید؟",
@@ -100,6 +113,15 @@ const fa = {
     // AI Tools - Modal
     "ai_tools": "ابزارهای هوش مصنوعی",
     "aiSettingsIntro": "انتخاب کنید کدام ابزارهای هوش مصنوعی نمایش داده شوند",
+    "aiToolAddButton": "افزودن ابزار",
+    "aiToolAddTitle": "افزودن ابزار هوش مصنوعی سفارشی",
+    "aiToolEditTitle": "ویرایش ابزار هوش مصنوعی سفارشی",
+    "aiToolAddConfirm": "افزودن",
+    "aiToolName": "نام",
+    "aiToolUrl": "URL",
+    "aiToolIcon": "URL آیکون یا SVG (اختیاری)",
+    "aiToolEditLabel": "ویرایش {name}",
+    "aiToolDeleteLabel": "حذف {name}",
     "resetAISettingsBtn": "بازنشانی",
 
     // Personalization
@@ -113,21 +135,70 @@ const fa = {
     // Bookmarks - Sidebar
     "bookmarksHeading": "نشانک‌ها",
     "bookmarkSearch": "جستجوی نشانک",
+    "favoriteBookmarks": "علاقه‌مندی‌ها",
     "recentlyAddedBookmarks": "اخیراً افزوده‌شده",
+    "foldersSection": "پوشه‌ها",
+    "readingListSection": "لیست مطالعه",
+    "readingListUnread": "خوانده‌نشده",
+    "readingListRead": "خوانده‌شده",
 
     // Bookmarks - Options menu
+    "bookmarkDisplay": "نمایش",
     "bookmarkSortBy": "مرتب‌سازی بر اساس",
+    "sortDefault": "ترتیب مرورگر",
     "sortAlphabetical": "الف-ی",
+    "sortAlphabeticalDesc": "ی-الف",
     "sortTimeAdded": "قدیمی-جدید",
+    "sortTimeAddedDesc": "جدید-قدیمی",
     "bookmarkViewAs": "نمایش به صورت",
     "bookmarkViewGrid": "شبکه‌ای",
     "bookmarkViewList": "لیستی",
+    "addBookmark": "افزودن نشانک",
+    "showRecent": "نمایش موارد اخیر",
+    "recentCount": "تعداد موارد اخیر",
+    "showFavorites": "نمایش علاقه‌مندی‌ها",
+    "showReadingList": "نمایش لیست مطالعه",
+    "showFolderCount": "نمایش تعداد محتویات پوشه",
+    "readingListUnsupported": "لیست مطالعه در مرورگر شما پشتیبانی نمی‌شود.",
+
+    // Bookmarks - Item and section menus
+    "hideFavorites": "پنهان کردن علاقه‌مندی‌ها",
+    "hideRecent": "پنهان کردن موارد اخیر",
+    "hideReadingList": "پنهان کردن لیست مطالعه",
+    "addToFavorite": "افزودن به علاقه‌مندی‌ها",
+    "removeFromFavorite": "حذف از علاقه‌مندی‌ها",
+    "moveFavoriteUp": "انتقال به بالا",
+    "moveFavoriteDown": "انتقال به پایین",
+    "addToShortcuts": "افزودن به میانبرها",
+    "addToReadingList": "افزودن به لیست مطالعه",
+    "addToBookmarks": "افزودن به نشانک‌ها",
+    "shortcutLimitReached": "افزودن به میانبرها انجام نشد. به حداکثر {max} میانبر رسیده‌اید.",
+    "editBookmarkLabel": "ویرایش نشانک",
+    "deleteBookmarkLabel": "حذف نشانک",
+    "deleteBookmarkFolderLabel": "حذف پوشه و نشانک‌ها",
+    "markAsRead": "علامت به عنوان خوانده‌شده",
+    "markAsUnread": "علامت به عنوان خوانده‌نشده",
+    "removeFromReadingListLabel": "حذف از لیست مطالعه",
+    "markAllAsRead": "علامت زدن همه به عنوان خوانده‌شده",
+    "clearAllRead": "پاک کردن همه خوانده‌شده‌ها",
+    "clearAllReadConfirm": "آیا مطمئن هستید که می‌خواهید همه {count} مورد خوانده‌شده را از لیست مطالعه خود حذف کنید؟",
 
     // Bookmarks - Modal
     "editBookmarkHeading": "ویرایش نشانک",
     "editBookmarkName": "نام نشانک",
     "editBookmarkURL": "URL نشانک",
     "deleteBookmark": 'آیا مطمئن هستید که می‌خواهید نشانک "{title}" را حذف کنید؟',
+
+    // Bookmarks - Folder picker
+    "addBookmarkHeading": "افزودن نشانک",
+    "bookmarkFolder": "پوشه",
+    "newFolderName": "نام پوشه جدید",
+    "newFolderIn": "ایجاد می‌شود در",
+    "untitledFolder": "پوشه بدون نام",
+    "deleteBookmarkFolder": "آیا مطمئن هستید که می‌خواهید پوشه «{title}» و {count} نشانک داخل آن را حذف کنید؟ این عمل قابل بازگشت نیست.",
+    "invalidBookmarkUrl": "لطفاً یک URL معتبر وارد کنید",
+    "newFolderButton": "پوشه جدید",
+    "createFolderButton": "ایجاد پوشه",
 
     // To-do List
     "todoListHover": "لیست کارها",
@@ -142,6 +213,7 @@ const fa = {
 
     // Clock
     "clockSectionTitle": "ساعت",
+    "greetingCustomTextTitle": "خوشامدگویی و متن سفارشی",
     "hideClockBox": "پنهان کردن ساعت",
 
     // Digital Clock
@@ -160,6 +232,7 @@ const fa = {
 
     // Search
     "searchSectionTitle": "جستجو",
+    "searchBarTitle": "نوار جستجو",
     "micIconTitle": "پنهان کردن آیکون میکروفون",
     "micIconInfo": "اگر تایپ صوتی کار نمی‌کند",
     "aiModeIconTitle": "پنهان کردن دکمه حالت هوش مصنوعی",
@@ -168,12 +241,14 @@ const fa = {
     "hideSearchWithInfo": "با کلیک روی آیکون موتور جستجو، بین آن‌ها جابه‌جا شوید",
 
     // Quotes
+    "quotesTitle": "جملات",
     "motivationalQuotesText": "جملات انگیزشی",
     "motivationalQuotesInfo": "نمایش جملات زیر نوار جستجو",
     "newQuoteOnRefreshText": "جمله روزانه",
     "newQuoteOnRefreshInfo": "نمایش یک جمله در روز به جای تازه‌سازی هر بار",
 
     // Search Suggestions
+    "suggestionsTitle": "پیشنهادات",
     "search_suggestions_button": "پیشنهادات جستجو",
     "search_suggestions_text": "فعال کردن پیشنهادات جستجو",
 
@@ -199,6 +274,7 @@ const fa = {
     "fahrenheitCelsiusText": "برای اعمال تغییرات، صفحه را بازخوانی کنید",
 
     // Location
+    "weatherLocationTitle": "موقعیت مکانی",
     "UserLocText": "موقعیت مکانی خود را وارد کنید",
     "UserLocSubtext": "اگر موقعیت مکانی آب و هوا صحیح نیست",
     "userLoc": "شهر یا مختصات شما (عرض جغرافیایی، طول جغرافیایی)",
@@ -210,6 +286,7 @@ const fa = {
     "GPSDisclaimer": "داده‌های موقعیت مکانی شما صرفاً برای ارائه به‌روزرسانی‌های دقیق آب و هوا استفاده می‌شود. این داده‌ها به طور موقت در مرورگر ذخیره شده و نه با هیچ سرویس شخص ثالثی به اشتراک گذاشته می‌شود و نه برای ما قابل دسترسی است.\n\nبا فعال کردن GPS، شما با اشتراک‌گذاری موقعیت مکانی خود با افزونه به صورت محلی موافقت می‌کنید.",
 
     // WeatherAPI
+    "weatherApiTitle": "API",
     "WeatherApiText": "کلید WeatherAPI خود را وارد کنید",
     "WeatherApiSubtext": "اگر عملکرد آب و هوا کار نمی‌کند",
     "userAPI": "کلید weatherAPI شما",
@@ -225,21 +302,55 @@ const fa = {
     "rangColor": "انتخاب رنگ",
 
     // Wallpaper
+    "wallpaperTitle": "تصویر زمینه",
     "uploadWallpaperText": "آپلود تصویر زمینه",
+    "clearWallpaperText": "پاک کردن تصویر زمینه",
     "opacityTitle": "شفافیت",
     "adjustOpacityDesc": "تنظیم شفافیت رابط کاربری",
+    "wallpaperBlurTitle": "تاری تصویر زمینه",
+    "wallpaperBlurDesc": "نرم کردن تصویر زمینه",
+    "dimWallpaperTitle": "ته‌رنگ تصویر زمینه",
+    "dimWallpaperInfo": "تیره کردن یا افزودن ته‌رنگ به تصویر زمینه",
+    "dimColorReset": "بازنشانی به رنگ پوسته",
+    "wallpaperFadeTitle": "نمایش تدریجی نرم",
+    "wallpaperFadeDesc": "ظاهر شدن نرم تصویر زمینه هنگام بارگذاری",
+    "randomWallpaperText": "تصویر زمینه تصادفی",
+    "fetchRandomWallpaper": "دریافت تصادفی",
+    "fetchingWallpaper": "در حال دریافت...",
+    "downloadWallpaperText": "دانلود تصویر زمینه",
+    "dailyRefreshTitle": "به‌روزرسانی روزانه",
+    "dailyRefreshDesc": "دریافت تصویر زمینه جدید به صورت روزانه",
+    "wallpaperQualityTitle": "کیفیت",
+    "wallpaperQualityDesc": "وضوح تصویر",
+    "wallpaperQualityOriginal": "اصلی",
+    "wallpaperSourceSelectTitle": "منبع",
+    "wallpaperSourceSelectDesc": "ارائه‌دهنده تصویر",
+    "wallpaperAttributionTitle": "نام عکاس",
+    "wallpaperAttributionDesc": "نمایش نام عکاس",
+    "photoBy": "عکس از",
 
     // Wallpaper Alerts
     "confirmWallpaper": "آیا می‌خواهید تصویر جدیدی را به عنوان تصویر زمینه تنظیم کنید؟",
     "Nobackgroundset": "در حال حاضر هیچ تصویر پس‌زمینه‌ای تنظیم نشده است.",
     "clearbackgroundimage": "آیا مطمئن هستید که می‌خواهید تصویر پس‌زمینه را پاک کنید؟",
+    "bingWallpaperUnsupported": "تصویر زمینه Bing فقط در افزونه مرورگر در دسترس است، زیرا به مجوز دسترسی به bing.com نیاز دارد.",
 
     // Settings
     "settingsSectionTitle": "تنظیمات",
+    "searchSettingsPlaceholder": "جستجو در تنظیمات...",
+    "clearSearch": "پاک کردن جستجو",
+    "noMatchingSettings": "تنظیمات مطابقی یافت نشد",
+    "languageTitle": "زبان",
+    "updatesTitle": "به‌روزرسانی‌ها",
+    "whatsNewText": "تغییرات جدید",
+    "whatsNewInfo": "باز کردن فهرست تغییرات پس از به‌روزرسانی",
+    "backupResetTitle": "پشتیبان‌گیری و بازنشانی",
     "backupText": "پشتیبان‌گیری",
     "restoreText": "بازیابی",
     "resetsettings": "بازنشانی تنظیمات",
     "menuCloseText": "بستن",
+    "railCollapse": "بستن",
+    "railExpand": "باز کردن",
 
     // Backup and Restore Alerts
     "failedbackup": "پشتیبان‌گیری ناموفق بود: ",
@@ -258,11 +369,11 @@ const fa = {
     "changeBrowserTheme": "تغییر پوسته مرورگر",
     "chromeThemeInfo": "روی سه نقطه (⋮) > ابزارهای بیشتر > سفارشی‌سازی Chrome کلیک کنید، سپس رنگی را انتخاب کنید که با پوسته افزونه مطابقت داشته باشد.",
     "edgeThemeInfo": "به تنظیمات > ظاهر بروید، سپس رنگی را انتخاب کنید که با پوسته افزونه مطابقت داشته باشد.",
-    "braveThemeInfo": 'از <a href="https://chromewebstore.google.com/category/themes/" target="_blank">فروشگاه پوسته Chrome</a> بازدید کنید، پوسته‌ای را که با افزونه مطابقت دارد دانلود و اعمال کنید.',
-    "firefoxThemeInfo": 'از <a href="https://addons.mozilla.org/firefox/themes/" target="_blank">پوسته‌های Firefox</a> بازدید کنید، پوسته‌ای را که با افزونه مطابقت دارد دانلود و اعمال کنید.',
+    "braveThemeInfo": 'از <a href="https://chromewebstore.google.com/category/themes/" target="_blank" rel="noopener noreferrer">فروشگاه پوسته Chrome</a> بازدید کنید، پوسته‌ای را که با افزونه مطابقت دارد دانلود و اعمال کنید.',
+    "firefoxThemeInfo": 'از <a href="https://addons.mozilla.org/firefox/themes/" target="_blank" rel="noopener noreferrer">پوسته‌های Firefox</a> بازدید کنید، پوسته‌ای را که با افزونه مطابقت دارد دانلود و اعمال کنید.',
 
     // Tips - Firefox
     "updateFirefoxHomepage": "به‌روزرسانی صفحه اصلی",
-    "updateFirefoxHomepageInfo": 'برای تغییر صفحه اصلی خود مانند برگه جدید نیز، از <a href="https://github.com/prem-k-r/MaterialYouNewTab#-firefox" target="_blank">این پیوند</a> بازدید کنید و دستورالعمل‌ها را دنبال کنید.',
+    "updateFirefoxHomepageInfo": 'برای تغییر صفحه اصلی خود مانند برگه جدید نیز، از <a href="https://github.com/prem-k-r/MaterialYouNewTab#-firefox" target="_blank" rel="noopener noreferrer">این پیوند</a> بازدید کنید و دستورالعمل‌ها را دنبال کنید.',
     "dontShowTips": "دیگر نمایش نده"
 };

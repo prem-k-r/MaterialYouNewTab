@@ -164,6 +164,10 @@ async function initializeClock() {
                 uk: `${dayName}, ${dayOfMonth} ${monthName.substring(0, 4)}`,
                 sv: `${dayName.substring(0, 3)} ${dayOfMonth} ${monthName.substring(0, 3)}`, // Sön 19 Apr
                 hy: `${dayName}, ${dayOfMonth} ${monthName}`, // Երեքշաբթի, 3 նոյեմբերի
+                nl: `${dayName}, ${dayOfMonth} ${monthName}`,
+                pt_PT: `${dayName.substring(0, 3)}, ${dayOfMonth} ${monthName.substring(0, 3)}`,
+                ro: `${dayName}, ${dayOfMonth} ${monthName}`,
+                fil: `${dayName.substring(0, 3)}, ${monthName.substring(0, 3)} ${dayOfMonth}`,
                 default: `${dayName.substring(0, 3)}, ${monthName.substring(0, 3)} ${dayOfMonth}`	// Sun, Dec 22
             };
 
@@ -302,6 +306,10 @@ async function initializeClock() {
             th: `${dayName}ที่ ${dayOfMonth}`,
             uk: `${dayOfMonth} ${dayName}`,
             hy: `${dayName}, ${dayOfMonth}`, // Երեքշաբթի, 3
+            nl: `${dayName}, ${dayOfMonth}`,
+            pt_PT: `${dayName}, ${dayOfMonth}`,
+            ro: `${dayName}, ${dayOfMonth}`,
+            fil: `${dayName.substring(0, 3)}, ${dayOfMonth}`,
             default: `${dayOfMonth} ${dayName.substring(0, 3)}`,	// 24 Thu
         };
 
@@ -323,7 +331,7 @@ async function initializeClock() {
 
         // Set time options and determine locale based on the current language
         const timeOptions = { hour: "2-digit", minute: "2-digit", hour12: hourformat };
-        const locale = specialLanguages.includes(currentLanguage) || localizedLanguages.includes(currentLanguage) ? "en-US" : currentLanguage;
+        const locale = specialLanguages.includes(currentLanguage) || localizedLanguages.includes(currentLanguage) ? "en-US" : currentLanguage.replace("_", "-");
         timeString = now.toLocaleTimeString(locale, timeOptions);
 
         // Split the time and period (AM/PM) if in 12-hour format

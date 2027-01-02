@@ -521,18 +521,7 @@ async function getWeatherData() {
                 };
                 wIcon.src = weatherIcon;
 
-                // Define minimum width for the slider based on the language
-                const humidityMinWidth = {
-                    idn: "47%",
-                    hu: "48%",
-                    de: "51%",
-                    ta: "46%",
-                    sv: "45%",
-                    hy: "66%",
-                    en: "42%" // Default for English and others
-                };
                 const slider = document.getElementById("slider");
-                slider.style.minWidth = humidityMinWidth[currentLanguage] || humidityMinWidth["en"];
 
                 // Set slider width based on humidity
                 if (humidity > 40) {

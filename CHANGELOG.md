@@ -54,6 +54,8 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Redesigned the settings menu with a responsive navigation rail on wide screens, split sub-pages, live search, Back/Forward navigation (`Alt + ← / →` or mouse buttons), tips card, wallpaper opacity slider, and refined toggles ([@prem-k-r](https://github.com/prem-k-r))
 - Extended Adaptive Icons styling to custom AI tool icons ([@Mugunth007](https://github.com/Mugunth007)) ([#299](https://github.com/prem-k-r/MaterialYouNewTab/pull/299))
 - Automatically downscale and compress oversized uploaded shortcut and AI tool raster icons (to max `128px` / `100 KB`) instead of rejecting them outright ([@prem-k-r](https://github.com/prem-k-r))
+- Added support for new lines in custom text ([@prem-k-r](https://github.com/prem-k-r)) ([#323](https://github.com/prem-k-r/MaterialYouNewTab/pull/323))
+- Centered the search bar and quote card on wide screens when the clock is hidden ([@102508jin](https://github.com/102508jin)) ([#311](https://github.com/prem-k-r/MaterialYouNewTab/issues/311))
 
 ### Changed
 
@@ -68,6 +70,7 @@ and this project partially follows [Semantic Versioning](https://semver.org/spec
 - Fixed the page briefly flashing blue (FOUC) when opening a new tab by applying saved themes before the page renders ([@itz-rj-here](https://github.com/itz-rj-here)) ([#238](https://github.com/prem-k-r/MaterialYouNewTab/pull/238))
 - Fixed `Alt + 1`–`9` shortcuts opening when shortcuts are disabled or hidden, and added support for `Alt + Shift + 1`–`9`, Right `Alt` (`AltGraph`), and macOS `Option` keys ([@prem-k-r](https://github.com/prem-k-r)) ([#287](https://github.com/prem-k-r/MaterialYouNewTab/pull/287))
 - Fixed hairline gaps and overlap seams on the quote author badge corners ([@devansh-jagtap](https://github.com/devansh-jagtap)) ([#258](https://github.com/prem-k-r/MaterialYouNewTab/pull/258))
+- Fixed letter and custom SVG shortcut icons keeping the previous theme's color until reload ([@CuteNikki](https://github.com/CuteNikki)) ([#290](https://github.com/prem-k-r/MaterialYouNewTab/pull/290))
 - Fixed the custom text placeholder not clearing when the field is focused with `Tab`, which saved the typed text after "Click here to edit" ([@Masad791](https://github.com/Masad791))
 
 ### Localized
