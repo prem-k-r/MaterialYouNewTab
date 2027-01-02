@@ -80,6 +80,10 @@
     <script src="locales/uk.js"></script>
     <script src="locales/sv.js"></script>
     <script src="locales/hy.js"></script>
+    <script src="locales/nl.js"></script>
+    <script src="locales/pt_PT.js"></script>
+    <script src="locales/ro.js"></script>
+    <script src="locales/fil.js"></script>
 </head>
 
 <body data-bg="color" data-bg-type="color">
@@ -1248,7 +1252,7 @@
             <!-- ____________end of clock______________ -->
 
             <div class="ttteexxtt">
-                <div id="userText" contenteditable="true" spellcheck="false">Click here to edit</div>
+                <div id="userText" contenteditable="true" spellcheck="false" data-placeholder="Click here to edit"></div>
                 <div id="date"></div>
             </div>
         </div>
@@ -1576,88 +1580,90 @@
         </div>
         <!-- --------tools-------- -->
 
-        <div class="toolsCont" id="toolsCont">
-            <!-- ---------------- -->
-            <a href="https://chatgpt.com/">
-                <div class="tIcon">
-                    <svg height="100%" viewBox="0 0 24 24" width="100%" aria-hidden="true">
-                        <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
-                        <use class="bgLightTint notTargeted" href="#ai-chatgpt" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="chatGPT">ChatGPT</div>
-            </a>
-            <!-- ---------------- -->
-            <a href="https://gemini.google.com/app">
-                <div class="tIcon">
-                    <svg height="100%" viewBox="0 0 24 24" width="100%" aria-hidden="true">
-                        <rect class="accentColor aiDarkIcons" height="100%" rx="50%" width="100%" />
-                        <use class="bgLightTint notTargeted" href="#ai-gemini" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="gemini">Gemini</div>
-            </a>
-            <!-- ---------------- -->
-            <a href="https://claude.ai/new/">
-                <div class="tIcon">
-                    <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
-                        <rect class="accentColor aiDarkIcons" height="100%" rx="50%" width="100%" />
-                        <use class="bgLightTint notTargeted" href="#ai-claude" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="claude">Claude</div>
-            </a>
-            <!-- ---------------- -->
-            <a href="https://copilot.microsoft.com/">
-                <div class="tIcon">
-                    <svg height="100%" width="100%" viewBox="0 0 30 30" aria-hidden="true">
-                        <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
-                        <use class="lessDark" href="#ai-copilot-back" />
-                        <use class="bgLightTint notTargeted" href="#ai-copilot-front" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="copilot">Copilot</div>
-            </a>
-            <!-- ---------------- -->
-            <a href="https://chat.deepseek.com/">
-                <div class="tIcon">
-                    <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
-                        <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
-                        <use class="bgLightTint notTargeted" href="#ai-deepseek" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="deepseek">DeepSeek</div>
-            </a>
-            <!-- ---------------- -->
-            <a href="https://www.perplexity.ai/">
-                <div class="tIcon">
-                    <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle class="accentColor aiDarkIcons" cx="50%" cy="50%" r="50%" />
-                        <use class="bgLightTint notTargeted" href="#ai-perplexity" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="perplexity">Perplexity</div>
-            </a>
-            <!-- ---------------- -->
-            <a href="https://grok.com/">
-                <div class="tIcon">
-                    <svg height="100%" width="100%" viewBox="0 0 50 50" aria-hidden="true">
-                        <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
-                        <use class="bgLightTint notTargeted" href="#ai-grok" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="grok">Grok</div>
-            </a>
-            <!-- ---------------- -->
-            <a href="https://www.meta.ai/">
-                <div class="tIcon">
-                    <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
-                        <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
-                        <use class="bgLightTint notTargeted" href="#ai-meta" />
-                    </svg>
-                </div>
-                <div class="tLabel" id="metaAI">Meta AI</div>
-            </a>
+        <div class="toolsContClip">
+            <div class="toolsCont" id="toolsCont">
+                <!-- ---------------- -->
+                <a href="https://chatgpt.com/">
+                    <div class="tIcon">
+                        <svg height="100%" viewBox="0 0 24 24" width="100%" aria-hidden="true">
+                            <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
+                            <use class="bgLightTint notTargeted" href="#ai-chatgpt" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="chatGPT">ChatGPT</div>
+                </a>
+                <!-- ---------------- -->
+                <a href="https://gemini.google.com/app">
+                    <div class="tIcon">
+                        <svg height="100%" viewBox="0 0 24 24" width="100%" aria-hidden="true">
+                            <rect class="accentColor aiDarkIcons" height="100%" rx="50%" width="100%" />
+                            <use class="bgLightTint notTargeted" href="#ai-gemini" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="gemini">Gemini</div>
+                </a>
+                <!-- ---------------- -->
+                <a href="https://claude.ai/new/">
+                    <div class="tIcon">
+                        <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect class="accentColor aiDarkIcons" height="100%" rx="50%" width="100%" />
+                            <use class="bgLightTint notTargeted" href="#ai-claude" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="claude">Claude</div>
+                </a>
+                <!-- ---------------- -->
+                <a href="https://copilot.microsoft.com/">
+                    <div class="tIcon">
+                        <svg height="100%" width="100%" viewBox="0 0 30 30" aria-hidden="true">
+                            <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
+                            <use class="lessDark" href="#ai-copilot-back" />
+                            <use class="bgLightTint notTargeted" href="#ai-copilot-front" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="copilot">Copilot</div>
+                </a>
+                <!-- ---------------- -->
+                <a href="https://chat.deepseek.com/">
+                    <div class="tIcon">
+                        <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
+                            <use class="bgLightTint notTargeted" href="#ai-deepseek" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="deepseek">DeepSeek</div>
+                </a>
+                <!-- ---------------- -->
+                <a href="https://www.perplexity.ai/">
+                    <div class="tIcon">
+                        <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle class="accentColor aiDarkIcons" cx="50%" cy="50%" r="50%" />
+                            <use class="bgLightTint notTargeted" href="#ai-perplexity" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="perplexity">Perplexity</div>
+                </a>
+                <!-- ---------------- -->
+                <a href="https://grok.com/">
+                    <div class="tIcon">
+                        <svg height="100%" width="100%" viewBox="0 0 50 50" aria-hidden="true">
+                            <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
+                            <use class="bgLightTint notTargeted" href="#ai-grok" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="grok">Grok</div>
+                </a>
+                <!-- ---------------- -->
+                <a href="https://www.meta.ai/">
+                    <div class="tIcon">
+                        <svg height="100%" width="100%" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect class="accentColor aiDarkIcons" width="100%" height="100%" rx="50%" />
+                            <use class="bgLightTint notTargeted" href="#ai-meta" />
+                        </svg>
+                    </div>
+                    <div class="tLabel" id="metaAI">Meta AI</div>
+                </a>
+            </div>
         </div>
     </div>
     <span class="tooltip-text aiToolsTooltip" id="ai_tools">AI Tools</span>
@@ -2998,7 +3004,9 @@
                                             <option value="zh">Chinese (Simplified) (简体中文)</option>
                                             <option value="zh_TW">Chinese (Traditional) (繁體中文)</option>
                                             <option value="cs">Czech (Čeština)</option>
+                                            <option value="nl">Dutch (Nederlands)</option>
                                             <option value="en" class="cs-option-bold">English (ENGLISH)</option>
+                                            <option value="fil">Filipino (Tagalog)</option>
                                             <option value="fr">French (Français)</option>
                                             <option value="de">German (Deutsch)</option>
                                             <option value="el">Greek (Ελληνικά)</option>
@@ -3013,6 +3021,8 @@
                                             <option value="fa">Persian (فارسی)</option>
                                             <option value="pl">Polish (Polski)</option>
                                             <option value="pt">Portuguese (Brazil) (Português)</option>
+                                            <option value="pt_PT">Portuguese (Portugal) (Português)</option>
+                                            <option value="ro">Romanian (Română)</option>
                                             <option value="ru">Russian (Русский)</option>
                                             <option value="sl">Slovenian (Slovenščina)</option>
                                             <option value="es">Spanish (Español)</option>

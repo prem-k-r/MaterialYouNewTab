@@ -1,5 +1,5 @@
 /*
- * Material You NewTab
+ * Material You New Tab
  * Copyright (c) 2023-2025 XengShi
  * Licensed under the GNU General Public License v3.0 (GPL-3.0)
  * You should have received a copy of the GNU General Public License along with this program.
@@ -452,9 +452,10 @@ async function getWeatherData() {
 
                 // Set humidity level
                 const humidityLabel = getTranslation("humidityLevel");
+                const unitSpace = unitSpaceLanguages.includes(currentLanguage) ? "\u00A0" : "";
                 document.getElementById("humidityLevel").textContent = isRTL
-                    ? `${humidityLabel} %${localizedHumidity}` // RTL: "76% ytidimuH"
-                    : `${humidityLabel} ${localizedHumidity}%`;
+                    ? `${humidityLabel} %${unitSpace}${localizedHumidity}` // RTL: "76% ytidimuH"
+                    : `${humidityLabel} ${localizedHumidity}${unitSpace}%`;
 
                 // Event Listener for the Fahrenheit toggle
                 const fahrenheitCheckbox = document.getElementById("fahrenheitCheckbox");
@@ -462,9 +463,6 @@ async function getWeatherData() {
                     const tempElement = document.getElementById("temp");
                     const feelsLikeElement = document.getElementById("feelsLike");
                     const feelsLikeLabel = getTranslation("feelsLike");
-
-                    // List of languages where a space before °F or °C is required
-                    const langWithSpaceBeforeDegree = ["cs"];
 
                     // Range separator for min-max temperature
                     const rangeSeparator = {
@@ -483,7 +481,7 @@ async function getWeatherData() {
                         tempElement.appendChild(tempUnitF);
 
                         // Update feels like or Min-Max temp
-                        const feelsLikeFUnit = langWithSpaceBeforeDegree.includes(currentLanguage) ? " °F" : "°F";
+                        const feelsLikeFUnit = `${unitSpace}°F`;
                         if (isMinMaxEnabled) {
                             feelsLikeElement.textContent = `${localizedMinTempF} ${separator} ${localizedMaxTempF}${feelsLikeFUnit}`;
                         }
@@ -501,7 +499,7 @@ async function getWeatherData() {
                         tempElement.appendChild(tempUnitC);
 
                         // Update feels like or Min-Max temp
-                        const feelsLikeCUnit = langWithSpaceBeforeDegree.includes(currentLanguage) ? " °C" : "°C";
+                        const feelsLikeCUnit = `${unitSpace}°C`;
                         if (isMinMaxEnabled) {
                             feelsLikeElement.textContent = `${localizedMinTempC} ${separator} ${localizedMaxTempC}${feelsLikeCUnit}`;
                         }
@@ -523,18 +521,7 @@ async function getWeatherData() {
                 };
                 wIcon.src = weatherIcon;
 
-                // Define minimum width for the slider based on the language
-                const humidityMinWidth = {
-                    idn: "47%",
-                    hu: "48%",
-                    de: "51%",
-                    ta: "46%",
-                    sv: "45%",
-                    hy: "66%",
-                    en: "42%" // Default for English and others
-                };
                 const slider = document.getElementById("slider");
-                slider.style.minWidth = humidityMinWidth[currentLanguage] || humidityMinWidth["en"];
 
                 // Set slider width based on humidity
                 if (humidity > 40) {

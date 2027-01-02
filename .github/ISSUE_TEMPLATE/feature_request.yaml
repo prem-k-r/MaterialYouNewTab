@@ -1,5 +1,5 @@
 name: Feature Request
-description: Suggest a new feature or improvement for Material You NewTab.
+description: Suggest a new feature or improvement for Material You New Tab.
 title: "[Feature]: "
 labels: ["enhancement"]
 assignees: []
@@ -8,7 +8,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to suggest a feature for **Material You NewTab**! 
+        Thanks for taking the time to suggest a feature for **Material You New Tab**!
         Before submitting, please ensure that your feature isn’t already requested in the [issues list](https://github.com/prem-k-r/MaterialYouNewTab/issues).
         If you need further discussion, feel free to join our [Telegram support group](https://t.me/Material_You_NewTab).
 

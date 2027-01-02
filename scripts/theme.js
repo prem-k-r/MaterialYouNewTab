@@ -12,6 +12,9 @@ const radioButtons = document.querySelectorAll("input.colorPlate");
 const colorPicker = document.getElementById("colorPicker");
 const colorPickerLabel = document.getElementById("rangColor");
 
+// TODO: Remove in a future release; clears a key no longer used since shortcut icons read the theme color from CSS
+localStorage.removeItem("accentLightTintColor");
+
 let themeSwitchRaf = null;
 function withoutThemeTransitions(fn) {
     const root = document.documentElement;
@@ -172,8 +175,6 @@ function changeFaviconColor() {
     const rootStyles = getComputedStyle(document.documentElement);
     const darkColor = rootStyles.getPropertyValue("--darkColor-blue");
     //const bgColor = rootStyles.getPropertyValue("--bg-color-blue");
-    let accentLightTintColor = rootStyles.getPropertyValue("--accentLightTint-blue");
-    localStorage.setItem("accentLightTintColor", accentLightTintColor);
 
     const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">

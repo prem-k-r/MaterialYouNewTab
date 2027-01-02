@@ -213,6 +213,7 @@ const ja = {
 
     // Clock
     "clockSectionTitle": "時計",
+    "greetingCustomTextTitle": "あいさつとカスタムテキスト",
     "hideClockBox": "時計を非表示",
 
     // Digital Clock
@@ -231,6 +232,7 @@ const ja = {
 
     // Search
     "searchSectionTitle": "検索",
+    "searchBarTitle": "検索バー",
     "micIconTitle": "音声入力を非表示",
     "micIconInfo": "音声入力が動作しない場合",
     "aiModeIconTitle": "AIモードボタンを非表示",
@@ -239,12 +241,14 @@ const ja = {
     "hideSearchWithInfo": "アイコンをクリックして検索エンジンを切り替える",
 
     // Quotes
+    "quotesTitle": "名言",
     "motivationalQuotesText": "モチベーションの名言",
     "motivationalQuotesInfo": "検索バーの下に名言を表示",
     "newQuoteOnRefreshText": "毎日の名言",
     "newQuoteOnRefreshInfo": "更新のたびではなく、1日1つの名言を表示",
 
     // Search Suggestions
+    "suggestionsTitle": "候補",
     "search_suggestions_button": "検索候補",
     "search_suggestions_text": "検索候補を有効にする",
 
@@ -270,6 +274,7 @@ const ja = {
     "fahrenheitCelsiusText": "変更を適用するにはページを再読み込みしてください",
 
     // Location
+    "weatherLocationTitle": "場所",
     "UserLocText": "場所を入力",
     "UserLocSubtext": "天気の地域が正しくない場合",
     "userLoc": "都市または座標（緯度、経度）",
@@ -281,6 +286,7 @@ const ja = {
     "GPSDisclaimer": "位置情報は天気の更新のためだけに使用されます。位置情報は端末内に一時保存され、開発者や第三者は確認できません。\n\nGPSを有効にすることで、ローカルでの位置情報の共有に同意したものとみなされます。",
 
     // WeatherAPI
+    "weatherApiTitle": "API",
     "WeatherApiText": "WeatherAPIキーを入力",
     "WeatherApiSubtext": "天気機能が動作しない場合",
     "userAPI": "WeatherAPIキー",
@@ -296,21 +302,55 @@ const ja = {
     "rangColor": "色を選択",
 
     // Wallpaper
+    "wallpaperTitle": "壁紙",
     "uploadWallpaperText": "壁紙を読み込む",
+    "clearWallpaperText": "壁紙を削除",
     "opacityTitle": "不透明度",
     "adjustOpacityDesc": "背景の透明度を調整",
+    "wallpaperBlurTitle": "壁紙のぼかし",
+    "wallpaperBlurDesc": "壁紙を柔らかくぼかす",
+    "dimWallpaperTitle": "壁紙の色調",
+    "dimWallpaperInfo": "壁紙を暗くする、または色味を付ける",
+    "dimColorReset": "テーマカラーにリセット",
+    "wallpaperFadeTitle": "スムーズなフェードイン",
+    "wallpaperFadeDesc": "読み込み時に壁紙をフェードインで表示",
+    "randomWallpaperText": "ランダムな壁紙",
+    "fetchRandomWallpaper": "ランダムに取得",
+    "fetchingWallpaper": "取得中...",
+    "downloadWallpaperText": "壁紙をダウンロード",
+    "dailyRefreshTitle": "毎日更新",
+    "dailyRefreshDesc": "毎日新しい壁紙を取得",
+    "wallpaperQualityTitle": "画質",
+    "wallpaperQualityDesc": "画像の解像度",
+    "wallpaperQualityOriginal": "オリジナル",
+    "wallpaperSourceSelectTitle": "ソース",
+    "wallpaperSourceSelectDesc": "画像の提供元",
+    "wallpaperAttributionTitle": "撮影者のクレジット",
+    "wallpaperAttributionDesc": "撮影者名を表示",
+    "photoBy": "撮影:",
 
     // Wallpaper Alerts
     "confirmWallpaper": "新しい画像を壁紙として設定しますか？",
     "Nobackgroundset": "背景画像が設定されていません。",
     "clearbackgroundimage": "背景画像を削除しますか？",
+    "bingWallpaperUnsupported": "Bingの壁紙はbing.comへのホスト権限が必要なため、ブラウザ拡張機能でのみ利用できます。",
 
     // Settings
     "settingsSectionTitle": "設定",
+    "searchSettingsPlaceholder": "設定を検索...",
+    "clearSearch": "検索をクリア",
+    "noMatchingSettings": "一致する設定がありません",
+    "languageTitle": "言語",
+    "updatesTitle": "アップデート",
+    "whatsNewText": "新機能",
+    "whatsNewInfo": "アップデート後に変更履歴を開く",
+    "backupResetTitle": "バックアップとリセット",
     "backupText": "バックアップ",
     "restoreText": "復元",
     "resetsettings": "設定をリセット",
     "menuCloseText": "閉じる",
+    "railCollapse": "折りたたむ",
+    "railExpand": "展開する",
 
     // Backup and Restore Alerts
     "failedbackup": "バックアップに失敗しました: ",
