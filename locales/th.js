@@ -85,6 +85,7 @@ const th = {
     "resetShortcuts": "รีเซ็ตคำสั่งลัด",
     "deleteShortcut": "ลบคำสั่งลัด",
     "uploadIcon": "อัปโหลดไอคอน",
+    "customIcon": "ไอคอนที่กำหนดเอง",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "คำสั่งลัดทั้งหมดที่บันทึกไว้จะถูกลบและรีเซ็ตเป็นค่าเริ่มต้น คุณต้องการดำเนินการต่อหรือไม่?",

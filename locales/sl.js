@@ -85,6 +85,7 @@ const sl = {
     "resetShortcuts": "Ponastavi bližnjice",
     "deleteShortcut": "Izbriši bližnjico",
     "uploadIcon": "Naloži ikono",
+    "customIcon": "Ikona po meri",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Vse shranjene bližnjice bodo izbrisane in ponastavljene na privzete vrednosti. Ali želite nadaljevati?",

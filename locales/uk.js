@@ -85,6 +85,7 @@ const uk = {
     "resetShortcuts": "Скинути ярлики",
     "deleteShortcut": "Видалити ярлик",
     "uploadIcon": "Завантажити іконку",
+    "customIcon": "Користувацька іконка",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Усі збережені ярлики будуть видалені та скинуті до заводських налаштувань. Хочете продовжити?",

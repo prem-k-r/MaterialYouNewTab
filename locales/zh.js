@@ -85,6 +85,7 @@ const zh = {
     "resetShortcuts": "重置快捷方式",
     "deleteShortcut": "删除快捷方式",
     "uploadIcon": "上传图标",
+    "customIcon": "自定义图标",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "所有快捷方式将重置为默认值，是否继续？",

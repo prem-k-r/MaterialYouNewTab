@@ -85,6 +85,7 @@ const it = {
     "resetShortcuts": "Reimposta scorciatoie",
     "deleteShortcut": "Elimina scorciatoia",
     "uploadIcon": "Carica icona",
+    "customIcon": "Icona personalizzata",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Tutte le scorciatoie salvate verranno eliminate e reimpostate ai valori predefiniti. Vuoi continuare?",

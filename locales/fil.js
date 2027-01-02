@@ -85,6 +85,7 @@ const fil = {
     "resetShortcuts": "I-reset ang mga shortcut",
     "deleteShortcut": "I-delete ang shortcut",
     "uploadIcon": "Mag-upload ng icon",
+    "customIcon": "Custom na icon",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Mabubura ang lahat ng naka-save na shortcut at mare-reset sa default. Gusto mo bang magpatuloy?",

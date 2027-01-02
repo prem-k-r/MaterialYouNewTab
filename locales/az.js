@@ -85,6 +85,7 @@ const az = {
     "resetShortcuts": "Qısayolları sıfırla",
     "deleteShortcut": "Qısayolu sil",
     "uploadIcon": "Nişan yüklə",
+    "customIcon": "Fərdi nişan",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Yadda saxlanmış bütün qısayollar silinəcək və defolt vəziyyətə qaytarılacaq. Davam etmək istəyirsiniz?",

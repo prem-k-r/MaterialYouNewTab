@@ -85,6 +85,7 @@ const en = {
     "resetShortcuts": "Reset shortcuts",
     "deleteShortcut": "Delete shortcut",
     "uploadIcon": "Upload icon",
+    "customIcon": "Custom icon",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "All saved shortcuts will be deleted and reset to default. Do you want to continue?",

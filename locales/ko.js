@@ -85,6 +85,7 @@ const ko = {
     "resetShortcuts": "바로가기 초기화",
     "deleteShortcut": "바로가기 삭제",
     "uploadIcon": "아이콘 업로드",
+    "customIcon": "맞춤 아이콘",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "저장된 모든 바로가기가 삭제되고 기본값으로 초기화돼요. 계속할까요?",

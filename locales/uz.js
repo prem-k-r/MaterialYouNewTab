@@ -85,6 +85,7 @@ const uz = {
     "resetShortcuts": "Yorliqlarni tiklash",
     "deleteShortcut": "Yorliqni o'chirish",
     "uploadIcon": "Ikon yuklash",
+    "customIcon": "Maxsus ikon",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Barcha saqlangan yorliqlar o'chiriladi va standart holatga qaytariladi. Davom etilsinmi?",

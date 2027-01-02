@@ -85,6 +85,7 @@ const tr = {
     "resetShortcuts": "Kısayolları sıfırla",
     "deleteShortcut": "Kısayolu sil",
     "uploadIcon": "Simge yükle",
+    "customIcon": "Özel simge",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Kaydedilen tüm kısayollar silinecek ve varsayılana sıfırlanacaktır. Devam etmek istiyor musunuz?",

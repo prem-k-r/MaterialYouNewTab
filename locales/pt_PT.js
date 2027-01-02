@@ -85,6 +85,7 @@ const pt_PT = {
     "resetShortcuts": "Repor atalhos",
     "deleteShortcut": "Eliminar atalho",
     "uploadIcon": "Carregar ícone",
+    "customIcon": "Ícone personalizado",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Todos os atalhos guardados serão eliminados e repostos para a pré-definição. Deseja continuar?",

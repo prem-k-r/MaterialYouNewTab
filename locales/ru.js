@@ -85,6 +85,7 @@ const ru = {
     "resetShortcuts": "Сбросить ярлыки",
     "deleteShortcut": "Удалить ярлык",
     "uploadIcon": "Загрузить иконку",
+    "customIcon": "Пользовательская иконка",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Все сохранённые ярлыки будут удалены, и их значение будет восстановлено по умолчанию. Хотите продолжить?",

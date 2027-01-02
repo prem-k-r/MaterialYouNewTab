@@ -85,6 +85,7 @@ const ur = {
     "resetShortcuts": "شارٹ کٹس ری سیٹ کریں",
     "deleteShortcut": "شارٹ کٹ حذف کریں",
     "uploadIcon": "آئیکن اپلوڈ کریں",
+    "customIcon": "حسب ضرورت آئیکن",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "تمام محفوظ کردہ شارٹ کٹس حذف ہو جائیں گے اور ڈیفالٹ پر ری سیٹ ہو جائیں گے۔ کیا آپ جاری رکھنا چاہتے ہیں؟",

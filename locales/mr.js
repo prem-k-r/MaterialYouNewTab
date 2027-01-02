@@ -85,6 +85,7 @@ const mr = {
     "resetShortcuts": "शॉर्टकट्स रीसेट करा",
     "deleteShortcut": "शॉर्टकट हटवा",
     "uploadIcon": "आयकॉन अपलोड करा",
+    "customIcon": "सानुकूल आयकॉन",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "जतन केलेले सर्व शॉर्टकट्स हटवले जातील आणि पूर्ववत केले जातील. तुम्हाला खरंच पुढे जायचे आहे का?",

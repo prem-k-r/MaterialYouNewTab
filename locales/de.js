@@ -85,6 +85,7 @@ const de = {
     "resetShortcuts": "Verknüpfungen zurücksetzen",
     "deleteShortcut": "Verknüpfung löschen",
     "uploadIcon": "Symbol hochladen",
+    "customIcon": "Eigenes Symbol",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Alle gespeicherten Verknüpfungen werden gelöscht und auf die Standardwerte zurückgesetzt. Möchten Sie fortfahren?",

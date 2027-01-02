@@ -85,6 +85,7 @@ const pl = {
     "resetShortcuts": "Resetuj skróty",
     "deleteShortcut": "Usuń skrót",
     "uploadIcon": "Prześlij ikonę",
+    "customIcon": "Niestandardowa ikona",
 
     // Shortcuts Alerts
     "resetShortcutsPrompt": "Wszystkie zapisane skróty zostaną usunięte i zresetowane do wartości domyślnych. Czy chcesz kontynuować?",
