@@ -50,6 +50,7 @@ MYNT: Material You New Tab is a versatile browser extension that personalizes yo
 - **Wallpaper**: Upload custom wallpapers, download random wallpapers, or enable daily random wallpapers with customizable sources ([Lorem Picsum](https://picsum.photos), [Bing](https://www.bing.com)), resolution quality (720p, 1080p, Original), and optional photographer attribution.
 - **Personalized Greeting**: Add a custom message or your name, so you're greeted each time you open a new tab.
 - **Clock & Time Display**: Choose between a modern analog or digital clock.
+- **Widget layout**: In **Settings → Personalization → Widget layout**, move or resize widgets, or hide the standalone date and search bar. Use the existing Clock, Search, Weather, and Shortcuts settings for the other visibility controls. MYNT saves changes automatically and includes them in settings backups.
 - **Live Weather Updates**: View real-time temperature, conditions, humidity, feels like, and max-min temperature values. Supports °C and °F with location customization.
 - **Quick Shortcuts**: Access common platforms (YouTube, Email, WhatsApp, etc.) or add your own shortcuts for instant navigation.
 - **AI Tools**: Open ChatGPT, Gemini, Copilot, Perplexity, Claude, DeepSeek, and more with one click.

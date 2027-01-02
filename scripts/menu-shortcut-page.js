@@ -265,7 +265,13 @@ sectionTitleIds.forEach((id) => {
     }
 });
 
-const closeMenuBar = () => {
+const closeMenuBar = (immediate = false) => {
+    if (immediate) {
+        menuBar.style.display = "none";
+        menuBar.style.opacity = "0";
+        menuCont.style.transform = "translateX(100%)";
+        return;
+    }
     requestAnimationFrame(() => {
         optCont.style.opacity = "0"
         optCont.style.transform = "translateX(100%)"
@@ -291,6 +297,7 @@ const closeMenuBar = () => {
 }
 
 const openMenuBar = () => {
+    menuBar.dispatchEvent(new Event("settingsopen"));
     setTimeout(() => {
         menuBar.style.display = "block";
         pageReset();
@@ -453,9 +460,15 @@ function buildSettingsSearchIndex() {
             { sel: "#restoreBtn", label: (el) => el.textContent.trim() },
             { sel: "#resetsettings", label: (el) => el.textContent.trim() },
             { sel: "#themeSegment", label: (el) => el.textContent.trim().replace(/\s+/g, " ") },
+            {
+                sel: "#widgetLayoutTitle",
+                label: (el) => el.textContent.trim(),
+                info: (el) => Array.from(el.parentElement.querySelectorAll("button, label"),
+                    control => control.textContent.trim()).join(" ")
+            },
             { sel: "#uploadTrigger", label: (el) => el.textContent.trim() }
         ];
-        extraSelectors.forEach(({ sel, label }) => {
+        extraSelectors.forEach(({ sel, label, info }) => {
             const el = page.querySelector(sel);
             if (!el) return;
             const title = label(el);
@@ -463,7 +476,7 @@ function buildSettingsSearchIndex() {
             const key = `${page.id}:${sel}`;
             if (seen.has(key)) return;
             seen.add(key);
-            items.push({ page, target: el, title, info: "", category });
+            items.push({ page, target: el, title, info: info?.(el) || "", category });
         });
     });
 

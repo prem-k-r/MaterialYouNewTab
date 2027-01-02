@@ -18,8 +18,8 @@ let lastGreetingString = null;
 const leftDiv = document.getElementById("leftDiv");
 const rightDiv = document.getElementById("rightDiv");
 const hideClockCheckbox = document.getElementById("hideClock");
-const clockHidden = document.getElementById("clockHidden");
 const clockOptions = document.querySelector(".clockOptions");
+let clockInitialized = false;
 
 function toggleHideState(isHidden) {
     clockOptions.classList.toggle("not-applicable", isHidden);
@@ -34,42 +34,21 @@ function applyClockState(isHidden) {
 }
 
 function handleClockVisibility() {
-    if (window.matchMedia("(max-width: 500px)").matches) {
+    const isHidden = hideClockCheckbox.checked;
+    applyClockState(isHidden);
+    toggleHideState(isHidden);
+    if (!isHidden && !clockInitialized) {
+        clockInitialized = true;
         initializeClock();
-
-        clockOptions.classList.remove("not-applicable");
-        clockOptions.inert = false;
-        rightDiv.classList.remove("clock-padding-adjusted");
-    }
-    else {
-        // Retrieve saved state from localStorage
-        const isClockHidden = localStorage.getItem("hideClockVisible") === "true";
-        hideClockCheckbox.checked = isClockHidden;
-
-        // Apply initial state
-        applyClockState(isClockHidden);
-        toggleHideState(isClockHidden);
-
-        if (!isClockHidden) {
-            initializeClock();
-        }
-
-        hideClockCheckbox.addEventListener("change", function () {
-            const isChecked = hideClockCheckbox.checked;
-            localStorage.setItem("hideClockVisible", isChecked);
-            applyClockState(isChecked);
-            toggleHideState(isChecked);
-
-            if (!isChecked) {
-                initializeClock();
-            }
-        });
     }
 }
 
+hideClockCheckbox.checked = localStorage.getItem("hideClockVisible") === "true";
 handleClockVisibility();
-// Update on window resize
-window.addEventListener("resize", handleClockVisibility);
+hideClockCheckbox.addEventListener("change", () => {
+    localStorage.setItem("hideClockVisible", hideClockCheckbox.checked);
+    handleClockVisibility();
+});
 
 // ---------------------- Clock func ----------------------
 /**
@@ -427,6 +406,7 @@ async function initializeClock() {
                 lastGreetingString = newGreeting;
             }
         } else if (clocktype1 === "digital") {
+            lastGreetingString = null;
             dateElement.style.display = "none";  // Hide the greeting
         }
     }
@@ -497,13 +477,9 @@ async function initializeClock() {
         const analogClock = document.getElementById("analogClock");
         const digitalClock = document.getElementById("digitalClock");
 
-        if (clocktype === "analog") {
-            analogClock.style.display = "block";  // Show the analog clock
-            digitalClock.style.display = "none";  // Hide the digital clock
-        } else if (clocktype === "digital") {
-            digitalClock.style.display = "block";  // Show the digital clock
-            analogClock.style.display = "none";    // Hide the analog clock
-        }
+        analogClock.hidden = clocktype === "digital";
+        digitalClock.hidden = clocktype !== "digital";
+        document.dispatchEvent(new Event("clocktypechange"));
     }
 
     // ----------------------- End of clock display -------------------------
@@ -517,7 +493,7 @@ async function initializeClock() {
     }
 
     // Save and load toggle state
-    document.addEventListener("DOMContentLoaded", function () {
+    function initializeClockSettings() {
         const timeformatField = document.getElementById("timeformatField");
         const hourcheckbox = document.getElementById("12hourcheckbox");
         const digitalCheckbox = document.getElementById("digitalCheckbox");
@@ -568,6 +544,7 @@ async function initializeClock() {
             } else {
                 localStorage.setItem("hourformat", "false");
             }
+            updatedigiClock();
         });
 
         greetingCheckbox.addEventListener("change", () => {
@@ -579,5 +556,11 @@ async function initializeClock() {
         loadCheckboxState("hourcheckboxState", hourcheckbox);
         loadActiveStatus("timeformatField", timeformatField);
         loadActiveStatus("greetingField", greetingField);
-    });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeClockSettings, { once: true });
+    } else {
+        initializeClockSettings();
+    }
 }
